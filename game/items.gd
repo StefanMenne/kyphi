@@ -74,8 +74,7 @@ func look(id: String) -> void:
 			else:
 				await say("Ein Räucherkegel aus dunklem Harz. Riecht süßlich.")
 		"id_card_black":
-			var n := int(Game.value("card_layers", 0))
-			await say("Meine Karte, schwarz gestrichen, %d %s Kohlefarbe. Die 666 ist frei geblieben." % [n, "Schicht" if n == 1 else "Schichten"])
+			await say("Meine Karte, schwarz gestrichen. Die 666 ist frei geblieben.")
 		"screw_bit":
 			if Game.flag("screws_found"):
 				await say("Dreikant. Genau wie die Schrauben am Paneel.")

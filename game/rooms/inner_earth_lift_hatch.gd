@@ -78,7 +78,8 @@ func look(hid: String) -> void:
 				else:
 					await say("Die Luke steht offen. Dahinter nur der Schacht: Führungsschienen, ein Seil, Dunkelheit.")
 			elif cabin_here():
-				await say("Hinter dem Fenster steht die Kabine. Die Waage zeigt %s." % Lift.weight_text())
+				await say("Hinter dem Fenster steht die Kabine.")
+				await narrate("[Die Waage zeigt %s.]" % Lift.weight_text())
 			else:
 				await say("Hinter dem Fenster der leere Schacht. Die Kabine ist woanders.")
 		"cabin":
@@ -103,10 +104,11 @@ func look(hid: String) -> void:
 func look_cabin() -> void:
 	var c := Lift.contents()
 	if c.is_empty():
-		await say("Eine leere Edelstahlkabine. Der Boden ist eine Waage: %s." % Lift.weight_text())
+		await say("Eine leere Edelstahlkabine. Der Boden ist eine Waage.")
+		await narrate("[Die Waage zeigt %s.]" % Lift.weight_text())
 	else:
 		var names := c.map(func(i): return Game.item_name(i))
-		await say("In der Kabine: %s. Die Waage zeigt %s." % [", ".join(names), Lift.weight_text()])
+		await narrate("[In der Kabine: %s. Die Waage zeigt %s.]" % [", ".join(names), Lift.weight_text()])
 
 
 func use(hid: String) -> void:
@@ -206,7 +208,7 @@ func put_item(item: String) -> void:
 	Game.remove_item(item)
 	Lift.put(item)
 	refresh()
-	await say("Die Waage zeigt %s." % Lift.weight_text())
+	await narrate("[Die Waage zeigt %s.]" % Lift.weight_text())
 
 
 func take_contents() -> void:

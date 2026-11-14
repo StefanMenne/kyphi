@@ -2525,6 +2525,886 @@
     "eine_graue_karte_mit_einer": {
      "file": "voices/martin/eine_graue_karte_mit_einer.wav",
      "text": "Eine graue Karte mit einer roten 666. Ein Notizbuch. Ein Räucherkegel. Und ein merkwürdiger Bit."
+    },
+    "eng_staubig_und_es_zieht": {
+     "file": "voices/martin/eng_staubig_und_es_zieht.wav",
+     "text": "Eng, staubig, und es zieht. Ein echter Bergwerksschacht."
+    },
+    "kaltes_weisses_licht_dahinter_die": {
+     "file": "voices/martin/kaltes_weisses_licht_dahinter_die.wav",
+     "text": "Kaltes, weißes Licht. Dahinter die Galerie am Bahnhof."
+    },
+    "der_obere_kanal_gerade_so": {
+     "file": "voices/martin/der_obere_kanal_gerade_so.wav",
+     "text": "Der obere Kanal. Gerade so hoch, dass ich auf allen vieren durchpasse."
+    },
+    "rosaviolettes_licht_von_unten_die": {
+     "file": "voices/martin/rosaviolettes_licht_von_unten_die.wav",
+     "text": "Rosaviolettes Licht von unten. Die Klappe zur Hydroponik."
+    },
+    "ein_steigschacht_mit_sprossen_ein": {
+     "file": "voices/martin/ein_steigschacht_mit_sprossen_ein.wav",
+     "text": "Ein Steigschacht mit Sprossen, ein Stockwerk tief."
+    },
+    "durch_den_rost_quillt_dampf": {
+     "file": "voices/martin/durch_den_rost_quillt_dampf.wav",
+     "text": "Durch den Rost quillt Dampf. Darin sieht mich keiner."
+    },
+    "ein_gitterrost_darunter_brodelt_der": {
+     "file": "voices/martin/ein_gitterrost_darunter_brodelt_der.wav",
+     "text": "Ein Gitterrost. Darunter brodelt der Herd. Und am Herd steht der Koch."
+    },
+    "blaues_flackern_dahinter_brummt_etwas": {
+     "file": "voices/martin/blaues_flackern_dahinter_brummt_etwas.wav",
+     "text": "Blaues Flackern. Dahinter brummt etwas Großes."
+    },
+    "durch_den_rost_darunter_ist": {
+     "file": "voices/martin/durch_den_rost_darunter_ist.wav",
+     "text": "Durch den Rost? Darunter ist ein heißer Herd."
+    },
+    "uber_den_offenen_rost_direkt": {
+     "file": "voices/martin/uber_den_offenen_rost_direkt.wav",
+     "text": "Über den offenen Rost, direkt über dem Herd? Da sieht mich der Koch."
+    },
+    "eine_kantine_ein_einziger_gast": {
+     "file": "voices/martin/eine_kantine_ein_einziger_gast.wav",
+     "text": "Eine Kantine. Ein einziger Gast, und der sieht aus, als warte er schon länger."
+    },
+    "die_tur_zur_galerie": {
+     "file": "voices/martin/die_tur_zur_galerie.wav",
+     "text": "Die Tür zur Galerie."
+    },
+    "ein_tablett_mit_essen_meiner": {
+     "file": "voices/martin/ein_tablett_mit_essen_meiner.wav",
+     "text": "Ein Tablett mit Essen, meiner Karte und einer Thermoskanne."
+    },
+    "ein_tablett_mit_essen_und": {
+     "file": "voices/martin/ein_tablett_mit_essen_und.wav",
+     "text": "Ein Tablett mit Essen und meiner Karte."
+    },
+    "auf_dem_tablett_liegt_nur": {
+     "file": "voices/martin/auf_dem_tablett_liegt_nur.wav",
+     "text": "Auf dem Tablett liegt nur meine Karte."
+    },
+    "die_ausgabe_eine_liftluke_mit": {
+     "file": "voices/martin/die_ausgabe_eine_liftluke_mit.wav",
+     "text": "Die Ausgabe. Eine Liftluke mit Glasfenster, ohne Knöpfe. Die öffnet nur der Automat."
+    },
+    "die_menuanzeige_dunkel_mit_einem": {
+     "file": "voices/martin/die_menuanzeige_dunkel_mit_einem.wav",
+     "text": "Die Menüanzeige. Dunkel, mit einem Sprung quer durchs Glas."
+    },
+    "ein_kartenschlitz_er_leuchtet_freundlich": {
+     "file": "voices/martin/ein_kartenschlitz_er_leuchtet_freundlich.wav",
+     "text": "Ein Kartenschlitz. Er leuchtet freundlich, als wüsste er nicht, dass die Anzeige kaputt ist."
+    },
+    "er_steht_am_automaten_und": {
+     "file": "voices/martin/er_steht_am_automaten_und.wav",
+     "text": "Er steht am Automaten und wartet. Ungeduldig."
+    },
+    "ein_hagerer_herr_mit_nickelbrille": {
+     "file": "voices/martin/ein_hagerer_herr_mit_nickelbrille.wav",
+     "text": "Ein hagerer Herr mit Nickelbrille. Er hat eine schwarze Karte vor sich liegen."
+    },
+    "ein_kleiner_tisch_fur_zwei": {
+     "file": "voices/martin/ein_kleiner_tisch_fur_zwei.wav",
+     "text": "Ein kleiner Tisch für zwei. Der zweite Stuhl ist frei, aber einladend wirkt er nicht."
+    },
+    "lange_tische_leer_abendbrot_ist": {
+     "file": "voices/martin/lange_tische_leer_abendbrot_ist.wav",
+     "text": "Lange Tische, leer. Abendbrot ist wohl vorbei. Oder noch nicht."
+    },
+    "ein_salzstreuer": {
+     "file": "voices/martin/ein_salzstreuer.wav",
+     "text": "Ein Salzstreuer."
+    },
+    "die_uhr_geht_immerhin": {
+     "file": "voices/martin/die_uhr_geht_immerhin.wav",
+     "text": "Die Uhr geht. Immerhin."
+    },
+    "nur_meine_karte_kein_essen": {
+     "file": "voices/martin/nur_meine_karte_kein_essen.wav",
+     "text": "Nur meine Karte, kein Essen. Der Koch hat sie abgelehnt."
+    },
+    "das_bessere_menu_mit_thermoskanne": {
+     "file": "voices/martin/das_bessere_menu_mit_thermoskanne.wav",
+     "text": "Das bessere Menü. Mit Thermoskanne. Heißer Tee!"
+    },
+    "die_karte_hat_bestanden": {
+     "file": "voices/martin/die_karte_hat_bestanden.wav",
+     "text": "Die Karte hat bestanden."
+    },
+    "das_gewicht_stimmt_nicht_der": {
+     "file": "voices/martin/das_gewicht_stimmt_nicht_der.wav",
+     "text": "Das Gewicht stimmt nicht. Der Koch merkt so etwas."
+    },
+    "guten_tag": {
+     "file": "voices/martin/guten_tag.wav",
+     "text": "Guten Tag."
+    },
+    "ohne_karte_tut_sich_da": {
+     "file": "voices/martin/ohne_karte_tut_sich_da.wav",
+     "text": "Ohne Karte tut sich da nichts."
+    },
+    "die_ist_hin_da_hilft": {
+     "file": "voices/martin/die_ist_hin_da_hilft.wav",
+     "text": "Die ist hin. Da hilft auch Klopfen nicht."
+    },
+    "da_passt_nur_eine_karte": {
+     "file": "voices/martin/da_passt_nur_eine_karte.wav",
+     "text": "Da passt nur eine Karte hinein."
+    },
+    "der_automat_ist_beschaftigt": {
+     "file": "voices/martin/der_automat_ist_beschaftigt.wav",
+     "text": "Der Automat ist beschäftigt."
+    },
+    "erst_nehme_ich_was_schon": {
+     "file": "voices/martin/erst_nehme_ich_was_schon.wav",
+     "text": "Erst nehme ich, was schon in der Ausgabe liegt."
+    },
+    "die_luke_offnet_nur_der": {
+     "file": "voices/martin/die_luke_offnet_nur_der.wav",
+     "text": "Die Luke öffnet nur der Automat."
+    },
+    "wer_weiss_wofur_man_salz": {
+     "file": "voices/martin/wer_weiss_wofur_man_salz.wav",
+     "text": "Wer weiß, wofür man Salz noch braucht."
+    },
+    "worauf_warten_sie": {
+     "file": "voices/martin/worauf_warten_sie.wav",
+     "text": "Worauf warten Sie?"
+    },
+    "heute_gibt_es_schnitzel": {
+     "file": "voices/martin/heute_gibt_es_schnitzel.wav",
+     "text": "Heute gibt es Schnitzel."
+    },
+    "was_ist_das_fur_eine": {
+     "file": "voices/martin/was_ist_das_fur_eine.wav",
+     "text": "Was ist das für eine Karte?"
+    },
+    "salat_unter_pflanzenlicht_zwei_kilometer": {
+     "file": "voices/martin/salat_unter_pflanzenlicht_zwei_kilometer.wav",
+     "text": "Salat unter Pflanzenlicht. Zwei Kilometer unter der Erde."
+    },
+    "die_tur_zum_bahnhof_entriegelt": {
+     "file": "voices/martin/die_tur_zum_bahnhof_entriegelt.wav",
+     "text": "Die Tür zum Bahnhof. Entriegelt."
+    },
+    "die_tur_zum_bahnhof_innen": {
+     "file": "voices/martin/die_tur_zum_bahnhof_innen.wav",
+     "text": "Die Tür zum Bahnhof. Innen ein großer roter Drehknauf."
+    },
+    "ein_gelber_blechkanal_gross_genug": {
+     "file": "voices/martin/ein_gelber_blechkanal_gross_genug.wav",
+     "text": "Ein gelber Blechkanal, groß genug zum Kriechen. Er läuft unter der Decke entlang und hinten in der Ecke durch den Boden."
+    },
+    "eine_gitterklappe_an_der_unterseite": {
+     "file": "voices/martin/eine_gitterklappe_an_der_unterseite.wav",
+     "text": "Eine Gitterklappe an der Unterseite des Kanals. Sie hängt offen herab, direkt über dem Regal."
+    },
+    "salat_krauter_keimlinge_das_seitenteil": {
+     "file": "voices/martin/salat_krauter_keimlinge_das_seitenteil.wav",
+     "text": "Salat, Kräuter, Keimlinge. Das Seitenteil des Regals hat Sprossen wie eine Leiter."
+    },
+    "die_liftluke_steht_offen": {
+     "file": "voices/martin/die_liftluke_steht_offen.wav",
+     "text": "Die Liftluke steht offen."
+    },
+    "eine_kleine_luke_mit_glasfenster": {
+     "file": "voices/martin/eine_kleine_luke_mit_glasfenster.wav",
+     "text": "Eine kleine Luke mit Glasfenster, kaum größer als eine Backofentür. Ein Speiseaufzug."
+    },
+    "drei_knopfe_besteck_blatt_topf": {
+     "file": "voices/martin/drei_knopfe_besteck_blatt_topf.wav",
+     "text": "Drei Knöpfe: Besteck, Blatt, Topf. Kantine, Hydroponik, Küche."
+    },
+    "die_karte_trocknet_unter_der": {
+     "file": "voices/martin/die_karte_trocknet_unter_der.wav",
+     "text": "Die Karte trocknet unter der Lampe."
+    },
+    "ein_pikiertisch_blumentopfe_eine_schaufel": {
+     "file": "voices/martin/ein_pikiertisch_blumentopfe_eine_schaufel.wav",
+     "text": "Ein Pikiertisch. Blumentöpfe, eine Schaufel, gutes Licht. Fast wie in meiner Werkstatt."
+    },
+    "eine_klemmlampe_sie_warmt_wie": {
+     "file": "voices/martin/eine_klemmlampe_sie_warmt_wie.wav",
+     "text": "Eine Klemmlampe. Sie wärmt wie ein kleiner Heizstrahler."
+    },
+    "kohlestaub_und_walnussol_auf_einem": {
+     "file": "voices/martin/kohlestaub_und_walnussol_auf_einem.wav",
+     "text": "Kohlestaub und Walnussöl, auf einem Untersetzer angerieben. Tiefschwarz."
+    },
+    "russ_und_walnussol_schwarz_ist": {
+     "file": "voices/martin/russ_und_walnussol_schwarz_ist.wav",
+     "text": "Ruß und Walnussöl. Schwarz ist schwarz."
+    },
+    "666_abkleben_dunn_streichen_unter": {
+     "file": "voices/martin/666_abkleben_dunn_streichen_unter.wav",
+     "text": "666 abkleben, dünn streichen, unter die Lampe. Licht und Wärme, dann trocknet Öl schneller."
+    },
+    "trotzdem_dauert_das_ich_mache": {
+     "file": "voices/martin/trotzdem_dauert_das_ich_mache.wav",
+     "text": "Trotzdem dauert das. Ich mache solange etwas anderes."
+    },
+    "666_abkleben_noch_eine_dunne": {
+     "file": "voices/martin/666_abkleben_noch_eine_dunne.wav",
+     "text": "666 abkleben, noch eine dünne Schicht, unter die Lampe."
+    },
+    "klebt_immer_noch_lampenschwarz_trocknet": {
+     "file": "voices/martin/klebt_immer_noch_lampenschwarz_trocknet.wav",
+     "text": "Klebt immer noch. Lampenschwarz trocknet in Öl wochenlang. Das weiß jeder Maler."
+    },
+    "abwischen_diese_farbe_trocknet_nicht": {
+     "file": "voices/martin/abwischen_diese_farbe_trocknet_nicht.wav",
+     "text": "Abwischen. Diese Farbe trocknet nicht."
+    },
+    "trocken_kreppband_ab_die_rote": {
+     "file": "voices/martin/trocken_kreppband_ab_die_rote.wav",
+     "text": "Trocken. Kreppband ab: die rote 666 auf Schwarz."
+    },
+    "schwarz_sieht_sie_aus_ob": {
+     "file": "voices/martin/schwarz_sieht_sie_aus_ob.wav",
+     "text": "Schwarz sieht sie aus. Ob sie auch so viel wiegt, sagt mir die Waage im Lift."
+    },
+    "trocken_eine_schicht_mehr": {
+     "file": "voices/martin/trocken_eine_schicht_mehr.wav",
+     "text": "Trocken. Eine Schicht mehr."
+    },
+    "ein_dreh_am_knauf_offen": {
+     "file": "voices/martin/ein_dreh_am_knauf_offen.wav",
+     "text": "Ein Dreh am Knauf. Offen."
+    },
+    "zu_hoch_und_von_aussen": {
+     "file": "voices/martin/zu_hoch_und_von_aussen.wav",
+     "text": "Zu hoch. Und von außen ist ein Kanal nur ein Kanal."
+    },
+    "ein_guter_arbeitsplatz_mir_fehlt": {
+     "file": "voices/martin/ein_guter_arbeitsplatz_mir_fehlt.wav",
+     "text": "Ein guter Arbeitsplatz. Mir fehlt nur noch, woran ich arbeiten soll."
+    },
+    "die_bleibt_an_den_pflanzen": {
+     "file": "voices/martin/die_bleibt_an_den_pflanzen.wav",
+     "text": "Die bleibt an. Den Pflanzen zuliebe."
+    },
+    "pigment_habe_ich_mir_fehlt": {
+     "file": "voices/martin/pigment_habe_ich_mir_fehlt.wav",
+     "text": "Pigment habe ich. Mir fehlt ein Öl, das es bindet. Eins, das trocknet."
+    },
+    "ol_allein_ist_keine_farbe": {
+     "file": "voices/martin/ol_allein_ist_keine_farbe.wav",
+     "text": "Öl allein ist keine Farbe. Mir fehlt ein schwarzes Pigment."
+    },
+    "die_karte_liegt_schon_unter": {
+     "file": "voices/martin/die_karte_liegt_schon_unter.wav",
+     "text": "Die Karte liegt schon unter der Lampe."
+    },
+    "erst_brauche_ich_farbe_pigment": {
+     "file": "voices/martin/erst_brauche_ich_farbe_pigment.wav",
+     "text": "Erst brauche ich Farbe. Pigment und ein Öl, das trocknet."
+    },
+    "ohne_pinsel_wird_das_nichts": {
+     "file": "voices/martin/ohne_pinsel_wird_das_nichts.wav",
+     "text": "Ohne Pinsel wird das nichts."
+    },
+    "dann_ist_die_666_auch": {
+     "file": "voices/martin/dann_ist_die_666_auch.wav",
+     "text": "Dann ist die 666 auch schwarz. Erst muss ich sie abkleben."
+    },
+    "noch_feucht_ich_lasse_sie": {
+     "file": "voices/martin/noch_feucht_ich_lasse_sie.wav",
+     "text": "Noch feucht. Ich lasse sie liegen und schaue später wieder nach."
+    },
+    "gesperrt_uber_der_tur_blinkt": {
+     "file": "voices/martin/gesperrt_uber_der_tur_blinkt.wav",
+     "text": "Gesperrt. Über der Tür blinkt es rot."
+    },
+    "ich_wollte_nur_gucken": {
+     "file": "voices/martin/ich_wollte_nur_gucken.wav",
+     "text": "Ich wollte nur … gucken."
+    },
+    "die_tur_zum_bahnhof": {
+     "file": "voices/martin/die_tur_zum_bahnhof.wav",
+     "text": "Die Tür zum Bahnhof."
+    },
+    "der_koch_schopfkelle_geschirrtuch_schlechte": {
+     "file": "voices/martin/der_koch_schopfkelle_geschirrtuch_schlechte.wav",
+     "text": "Der Koch. Schöpfkelle, Geschirrtuch, schlechte Laune. Er hat nur Augen für seine Töpfe. Und für die Tür."
+    },
+    "die_liftluke_wie_in_der": {
+     "file": "voices/martin/die_liftluke_wie_in_der.wav",
+     "text": "Die Liftluke, wie in der Hydroponik. Hinten am anderen Ende der Küche, weit weg vom Herd."
+    },
+    "dieselben_drei_knopfe_wie_in": {
+     "file": "voices/martin/dieselben_drei_knopfe_wie_in.wav",
+     "text": "Dieselben drei Knöpfe wie in der Hydroponik: Besteck, Blatt, Topf."
+    },
+    "eine_anzeige_im_moment_dunkel": {
+     "file": "voices/martin/eine_anzeige_im_moment_dunkel.wav",
+     "text": "Eine Anzeige. Im Moment dunkel."
+    },
+    "nicht_betriebsbereit": {
+     "file": "voices/martin/nicht_betriebsbereit.wav",
+     "text": "„Nicht betriebsbereit“."
+    },
+    "ein_kuhlschrank_raumhoch_ich_wette": {
+     "file": "voices/martin/ein_kuhlschrank_raumhoch_ich_wette.wav",
+     "text": "Ein Kühlschrank, raumhoch. Ich wette, da drin ist mehr Ordnung als in meinem."
+    },
+    "speiseole_raps_sonnenblume_olive_und": {
+     "file": "voices/martin/speiseole_raps_sonnenblume_olive_und.wav",
+     "text": "Speiseöle. Raps, Sonnenblume, Olive. Und eine braune Flasche: Walnussöl."
+    },
+    "walnussol_das_trocknet_anders_als": {
+     "file": "voices/martin/walnussol_das_trocknet_anders_als.wav",
+     "text": "Walnussöl. Das trocknet, anders als Olivenöl. Damit binden Maler seit Jahrhunderten Pigmente."
+    },
+    "edelstahl_blitzblank": {
+     "file": "voices/martin/edelstahl_blitzblank.wav",
+     "text": "Edelstahl, blitzblank."
+    },
+    "es_blubbert_und_dampft_riecht": {
+     "file": "voices/martin/es_blubbert_und_dampft_riecht.wav",
+     "text": "Es blubbert und dampft. Riecht gar nicht schlecht."
+    },
+    "die_haube_zieht_nicht_mehr": {
+     "file": "voices/martin/die_haube_zieht_nicht_mehr.wav",
+     "text": "Die Haube zieht nicht mehr. Der Dampf steht unter der Decke."
+    },
+    "die_haube_saugt_den_dampf": {
+     "file": "voices/martin/die_haube_saugt_den_dampf.wav",
+     "text": "Die Haube saugt den Dampf in den gelben Kanal. Unten ein offener Gitterrost."
+    },
+    "hinter_der_luke_nur_der": {
+     "file": "voices/martin/hinter_der_luke_nur_der.wav",
+     "text": "Hinter der Luke nur der leere Schacht."
+    },
+    "die_kabine_ist_leer": {
+     "file": "voices/martin/die_kabine_ist_leer.wav",
+     "text": "Die Kabine ist leer."
+    },
+    "schon_gut_zuruck_aufs_bord": {
+     "file": "voices/martin/schon_gut_zuruck_aufs_bord.wav",
+     "text": "Schon gut. Zurück aufs Bord."
+    },
+    "durch_die_tur_bekomme_ich": {
+     "file": "voices/martin/durch_die_tur_bekomme_ich.wav",
+     "text": "Durch die Tür bekomme ich sie nicht. Er sieht die Tür vom Herd aus."
+    },
+    "bin_schon_weg": {
+     "file": "voices/martin/bin_schon_weg.wav",
+     "text": "Bin schon weg."
+    },
+    "solange_der_lift_betriebsbereit_ist": {
+     "file": "voices/martin/solange_der_lift_betriebsbereit_ist.wav",
+     "text": "Solange der Lift betriebsbereit ist, piept die Luke. Und er hört es."
+    },
+    "kein_piepen_weil_oben_schon": {
+     "file": "voices/martin/kein_piepen_weil_oben_schon.wav",
+     "text": "Kein Piepen. Weil oben schon eine Luke offen ist."
+    },
+    "das_ol_reist_allein_ich": {
+     "file": "voices/martin/das_ol_reist_allein_ich.wav",
+     "text": "Das Öl reist allein. Ich hole es oben ab."
+    },
+    "was_gibt_es_heute": {
+     "file": "voices/martin/was_gibt_es_heute.wav",
+     "text": "Was gibt es heute?"
+    },
+    "der_koch_sieht_die_tur": {
+     "file": "voices/martin/der_koch_sieht_die_tur.wav",
+     "text": "Der Koch sieht die Tür vom Herd aus. Und den Kühlschrank auch."
+    },
+    "da_stehe_ich_dem_koch": {
+     "file": "voices/martin/da_stehe_ich_dem_koch.wav",
+     "text": "Da stehe ich dem Koch direkt auf den Füßen."
+    },
+    "erst_muss_die_luke_auf": {
+     "file": "voices/martin/erst_muss_die_luke_auf.wav",
+     "text": "Erst muss die Luke auf."
+    },
+    "da_ist_keine_kabine": {
+     "file": "voices/martin/da_ist_keine_kabine.wav",
+     "text": "Da ist keine Kabine."
+    },
+    "gesperrt_die_leuchte_uber_der": {
+     "file": "voices/martin/gesperrt_die_leuchte_uber_der.wav",
+     "text": "Gesperrt. Die Leuchte über der Tür ist rot."
+    },
+    "nichts_nicht_betriebsbereit": {
+     "file": "voices/martin/nichts_nicht_betriebsbereit.wav",
+     "text": "Nichts. „Nicht betriebsbereit“."
+    },
+    "passt_nicht_in_die_kabine": {
+     "file": "voices/martin/passt_nicht_in_die_kabine.wav",
+     "text": "Passt nicht in die Kabine."
+    },
+    "die_braune_flasche_nehme_ich": {
+     "file": "voices/martin/die_braune_flasche_nehme_ich.wav",
+     "text": "Die braune Flasche nehme ich mit."
+    },
+    "die_luke_steht_offen_dahinter": {
+     "file": "voices/martin/die_luke_steht_offen_dahinter.wav",
+     "text": "Die Luke steht offen. Dahinter die Kabine."
+    },
+    "die_luke_steht_offen_dahinter_2": {
+     "file": "voices/martin/die_luke_steht_offen_dahinter_2.wav",
+     "text": "Die Luke steht offen. Dahinter nur der Schacht: Führungsschienen, ein Seil, Dunkelheit."
+    },
+    "hinter_dem_fenster_steht_die": {
+     "file": "voices/martin/hinter_dem_fenster_steht_die.wav",
+     "text": "Hinter dem Fenster steht die Kabine."
+    },
+    "hinter_dem_fenster_der_leere": {
+     "file": "voices/martin/hinter_dem_fenster_der_leere.wav",
+     "text": "Hinter dem Fenster der leere Schacht. Die Kabine ist woanders."
+    },
+    "die_lampe_blinkt_dazu_dieses": {
+     "file": "voices/martin/die_lampe_blinkt_dazu_dieses.wav",
+     "text": "Die Lampe blinkt. Dazu dieses leise Summen."
+    },
+    "eine_kleine_kontrolllampe": {
+     "file": "voices/martin/eine_kleine_kontrolllampe.wav",
+     "text": "Eine kleine Kontrolllampe."
+    },
+    "besteck_das_ist_die_kantine": {
+     "file": "voices/martin/besteck_das_ist_die_kantine.wav",
+     "text": "Besteck. Das ist die Kantine, oben."
+    },
+    "ein_blatt_das_ist_hier": {
+     "file": "voices/martin/ein_blatt_das_ist_hier.wav",
+     "text": "Ein Blatt. Das ist hier."
+    },
+    "ein_topf_die_kuche_unten": {
+     "file": "voices/martin/ein_topf_die_kuche_unten.wav",
+     "text": "Ein Topf. Die Küche, unten."
+    },
+    "zuruck_in_die_hydroponik": {
+     "file": "voices/martin/zuruck_in_die_hydroponik.wav",
+     "text": "Zurück in die Hydroponik."
+    },
+    "eine_leere_edelstahlkabine_der_boden": {
+     "file": "voices/martin/eine_leere_edelstahlkabine_der_boden.wav",
+     "text": "Eine leere Edelstahlkabine. Der Boden ist eine Waage."
+    },
+    "hier_unten_hort_das_keiner": {
+     "file": "voices/martin/hier_unten_hort_das_keiner.wav",
+     "text": "Hier unten hört das keiner. Hoffe ich."
+    },
+    "ein_gramm_so_viel_schwerer": {
+     "file": "voices/martin/ein_gramm_so_viel_schwerer.wav",
+     "text": "Ein Gramm. So viel schwerer ist die schwarze Karte."
+    },
+    "walnussol_ohne_dass_der_koch": {
+     "file": "voices/martin/walnussol_ohne_dass_der_koch.wav",
+     "text": "Walnussöl. Ohne dass der Koch es gemerkt hat."
+    },
+    "eine_lampe_zum_anschauen_nicht": {
+     "file": "voices/martin/eine_lampe_zum_anschauen_nicht.wav",
+     "text": "Eine Lampe zum Anschauen, nicht zum Drücken."
+    },
+    "durch_das_glas_geht_nichts": {
+     "file": "voices/martin/durch_das_glas_geht_nichts.wav",
+     "text": "Durch das Glas geht nichts. Erst die Luke auf."
+    },
+    "nichts_solange_irgendwo_eine_luke": {
+     "file": "voices/martin/nichts_solange_irgendwo_eine_luke.wav",
+     "text": "Nichts. Solange irgendwo eine Luke offen ist, fährt er nicht."
+    },
+    "die_kabine_ist_schon_hier": {
+     "file": "voices/martin/die_kabine_ist_schon_hier.wav",
+     "text": "Die Kabine ist schon hier."
+    },
+    "er_steht_schon_da_nichts": {
+     "file": "voices/martin/er_steht_schon_da_nichts.wav",
+     "text": "Er steht schon da. Nichts passiert."
+    },
+    "hier_also_drehen_sich_die": {
+     "file": "voices/martin/hier_also_drehen_sich_die.wav",
+     "text": "Hier also drehen sich die Scheiben. Zumindest zwei davon."
+    },
+    "die_tur_zum_bahnhof_innen_2": {
+     "file": "voices/martin/die_tur_zum_bahnhof_innen_2.wav",
+     "text": "Die Tür zum Bahnhof. Innen ein roter Drehknauf."
+    },
+    "der_gelbe_luftungskanal_hier_endet": {
+     "file": "voices/martin/der_gelbe_luftungskanal_hier_endet.wav",
+     "text": "Der gelbe Lüftungskanal. Hier endet er."
+    },
+    "das_gitter_durch_das_ich": {
+     "file": "voices/martin/das_gitter_durch_das_ich.wav",
+     "text": "Das Gitter, durch das ich gekommen bin."
+    },
+    "eine_werkbank_schraubstock_schleifleinen_eine": {
+     "file": "voices/martin/eine_werkbank_schraubstock_schleifleinen_eine.wav",
+     "text": "Eine Werkbank. Schraubstock, Schleifleinen, eine Schublade."
+    },
+    "die_schublade_ist_voller_kohlebursten": {
+     "file": "voices/martin/die_schublade_ist_voller_kohlebursten.wav",
+     "text": "Die Schublade ist voller Kohlebürsten. Ersatzteile für die Antriebe."
+    },
+    "eine_rolle_schleifleinen_grobe_kornung": {
+     "file": "voices/martin/eine_rolle_schleifleinen_grobe_kornung.wav",
+     "text": "Eine Rolle Schleifleinen. Grobe Körnung."
+    },
+    "gebrauchte_streifen_schleifleinen_jeder_so": {
+     "file": "voices/martin/gebrauchte_streifen_schleifleinen_jeder_so.wav",
+     "text": "Gebrauchte Streifen Schleifleinen. Jeder so lang wie der Umfang eines Rings, in einer Spur schwarz, an beiden Enden Reste von Klebeband."
+    },
+    "hinter_dem_rundfenster_dreht_sich": {
+     "file": "voices/martin/hinter_dem_rundfenster_dreht_sich.wav",
+     "text": "Hinter dem Rundfenster dreht sich ein kupferner Ring, dass die Funken fliegen. Die Tür ist verriegelt."
+    },
+    "der_mittlere_antrieb_steht_die": {
+     "file": "voices/martin/der_mittlere_antrieb_steht_die.wav",
+     "text": "Der mittlere Antrieb steht. Die Gehäusetür ist zu."
+    },
+    "der_mittlere_antrieb_steht_das": {
+     "file": "voices/martin/der_mittlere_antrieb_steht_das.wav",
+     "text": "Der mittlere Antrieb steht. Das Gehäuse ist offen."
+    },
+    "die_tur_des_gehauses_steht": {
+     "file": "voices/martin/die_tur_des_gehauses_steht.wav",
+     "text": "Die Tür des Gehäuses steht offen."
+    },
+    "ein_anhanger_darauf_steht_scheibe": {
+     "file": "voices/martin/ein_anhanger_darauf_steht_scheibe.wav",
+     "text": "Ein Anhänger. Darauf steht: „Scheibe 3 – Revision“."
+    },
+    "eine_kohleburste_davon_liegen_hier": {
+     "file": "voices/martin/eine_kohleburste_davon_liegen_hier.wav",
+     "text": "Eine Kohlebürste. Davon liegen hier Dutzende."
+    },
+    "ein_dreh_am_knauf_entriegelt": {
+     "file": "voices/martin/ein_dreh_am_knauf_entriegelt.wav",
+     "text": "Ein Dreh am Knauf. Entriegelt."
+    },
+    "ein_streifen_reicht_mir": {
+     "file": "voices/martin/ein_streifen_reicht_mir.wav",
+     "text": "Ein Streifen reicht mir."
+    },
+    "gebrauchtes_schleifleinen_das_nutzt_mir": {
+     "file": "voices/martin/gebrauchtes_schleifleinen_das_nutzt_mir.wav",
+     "text": "Gebrauchtes Schleifleinen. Das nützt mir nichts mehr."
+    },
+    "verriegelt_und_das_ist_auch": {
+     "file": "voices/martin/verriegelt_und_das_ist_auch.wav",
+     "text": "Verriegelt. Und das ist auch gut so."
+    },
+    "den_lasse_ich_hangen_revision": {
+     "file": "voices/martin/den_lasse_ich_hangen_revision.wav",
+     "text": "Den lasse ich hängen. Revision ist Revision."
+    },
+    "an_einen_laufenden_antrieb_gehe": {
+     "file": "voices/martin/an_einen_laufenden_antrieb_gehe.wav",
+     "text": "An einen laufenden Antrieb gehe ich nicht. Nicht mit Kupfer und Hochspannung."
+    },
+    "eine_habe_ich_schon_ersatz": {
+     "file": "voices/martin/eine_habe_ich_schon_ersatz.wav",
+     "text": "Eine habe ich schon. Ersatz gibt es hier genug."
+    },
+    "sie_geht_trotzdem_nicht_auf": {
+     "file": "voices/martin/sie_geht_trotzdem_nicht_auf.wav",
+     "text": "Sie geht trotzdem nicht auf. Wetteralarm."
+    },
+    "ich_schneide_mir_einen_streifen": {
+     "file": "voices/martin/ich_schneide_mir_einen_streifen.wav",
+     "text": "Ich schneide mir einen Streifen ab, so lang wie mein Arm."
+    },
+    "schleifleinen_um_den_ring_kornung": {
+     "file": "voices/martin/schleifleinen_um_den_ring_kornung.wav",
+     "text": "Schleifleinen um den Ring, Körnung nach außen, mit Kreppband festgeklebt."
+    },
+    "ein_schleifring_aus_kupfer_einen": {
+     "file": "voices/martin/ein_schleifring_aus_kupfer_einen.wav",
+     "text": "Ein Schleifring aus Kupfer, einen Meter breit. Spiegelglatt."
+    },
+    "die_ersatzburste_sitzt_im_halter": {
+     "file": "voices/martin/die_ersatzburste_sitzt_im_halter.wav",
+     "text": "Die Ersatzbürste sitzt im Halter. Die Feder drückt sie auf den Ring."
+    },
+    "zwei_burstenhalter_aus_messing_beide": {
+     "file": "voices/martin/zwei_burstenhalter_aus_messing_beide.wav",
+     "text": "Zwei Bürstenhalter aus Messing, beide leer. Die Federn sind zurückgeklappt."
+    },
+    "mein_fundtutchen_genau_unter_dem": {
+     "file": "voices/martin/mein_fundtutchen_genau_unter_dem.wav",
+     "text": "Mein Fundtütchen, genau unter dem Halter."
+    },
+    "das_tutchen_ist_voll_feinem": {
+     "file": "voices/martin/das_tutchen_ist_voll_feinem.wav",
+     "text": "Das Tütchen ist voll feinem schwarzem Staub."
+    },
+    "unter_dem_rost_eine_wanne": {
+     "file": "voices/martin/unter_dem_rost_eine_wanne.wav",
+     "text": "Unter dem Rost eine Wanne mit altem Staub. Verklebt mit Lagerfett."
+    },
+    "ein_gruner_taster_drehvorrichtung_fur": {
+     "file": "voices/martin/ein_gruner_taster_drehvorrichtung_fur.wav",
+     "text": "Ein grüner Taster. Drehvorrichtung, für die Wartung. Dreht die Welle langsam."
+    },
+    "zuruck_in_den_maschinenraum": {
+     "file": "voices/martin/zuruck_in_den_maschinenraum.wav",
+     "text": "Zurück in den Maschinenraum."
+    },
+    "rein_in_den_halter_die": {
+     "file": "voices/martin/rein_in_den_halter_die.wav",
+     "text": "Rein in den Halter. Die Feder drückt sie an den Ring."
+    },
+    "offen_auf_den_rost_genau": {
+     "file": "voices/martin/offen_auf_den_rost_genau.wav",
+     "text": "Offen auf den Rost, genau unter den Halter."
+    },
+    "einmal_herum_kornung_nach_aussen": {
+     "file": "voices/martin/einmal_herum_kornung_nach_aussen.wav",
+     "text": "Einmal herum, Körnung nach außen, Kreppband drauf. „VORSICHT – FRISCH RESTAURIERT“."
+    },
+    "kohlestaub_graphit_und_kupfer_fein": {
+     "file": "voices/martin/kohlestaub_graphit_und_kupfer_fein.wav",
+     "text": "Kohlestaub. Graphit und Kupfer. Fein wie Mehl."
+    },
+    "die_burste_ist_eingeschliffen_und": {
+     "file": "voices/martin/die_burste_ist_eingeschliffen_und.wav",
+     "text": "Die Bürste ist eingeschliffen. Und der Staub liegt im Tütchen."
+    },
+    "und_alles_durch_den_rost": {
+     "file": "voices/martin/und_alles_durch_den_rost.wav",
+     "text": "Und alles durch den Rost in die Wanne. Zum Fett."
+    },
+    "kupfer_schleift_nicht_die_burste": {
+     "file": "voices/martin/kupfer_schleift_nicht_die_burste.wav",
+     "text": "Kupfer schleift nicht. Die Bürste soll sich daran abschleifen, nicht der Ring."
+    },
+    "leer_da_gehort_eine_burste": {
+     "file": "voices/martin/leer_da_gehort_eine_burste.wav",
+     "text": "Leer. Da gehört eine Bürste hinein."
+    },
+    "klebeband_auf_blankes_kupfer_was": {
+     "file": "voices/martin/klebeband_auf_blankes_kupfer_was.wav",
+     "text": "Klebeband auf blankes Kupfer? Was soll das bringen?"
+    },
+    "da_steckt_schon_eine": {
+     "file": "voices/martin/da_steckt_schon_eine.wav",
+     "text": "Da steckt schon eine."
+    },
+    "da_liegt_schon_eins": {
+     "file": "voices/martin/da_liegt_schon_eins.wav",
+     "text": "Da liegt schon eins."
+    },
+    "der_alte_staub_ist_fettig": {
+     "file": "voices/martin/der_alte_staub_ist_fettig.wav",
+     "text": "Der alte Staub ist fettig. Fett trocknet nicht, die Farbe würde ewig schmieren."
+    },
+    "mit_dem_spatel_bekomme_ich": {
+     "file": "voices/martin/mit_dem_spatel_bekomme_ich.wav",
+     "text": "Mit dem Spatel bekomme ich nur Krümel. So schleife ich bis morgen."
+    },
+    "das_leinen_ist_schon_drauf": {
+     "file": "voices/martin/das_leinen_ist_schon_drauf.wav",
+     "text": "Das Leinen ist schon drauf."
+    },
+    "von_allein_halt_das_leinen": {
+     "file": "voices/martin/von_allein_halt_das_leinen.wav",
+     "text": "Von allein hält das Leinen nicht auf dem Ring."
+    },
+    "durch_den_rost_komme_ich": {
+     "file": "voices/martin/durch_den_rost_komme_ich.wav",
+     "text": "Durch den Rost komme ich an die Wanne nicht heran. Und den fettigen Staub will ich auch nicht."
+    },
+    "noch_ein_bahnhof_diesmal_mit": {
+     "file": "voices/martin/noch_ein_bahnhof_diesmal_mit.wav",
+     "text": "Noch ein Bahnhof. Diesmal mit Kantine, so wie es aussieht."
+    },
+    "die_vakuumrohre_dieselbe_bauart_wie": {
+     "file": "voices/martin/die_vakuumrohre_dieselbe_bauart_wie.wav",
+     "text": "Die Vakuumröhre. Dieselbe Bauart wie unter dem Museum."
+    },
+    "der_zug_wartet_in_der": {
+     "file": "voices/martin/der_zug_wartet_in_der.wav",
+     "text": "Der Zug wartet in der Schleuse."
+    },
+    "die_zugtur_steht_offen": {
+     "file": "voices/martin/die_zugtur_steht_offen.wav",
+     "text": "Die Zugtür steht offen."
+    },
+    "die_tur_zur_kuche_dahinter": {
+     "file": "voices/martin/die_tur_zur_kuche_dahinter.wav",
+     "text": "Die Tür zur Küche. Dahinter klappern Töpfe."
+    },
+    "die_tur_zur_hydroponik_von": {
+     "file": "voices/martin/die_tur_zur_hydroponik_von.wav",
+     "text": "Die Tür zur Hydroponik. Von innen habe ich sie entriegelt."
+    },
+    "die_tur_zur_hydroponik_aussen": {
+     "file": "voices/martin/die_tur_zur_hydroponik_aussen.wav",
+     "text": "Die Tür zur Hydroponik. Außen kein Griff, nur ein Schloss."
+    },
+    "die_kantine_es_riecht_nach": {
+     "file": "voices/martin/die_kantine_es_riecht_nach.wav",
+     "text": "Die Kantine. Es riecht nach Kantine."
+    },
+    "eine_tur_ohne_schild_abgeschlossen": {
+     "file": "voices/martin/eine_tur_ohne_schild_abgeschlossen.wav",
+     "text": "Eine Tür ohne Schild. Abgeschlossen."
+    },
+    "der_offene_luftschacht_gerade_breit": {
+     "file": "voices/martin/der_offene_luftschacht_gerade_breit.wav",
+     "text": "Der offene Luftschacht. Gerade breit genug für mich."
+    },
+    "ein_luftungsgitter_mit_gelbem_rahmen": {
+     "file": "voices/martin/ein_luftungsgitter_mit_gelbem_rahmen.wav",
+     "text": "Ein Lüftungsgitter mit gelbem Rahmen. Zwei Flügelmuttern."
+    },
+    "eine_stahltur_mit_hochspannungszeichen_dahinter": {
+     "file": "voices/martin/eine_stahltur_mit_hochspannungszeichen_dahinter.wav",
+     "text": "Eine Stahltür mit Hochspannungszeichen. Dahinter brummt etwas Großes."
+    },
+    "zwei_taster_tor_1_und": {
+     "file": "voices/martin/zwei_taster_tor_1_und.wav",
+     "text": "Zwei Taster, „Tor 1“ und „Tor 2“, und zwei Meldeleuchten „geschlossen“."
+    },
+    "eine_gelbe_rundumleuchte_die_geht": {
+     "file": "voices/martin/eine_gelbe_rundumleuchte_die_geht.wav",
+     "text": "Eine gelbe Rundumleuchte. Die geht an, wenn sich das Tor bewegt."
+    },
+    "ein_rolltor_doppelt_so_hoch": {
+     "file": "voices/martin/ein_rolltor_doppelt_so_hoch.wav",
+     "text": "Ein Rolltor, doppelt so hoch wie eine Tür. Eine Wetterschleuse, wie im Bergbau."
+    },
+    "meine_leiter_steht_in_der": {
+     "file": "voices/martin/meine_leiter_steht_in_der.wav",
+     "text": "Meine Leiter steht in der Toröffnung. Dahinter die Kammer und Tor 2."
+    },
+    "eine_leere_kammer_so_tief": {
+     "file": "voices/martin/eine_leere_kammer_so_tief.wav",
+     "text": "Eine leere Kammer, so tief wie ein Lastwagen. Hinten ein zweites Rolltor."
+    },
+    "beide_tore_offen_der_luftzug": {
+     "file": "voices/martin/beide_tore_offen_der_luftzug.wav",
+     "text": "Beide Tore offen. Der Luftzug reißt einem fast die Jacke weg."
+    },
+    "das_tor_sitzt_auf_meiner": {
+     "file": "voices/martin/das_tor_sitzt_auf_meiner.wav",
+     "text": "Das Tor sitzt auf meiner Leiter. Die Steuerung meldet: geschlossen."
+    },
+    "zwei_flugelmuttern_fester_angezogen_als": {
+     "file": "voices/martin/zwei_flugelmuttern_fester_angezogen_als.wav",
+     "text": "Zwei Flügelmuttern. Fester angezogen als nötig, aber es geht."
+    },
+    "die_leiter_halt_mehr_aus": {
+     "file": "voices/martin/die_leiter_halt_mehr_aus.wav",
+     "text": "Die Leiter hält mehr aus, als die Steuerung denkt."
+    },
+    "wetterkurzschluss_jetzt_zieht_die_luft": {
+     "file": "voices/martin/wetterkurzschluss_jetzt_zieht_die_luft.wav",
+     "text": "Wetterkurzschluss. Jetzt zieht die Luft den kurzen Weg."
+    },
+    "aufgeklappt_links_in_die_offnung": {
+     "file": "voices/martin/aufgeklappt_links_in_die_offnung.wav",
+     "text": "Aufgeklappt, links in die Öffnung. Rechts komme ich noch vorbei."
+    },
+    "die_leiter_nehme_ich_wieder": {
+     "file": "voices/martin/die_leiter_nehme_ich_wieder.wav",
+     "text": "Die Leiter nehme ich wieder mit."
+    },
+    "einsteigen_geht_nur_durch_die": {
+     "file": "voices/martin/einsteigen_geht_nur_durch_die.wav",
+     "text": "Einsteigen geht nur durch die Tür."
+    },
+    "gesperrt_die_leuchte_ist_rot": {
+     "file": "voices/martin/gesperrt_die_leuchte_ist_rot.wav",
+     "text": "Gesperrt. Die Leuchte ist rot."
+    },
+    "verschlossen_von_aussen_komme_ich": {
+     "file": "voices/martin/verschlossen_von_aussen_komme_ich.wav",
+     "text": "Verschlossen. Von außen komme ich da nicht rein."
+    },
+    "abgeschlossen": {
+     "file": "voices/martin/abgeschlossen.wav",
+     "text": "Abgeschlossen."
+    },
+    "verschlossen_und_hochspannung": {
+     "file": "voices/martin/verschlossen_und_hochspannung.wav",
+     "text": "Verschlossen. Und Hochspannung."
+    },
+    "zu_hoch": {
+     "file": "voices/martin/zu_hoch.wav",
+     "text": "Zu hoch."
+    },
+    "die_taster_festkleben_die_steuerung": {
+     "file": "voices/martin/die_taster_festkleben_die_steuerung.wav",
+     "text": "Die Taster festkleben? Die Steuerung lässt trotzdem nie beide Tore auf."
+    },
+    "erst_muss_das_tor_auf": {
+     "file": "voices/martin/erst_muss_das_tor_auf.wav",
+     "text": "Erst muss das Tor auf."
+    },
+    "die_leiter_steht_schon_drin": {
+     "file": "voices/martin/die_leiter_steht_schon_drin.wav",
+     "text": "Die Leiter steht schon drin."
+    },
+    "das_offnet_nur_der_steuerkasten": {
+     "file": "voices/martin/das_offnet_nur_der_steuerkasten.wav",
+     "text": "Das öffnet nur der Steuerkasten."
+    },
+    "hinten_ist_nur_tor_2": {
+     "file": "voices/martin/hinten_ist_nur_tor_2.wav",
+     "text": "Hinten ist nur Tor 2. Allein komme ich da nicht weiter."
+    },
+    "die_leiter_steckt_unter_dem": {
+     "file": "voices/martin/die_leiter_steckt_unter_dem.wav",
+     "text": "Die Leiter steckt unter dem Tor fest. Erst muss das Tor wieder hoch."
+    },
+    "eine_kohleburste_mit_kupferlitze_graphit": {
+     "file": "voices/martin/eine_kohleburste_mit_kupferlitze_graphit.wav",
+     "text": "Eine Kohlebürste mit Kupferlitze. Graphit mit Kupfer, schwer für ihre Größe."
+    },
+    "ein_streifen_schleifleinen_so_lang": {
+     "file": "voices/martin/ein_streifen_schleifleinen_so_lang.wav",
+     "text": "Ein Streifen Schleifleinen, so lang wie mein Arm."
+    },
+    "feiner_schwarzer_staub_mit_einem": {
+     "file": "voices/martin/feiner_schwarzer_staub_mit_einem.wav",
+     "text": "Feiner schwarzer Staub mit einem Kupferschimmer. Ein echtes Pigment."
+    },
+    "walnussol_ein_trocknendes_ol_wie": {
+     "file": "voices/martin/walnussol_ein_trocknendes_ol_wie.wav",
+     "text": "Walnussöl. Ein trocknendes Öl, wie es Maler seit Jahrhunderten nehmen."
+    },
+    "ein_paar_krumel_so_schleife": {
+     "file": "voices/martin/ein_paar_krumel_so_schleife.wav",
+     "text": "Ein paar Krümel. So schleife ich bis morgen."
+    },
+    "alles_wieder_herunter_grau_wie": {
+     "file": "voices/martin/alles_wieder_herunter_grau_wie.wav",
+     "text": "Alles wieder herunter. Grau wie vorher."
+    },
+    "eine_schicht_abgeschabt_restaurieren_geht": {
+     "file": "voices/martin/eine_schicht_abgeschabt_restaurieren_geht.wav",
+     "text": "Eine Schicht abgeschabt. Restaurieren geht auch rückwärts."
+    },
+    "meine_karte_schwarz_gestrichen_die": {
+     "file": "voices/martin/meine_karte_schwarz_gestrichen_die.wav",
+     "text": "Meine Karte, schwarz gestrichen. Die 666 ist frei geblieben."
+    },
+    "heute_linseneintopf_mit_wurstchen": {
+     "file": "voices/martin/heute_linseneintopf_mit_wurstchen.wav",
+     "text": "Heute: Linseneintopf mit Würstchen."
+    },
+    "heute_gibt_es_linseneintopf_mit": {
+     "file": "voices/martin/heute_gibt_es_linseneintopf_mit.wav",
+     "text": "Heute gibt es Linseneintopf mit Würstchen."
+    },
+    "linseneintopf_mit_wurstchen_nicht_schlecht": {
+     "file": "voices/martin/linseneintopf_mit_wurstchen_nicht_schlecht.wav",
+     "text": "Linseneintopf mit Würstchen. Nicht schlecht für eine Sekte."
+    },
+    "tablett_und_schwarze_karte_418": {
+     "file": "voices/martin/tablett_und_schwarze_karte_418.wav",
+     "text": "Tablett und schwarze Karte: 418,9 g."
+    },
+    "tablett_und_meine_graue_karte": {
+     "file": "voices/martin/tablett_und_meine_graue_karte.wav",
+     "text": "Tablett und meine graue Karte: 417,9 g."
     }
    }
   },
@@ -2737,6 +3617,94 @@
     "no_thanks": {
      "file": "voices/pjotr/no_thanks.wav",
      "text": "Danke, ich hab alles, was ich brauche. Kaffee."
+    }
+   }
+  },
+  "cook": {
+   "name": "Koch",
+   "reference": "voices/cook/reference.wav",
+   "lines": {
+    "tur_zu_hier_wird_gekocht": {
+     "file": "voices/cook/tur_zu_hier_wird_gekocht.wav",
+     "text": "Tür zu! Hier wird gekocht, nicht gelüftet."
+    },
+    "gucken_kostet_nix_anfassen_schon": {
+     "file": "voices/cook/gucken_kostet_nix_anfassen_schon.wav",
+     "text": "Gucken kostet nix. Anfassen schon."
+    },
+    "und_das_ding_spinnt_schon": {
+     "file": "voices/cook/und_das_ding_spinnt_schon.wav",
+     "text": "Und das Ding spinnt schon wieder. Sobald irgendwo eine Klappe offen ist, geht gar nichts mehr."
+    },
+    "das_ist_meins_stell_es": {
+     "file": "voices/cook/das_ist_meins_stell_es.wav",
+     "text": "Das ist meins. Stell es zurück."
+    },
+    "was_soll_ich_damit_ich": {
+     "file": "voices/cook/was_soll_ich_damit_ich.wav",
+     "text": "Was soll ich damit? Ich koche."
+    },
+    "halt_die_flasche_bleibt_hier": {
+     "file": "voices/cook/halt_die_flasche_bleibt_hier.wav",
+     "text": "Halt! Die Flasche bleibt hier. Das ist Küchenöl, kein Souvenir."
+    },
+    "hey_finger_weg_vom_lift": {
+     "file": "voices/cook/hey_finger_weg_vom_lift.wav",
+     "text": "Hey! Finger weg vom Lift!"
+    },
+    "finger_weg_vom_lift_den": {
+     "file": "voices/cook/finger_weg_vom_lift_den.wav",
+     "text": "Finger weg vom Lift! Den bediene ich."
+    },
+    "steht_an_der_tafel_lesen": {
+     "file": "voices/cook/steht_an_der_tafel_lesen.wav",
+     "text": "Steht an der Tafel. Lesen kann jeder."
+    },
+    "der_lift_spinnt_sobald_irgendwo": {
+     "file": "voices/cook/der_lift_spinnt_sobald_irgendwo.wav",
+     "text": "Der Lift spinnt, sobald irgendwo eine Klappe offen ist. Dann steht alles, und ich darf rennen."
+    },
+    "nein_und_wenn_du_s": {
+     "file": "voices/cook/nein_und_wenn_du_s.wav",
+     "text": "Nein. Und wenn du's versuchst, merk ich's."
+    }
+   }
+  },
+  "guest": {
+   "name": "Gast (Kantine)",
+   "reference": "voices/guest/reference.wav",
+   "lines": {
+    "ihre_karte_geht_mich_nichts": {
+     "file": "voices/guest/ihre_karte_geht_mich_nichts.wav",
+     "text": "Ihre Karte geht mich nichts an. Meine Sie übrigens auch nicht."
+    },
+    "wo_bleibt_der_lift_irgendwo": {
+     "file": "voices/guest/wo_bleibt_der_lift_irgendwo.wav",
+     "text": "Wo bleibt der Lift? Irgendwo steht wieder eine Klappe offen. Eine Schlamperei ist das."
+    },
+    "ob_er_gut_wird_entscheidet": {
+     "file": "voices/guest/ob_er_gut_wird_entscheidet.wav",
+     "text": "Ob er gut wird, entscheidet sich, wenn ich weiß, was es gibt."
+    },
+    "auf_mein_leibgericht_die_anzeige": {
+     "file": "voices/guest/auf_mein_leibgericht_die_anzeige.wav",
+     "text": "Auf mein Leibgericht. Die Anzeige ist kaputt, und ich bestelle doch nicht blind."
+    },
+    "noch_eine_portion_warum_eigentlich": {
+     "file": "voices/guest/noch_eine_portion_warum_eigentlich.wav",
+     "text": "Noch eine Portion? Warum eigentlich nicht."
+    },
+    "woher_wollen_sie_das_wissen": {
+     "file": "voices/guest/woher_wollen_sie_das_wissen.wav",
+     "text": "Woher wollen Sie das wissen? Raten kann ich selbst."
+    },
+    "schwarz_hohere_stufe_damit_gibt": {
+     "file": "voices/guest/schwarz_hohere_stufe_damit_gibt.wav",
+     "text": "Schwarz. Höhere Stufe. Damit gibt es das bessere Menü, mit Tee. Ihre ist grau, nehme ich an."
+    },
+    "linseneintopf_mit_wurstchen_das_hatten": {
+     "file": "voices/guest/linseneintopf_mit_wurstchen_das_hatten.wav",
+     "text": "Linseneintopf mit Würstchen? Das hätten Sie gleich sagen können!"
     }
    }
   }

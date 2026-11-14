@@ -118,7 +118,8 @@ func look(hid: String) -> void:
 		"machine_door":
 			await say("Eine Stahltür mit Hochspannungszeichen. Dahinter brummt etwas Großes.")
 		"control_box":
-			await say("Zwei Taster, „Tor 1“ und „Tor 2“, und zwei Meldeleuchten „geschlossen“.%s" % lamp_state())
+			await say("Zwei Taster, „Tor 1“ und „Tor 2“, und zwei Meldeleuchten „geschlossen“.")
+			await narrate("[%s]" % lamp_state().strip_edges())
 		"gate":
 			await look_gate()
 		"beacon":

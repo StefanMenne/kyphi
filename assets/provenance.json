@@ -975,6 +975,3514 @@
    "output": "assets/characters/guest/stand.png",
    "date": "2026-11-14",
    "note": "Haltung am Kartenschlitz, 320 px hoch"
+  },
+  "voices_inner_earth_m0": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Eng, staubig, und es zieht. Ein echter Bergwerksschacht.",
+     "Kaltes, weißes Licht. Dahinter die Galerie am Bahnhof.",
+     "Der obere Kanal. Gerade so hoch, dass ich auf allen vieren durchpasse.",
+     "Rosaviolettes Licht von unten. Die Klappe zur Hydroponik.",
+     "Ein Steigschacht mit Sprossen, ein Stockwerk tief.",
+     "Durch den Rost quillt Dampf. Darin sieht mich keiner.",
+     "Ein Gitterrost. Darunter brodelt der Herd. Und am Herd steht der Koch.",
+     "Blaues Flackern. Dahinter brummt etwas Großes.",
+     "Durch den Rost? Darunter ist ein heißer Herd.",
+     "Über den offenen Rost, direkt über dem Herd? Da sieht mich der Koch.",
+     "Eine Kantine. Ein einziger Gast, und der sieht aus, als warte er schon länger.",
+     "Die Tür zur Galerie.",
+     "Ein Tablett mit Essen, meiner Karte und einer Thermoskanne.",
+     "Ein Tablett mit Essen und meiner Karte.",
+     "Auf dem Tablett liegt nur meine Karte.",
+     "Die Ausgabe. Eine Liftluke mit Glasfenster, ohne Knöpfe. Die öffnet nur der Automat.",
+     "Die Menüanzeige. Dunkel, mit einem Sprung quer durchs Glas.",
+     "Ein Kartenschlitz. Er leuchtet freundlich, als wüsste er nicht, dass die Anzeige kaputt ist.",
+     "Er steht am Automaten und wartet. Ungeduldig.",
+     "Ein hagerer Herr mit Nickelbrille. Er hat eine schwarze Karte vor sich liegen.",
+     "Ein kleiner Tisch für zwei. Der zweite Stuhl ist frei, aber einladend wirkt er nicht.",
+     "Lange Tische, leer. Abendbrot ist wohl vorbei. Oder noch nicht.",
+     "Ein Salzstreuer.",
+     "Die Uhr geht. Immerhin.",
+     "Nur meine Karte, kein Essen. Der Koch hat sie abgelehnt.",
+     "Das bessere Menü. Mit Thermoskanne. Heißer Tee!",
+     "Die Karte hat bestanden.",
+     "Das Gewicht stimmt nicht. Der Koch merkt so etwas.",
+     "Guten Tag.",
+     "Ohne Karte tut sich da nichts.",
+     "Die ist hin. Da hilft auch Klopfen nicht.",
+     "Da passt nur eine Karte hinein.",
+     "Der Automat ist beschäftigt.",
+     "Erst nehme ich, was schon in der Ausgabe liegt.",
+     "Die Luke öffnet nur der Automat.",
+     "Wer weiß, wofür man Salz noch braucht.",
+     "Worauf warten Sie?",
+     "Heute gibt es Schnitzel.",
+     "Was ist das für eine Karte?",
+     "Salat unter Pflanzenlicht. Zwei Kilometer unter der Erde.",
+     "Die Tür zum Bahnhof. Entriegelt.",
+     "Die Tür zum Bahnhof. Innen ein großer roter Drehknauf.",
+     "Ein gelber Blechkanal, groß genug zum Kriechen. Er läuft unter der Decke entlang und hinten in der Ecke durch den Boden.",
+     "Eine Gitterklappe an der Unterseite des Kanals. Sie hängt offen herab, direkt über dem Regal.",
+     "Salat, Kräuter, Keimlinge. Das Seitenteil des Regals hat Sprossen wie eine Leiter.",
+     "Die Liftluke steht offen.",
+     "Eine kleine Luke mit Glasfenster, kaum größer als eine Backofentür. Ein Speiseaufzug.",
+     "Drei Knöpfe: Besteck, Blatt, Topf. Kantine, Hydroponik, Küche.",
+     "Die Karte trocknet unter der Lampe.",
+     "Ein Pikiertisch. Blumentöpfe, eine Schaufel, gutes Licht. Fast wie in meiner Werkstatt.",
+     "Eine Klemmlampe. Sie wärmt wie ein kleiner Heizstrahler.",
+     "Kohlestaub und Walnussöl, auf einem Untersetzer angerieben. Tiefschwarz.",
+     "Ruß und Walnussöl. Schwarz ist schwarz.",
+     "Sechs sechs sechs abkleben, dünn streichen, unter die Lampe. Licht und Wärme, dann trocknet Öl schneller.",
+     "Trotzdem dauert das. Ich mache solange etwas anderes.",
+     "Sechs sechs sechs abkleben, noch eine dünne Schicht, unter die Lampe.",
+     "Klebt immer noch. Lampenschwarz trocknet in Öl wochenlang. Das weiß jeder Maler.",
+     "Abwischen. Diese Farbe trocknet nicht.",
+     "Trocken. Kreppband ab: die rote sechs sechs sechs auf Schwarz.",
+     "Schwarz sieht sie aus. Ob sie auch so viel wiegt, sagt mir die Waage im Lift.",
+     "Trocken. Eine Schicht mehr.",
+     "Ein Dreh am Knauf. Offen.",
+     "Zu hoch. Und von außen ist ein Kanal nur ein Kanal.",
+     "Ein guter Arbeitsplatz. Mir fehlt nur noch, woran ich arbeiten soll."
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/inner_earth/m0/",
+   "date": "2026-11-14",
+   "note": "Job 1b00b177dfb4; Sätze der Innenerde, Liste work/voices/inner_earth_lines.json"
+  },
+  "voice_martin_eng_staubig_und_es_zieht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/eng_staubig_und_es_zieht.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_kaltes_weisses_licht_dahinter_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/kaltes_weisses_licht_dahinter_die.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_obere_kanal_gerade_so": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/der_obere_kanal_gerade_so.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_rosaviolettes_licht_von_unten_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/rosaviolettes_licht_von_unten_die.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_steigschacht_mit_sprossen_ein": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_steigschacht_mit_sprossen_ein.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_durch_den_rost_quillt_dampf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/durch_den_rost_quillt_dampf.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_gitterrost_darunter_brodelt_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_gitterrost_darunter_brodelt_der.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_blaues_flackern_dahinter_brummt_etwas": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/blaues_flackern_dahinter_brummt_etwas.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_durch_den_rost_darunter_ist": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/durch_den_rost_darunter_ist.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_uber_den_offenen_rost_direkt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/uber_den_offenen_rost_direkt.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_kantine_ein_einziger_gast": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/eine_kantine_ein_einziger_gast.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_tur_zur_galerie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_tur_zur_galerie.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_tablett_mit_essen_meiner": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_tablett_mit_essen_meiner.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_tablett_mit_essen_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_tablett_mit_essen_und.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_auf_dem_tablett_liegt_nur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/auf_dem_tablett_liegt_nur.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_ausgabe_eine_liftluke_mit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_ausgabe_eine_liftluke_mit.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_menuanzeige_dunkel_mit_einem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_menuanzeige_dunkel_mit_einem.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_kartenschlitz_er_leuchtet_freundlich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_kartenschlitz_er_leuchtet_freundlich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_er_steht_am_automaten_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/er_steht_am_automaten_und.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_hagerer_herr_mit_nickelbrille": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_20_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_hagerer_herr_mit_nickelbrille.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_kleiner_tisch_fur_zwei": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_21_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_kleiner_tisch_fur_zwei.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_lange_tische_leer_abendbrot_ist": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_22_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/lange_tische_leer_abendbrot_ist.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_salzstreuer": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_23_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_salzstreuer.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_uhr_geht_immerhin": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_24_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_uhr_geht_immerhin.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_nur_meine_karte_kein_essen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_25_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/nur_meine_karte_kein_essen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_das_bessere_menu_mit_thermoskanne": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_26_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/das_bessere_menu_mit_thermoskanne.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_karte_hat_bestanden": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_27_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_karte_hat_bestanden.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_das_gewicht_stimmt_nicht_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_28_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/das_gewicht_stimmt_nicht_der.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_guten_tag": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_29_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/guten_tag.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ohne_karte_tut_sich_da": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_30_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ohne_karte_tut_sich_da.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_ist_hin_da_hilft": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_31_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_ist_hin_da_hilft.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_da_passt_nur_eine_karte": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_32_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/da_passt_nur_eine_karte.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_automat_ist_beschaftigt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_33_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/der_automat_ist_beschaftigt.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_erst_nehme_ich_was_schon": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_34_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/erst_nehme_ich_was_schon.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_luke_offnet_nur_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_35_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_luke_offnet_nur_der.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_wer_weiss_wofur_man_salz": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_36_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/wer_weiss_wofur_man_salz.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_worauf_warten_sie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_37_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/worauf_warten_sie.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_heute_gibt_es_schnitzel": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_38_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/heute_gibt_es_schnitzel.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_was_ist_das_fur_eine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_39_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/was_ist_das_fur_eine.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_salat_unter_pflanzenlicht_zwei_kilometer": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_40_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/salat_unter_pflanzenlicht_zwei_kilometer.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_tur_zum_bahnhof_entriegelt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_41_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_tur_zum_bahnhof_entriegelt.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_tur_zum_bahnhof_innen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_42_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_tur_zum_bahnhof_innen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_gelber_blechkanal_gross_genug": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_43_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_gelber_blechkanal_gross_genug.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_gitterklappe_an_der_unterseite": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_44_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/eine_gitterklappe_an_der_unterseite.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_salat_krauter_keimlinge_das_seitenteil": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_45_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/salat_krauter_keimlinge_das_seitenteil.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_liftluke_steht_offen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_46_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_liftluke_steht_offen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_kleine_luke_mit_glasfenster": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_47_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/eine_kleine_luke_mit_glasfenster.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_drei_knopfe_besteck_blatt_topf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_48_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/drei_knopfe_besteck_blatt_topf.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_karte_trocknet_unter_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_49_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/die_karte_trocknet_unter_der.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_pikiertisch_blumentopfe_eine_schaufel": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_50_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_pikiertisch_blumentopfe_eine_schaufel.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_klemmlampe_sie_warmt_wie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_51_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/eine_klemmlampe_sie_warmt_wie.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_kohlestaub_und_walnussol_auf_einem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_52_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/kohlestaub_und_walnussol_auf_einem.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_russ_und_walnussol_schwarz_ist": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_53_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/russ_und_walnussol_schwarz_ist.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_666_abkleben_dunn_streichen_unter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_54_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/666_abkleben_dunn_streichen_unter.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_trotzdem_dauert_das_ich_mache": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_55_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/trotzdem_dauert_das_ich_mache.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_666_abkleben_noch_eine_dunne": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_56_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/666_abkleben_noch_eine_dunne.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_klebt_immer_noch_lampenschwarz_trocknet": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_57_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/klebt_immer_noch_lampenschwarz_trocknet.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_abwischen_diese_farbe_trocknet_nicht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_58_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/abwischen_diese_farbe_trocknet_nicht.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_trocken_kreppband_ab_die_rote": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_59_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/trocken_kreppband_ab_die_rote.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_schwarz_sieht_sie_aus_ob": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_60_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/schwarz_sieht_sie_aus_ob.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_trocken_eine_schicht_mehr": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_61_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/trocken_eine_schicht_mehr.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_dreh_am_knauf_offen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_62_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_dreh_am_knauf_offen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_zu_hoch_und_von_aussen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_63_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/zu_hoch_und_von_aussen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_guter_arbeitsplatz_mir_fehlt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_64_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m0"
+   ],
+   "output": "assets/voices/martin/ein_guter_arbeitsplatz_mir_fehlt.wav",
+   "date": "2026-11-14"
+  },
+  "voices_inner_earth_m1": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Die bleibt an. Den Pflanzen zuliebe.",
+     "Pigment habe ich. Mir fehlt ein Öl, das es bindet. Eins, das trocknet.",
+     "Öl allein ist keine Farbe. Mir fehlt ein schwarzes Pigment.",
+     "Die Karte liegt schon unter der Lampe.",
+     "Erst brauche ich Farbe. Pigment und ein Öl, das trocknet.",
+     "Ohne Pinsel wird das nichts.",
+     "Dann ist die sechs sechs sechs auch schwarz. Erst muss ich sie abkleben.",
+     "Noch feucht. Ich lasse sie liegen und schaue später wieder nach.",
+     "Gesperrt. Über der Tür blinkt es rot.",
+     "Ich wollte nur … gucken.",
+     "Die Tür zum Bahnhof.",
+     "Der Koch. Schöpfkelle, Geschirrtuch, schlechte Laune. Er hat nur Augen für seine Töpfe. Und für die Tür.",
+     "Die Liftluke, wie in der Hydroponik. Hinten am anderen Ende der Küche, weit weg vom Herd.",
+     "Dieselben drei Knöpfe wie in der Hydroponik: Besteck, Blatt, Topf.",
+     "Eine Anzeige. Im Moment dunkel.",
+     "Nicht betriebsbereit.",
+     "Ein Kühlschrank, raumhoch. Ich wette, da drin ist mehr Ordnung als in meinem.",
+     "Speiseöle. Raps, Sonnenblume, Olive. Und eine braune Flasche: Walnussöl.",
+     "Walnussöl. Das trocknet, anders als Olivenöl. Damit binden Maler seit Jahrhunderten Pigmente.",
+     "Edelstahl, blitzblank.",
+     "Es blubbert und dampft. Riecht gar nicht schlecht.",
+     "Die Haube zieht nicht mehr. Der Dampf steht unter der Decke.",
+     "Die Haube saugt den Dampf in den gelben Kanal. Unten ein offener Gitterrost.",
+     "Hinter der Luke nur der leere Schacht.",
+     "Die Kabine ist leer.",
+     "Schon gut. Zurück aufs Bord.",
+     "Durch die Tür bekomme ich sie nicht. Er sieht die Tür vom Herd aus.",
+     "Bin schon weg.",
+     "Solange der Lift betriebsbereit ist, piept die Luke. Und er hört es.",
+     "Kein Piepen. Weil oben schon eine Luke offen ist.",
+     "Das Öl reist allein. Ich hole es oben ab.",
+     "Was gibt es heute?",
+     "Der Koch sieht die Tür vom Herd aus. Und den Kühlschrank auch.",
+     "Da stehe ich dem Koch direkt auf den Füßen.",
+     "Erst muss die Luke auf.",
+     "Da ist keine Kabine.",
+     "Gesperrt. Die Leuchte über der Tür ist rot.",
+     "Nichts. Nicht betriebsbereit.",
+     "Passt nicht in die Kabine.",
+     "Die braune Flasche nehme ich mit.",
+     "Die Luke steht offen. Dahinter die Kabine.",
+     "Die Luke steht offen. Dahinter nur der Schacht: Führungsschienen, ein Seil, Dunkelheit.",
+     "Hinter dem Fenster steht die Kabine.",
+     "Hinter dem Fenster der leere Schacht. Die Kabine ist woanders.",
+     "Die Lampe blinkt. Dazu dieses leise Summen.",
+     "Eine kleine Kontrolllampe.",
+     "Besteck. Das ist die Kantine, oben.",
+     "Ein Blatt. Das ist hier.",
+     "Ein Topf. Die Küche, unten.",
+     "Zurück in die Hydroponik.",
+     "Eine leere Edelstahlkabine. Der Boden ist eine Waage.",
+     "Hier unten hört das keiner. Hoffe ich.",
+     "Ein Gramm. So viel schwerer ist die schwarze Karte.",
+     "Walnussöl. Ohne dass der Koch es gemerkt hat.",
+     "Eine Lampe zum Anschauen, nicht zum Drücken.",
+     "Durch das Glas geht nichts. Erst die Luke auf.",
+     "Nichts. Solange irgendwo eine Luke offen ist, fährt er nicht.",
+     "Die Kabine ist schon hier.",
+     "Er steht schon da. Nichts passiert.",
+     "Hier also drehen sich die Scheiben. Zumindest zwei davon.",
+     "Die Tür zum Bahnhof. Innen ein roter Drehknauf.",
+     "Der gelbe Lüftungskanal. Hier endet er.",
+     "Das Gitter, durch das ich gekommen bin.",
+     "Eine Werkbank. Schraubstock, Schleifleinen, eine Schublade."
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/inner_earth/m1/",
+   "date": "2026-11-14",
+   "note": "Job ffc31792b533; Sätze der Innenerde, Liste work/voices/inner_earth_lines.json"
+  },
+  "voice_martin_die_bleibt_an_den_pflanzen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_bleibt_an_den_pflanzen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_pigment_habe_ich_mir_fehlt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/pigment_habe_ich_mir_fehlt.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ol_allein_ist_keine_farbe": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/ol_allein_ist_keine_farbe.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_karte_liegt_schon_unter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_karte_liegt_schon_unter.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_erst_brauche_ich_farbe_pigment": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/erst_brauche_ich_farbe_pigment.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ohne_pinsel_wird_das_nichts": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/ohne_pinsel_wird_das_nichts.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_dann_ist_die_666_auch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/dann_ist_die_666_auch.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_noch_feucht_ich_lasse_sie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/noch_feucht_ich_lasse_sie.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_gesperrt_uber_der_tur_blinkt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/gesperrt_uber_der_tur_blinkt.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ich_wollte_nur_gucken": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/ich_wollte_nur_gucken.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_tur_zum_bahnhof": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_tur_zum_bahnhof.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_koch_schopfkelle_geschirrtuch_schlechte": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/der_koch_schopfkelle_geschirrtuch_schlechte.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_liftluke_wie_in_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_liftluke_wie_in_der.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_dieselben_drei_knopfe_wie_in": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/dieselben_drei_knopfe_wie_in.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_anzeige_im_moment_dunkel": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/eine_anzeige_im_moment_dunkel.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_nicht_betriebsbereit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/nicht_betriebsbereit.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_kuhlschrank_raumhoch_ich_wette": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/ein_kuhlschrank_raumhoch_ich_wette.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_speiseole_raps_sonnenblume_olive_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/speiseole_raps_sonnenblume_olive_und.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_walnussol_das_trocknet_anders_als": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/walnussol_das_trocknet_anders_als.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_edelstahl_blitzblank": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_20_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/edelstahl_blitzblank.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_es_blubbert_und_dampft_riecht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_21_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/es_blubbert_und_dampft_riecht.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_haube_zieht_nicht_mehr": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_22_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_haube_zieht_nicht_mehr.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_haube_saugt_den_dampf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_23_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_haube_saugt_den_dampf.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_hinter_der_luke_nur_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_24_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/hinter_der_luke_nur_der.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_kabine_ist_leer": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_25_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_kabine_ist_leer.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_schon_gut_zuruck_aufs_bord": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_26_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/schon_gut_zuruck_aufs_bord.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_durch_die_tur_bekomme_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_27_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/durch_die_tur_bekomme_ich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_bin_schon_weg": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_28_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/bin_schon_weg.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_solange_der_lift_betriebsbereit_ist": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_29_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/solange_der_lift_betriebsbereit_ist.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_kein_piepen_weil_oben_schon": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_30_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/kein_piepen_weil_oben_schon.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_das_ol_reist_allein_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_31_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/das_ol_reist_allein_ich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_was_gibt_es_heute": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_32_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/was_gibt_es_heute.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_koch_sieht_die_tur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_33_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/der_koch_sieht_die_tur.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_da_stehe_ich_dem_koch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_34_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/da_stehe_ich_dem_koch.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_erst_muss_die_luke_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_35_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/erst_muss_die_luke_auf.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_da_ist_keine_kabine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_36_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/da_ist_keine_kabine.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_gesperrt_die_leuchte_uber_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_37_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/gesperrt_die_leuchte_uber_der.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_nichts_nicht_betriebsbereit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_38_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/nichts_nicht_betriebsbereit.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_passt_nicht_in_die_kabine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_39_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/passt_nicht_in_die_kabine.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_braune_flasche_nehme_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_40_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_braune_flasche_nehme_ich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_luke_steht_offen_dahinter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_41_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_luke_steht_offen_dahinter.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_luke_steht_offen_dahinter_2": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_42_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_luke_steht_offen_dahinter_2.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_hinter_dem_fenster_steht_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_43_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/hinter_dem_fenster_steht_die.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_hinter_dem_fenster_der_leere": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_44_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/hinter_dem_fenster_der_leere.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_lampe_blinkt_dazu_dieses": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_45_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_lampe_blinkt_dazu_dieses.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_kleine_kontrolllampe": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_46_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/eine_kleine_kontrolllampe.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_besteck_das_ist_die_kantine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_47_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/besteck_das_ist_die_kantine.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_blatt_das_ist_hier": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_48_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/ein_blatt_das_ist_hier.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_topf_die_kuche_unten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_49_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/ein_topf_die_kuche_unten.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_zuruck_in_die_hydroponik": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_50_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/zuruck_in_die_hydroponik.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_leere_edelstahlkabine_der_boden": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_51_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/eine_leere_edelstahlkabine_der_boden.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_hier_unten_hort_das_keiner": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_52_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/hier_unten_hort_das_keiner.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_gramm_so_viel_schwerer": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_53_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/ein_gramm_so_viel_schwerer.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_walnussol_ohne_dass_der_koch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_54_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/walnussol_ohne_dass_der_koch.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_lampe_zum_anschauen_nicht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_55_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/eine_lampe_zum_anschauen_nicht.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_durch_das_glas_geht_nichts": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_56_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/durch_das_glas_geht_nichts.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_nichts_solange_irgendwo_eine_luke": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_57_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/nichts_solange_irgendwo_eine_luke.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_kabine_ist_schon_hier": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_58_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_kabine_ist_schon_hier.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_er_steht_schon_da_nichts": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_59_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/er_steht_schon_da_nichts.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_hier_also_drehen_sich_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_60_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/hier_also_drehen_sich_die.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_tur_zum_bahnhof_innen_2": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_61_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/die_tur_zum_bahnhof_innen_2.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_gelbe_luftungskanal_hier_endet": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_62_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/der_gelbe_luftungskanal_hier_endet.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_das_gitter_durch_das_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_63_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/das_gitter_durch_das_ich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_werkbank_schraubstock_schleifleinen_eine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_64_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m1"
+   ],
+   "output": "assets/voices/martin/eine_werkbank_schraubstock_schleifleinen_eine.wav",
+   "date": "2026-11-14"
+  },
+  "voices_inner_earth_m2": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Die Schublade ist voller Kohlebürsten. Ersatzteile für die Antriebe.",
+     "Eine Rolle Schleifleinen. Grobe Körnung.",
+     "Gebrauchte Streifen Schleifleinen. Jeder so lang wie der Umfang eines Rings, in einer Spur schwarz, an beiden Enden Reste von Klebeband.",
+     "Hinter dem Rundfenster dreht sich ein kupferner Ring, dass die Funken fliegen. Die Tür ist verriegelt.",
+     "Der mittlere Antrieb steht. Die Gehäusetür ist zu.",
+     "Der mittlere Antrieb steht. Das Gehäuse ist offen.",
+     "Die Tür des Gehäuses steht offen.",
+     "Ein Anhänger. Darauf steht: Scheibe drei, Revision.",
+     "Eine Kohlebürste. Davon liegen hier Dutzende.",
+     "Ein Dreh am Knauf. Entriegelt.",
+     "Ein Streifen reicht mir.",
+     "Gebrauchtes Schleifleinen. Das nützt mir nichts mehr.",
+     "Verriegelt. Und das ist auch gut so.",
+     "Den lasse ich hängen. Revision ist Revision.",
+     "An einen laufenden Antrieb gehe ich nicht. Nicht mit Kupfer und Hochspannung.",
+     "Eine habe ich schon. Ersatz gibt es hier genug.",
+     "Sie geht trotzdem nicht auf. Wetteralarm.",
+     "Ich schneide mir einen Streifen ab, so lang wie mein Arm.",
+     "Schleifleinen um den Ring, Körnung nach außen, mit Kreppband festgeklebt.",
+     "Ein Schleifring aus Kupfer, einen Meter breit. Spiegelglatt.",
+     "Die Ersatzbürste sitzt im Halter. Die Feder drückt sie auf den Ring.",
+     "Zwei Bürstenhalter aus Messing, beide leer. Die Federn sind zurückgeklappt.",
+     "Mein Fundtütchen, genau unter dem Halter.",
+     "Das Tütchen ist voll feinem schwarzem Staub.",
+     "Unter dem Rost eine Wanne mit altem Staub. Verklebt mit Lagerfett.",
+     "Ein grüner Taster. Drehvorrichtung, für die Wartung. Dreht die Welle langsam.",
+     "Zurück in den Maschinenraum.",
+     "Rein in den Halter. Die Feder drückt sie an den Ring.",
+     "Offen auf den Rost, genau unter den Halter.",
+     "Einmal herum, Körnung nach außen, Kreppband drauf. Vorsicht, frisch restauriert.",
+     "Kohlestaub. Graphit und Kupfer. Fein wie Mehl.",
+     "Die Bürste ist eingeschliffen. Und der Staub liegt im Tütchen.",
+     "Und alles durch den Rost in die Wanne. Zum Fett.",
+     "Kupfer schleift nicht. Die Bürste soll sich daran abschleifen, nicht der Ring.",
+     "Leer. Da gehört eine Bürste hinein.",
+     "Klebeband auf blankes Kupfer? Was soll das bringen?",
+     "Da steckt schon eine.",
+     "Da liegt schon eins.",
+     "Der alte Staub ist fettig. Fett trocknet nicht, die Farbe würde ewig schmieren.",
+     "Mit dem Spatel bekomme ich nur Krümel. So schleife ich bis morgen.",
+     "Das Leinen ist schon drauf.",
+     "Von allein hält das Leinen nicht auf dem Ring.",
+     "Durch den Rost komme ich an die Wanne nicht heran. Und den fettigen Staub will ich auch nicht.",
+     "Noch ein Bahnhof. Diesmal mit Kantine, so wie es aussieht.",
+     "Die Vakuumröhre. Dieselbe Bauart wie unter dem Museum.",
+     "Der Zug wartet in der Schleuse.",
+     "Die Zugtür steht offen.",
+     "Die Tür zur Küche. Dahinter klappern Töpfe.",
+     "Die Tür zur Hydroponik. Von innen habe ich sie entriegelt.",
+     "Die Tür zur Hydroponik. Außen kein Griff, nur ein Schloss.",
+     "Die Kantine. Es riecht nach Kantine.",
+     "Eine Tür ohne Schild. Abgeschlossen.",
+     "Der offene Luftschacht. Gerade breit genug für mich.",
+     "Ein Lüftungsgitter mit gelbem Rahmen. Zwei Flügelmuttern.",
+     "Eine Stahltür mit Hochspannungszeichen. Dahinter brummt etwas Großes.",
+     "Zwei Taster, Tor eins und Tor zwei, und zwei Meldeleuchten geschlossen.",
+     "Eine gelbe Rundumleuchte. Die geht an, wenn sich das Tor bewegt.",
+     "Ein Rolltor, doppelt so hoch wie eine Tür. Eine Wetterschleuse, wie im Bergbau.",
+     "Meine Leiter steht in der Toröffnung. Dahinter die Kammer und Tor 2.",
+     "Eine leere Kammer, so tief wie ein Lastwagen. Hinten ein zweites Rolltor.",
+     "Beide Tore offen. Der Luftzug reißt einem fast die Jacke weg.",
+     "Das Tor sitzt auf meiner Leiter. Die Steuerung meldet: geschlossen.",
+     "Zwei Flügelmuttern. Fester angezogen als nötig, aber es geht.",
+     "Die Leiter hält mehr aus, als die Steuerung denkt."
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/inner_earth/m2/",
+   "date": "2026-11-14",
+   "note": "Job 7826e51a7eb8; Sätze der Innenerde, Liste work/voices/inner_earth_lines.json"
+  },
+  "voice_martin_die_schublade_ist_voller_kohlebursten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_schublade_ist_voller_kohlebursten.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_rolle_schleifleinen_grobe_kornung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/eine_rolle_schleifleinen_grobe_kornung.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_gebrauchte_streifen_schleifleinen_jeder_so": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/gebrauchte_streifen_schleifleinen_jeder_so.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_hinter_dem_rundfenster_dreht_sich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/hinter_dem_rundfenster_dreht_sich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_mittlere_antrieb_steht_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/der_mittlere_antrieb_steht_die.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_mittlere_antrieb_steht_das": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/der_mittlere_antrieb_steht_das.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_tur_des_gehauses_steht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_tur_des_gehauses_steht.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_anhanger_darauf_steht_scheibe": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/ein_anhanger_darauf_steht_scheibe.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_kohleburste_davon_liegen_hier": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/eine_kohleburste_davon_liegen_hier.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_dreh_am_knauf_entriegelt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/ein_dreh_am_knauf_entriegelt.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_streifen_reicht_mir": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/ein_streifen_reicht_mir.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_gebrauchtes_schleifleinen_das_nutzt_mir": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/gebrauchtes_schleifleinen_das_nutzt_mir.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_verriegelt_und_das_ist_auch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/verriegelt_und_das_ist_auch.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_den_lasse_ich_hangen_revision": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/den_lasse_ich_hangen_revision.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_an_einen_laufenden_antrieb_gehe": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/an_einen_laufenden_antrieb_gehe.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_habe_ich_schon_ersatz": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/eine_habe_ich_schon_ersatz.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_sie_geht_trotzdem_nicht_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/sie_geht_trotzdem_nicht_auf.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ich_schneide_mir_einen_streifen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/ich_schneide_mir_einen_streifen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_schleifleinen_um_den_ring_kornung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/schleifleinen_um_den_ring_kornung.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_schleifring_aus_kupfer_einen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_20_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/ein_schleifring_aus_kupfer_einen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_ersatzburste_sitzt_im_halter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_21_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_ersatzburste_sitzt_im_halter.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_zwei_burstenhalter_aus_messing_beide": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_22_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/zwei_burstenhalter_aus_messing_beide.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_mein_fundtutchen_genau_unter_dem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_23_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/mein_fundtutchen_genau_unter_dem.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_das_tutchen_ist_voll_feinem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_24_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/das_tutchen_ist_voll_feinem.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_unter_dem_rost_eine_wanne": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_25_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/unter_dem_rost_eine_wanne.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_gruner_taster_drehvorrichtung_fur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_26_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/ein_gruner_taster_drehvorrichtung_fur.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_zuruck_in_den_maschinenraum": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_27_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/zuruck_in_den_maschinenraum.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_rein_in_den_halter_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_28_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/rein_in_den_halter_die.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_offen_auf_den_rost_genau": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_29_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/offen_auf_den_rost_genau.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_einmal_herum_kornung_nach_aussen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_30_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/einmal_herum_kornung_nach_aussen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_kohlestaub_graphit_und_kupfer_fein": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_31_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/kohlestaub_graphit_und_kupfer_fein.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_burste_ist_eingeschliffen_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_32_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_burste_ist_eingeschliffen_und.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_und_alles_durch_den_rost": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_33_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/und_alles_durch_den_rost.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_kupfer_schleift_nicht_die_burste": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_34_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/kupfer_schleift_nicht_die_burste.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_leer_da_gehort_eine_burste": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_35_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/leer_da_gehort_eine_burste.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_klebeband_auf_blankes_kupfer_was": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_36_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/klebeband_auf_blankes_kupfer_was.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_da_steckt_schon_eine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_37_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/da_steckt_schon_eine.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_da_liegt_schon_eins": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_38_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/da_liegt_schon_eins.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_alte_staub_ist_fettig": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_39_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/der_alte_staub_ist_fettig.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_mit_dem_spatel_bekomme_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_40_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/mit_dem_spatel_bekomme_ich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_das_leinen_ist_schon_drauf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_41_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/das_leinen_ist_schon_drauf.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_von_allein_halt_das_leinen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_42_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/von_allein_halt_das_leinen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_durch_den_rost_komme_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_43_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/durch_den_rost_komme_ich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_noch_ein_bahnhof_diesmal_mit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_44_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/noch_ein_bahnhof_diesmal_mit.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_vakuumrohre_dieselbe_bauart_wie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_45_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_vakuumrohre_dieselbe_bauart_wie.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_zug_wartet_in_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_46_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/der_zug_wartet_in_der.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_zugtur_steht_offen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_47_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_zugtur_steht_offen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_tur_zur_kuche_dahinter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_48_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_tur_zur_kuche_dahinter.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_tur_zur_hydroponik_von": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_49_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_tur_zur_hydroponik_von.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_tur_zur_hydroponik_aussen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_50_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_tur_zur_hydroponik_aussen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_kantine_es_riecht_nach": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_51_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_kantine_es_riecht_nach.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_tur_ohne_schild_abgeschlossen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_52_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/eine_tur_ohne_schild_abgeschlossen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_der_offene_luftschacht_gerade_breit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_53_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/der_offene_luftschacht_gerade_breit.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_luftungsgitter_mit_gelbem_rahmen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_54_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/ein_luftungsgitter_mit_gelbem_rahmen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_stahltur_mit_hochspannungszeichen_dahinter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_55_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/eine_stahltur_mit_hochspannungszeichen_dahinter.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_zwei_taster_tor_1_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_56_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/zwei_taster_tor_1_und.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_gelbe_rundumleuchte_die_geht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_57_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/eine_gelbe_rundumleuchte_die_geht.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_rolltor_doppelt_so_hoch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_58_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/ein_rolltor_doppelt_so_hoch.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_meine_leiter_steht_in_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_59_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/meine_leiter_steht_in_der.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_leere_kammer_so_tief": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_60_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/eine_leere_kammer_so_tief.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_beide_tore_offen_der_luftzug": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_61_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/beide_tore_offen_der_luftzug.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_das_tor_sitzt_auf_meiner": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_62_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/das_tor_sitzt_auf_meiner.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_zwei_flugelmuttern_fester_angezogen_als": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_63_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/zwei_flugelmuttern_fester_angezogen_als.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_leiter_halt_mehr_aus": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_64_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m2"
+   ],
+   "output": "assets/voices/martin/die_leiter_halt_mehr_aus.wav",
+   "date": "2026-11-14"
+  },
+  "voices_inner_earth_m3": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Wetterkurzschluss. Jetzt zieht die Luft den kurzen Weg.",
+     "Aufgeklappt, links in die Öffnung. Rechts komme ich noch vorbei.",
+     "Die Leiter nehme ich wieder mit.",
+     "Einsteigen geht nur durch die Tür.",
+     "Gesperrt. Die Leuchte ist rot.",
+     "Verschlossen. Von außen komme ich da nicht rein.",
+     "Abgeschlossen.",
+     "Verschlossen. Und Hochspannung.",
+     "Zu hoch.",
+     "Die Taster festkleben? Die Steuerung lässt trotzdem nie beide Tore auf.",
+     "Erst muss das Tor auf.",
+     "Die Leiter steht schon drin.",
+     "Das öffnet nur der Steuerkasten.",
+     "Hinten ist nur Tor 2. Allein komme ich da nicht weiter.",
+     "Die Leiter steckt unter dem Tor fest. Erst muss das Tor wieder hoch.",
+     "Eine Kohlebürste mit Kupferlitze. Graphit mit Kupfer, schwer für ihre Größe.",
+     "Ein Streifen Schleifleinen, so lang wie mein Arm.",
+     "Feiner schwarzer Staub mit einem Kupferschimmer. Ein echtes Pigment.",
+     "Walnussöl. Ein trocknendes Öl, wie es Maler seit Jahrhunderten nehmen.",
+     "Ein paar Krümel. So schleife ich bis morgen.",
+     "Alles wieder herunter. Grau wie vorher.",
+     "Eine Schicht abgeschabt. Restaurieren geht auch rückwärts.",
+     "Meine Karte, schwarz gestrichen. Die sechs sechs sechs ist frei geblieben.",
+     "Heute: Linseneintopf mit Würstchen.",
+     "Heute gibt es Linseneintopf mit Würstchen.",
+     "Linseneintopf mit Würstchen. Nicht schlecht für eine Sekte.",
+     "Tablett und schwarze Karte: vierhundertachtzehn Komma neun Gramm.",
+     "Tablett und meine graue Karte: vierhundertsiebzehn Komma neun Gramm."
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/inner_earth/m3/",
+   "date": "2026-11-14",
+   "note": "Job c452401df168; Sätze der Innenerde, Liste work/voices/inner_earth_lines.json"
+  },
+  "voice_martin_wetterkurzschluss_jetzt_zieht_die_luft": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/wetterkurzschluss_jetzt_zieht_die_luft.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_aufgeklappt_links_in_die_offnung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/aufgeklappt_links_in_die_offnung.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_leiter_nehme_ich_wieder": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/die_leiter_nehme_ich_wieder.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_einsteigen_geht_nur_durch_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/einsteigen_geht_nur_durch_die.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_gesperrt_die_leuchte_ist_rot": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/gesperrt_die_leuchte_ist_rot.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_verschlossen_von_aussen_komme_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/verschlossen_von_aussen_komme_ich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_abgeschlossen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/abgeschlossen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_verschlossen_und_hochspannung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/verschlossen_und_hochspannung.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_zu_hoch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/zu_hoch.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_taster_festkleben_die_steuerung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/die_taster_festkleben_die_steuerung.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_erst_muss_das_tor_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/erst_muss_das_tor_auf.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_leiter_steht_schon_drin": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/die_leiter_steht_schon_drin.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_das_offnet_nur_der_steuerkasten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/das_offnet_nur_der_steuerkasten.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_hinten_ist_nur_tor_2": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/hinten_ist_nur_tor_2.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_die_leiter_steckt_unter_dem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/die_leiter_steckt_unter_dem.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_kohleburste_mit_kupferlitze_graphit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/eine_kohleburste_mit_kupferlitze_graphit.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_streifen_schleifleinen_so_lang": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/ein_streifen_schleifleinen_so_lang.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_feiner_schwarzer_staub_mit_einem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/feiner_schwarzer_staub_mit_einem.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_walnussol_ein_trocknendes_ol_wie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/walnussol_ein_trocknendes_ol_wie.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_ein_paar_krumel_so_schleife": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_20_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/ein_paar_krumel_so_schleife.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_alles_wieder_herunter_grau_wie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_21_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/alles_wieder_herunter_grau_wie.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_eine_schicht_abgeschabt_restaurieren_geht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_22_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/eine_schicht_abgeschabt_restaurieren_geht.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_meine_karte_schwarz_gestrichen_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_23_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/meine_karte_schwarz_gestrichen_die.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_heute_linseneintopf_mit_wurstchen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_24_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/heute_linseneintopf_mit_wurstchen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_heute_gibt_es_linseneintopf_mit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_25_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/heute_gibt_es_linseneintopf_mit.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_linseneintopf_mit_wurstchen_nicht_schlecht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_26_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/linseneintopf_mit_wurstchen_nicht_schlecht.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_tablett_und_schwarze_karte_418": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_27_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/tablett_und_schwarze_karte_418.wav",
+   "date": "2026-11-14"
+  },
+  "voice_martin_tablett_und_meine_graue_karte": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_28_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_m3"
+   ],
+   "output": "assets/voices/martin/tablett_und_meine_graue_karte.wav",
+   "date": "2026-11-14"
+  },
+  "voices_inner_earth_cook": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Tür zu! Hier wird gekocht, nicht gelüftet.",
+     "Gucken kostet nix. Anfassen schon.",
+     "Und das Ding spinnt schon wieder. Sobald irgendwo eine Klappe offen ist, geht gar nichts mehr.",
+     "Das ist meins. Stell es zurück.",
+     "Was soll ich damit? Ich koche.",
+     "Halt! Die Flasche bleibt hier. Das ist Küchenöl, kein Souvenir.",
+     "Hey! Finger weg vom Lift!",
+     "Finger weg vom Lift! Den bediene ich.",
+     "Steht an der Tafel. Lesen kann jeder.",
+     "Der Lift spinnt, sobald irgendwo eine Klappe offen ist. Dann steht alles, und ich darf rennen.",
+     "Nein. Und wenn du's versuchst, merk ich's."
+    ],
+    "reference_audio": "voice_cook_reference",
+    "reference_text": "Steht an der Tafel. Lesen kann jeder. Und Finger weg vom Lift, den bediene ich. Wer Hunger hat, bestellt oben am Automaten.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [
+    "voice_cook_reference"
+   ],
+   "output": "work/cache/voices/inner_earth/cook/",
+   "date": "2026-11-14",
+   "note": "Job 41b66f97a9a3; Sätze der Innenerde, Liste work/voices/inner_earth_lines.json"
+  },
+  "voice_cook_tur_zu_hier_wird_gekocht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/tur_zu_hier_wird_gekocht.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_gucken_kostet_nix_anfassen_schon": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/gucken_kostet_nix_anfassen_schon.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_und_das_ding_spinnt_schon": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/und_das_ding_spinnt_schon.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_das_ist_meins_stell_es": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/das_ist_meins_stell_es.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_was_soll_ich_damit_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/was_soll_ich_damit_ich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_halt_die_flasche_bleibt_hier": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/halt_die_flasche_bleibt_hier.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_hey_finger_weg_vom_lift": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/hey_finger_weg_vom_lift.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_finger_weg_vom_lift_den": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/finger_weg_vom_lift_den.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_steht_an_der_tafel_lesen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/steht_an_der_tafel_lesen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_der_lift_spinnt_sobald_irgendwo": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/der_lift_spinnt_sobald_irgendwo.wav",
+   "date": "2026-11-14"
+  },
+  "voice_cook_nein_und_wenn_du_s": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_cook"
+   ],
+   "output": "assets/voices/cook/nein_und_wenn_du_s.wav",
+   "date": "2026-11-14"
+  },
+  "voices_inner_earth_guest": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Ihre Karte geht mich nichts an. Meine Sie übrigens auch nicht.",
+     "Wo bleibt der Lift? Irgendwo steht wieder eine Klappe offen. Eine Schlamperei ist das.",
+     "Ob er gut wird, entscheidet sich, wenn ich weiß, was es gibt.",
+     "Auf mein Leibgericht. Die Anzeige ist kaputt, und ich bestelle doch nicht blind.",
+     "Noch eine Portion? Warum eigentlich nicht.",
+     "Woher wollen Sie das wissen? Raten kann ich selbst.",
+     "Schwarz. Höhere Stufe. Damit gibt es das bessere Menü, mit Tee. Ihre ist grau, nehme ich an.",
+     "Linseneintopf mit Würstchen? Das hätten Sie gleich sagen können!"
+    ],
+    "reference_audio": "voice_guest_reference",
+    "reference_text": "Ob er gut wird, entscheidet sich, wenn ich weiß, was es gibt. Die Anzeige ist kaputt, und ich bestelle doch nicht blind. Eine Schlamperei ist das.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [
+    "voice_guest_reference"
+   ],
+   "output": "work/cache/voices/inner_earth/guest/",
+   "date": "2026-11-14",
+   "note": "Job 970388f871ca; Sätze der Innenerde, Liste work/voices/inner_earth_lines.json"
+  },
+  "voice_guest_ihre_karte_geht_mich_nichts": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_guest"
+   ],
+   "output": "assets/voices/guest/ihre_karte_geht_mich_nichts.wav",
+   "date": "2026-11-14"
+  },
+  "voice_guest_wo_bleibt_der_lift_irgendwo": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_guest"
+   ],
+   "output": "assets/voices/guest/wo_bleibt_der_lift_irgendwo.wav",
+   "date": "2026-11-14"
+  },
+  "voice_guest_ob_er_gut_wird_entscheidet": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_guest"
+   ],
+   "output": "assets/voices/guest/ob_er_gut_wird_entscheidet.wav",
+   "date": "2026-11-14"
+  },
+  "voice_guest_auf_mein_leibgericht_die_anzeige": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_guest"
+   ],
+   "output": "assets/voices/guest/auf_mein_leibgericht_die_anzeige.wav",
+   "date": "2026-11-14"
+  },
+  "voice_guest_noch_eine_portion_warum_eigentlich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_guest"
+   ],
+   "output": "assets/voices/guest/noch_eine_portion_warum_eigentlich.wav",
+   "date": "2026-11-14"
+  },
+  "voice_guest_woher_wollen_sie_das_wissen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_guest"
+   ],
+   "output": "assets/voices/guest/woher_wollen_sie_das_wissen.wav",
+   "date": "2026-11-14"
+  },
+  "voice_guest_schwarz_hohere_stufe_damit_gibt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_guest"
+   ],
+   "output": "assets/voices/guest/schwarz_hohere_stufe_damit_gibt.wav",
+   "date": "2026-11-14"
+  },
+  "voice_guest_linseneintopf_mit_wurstchen_das_hatten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_guest"
+   ],
+   "output": "assets/voices/guest/linseneintopf_mit_wurstchen_das_hatten.wav",
+   "date": "2026-11-14"
+  },
+  "voice_design_cook": {
+   "tool": "gb10-assets/design_voice",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "voice_description": "German man, mid forties, deep low bass voice, low pitch, gruff and grumbling kitchen chef, speaking at normal volume without shouting, unfriendly and short-tempered, slightly rough and husky, natural pace",
+    "text": "Steht an der Tafel. Lesen kann jeder. Und Finger weg vom Lift, den bediene ich. Wer Hunger hat, bestellt oben am Automaten.",
+    "language": "de",
+    "seed": 3200,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/design/cook/",
+   "date": "2026-11-14",
+   "note": "gewählt aus count 4/6 nach Tonhöhe (Koch tiefer, Gast höher als Martin)"
+  },
+  "voice_cook_reference": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_3200.wav"
+   ],
+   "inputs": [
+    "voice_design_cook"
+   ],
+   "output": "assets/voices/cook/reference.wav",
+   "date": "2026-11-14"
+  },
+  "voice_design_guest": {
+   "tool": "gb10-assets/design_voice",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "voice_description": "German man, mid fifties, thin nasal tenor voice, fussy and pedantic bureaucrat, precise articulation, indignant and slightly whiny, measured pace",
+    "text": "Ob er gut wird, entscheidet sich, wenn ich weiß, was es gibt. Die Anzeige ist kaputt, und ich bestelle doch nicht blind. Eine Schlamperei ist das.",
+    "language": "de",
+    "seed": 3101,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/design/guest/",
+   "date": "2026-11-14",
+   "note": "gewählt aus count 4/6 nach Tonhöhe (Koch tiefer, Gast höher als Martin)"
+  },
+  "voice_guest_reference": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_3101.wav"
+   ],
+   "inputs": [
+    "voice_design_guest"
+   ],
+   "output": "assets/voices/guest/reference.wav",
+   "date": "2026-11-14"
   }
  }
 }

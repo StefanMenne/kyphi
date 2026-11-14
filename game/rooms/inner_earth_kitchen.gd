@@ -136,7 +136,7 @@ func look_cabin() -> void:
 	if c.is_empty():
 		await say("Die Kabine ist leer.")
 	else:
-		await say("In der Kabine: %s." % ", ".join(c.map(func(i): return Game.item_name(i))))
+		await narrate("[In der Kabine: %s.]" % ", ".join(c.map(func(i): return Game.item_name(i))))
 
 
 func use(hid: String) -> void:
