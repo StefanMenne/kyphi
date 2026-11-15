@@ -1,0 +1,19 @@
+{
+ "name": "Area 52: Vogelwarte",
+ "size": [
+  2048,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "strip_hanging": {
+   "name": "Leinenstreifen an der Leine",
+   "type": "state",
+   "file": "sprites/strip_hanging.png",
+   "x": 1428,
+   "y": 298,
+   "w": 65,
+   "h": 180
+  }
+ }
+}

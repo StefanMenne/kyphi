@@ -1534,6 +1534,250 @@
     768
    ],
    "layers": {}
+  },
+  "area_52_cliff_path": {
+   "name": "Area 52: Klippenweg",
+   "background": "scenes/area_52_cliff_path/background.png",
+   "size": [
+    2688,
+    768
+   ],
+   "layers": {
+    "beacon_placed": {
+     "name": "Bake an der Lichtöffnung",
+     "type": "state",
+     "file": "scenes/area_52_cliff_path/sprites/beacon_placed.png",
+     "x": 1792,
+     "y": 435,
+     "w": 240,
+     "h": 291
+    },
+    "reader_green": {
+     "name": "Kartenleser grün",
+     "type": "state",
+     "file": "scenes/area_52_cliff_path/sprites/reader_green.png",
+     "x": 803,
+     "y": 408,
+     "w": 61,
+     "h": 71
+    },
+    "lid_purple": {
+     "name": "Deckel von Kasten 12 purpurn",
+     "type": "state",
+     "file": "scenes/area_52_cliff_path/sprites/lid_purple.png",
+     "x": 1381,
+     "y": 469,
+     "w": 31,
+     "h": 17
+    }
+   }
+  },
+  "area_52_station": {
+   "name": "Area 52: Bahnhof im Fels",
+   "background": "scenes/area_52_station/background.png",
+   "size": [
+    2688,
+    768
+   ],
+   "layers": {}
+  },
+  "area_52_bay": {
+   "name": "Area 52: Purpurbucht",
+   "background": "scenes/area_52_bay/background.png",
+   "size": [
+    2048,
+    768
+   ],
+   "layers": {
+    "beacon_taken": {
+     "name": "Bake weg",
+     "type": "state",
+     "file": "scenes/area_52_bay/sprites/beacon_taken.png",
+     "x": 1290,
+     "y": 240,
+     "w": 280,
+     "h": 460
+    }
+   }
+  },
+  "area_52_bird_station": {
+   "name": "Area 52: Vogelwarte",
+   "background": "scenes/area_52_bird_station/background.png",
+   "size": [
+    2048,
+    768
+   ],
+   "layers": {
+    "strip_hanging": {
+     "name": "Leinenstreifen an der Leine",
+     "type": "state",
+     "file": "scenes/area_52_bird_station/sprites/strip_hanging.png",
+     "x": 1428,
+     "y": 298,
+     "w": 65,
+     "h": 180
+    }
+   }
+  },
+  "area_52_guest_house": {
+   "name": "Area 52: Gästehaus",
+   "background": "scenes/area_52_guest_house/background.png",
+   "size": [
+    2048,
+    768
+   ],
+   "layers": {
+    "key_taken": {
+     "name": "Schlüssel weg",
+     "type": "state",
+     "file": "scenes/area_52_guest_house/sprites/key_taken.png",
+     "x": 925,
+     "y": 275,
+     "w": 45,
+     "h": 64
+    }
+   }
+  },
+  "area_52_room_6": {
+   "name": "Area 52: Zimmer 6",
+   "background": "scenes/area_52_room_6/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "area_52_hall": {
+   "name": "Area 52: Saal des Lichts",
+   "background": "scenes/area_52_hall/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {},
+   "states": {
+    "dark": "scenes/area_52_hall/background_dark.png",
+    "light": "scenes/area_52_hall/background_light.png"
+   }
+  },
+  "area_52_control_room": {
+   "name": "Area 52: Leitstand",
+   "background": "scenes/area_52_control_room/background.png",
+   "size": [
+    2048,
+    768
+   ],
+   "layers": {}
+  },
+  "area_52_trip_board": {
+   "name": "Area 52: Fahrtenanzeige",
+   "background": "scenes/area_52_trip_board/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "area_52_nest_box": {
+   "name": "Area 52: Nistkasten 12",
+   "background": "scenes/area_52_nest_box/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {
+    "closed": {
+     "name": "Deckel zu",
+     "type": "state",
+     "file": "scenes/area_52_nest_box/sprites/closed.png",
+     "x": 0,
+     "y": 0,
+     "w": 1342,
+     "h": 706
+    },
+    "closed_purple": {
+     "name": "Deckel zu, purpurn",
+     "type": "state",
+     "file": "scenes/area_52_nest_box/sprites/closed_purple.png",
+     "x": 0,
+     "y": 0,
+     "w": 1342,
+     "h": 706
+    },
+    "tin_gone": {
+     "name": "Dose weg",
+     "type": "state",
+     "file": "scenes/area_52_nest_box/sprites/tin_gone.png",
+     "x": 361,
+     "y": 0,
+     "w": 956,
+     "h": 579
+    }
+   }
+  },
+  "area_52_tide_pool": {
+   "name": "Area 52: Gezeitentümpel",
+   "background": "scenes/area_52_tide_pool/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "area_52_logbook": {
+   "name": "Area 52: Beobachtungsbuch",
+   "background": "scenes/area_52_logbook/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "area_52_linen_strip": {
+   "name": "Area 52: Leinenstreifen",
+   "background": "scenes/area_52_linen_strip/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "area_52_summons": {
+   "name": "Area 52: Vorladung",
+   "background": "scenes/area_52_summons/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "area_52_hall_rules": {
+   "name": "Area 52: Saalordnung",
+   "background": "scenes/area_52_hall_rules/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "area_52_kessler_board": {
+   "name": "Area 52: Tafel „Kessler-Ereignis“",
+   "background": "scenes/area_52_kessler_board/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {
+    "zero": {
+     "name": "Zählwerk auf 0",
+     "type": "state",
+     "file": "scenes/area_52_kessler_board/sprites/zero.png",
+     "x": 374,
+     "y": 279,
+     "w": 535,
+     "h": 198
+    }
+   }
   }
  },
  "characters": {

@@ -1,0 +1,19 @@
+{
+ "name": "Area 52: Tafel „Kessler-Ereignis“",
+ "size": [
+  1344,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "zero": {
+   "name": "Zählwerk auf 0",
+   "type": "state",
+   "file": "sprites/zero.png",
+   "x": 374,
+   "y": 279,
+   "w": 535,
+   "h": 198
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Area 52: Gästehaus",
+ "size": [
+  2048,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "key_taken": {
+   "name": "Schlüssel weg",
+   "type": "state",
+   "file": "sprites/key_taken.png",
+   "x": 925,
+   "y": 275,
+   "w": 45,
+   "h": 64
+  }
+ }
+}

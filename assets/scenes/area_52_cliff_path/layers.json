@@ -1,0 +1,37 @@
+{
+ "name": "Area 52: Klippenweg",
+ "size": [
+  2688,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "beacon_placed": {
+   "name": "Bake an der Lichtöffnung",
+   "type": "state",
+   "file": "sprites/beacon_placed.png",
+   "x": 1792,
+   "y": 435,
+   "w": 240,
+   "h": 291
+  },
+  "reader_green": {
+   "name": "Kartenleser grün",
+   "type": "state",
+   "file": "sprites/reader_green.png",
+   "x": 803,
+   "y": 408,
+   "w": 61,
+   "h": 71
+  },
+  "lid_purple": {
+   "name": "Deckel von Kasten 12 purpurn",
+   "type": "state",
+   "file": "sprites/lid_purple.png",
+   "x": 1381,
+   "y": 469,
+   "w": 31,
+   "h": 17
+  }
+ }
+}

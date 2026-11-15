@@ -12642,6 +12642,366 @@
    ],
    "output": "assets/voices/martin/ein_zunderdraht_mit_stufenschild_stufe_2.wav",
    "date": "2026-11-15"
+  },
+  "area_52_cliff_path": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_cliff_path",
+    "--name",
+    "Area 52: Klippenweg",
+    "--base",
+    "work/assets/scenes/area_52_cliff_path/draft.png",
+    "--size",
+    "2688x777",
+    "--crop-top",
+    "9",
+    "--layer",
+    "beacon_placed",
+    "state",
+    "work/assets/scenes/area_52_cliff_path/draft_beacon_placed.png",
+    "Bake an der Lichtöffnung",
+    "--rect",
+    "reader_green",
+    "state",
+    "work/assets/scenes/area_52_cliff_path/draft_reader_green.png",
+    "803",
+    "408",
+    "864",
+    "479",
+    "Kartenleser grün",
+    "--rect",
+    "lid_purple",
+    "state",
+    "work/assets/scenes/area_52_cliff_path/draft_lid_purple.png",
+    "1381",
+    "469",
+    "1412",
+    "486",
+    "Deckel von Kasten 12 purpurn"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_cliff_path/draft.png",
+    "work/assets/scenes/area_52_cliff_path/draft_beacon_placed.png",
+    "work/assets/scenes/area_52_cliff_path/draft_reader_green.png",
+    "work/assets/scenes/area_52_cliff_path/draft_lid_purple.png"
+   ],
+   "output": "assets/scenes/area_52_cliff_path/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 10000 (job 7fded29740d3), Prompt in work/concept/area_52_prompts.md; Edits mit align_patch.py und patch.py: gate (320,160,704,480) seed 11000, nest boxes (768,256,1344,480) seed 11101 (Runde 2 in work/concept/area_52_prompts.md); Zustände: beacon_placed Edit seed 13001 auf (1344,256,1856,592) mit der Bake der Bucht als Bild 2; reader_green und lid_purple mit recolor.py (--box 615 320 655 370 --red-to-green; --box 1055 367 1072 374 --tint 120 40 120 --strength 0.8)."
+  },
+  "area_52_station": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_station",
+    "--name",
+    "Area 52: Bahnhof im Fels",
+    "--base",
+    "work/assets/scenes/area_52_station/draft.png",
+    "--size",
+    "2688x777",
+    "--crop-top",
+    "9"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_station/draft.png"
+   ],
+   "output": "assets/scenes/area_52_station/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 10113 (job cc5ab627dce7), Prompt in work/concept/area_52_prompts.md."
+  },
+  "area_52_bay": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_bay",
+    "--name",
+    "Area 52: Purpurbucht",
+    "--base",
+    "work/assets/scenes/area_52_bay/draft.png",
+    "--rect",
+    "beacon_taken",
+    "state",
+    "work/assets/scenes/area_52_bay/draft_beacon_taken.png",
+    "1290",
+    "240",
+    "1570",
+    "700",
+    "Bake weg"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_bay/draft.png",
+    "work/assets/scenes/area_52_bay/draft_beacon_taken.png"
+   ],
+   "output": "assets/scenes/area_52_bay/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 10203 (job 27429edd1622), Prompt in work/concept/area_52_prompts.md; Edits mit align_patch.py und patch.py: glassy circle (1088,448,1728,704) seed 11201 (Runde 2 in work/concept/area_52_prompts.md); Zustand beacon_taken Edit seed 13111 auf (1152,192,1664,704) (der niedrigere Ausschnitt mit seed 13101 ließ den Kasten stehen)."
+  },
+  "area_52_bird_station": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_bird_station",
+    "--name",
+    "Area 52: Vogelwarte",
+    "--base",
+    "work/assets/scenes/area_52_bird_station/draft.png",
+    "--layer",
+    "strip_hanging",
+    "state",
+    "work/assets/scenes/area_52_bird_station/draft_strip_hanging.png",
+    "Leinenstreifen an der Leine"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_bird_station/draft.png",
+    "work/assets/scenes/area_52_bird_station/draft_strip_hanging.png"
+   ],
+   "output": "assets/scenes/area_52_bird_station/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 10300 (job 2b37d80fd44d), Prompt in work/concept/area_52_prompts.md; Edits mit align_patch.py und patch.py: laundry marks (1152,256,1728,512) seed 11300 (Runde 2 in work/concept/area_52_prompts.md); Zustand strip_hanging Edit seed 13203 auf (1152,256,1728,512)."
+  },
+  "area_52_guest_house": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_guest_house",
+    "--name",
+    "Area 52: Gästehaus",
+    "--base",
+    "work/assets/scenes/area_52_guest_house/draft.png",
+    "--layer",
+    "key_taken",
+    "state",
+    "work/assets/scenes/area_52_guest_house/draft_key_taken.png",
+    "Schlüssel weg"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_guest_house/draft.png",
+    "work/assets/scenes/area_52_guest_house/draft_key_taken.png"
+   ],
+   "output": "assets/scenes/area_52_guest_house/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 10400 (job 2154b706115c), Prompt in work/concept/area_52_prompts.md; Zustand key_taken Edit seed 13301 auf (704,192,1024,448)."
+  },
+  "area_52_room_6": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_room_6",
+    "--name",
+    "Area 52: Zimmer 6",
+    "--base",
+    "work/assets/scenes/area_52_room_6/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_room_6/draft.png"
+   ],
+   "output": "assets/scenes/area_52_room_6/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 10501 (job d1c68836efd9), Prompt in work/concept/area_52_prompts.md."
+  },
+  "area_52_hall": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_hall",
+    "--name",
+    "Area 52: Saal des Lichts",
+    "--base",
+    "work/assets/scenes/area_52_hall/draft.png",
+    "--state",
+    "dark",
+    "work/assets/scenes/area_52_hall/draft_dark.png",
+    "--state",
+    "light",
+    "work/assets/scenes/area_52_hall/draft_light.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_hall/draft.png",
+    "work/assets/scenes/area_52_hall/draft_dark.png",
+    "work/assets/scenes/area_52_hall/draft_light.png"
+   ],
+   "output": "assets/scenes/area_52_hall/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 10601 (job 39ede06fdb9b), Prompt in work/concept/area_52_prompts.md; Zustände als ganze Bilder: dark mit recolor.py --darken 0.32 --tint 40 60 110 --strength 0.15; light Edit des ganzen Bildes seed 13401."
+  },
+  "area_52_control_room": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_control_room",
+    "--name",
+    "Area 52: Leitstand",
+    "--base",
+    "work/assets/scenes/area_52_control_room/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_control_room/draft.png"
+   ],
+   "output": "assets/scenes/area_52_control_room/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 10702 (job 59c4479b1958), Prompt in work/concept/area_52_prompts.md."
+  },
+  "area_52_trip_board": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_trip_board",
+    "--name",
+    "Area 52: Fahrtenanzeige",
+    "--base",
+    "work/assets/scenes/area_52_trip_board/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_trip_board/draft.png"
+   ],
+   "output": "assets/scenes/area_52_trip_board/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 12001 (job 991d9369ae68), Prompt in work/concept/area_52_prompts.md."
+  },
+  "area_52_nest_box": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_nest_box",
+    "--name",
+    "Area 52: Nistkasten 12",
+    "--base",
+    "work/assets/scenes/area_52_nest_box/draft.png",
+    "--layer",
+    "closed",
+    "state",
+    "work/assets/scenes/area_52_nest_box/draft_closed.png",
+    "Deckel zu",
+    "--layer",
+    "closed_purple",
+    "state",
+    "work/assets/scenes/area_52_nest_box/draft_closed_purple.png",
+    "Deckel zu, purpurn",
+    "--layer",
+    "tin_gone",
+    "state",
+    "work/assets/scenes/area_52_nest_box/draft_tin_gone.png",
+    "Dose weg"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_nest_box/draft.png",
+    "work/assets/scenes/area_52_nest_box/draft_closed.png",
+    "work/assets/scenes/area_52_nest_box/draft_closed_purple.png",
+    "work/assets/scenes/area_52_nest_box/draft_tin_gone.png"
+   ],
+   "output": "assets/scenes/area_52_nest_box/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 12101 (job 12808ff7dc7d), Prompt in work/concept/area_52_prompts.md; closed Edit seed 13502, tin_gone Edit seed 13602 (beide mit align_patch.py ausgerichtet), closed_purple mit recolor.py --poly \"372,52 908,52 930,212 322,212\" --tint 120 40 120 --strength 0.8."
+  },
+  "area_52_tide_pool": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_tide_pool",
+    "--name",
+    "Area 52: Gezeitentümpel",
+    "--base",
+    "work/assets/scenes/area_52_tide_pool/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_tide_pool/draft.png"
+   ],
+   "output": "assets/scenes/area_52_tide_pool/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 12201 (job e43f70347984), Prompt in work/concept/area_52_prompts.md."
+  },
+  "area_52_logbook": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_logbook",
+    "--name",
+    "Area 52: Beobachtungsbuch",
+    "--base",
+    "work/assets/scenes/area_52_logbook/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_logbook/draft.png"
+   ],
+   "output": "assets/scenes/area_52_logbook/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 12301 (job aac9107da39c), Prompt in work/concept/area_52_prompts.md."
+  },
+  "area_52_linen_strip": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_linen_strip",
+    "--name",
+    "Area 52: Leinenstreifen",
+    "--base",
+    "work/assets/scenes/area_52_linen_strip/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_linen_strip/draft.png"
+   ],
+   "output": "assets/scenes/area_52_linen_strip/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 12402 (job 836de8d0e879), Prompt in work/concept/area_52_prompts.md."
+  },
+  "area_52_summons": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_summons",
+    "--name",
+    "Area 52: Vorladung",
+    "--base",
+    "work/assets/scenes/area_52_summons/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_summons/draft.png"
+   ],
+   "output": "assets/scenes/area_52_summons/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 12501 (job 13c2256d0720), Prompt in work/concept/area_52_prompts.md."
+  },
+  "area_52_hall_rules": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_hall_rules",
+    "--name",
+    "Area 52: Saalordnung",
+    "--base",
+    "work/assets/scenes/area_52_hall_rules/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_hall_rules/draft.png"
+   ],
+   "output": "assets/scenes/area_52_hall_rules/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 12601 (job 1e970f5dd61e), Prompt in work/concept/area_52_prompts.md."
+  },
+  "area_52_kessler_board": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "area_52_kessler_board",
+    "--name",
+    "Area 52: Tafel „Kessler-Ereignis“",
+    "--base",
+    "work/assets/scenes/area_52_kessler_board/draft.png",
+    "--layer",
+    "zero",
+    "state",
+    "work/assets/scenes/area_52_kessler_board/draft_zero.png",
+    "Zählwerk auf 0"
+   ],
+   "inputs": [
+    "work/assets/scenes/area_52_kessler_board/draft.png",
+    "work/assets/scenes/area_52_kessler_board/draft_zero.png"
+   ],
+   "output": "assets/scenes/area_52_kessler_board/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft: generate_image seed 12701 (job 182180a2922d), Prompt in work/concept/area_52_prompts.md; zero Edit seed 13701."
   }
  }
 }

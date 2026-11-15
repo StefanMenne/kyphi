@@ -1,0 +1,37 @@
+{
+ "name": "Area 52: Nistkasten 12",
+ "size": [
+  1344,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "closed": {
+   "name": "Deckel zu",
+   "type": "state",
+   "file": "sprites/closed.png",
+   "x": 0,
+   "y": 0,
+   "w": 1342,
+   "h": 706
+  },
+  "closed_purple": {
+   "name": "Deckel zu, purpurn",
+   "type": "state",
+   "file": "sprites/closed_purple.png",
+   "x": 0,
+   "y": 0,
+   "w": 1342,
+   "h": 706
+  },
+  "tin_gone": {
+   "name": "Dose weg",
+   "type": "state",
+   "file": "sprites/tin_gone.png",
+   "x": 361,
+   "y": 0,
+   "w": 956,
+   "h": 579
+  }
+ }
+}

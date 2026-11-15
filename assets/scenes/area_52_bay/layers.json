@@ -1,0 +1,19 @@
+{
+ "name": "Area 52: Purpurbucht",
+ "size": [
+  2048,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "beacon_taken": {
+   "name": "Bake weg",
+   "type": "state",
+   "file": "sprites/beacon_taken.png",
+   "x": 1290,
+   "y": 240,
+   "w": 280,
+   "h": 460
+  }
+ }
+}

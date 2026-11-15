@@ -1,0 +1,13 @@
+{
+ "name": "Area 52: Saal des Lichts",
+ "size": [
+  1344,
+  768
+ ],
+ "background": "background.png",
+ "layers": {},
+ "states": {
+  "dark": "background_dark.png",
+  "light": "background_light.png"
+ }
+}

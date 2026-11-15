@@ -1,0 +1,9 @@
+{
+ "name": "Area 52: Leitstand",
+ "size": [
+  2048,
+  768
+ ],
+ "background": "background.png",
+ "layers": {}
+}
