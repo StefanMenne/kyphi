@@ -67,7 +67,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Liftluke (Nahansicht) | `inner_earth_lift_hatch` | 1344×768 | Vollbild | nicht zu sehen |
 | Schleifring (Nahansicht) | `inner_earth_slip_ring` | 1344×768 | Vollbild | nicht zu sehen |
 | Scheibenhalle | `inner_earth_disc_hall` | 1344×768 | 1 | klein, etwa 154 px (ein Fünftel) |
-| Zeitkammer (noch nicht eingeordnet) | `inner_earth_time_chamber` | 1344×768 | 1 | normal |
+| Zeitkammer (Blick durchs Fenster) | `inner_earth_time_chamber` | 1344×768 | Vollbild | nicht zu sehen |
 
 Alle Räume sind 768 px hoch, auch der Bahnhof: Seine drei Ebenen sollen zugleich zu sehen sein, weil der Spieler
 daran versteht, dass Küche, Hydroponik und Kantine übereinanderliegen. Bahnhof und Scheibenhalle sind breiter als
@@ -216,12 +216,15 @@ bei Dunst. Danach kann er die Wetterschleuse wieder in Ordnung bringen. Von link
 ### Noch nicht eingeordnet
 
 - **Scheibenhalle:** ein Bildschirm (1344×768), Blick von oben in eine tiefe Grube mit den riesigen Scheiben.
-  Oben rechts eine kleine Aussichtsplattform an der Felswand, Martin darauf etwa ein Fünftel der Bildhöhe. Auf der
-  Plattform zwei Türen: rechts der Weg herein (wie Martin dorthin kommt, ist offen, z. B. über eine Treppe von der
-  Schleusenkammer hinter Tor 2), links die **Tür der Zeitkammer** mit Glasfenster und purpurnem Kartenleser.
-- **Zeitkammer:** hinter der linken Tür auf der Plattform der Scheibenhalle. Foucault-Pendel, das die Erdrotation
-  misst, eine Anzeige, um wie viel der Tag schon verlängert wurde, und der Hauptschalter der Scheiben (Epilog von
-  Teil 3). Nur mit purpurner Karte zu öffnen, durch das Glasfenster der Tür einsehbar.
+  Oben rechts eine Aussichtsplattform an der Felswand, Martin darauf etwa ein Fünftel der Bildhöhe. Rechts die
+  graue Stahltür, durch die Martin hereinkommt: Vorerst erreicht er die Halle nur im **Wetterkurzschluss**, rechts
+  an der Leiter vorbei durch die Schleusenkammer und das offene Tor 2 (eine Treppe hinab, nicht zu sehen); die
+  Stahltür führt wieder dorthin zurück. Links die Front der **Zeitkammer**: ein großes gebogenes Fenster und
+  daneben eine Holztür mit purpurnem Kartenleser und Sektenzeichen darüber.
+- **Zeitkammer:** hinter dem Fenster auf der Plattform der Scheibenhalle. Foucault-Pendel, das die Erdrotation
+  misst, eine Anzeige, um wie viel der Tag schon verlängert wurde („Tageslänge +00:00:47“), und der Hauptschalter
+  der Scheiben (Epilog von Teil 3). Nur mit purpurner Karte zu öffnen. Ein Blick durchs Fenster zeigt die Kammer
+  als Vollbild (`inner_earth_time_chamber`), ein Klick schließt es.
 
 ## Essenslift
 

@@ -15,7 +15,8 @@
   "inner_earth_air_shaft": {"pos": [1830, 152], "face": "front", "door": ""},
   "inner_earth_canteen": {"pos": [1925, 152], "face": "front", "door": ""},
   "inner_earth_kitchen": {"pos": [1925, 712], "face": "front", "door": ""},
-  "inner_earth_machine_room": {"pos": [2172, 712], "face": "front", "door": ""}
+  "inner_earth_machine_room": {"pos": [2172, 712], "face": "front", "door": ""},
+  "inner_earth_disc_hall": {"pos": [2450, 712], "face": "front", "door": ""}
  },
  "hotspots": {
   "tube": {"area": [55, 430, 360, 260], "walk": [300, 715], "face": "back"},

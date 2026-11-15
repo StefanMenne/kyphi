@@ -370,6 +370,19 @@ func run() -> void:
 	Game.choice_script = ["Tor 2"]
 	await act("control_box")
 	check(main.room.weather_alarm(), "Wetteralarm")
+	# durch die offene Schleuse in die Scheibenhalle, Blick in die Zeitkammer, zurück
+	await act("gate")
+	in_room("inner_earth_disc_hall")
+	await act("discs", "", "look")
+	await act("chamber_door")
+	await act("card_reader", "id_card")
+	await act("window", "", "look")
+	in_room("inner_earth_time_chamber")
+	await act("back")
+	in_room("inner_earth_disc_hall")
+	await act("exit_door")
+	in_room("inner_earth_station")
+	check(main.room.weather_alarm(), "Wetteralarm noch an")
 	await act("hydro_door")
 	in_room("inner_earth_station")
 	# im Dunst durch den Schacht über den Rost und zurück

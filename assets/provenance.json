@@ -4483,6 +4483,281 @@
    ],
    "output": "assets/voices/guest/reference.wav",
    "date": "2026-11-14"
+  },
+  "inner_earth_disc_hall": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "inner_earth_disc_hall",
+    "--name",
+    "Innenerde: Scheibenhalle",
+    "--base",
+    "work/assets/scenes/inner_earth_disc_hall/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/inner_earth_disc_hall/draft.png"
+   ],
+   "output": "assets/scenes/inner_earth_disc_hall/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft in work/assets/scenes/; Entstehung (generate_image Seed 22206, Zeitkammer-Front per edit_image Seed 25007 mit 7900 als Bild 2, patch.py) in work/concept/inner_earth_images.md, Runden 21 und 23."
+  },
+  "inner_earth_time_chamber": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "inner_earth_time_chamber",
+    "--name",
+    "Innenerde: Zeitkammer (Blick durchs Fenster)",
+    "--base",
+    "work/assets/scenes/inner_earth_time_chamber/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/inner_earth_time_chamber/draft.png"
+   ],
+   "output": "assets/scenes/inner_earth_time_chamber/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Draft in work/assets/scenes/; Ausschnitt (215, 160, 1220, 734) aus generate_image 1664x928 Seed 7901, auf 1344x768 skaliert; Prompt in work/concept/inner_earth_images.md, Runde 23."
+  },
+  "voices_inner_earth_disc": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Scheiben. Groß wie Häuser. Und sie drehen sich.",
+     "Die Tür, durch die ich gekommen bin. Dahinter die Schleuse.",
+     "Eine Holztür. Wer baut in so eine Halle eine Holztür? Jemand mit Sinn für Feierlichkeit.",
+     "Ein Kartenleser. Der Schlitz leuchtet purpur.",
+     "Dasselbe Zeichen wie überall hier. Nur mit Licht dahinter.",
+     "Stahlscheiben auf einer Achse, dicht an dicht. Die Ränder flimmern blau.",
+     "Ein Kreisel. Ein sehr großer Kreisel.",
+     "Verschlossen. Ohne Karte rührt sich da nichts.",
+     "Er will eine Karte.",
+     "Viel zu weit weg. Zum Glück.",
+     "Der Leser blinkt kurz und bleibt purpur. Grau ist hier zu wenig.",
+     "Nichts. Selbst Schwarz reicht hier nicht. Das Licht ist purpur.",
+     "Hinter Tor zwei führt eine Treppe nach unten.",
+     "Rechts an der Leiter vorbei, durch die Kammer. Tor zwei steht offen.",
+     "Ein Foucault-Pendel. Es zeigt, wie sich die Erde unter ihm dreht.",
+     "Tageslänge plus siebenundvierzig Sekunden. Plus? Seit wann werden Tage länger?"
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/inner_earth/disc/",
+   "date": "2026-11-15",
+   "note": "Job 49b80aefae58; Sätze von Scheibenhalle und Zeitkammer, Liste work/voices/inner_earth_disc_hall_lines.json"
+  },
+  "voice_martin_scheiben_gross_wie_hauser_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/scheiben_gross_wie_hauser_und.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_tur_durch_die_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/die_tur_durch_die_ich.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_holztur_wer_baut_in": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/eine_holztur_wer_baut_in.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_kartenleser_der_schlitz_leuchtet": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/ein_kartenleser_der_schlitz_leuchtet.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_dasselbe_zeichen_wie_uberall_hier": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/dasselbe_zeichen_wie_uberall_hier.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_stahlscheiben_auf_einer_achse_dicht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/stahlscheiben_auf_einer_achse_dicht.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_kreisel_ein_sehr_grosser": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/ein_kreisel_ein_sehr_grosser.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_verschlossen_ohne_karte_ruhrt_sich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/verschlossen_ohne_karte_ruhrt_sich.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_er_will_eine_karte": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/er_will_eine_karte.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_viel_zu_weit_weg_zum": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/viel_zu_weit_weg_zum.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_leser_blinkt_kurz_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/der_leser_blinkt_kurz_und.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_nichts_selbst_schwarz_reicht_hier": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/nichts_selbst_schwarz_reicht_hier.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_hinter_tor_2_fuhrt_eine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/hinter_tor_2_fuhrt_eine.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_rechts_an_der_leiter_vorbei": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/rechts_an_der_leiter_vorbei.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_foucault_pendel_es_zeigt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/ein_foucault_pendel_es_zeigt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_tageslange_plus_siebenundvierzig_sekunden_plus": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_inner_earth_disc"
+   ],
+   "output": "assets/voices/martin/tageslange_plus_siebenundvierzig_sekunden_plus.wav",
+   "date": "2026-11-15"
   }
  }
 }

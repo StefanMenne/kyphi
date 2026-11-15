@@ -146,6 +146,7 @@ func look_gate() -> void:
 		"on_ladder":
 			if gate2_open():
 				await say("Beide Tore offen. Der Luftzug reißt einem fast die Jacke weg.")
+				await say("Hinter Tor 2 führt eine Treppe nach unten.")
 			else:
 				await say("Das Tor sitzt auf meiner Leiter. Die Steuerung meldet: geschlossen.")
 
@@ -304,4 +305,9 @@ func use_gate() -> void:
 			else:
 				await refuse("Hinten ist nur Tor 2. Allein komme ich da nicht weiter.")
 		"on_ladder":
-			await refuse("Die Leiter steckt unter dem Tor fest. Erst muss das Tor wieder hoch.")
+			if gate2_open():
+				# Wetterkurzschluss: rechts neben der Leiter durch die Kammer und Tor 2 in die Anlage
+				await say("Rechts an der Leiter vorbei, durch die Kammer. Tor 2 steht offen.")
+				await go("inner_earth_disc_hall")
+			else:
+				await refuse("Die Leiter steckt unter dem Tor fest. Erst muss das Tor wieder hoch.")

@@ -1044,6 +1044,24 @@
      "h": 190
     }
    }
+  },
+  "inner_earth_disc_hall": {
+   "name": "Innenerde: Scheibenhalle",
+   "background": "scenes/inner_earth_disc_hall/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "inner_earth_time_chamber": {
+   "name": "Innenerde: Zeitkammer (Blick durchs Fenster)",
+   "background": "scenes/inner_earth_time_chamber/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
   }
  },
  "characters": {
@@ -3405,6 +3423,70 @@
     "tablett_und_meine_graue_karte": {
      "file": "voices/martin/tablett_und_meine_graue_karte.wav",
      "text": "Tablett und meine graue Karte: 417,9 g."
+    },
+    "scheiben_gross_wie_hauser_und": {
+     "file": "voices/martin/scheiben_gross_wie_hauser_und.wav",
+     "text": "Scheiben. Groß wie Häuser. Und sie drehen sich."
+    },
+    "die_tur_durch_die_ich": {
+     "file": "voices/martin/die_tur_durch_die_ich.wav",
+     "text": "Die Tür, durch die ich gekommen bin. Dahinter die Schleuse."
+    },
+    "eine_holztur_wer_baut_in": {
+     "file": "voices/martin/eine_holztur_wer_baut_in.wav",
+     "text": "Eine Holztür. Wer baut in so eine Halle eine Holztür? Jemand mit Sinn für Feierlichkeit."
+    },
+    "ein_kartenleser_der_schlitz_leuchtet": {
+     "file": "voices/martin/ein_kartenleser_der_schlitz_leuchtet.wav",
+     "text": "Ein Kartenleser. Der Schlitz leuchtet purpur."
+    },
+    "dasselbe_zeichen_wie_uberall_hier": {
+     "file": "voices/martin/dasselbe_zeichen_wie_uberall_hier.wav",
+     "text": "Dasselbe Zeichen wie überall hier. Nur mit Licht dahinter."
+    },
+    "stahlscheiben_auf_einer_achse_dicht": {
+     "file": "voices/martin/stahlscheiben_auf_einer_achse_dicht.wav",
+     "text": "Stahlscheiben auf einer Achse, dicht an dicht. Die Ränder flimmern blau."
+    },
+    "ein_kreisel_ein_sehr_grosser": {
+     "file": "voices/martin/ein_kreisel_ein_sehr_grosser.wav",
+     "text": "Ein Kreisel. Ein sehr großer Kreisel."
+    },
+    "verschlossen_ohne_karte_ruhrt_sich": {
+     "file": "voices/martin/verschlossen_ohne_karte_ruhrt_sich.wav",
+     "text": "Verschlossen. Ohne Karte rührt sich da nichts."
+    },
+    "er_will_eine_karte": {
+     "file": "voices/martin/er_will_eine_karte.wav",
+     "text": "Er will eine Karte."
+    },
+    "viel_zu_weit_weg_zum": {
+     "file": "voices/martin/viel_zu_weit_weg_zum.wav",
+     "text": "Viel zu weit weg. Zum Glück."
+    },
+    "der_leser_blinkt_kurz_und": {
+     "file": "voices/martin/der_leser_blinkt_kurz_und.wav",
+     "text": "Der Leser blinkt kurz und bleibt purpur. Grau ist hier zu wenig."
+    },
+    "nichts_selbst_schwarz_reicht_hier": {
+     "file": "voices/martin/nichts_selbst_schwarz_reicht_hier.wav",
+     "text": "Nichts. Selbst Schwarz reicht hier nicht. Das Licht ist purpur."
+    },
+    "hinter_tor_2_fuhrt_eine": {
+     "file": "voices/martin/hinter_tor_2_fuhrt_eine.wav",
+     "text": "Hinter Tor 2 führt eine Treppe nach unten."
+    },
+    "rechts_an_der_leiter_vorbei": {
+     "file": "voices/martin/rechts_an_der_leiter_vorbei.wav",
+     "text": "Rechts an der Leiter vorbei, durch die Kammer. Tor 2 steht offen."
+    },
+    "ein_foucault_pendel_es_zeigt": {
+     "file": "voices/martin/ein_foucault_pendel_es_zeigt.wav",
+     "text": "Ein Foucault-Pendel. Es zeigt, wie sich die Erde unter ihm dreht."
+    },
+    "tageslange_plus_siebenundvierzig_sekunden_plus": {
+     "file": "voices/martin/tageslange_plus_siebenundvierzig_sekunden_plus.wav",
+     "text": "„Tageslänge plus siebenundvierzig Sekunden.“ Plus? Seit wann werden Tage länger?"
     }
    }
   },

@@ -23,6 +23,8 @@ const ROOMS := {
 	"inner_earth_slip_ring": preload("res://game/rooms/inner_earth_slip_ring.gd"),
 	"inner_earth_kitchen": preload("res://game/rooms/inner_earth_kitchen.gd"),
 	"inner_earth_canteen": preload("res://game/rooms/inner_earth_canteen.gd"),
+	"inner_earth_disc_hall": preload("res://game/rooms/inner_earth_disc_hall.gd"),
+	"inner_earth_time_chamber": preload("res://game/rooms/inner_earth_time_chamber.gd"),
 }
 const SPEAKER_COLORS := {
 	"martin": Color("f4e8c8"),
