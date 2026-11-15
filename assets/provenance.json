@@ -14160,6 +14160,5119 @@
    "output": "assets/items/purple_card.png",
    "date": "2026-11-15",
    "note": "schreibt auch purple_card_128.png"
+  },
+  "voice_design_guard": {
+   "tool": "gb10-assets/design_voice",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "voice_description": "German man, about fifty, deep bored monotone voice, a heavy station guard who has said the same three words all day, slow, flat, slightly nasal, speaking at normal volume",
+    "text": "Auf der Anzeige steht alles. Jede Fahrt, jede Kartennummer. Bis auf die Revision. Die bucht nicht.",
+    "language": "de",
+    "seed": 4402,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/design/guard/",
+   "date": "2026-11-15",
+   "note": "Job c7207a934e09; gewählt aus count 4 nach Tonhöhe (Abstand zu Martin und den anderen Figuren)"
+  },
+  "voice_guard_reference": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_4402.wav"
+   ],
+   "inputs": [
+    "voice_design_guard"
+   ],
+   "output": "assets/voices/guard/reference.wav",
+   "date": "2026-11-15"
+  },
+  "voice_design_feddersen": {
+   "tool": "gb10-assets/design_voice",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "voice_description": "Old German man, about seventy-five, North German coastal accent, gruff, weathered and dry, a taciturn bird warden on a windy island, low rough voice, few words, calm, slow pace",
+    "text": "Ich war vor denen hier. Die haben die Insel gekauft und mich gleich mit. Vierzig Jahre, jeden Tag, mit Uhrzeit. Steht alles im Buch.",
+    "language": "de",
+    "seed": 4500,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/design/feddersen/",
+   "date": "2026-11-15",
+   "note": "Job 57cf8e857564; gewählt aus count 4 nach Tonhöhe (Abstand zu Martin und den anderen Figuren)"
+  },
+  "voice_feddersen_reference": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_4500.wav"
+   ],
+   "inputs": [
+    "voice_design_feddersen"
+   ],
+   "output": "assets/voices/feddersen/reference.wav",
+   "date": "2026-11-15"
+  },
+  "voice_design_voss": {
+   "tool": "gb10-assets/design_voice",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "voice_description": "German woman, late forties, cool, precise and polite alto voice, an elegant auditor who is never loud, clear crisp articulation, slightly icy, controlled, measured pace",
+    "text": "Sechsundzwanzig Monate keine Fahrt, kein Beitrag. Und dann in einer Woche die Antarktis und Stollen sieben. Sie tauchen auf, wo etwas kaputtgeht.",
+    "language": "de",
+    "seed": 4600,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/design/voss/",
+   "date": "2026-11-15",
+   "note": "Job 8a88e453a9f3; gewählt aus count 4 nach Tonhöhe (Abstand zu Martin und den anderen Figuren)"
+  },
+  "voice_voss_reference": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_4600.wav"
+   ],
+   "inputs": [
+    "voice_design_voss"
+   ],
+   "output": "assets/voices/voss/reference.wav",
+   "date": "2026-11-15"
+  },
+  "voice_design_malin": {
+   "tool": "gb10-assets/design_voice",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "voice_description": "Young German woman, mid twenties, bright, cheerful and energetic voice, a proud technician who loves her job, fast and lively, friendly, speaking at normal volume",
+    "text": "Besuch! Vorsicht mit dem Kaffee, der steht neben fünfzigtausend Satelliten. Ich rechne Bahnen. Jeder mit einem Spiegel. Die Herde.",
+    "language": "de",
+    "seed": 4701,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/design/malin/",
+   "date": "2026-11-15",
+   "note": "Job f967d783327b; gewählt aus count 4 nach Tonhöhe (Abstand zu Martin und den anderen Figuren)"
+  },
+  "voice_malin_reference": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_4701.wav"
+   ],
+   "inputs": [
+    "voice_design_malin"
+   ],
+   "output": "assets/voices/malin/reference.wav",
+   "date": "2026-11-15"
+  },
+  "voice_design_candidate_f": {
+   "tool": "gb10-assets/design_voice",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "voice_description": "German woman, about thirty, earnest, nervous and studious voice, slightly high, quick and a little anxious, whispering-close, like a student reciting rules",
+    "text": "Regel drei kennt jeder. Durchgefallen wird an Regel vier. Wer anklagt und nichts in der Hand hat, geht ohne Karte nach Hause.",
+    "language": "de",
+    "seed": 4801,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/design/candidate_f/",
+   "date": "2026-11-15",
+   "note": "Job f678c30f9535; gewählt aus count 4 nach Tonhöhe (Abstand zu Martin und den anderen Figuren)"
+  },
+  "voice_candidate_f_reference": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_4801.wav"
+   ],
+   "inputs": [
+    "voice_design_candidate_f"
+   ],
+   "output": "assets/voices/candidate_f/reference.wav",
+   "date": "2026-11-15"
+  },
+  "voice_design_candidate_m": {
+   "tool": "gb10-assets/design_voice",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "voice_description": "German man, about thirty, chatty, sly and gossipy tenor voice, conspiratorial and amused, lowered voice as if telling a secret, natural lively pace",
+    "text": "Im Kollegium ist seit einem halben Jahr ein Sitz frei. Raten Sie, wer seit einem halben Jahr keinen kleinen Fall mehr anfasst.",
+    "language": "de",
+    "seed": 4902,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/design/candidate_m/",
+   "date": "2026-11-15",
+   "note": "Job 2ae668121eea; gewählt aus count 4 nach Tonhöhe (Abstand zu Martin und den anderen Figuren)"
+  },
+  "voice_candidate_m_reference": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_4902.wav"
+   ],
+   "inputs": [
+    "voice_design_candidate_m"
+   ],
+   "output": "assets/voices/candidate_m/reference.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_m0": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Gut. Dann schlafe ich jetzt. Oder versuche es.",
+     "Guten Tag. Kessler.",
+     "Er hat Ihnen etwas hinterlassen. Auf Leinen, in Schneckensaft.",
+     "Können Sie mir die Einträge abschreiben?",
+     "Ein Vogelbuch und ein Fetzen Leinen. Damit überführt man keine Revisorin.",
+     "Vau weiß nicht, dass es den sechsten Zünder gibt. Wenn Vau ihn holt, ist er weg, und ich kann nie beweisen, wer ihn geholt hat.",
+     "Was machen Sie hier?",
+     "Was scheucht Ihre Seeschwalben auf?",
+     "Kannten Sie Vierhundertzwölf?",
+     "Welche Schnecke färbt?",
+     "Warum heißt das hier zweiundfünfzig?",
+     "Die Falken.",
+     "Das Licht.",
+     "Der Leuchtturm.",
+     "Der Zug.",
+     "Eine Bucht wie aus dem Reiseführer. Bis auf den schwarzen Kreis.",
+     "Die Treppe hinauf zum Klippenweg.",
+     "Tausende Schalen. Alle von einer Sorte, alle an derselben Stelle aufgeschlagen.",
+     "Hier hat jemand vor sehr langer Zeit Purpur gemacht.",
+     "Flache, in den Stein gehauene Wannen. Am Rand dunkel verfärbt.",
+     "Ein Kreis aus glasigem Fels, zehn Meter breit. Verglast. Dafür braucht man weit über tausend Grad.",
+     "Ein Kasten mit Tragegriff und Antenne auf einem Dreibein. Ein Schild: Ziel Probe.",
+     "Ein Gezeitentümpel. Darin wimmelt es.",
+     "Zurück an ihren Platz.",
+     "Eine Scherbe reicht mir.",
+     "Leer. Seit zweitausend Jahren.",
+     "Glatt und kalt. Ich möchte nicht wissen, wie heiß es hier war.",
+     "Für eine Wanne voll Purpur bräuchte ich zehntausend davon.",
+     "Eine Scherbe. Dick, mit Knotenreihen, innen orangerot.",
+     "Sie hat einen Tragegriff. Jemand hat damit gerechnet, dass man sie umstellt. Wozu, weiß ich noch nicht.",
+     "Sie hat einen Tragegriff. Jemand hat damit gerechnet, dass man sie umstellt.",
+     "Eine Hütte, eine Bank, Wäsche in der Sonne. Und ein Mann, der aussieht, als wäre er mit der Insel geliefert worden.",
+     "Der Pfad zurück zum Klippenweg.",
+     "Ein Eimer. Leer. Stinkt nach Knoblauch.",
+     "Die Tür der Hütte. Zu.",
+     "Feddersens Bank. Daneben liegt sein Buch.",
+     "Jedes Stück hat ein F. Auf dem nassen Hemd ist es grün, daneben blau, auf den trockenen purpurn.",
+     "Ein Spektiv aus Messing, auf die Kolonie gerichtet.",
+     "Ein alter Mann mit weißem Bart. Seine Fingerspitzen sind purpurn.",
+     "Eine Klammer dazu. Jetzt arbeitet die Sonne.",
+     "Der riecht mir zu sehr.",
+     "Das ist Feddersens Platz.",
+     "Fremde Wäsche lasse ich hängen.",
+     "Die Schrift ist schon da. Purpurn, und sie bleibt.",
+     "Den Eimer hat Feddersen schon genug parfümiert.",
+     "Eine Felseninsel. Vogelschutzgebiet, Betreten verboten. Und ein Leuchtturm, der nicht mehr leuchtet.",
+     "Der Stollenmund. Die Treppe hinunter zum Bahnhof.",
+     "Das Tor im Fels. Der Kartenleser leuchtet grün.",
+     "Ein Stahltor, so grau gestrichen wie der Fels. Man sieht es erst auf den zweiten Blick.",
+     "Ein Kartenleser. Das rote Licht wartet auf eine Karte, die ich nicht habe.",
+     "Eine Trockenmauer mit zwanzig und ein paar Nistkästen. Sturmschwalben, sagt das Schild.",
+     "Kasten zwölf. Die Sturmschwalbe ist nicht zurückgekommen.",
+     "Kasten zwölf. Der Deckel ist purpurn. Jetzt weiß jeder, dass hier jemand war.",
+     "Kasten zwölf. Eine kleine Emailleplakette mit der Zwölf.",
+     "Hunderte Seeschwalben am Hang. Alle sehen in dieselbe Richtung, als warteten sie auf etwas.",
+     "Eine Holzhütte mit grüner Tür. Die Vogelwarte.",
+     "Eine runde, gemauerte Brüstung um ein Loch im Boden. Unten steht ein Stein im Halbdunkel.",
+     "Daneben steht Malins Bake.",
+     "Eine Treppe hinab, neben der Brüstung.",
+     "Ein weiß gekalktes Haus mit Schieferdach. Das Gästehaus.",
+     "Der Leuchtturm. Weiß, ein rotes Band, schwarze Laterne. Oben sitzt kein Licht mehr, sondern ein Leitstand.",
+     "Eine Holztreppe die Klippe hinab.",
+     "Die Bake nehme ich wieder mit.",
+     "Direkt an die Öffnung. Zweihundert Spiegel. Hell wie ein Vormittag, sagt Malin. Hoffentlich hat sie richtig gezählt."
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/area52/m0/",
+   "date": "2026-11-15",
+   "note": "Job 47d89261f60c; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_martin_gut_dann_schlafe_ich_jetzt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/gut_dann_schlafe_ich_jetzt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_guten_tag_kessler": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/guten_tag_kessler.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_er_hat_ihnen_etwas_hinterlassen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/er_hat_ihnen_etwas_hinterlassen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_konnen_sie_mir_die_eintrage": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/konnen_sie_mir_die_eintrage.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_vogelbuch_und_ein_fetzen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_vogelbuch_und_ein_fetzen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_v_weiss_nicht_dass_es": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/v_weiss_nicht_dass_es.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_was_machen_sie_hier": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/was_machen_sie_hier.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_was_scheucht_ihre_seeschwalben_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/was_scheucht_ihre_seeschwalben_auf.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_kannten_sie_412": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/kannten_sie_412.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_welche_schnecke_farbt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/welche_schnecke_farbt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_warum_heisst_das_hier_52": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/warum_heisst_das_hier_52.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_falken": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/die_falken.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_das_licht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/das_licht.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_leuchtturm": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/der_leuchtturm.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_zug": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/der_zug.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_bucht_wie_aus_dem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_bucht_wie_aus_dem.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_treppe_hinauf_zum_klippenweg": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/die_treppe_hinauf_zum_klippenweg.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_tausende_schalen_alle_von_einer": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/tausende_schalen_alle_von_einer.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_hier_hat_jemand_vor_sehr": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/hier_hat_jemand_vor_sehr.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_flache_in_den_stein_gehauene": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_20_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/flache_in_den_stein_gehauene.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_kreis_aus_glasigem_fels": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_21_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_kreis_aus_glasigem_fels.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_kasten_mit_tragegriff_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_22_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_kasten_mit_tragegriff_und.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_gezeitentumpel_darin_wimmelt_es": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_23_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_gezeitentumpel_darin_wimmelt_es.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_zuruck_an_ihren_platz": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_24_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/zuruck_an_ihren_platz.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_scherbe_reicht_mir": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_25_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_scherbe_reicht_mir.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_leer_seit_zweitausend_jahren": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_26_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/leer_seit_zweitausend_jahren.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_glatt_und_kalt_ich_mochte": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_27_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/glatt_und_kalt_ich_mochte.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_fur_eine_wanne_voll_purpur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_28_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/fur_eine_wanne_voll_purpur.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_scherbe_dick_mit_knotenreihen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_29_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_scherbe_dick_mit_knotenreihen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_sie_hat_einen_tragegriff_jemand": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_30_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/sie_hat_einen_tragegriff_jemand.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_sie_hat_einen_tragegriff_jemand_2": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_31_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/sie_hat_einen_tragegriff_jemand_2.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_hutte_eine_bank_wasche": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_32_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_hutte_eine_bank_wasche.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_pfad_zuruck_zum_klippenweg": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_33_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/der_pfad_zuruck_zum_klippenweg.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_eimer_leer_stinkt_nach": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_34_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_eimer_leer_stinkt_nach.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_tur_der_hutte_zu": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_35_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/die_tur_der_hutte_zu.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_feddersens_bank_daneben_liegt_sein": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_36_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/feddersens_bank_daneben_liegt_sein.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_jedes_stuck_hat_ein_f": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_37_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/jedes_stuck_hat_ein_f.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_spektiv_aus_messing_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_38_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_spektiv_aus_messing_auf.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_alter_mann_mit_weissem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_39_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_alter_mann_mit_weissem.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_klammer_dazu_jetzt_arbeitet": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_40_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_klammer_dazu_jetzt_arbeitet.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_riecht_mir_zu_sehr": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_41_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/der_riecht_mir_zu_sehr.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_das_ist_feddersens_platz": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_42_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/das_ist_feddersens_platz.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_fremde_wasche_lasse_ich_hangen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_43_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/fremde_wasche_lasse_ich_hangen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_schrift_ist_schon_da": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_44_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/die_schrift_ist_schon_da.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_den_eimer_hat_feddersen_schon": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_45_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/den_eimer_hat_feddersen_schon.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_felseninsel_vogelschutzgebiet_betreten_verboten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_46_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_felseninsel_vogelschutzgebiet_betreten_verboten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_stollenmund_die_treppe_hinunter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_47_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/der_stollenmund_die_treppe_hinunter.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_das_tor_im_fels_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_48_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/das_tor_im_fels_der.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_stahltor_so_grau_gestrichen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_49_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_stahltor_so_grau_gestrichen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_kartenleser_das_rote_licht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_50_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_kartenleser_das_rote_licht.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_trockenmauer_mit_zwanzig_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_51_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_trockenmauer_mit_zwanzig_und.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_kasten_12_die_sturmschwalbe_ist": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_52_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/kasten_12_die_sturmschwalbe_ist.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_kasten_12_der_deckel_ist": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_53_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/kasten_12_der_deckel_ist.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_kasten_12_eine_kleine_emailleplakette": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_54_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/kasten_12_eine_kleine_emailleplakette.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_hunderte_seeschwalben_am_hang_alle": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_55_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/hunderte_seeschwalben_am_hang_alle.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_holzhutte_mit_gruner_tur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_56_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_holzhutte_mit_gruner_tur.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_runde_gemauerte_brustung_um": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_57_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_runde_gemauerte_brustung_um.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_daneben_steht_malins_bake": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_58_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/daneben_steht_malins_bake.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_treppe_hinab_neben_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_59_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_treppe_hinab_neben_der.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_weiss_gekalktes_haus_mit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_60_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/ein_weiss_gekalktes_haus_mit.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_leuchtturm_weiss_ein_rotes": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_61_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/der_leuchtturm_weiss_ein_rotes.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_holztreppe_die_klippe_hinab": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_62_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/eine_holztreppe_die_klippe_hinab.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_bake_nehme_ich_wieder": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_63_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/die_bake_nehme_ich_wieder.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_direkt_an_die_offnung_zweihundert": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_64_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m0"
+   ],
+   "output": "assets/voices/martin/direkt_an_die_offnung_zweihundert.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_m1": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Ein paar Tropfen auf den Deckel …",
+     "In der Sonne ist der Saft schneller als jeder Dieb. Jetzt sieht ihn jeder, und abfärben tut er auch nicht mehr.",
+     "Hier besteht meine Karte nicht einmal die Sichtprüfung.",
+     "Zwanzig Kästen auf Verdacht öffnen? Die Vögel würden sich bedanken.",
+     "Die lasse ich in Ruhe.",
+     "Hinunterspringen? Ich nehme lieber die Treppe.",
+     "Der Leser blinkt rot. Hier zählt nur Purpur.",
+     "Das gehört nicht in einen Nistkasten.",
+     "Darin brütet etwas. Ohne den Vogelwart fasse ich den Kasten nicht an.",
+     "Der Deckel ist schon purpurn genug.",
+     "Oben im Leuchtturm, wo früher die Lampe stand. Jetzt stehen hier Bildschirme.",
+     "Die Wendeltreppe hinunter.",
+     "Die Erde. Und darum eine Wolke aus Punkten. Zehntausende.",
+     "Ein Pult mit drei Monitoren. Bahnen, Zeiten, Zahlen.",
+     "Eine junge Frau mit Zopf und Headset. Sie sieht aus, als liebe sie ihre Arbeit.",
+     "Ein schwerer Vorhang zwischen Linse und Fenstern. Zugezogen.",
+     "Die alte Leuchtfeuerlinse. Ringe aus Glasprismen in Messing, größer als ich.",
+     "Nie gehört.",
+     "Eine Stadt?",
+     "Finger weg von fremden Satelliten.",
+     "Ich will hier nichts abbrennen.",
+     "Die ist schwerer als ein Auto.",
+     "Kessler-Ereignis?",
+     "Worauf zielt die Probe?",
+     "Ein Gästehaus. Gemütlich, wenn man die Akten auf dem langen Tisch übersieht.",
+     "Die Haustür zum Klippenweg.",
+     "Ein Haken ist leer. Den Schlüssel zu Zimmer sechs habe ich.",
+     "Drei Schlüssel mit Messingschildern. Einer hat die Sechs.",
+     "Ein Rauchmelder. Auch hier.",
+     "Tee, Brot, zwei Tassen. Und zwei Leute, die schon zu lange hier frühstücken.",
+     "Eine junge Frau mit Dutt. Sie liest in einem kleinen grauen Heft und bewegt dabei die Lippen.",
+     "Ein rothaariger Mann mit Teetasse. Er sieht aus, als wüsste er über jeden hier etwas.",
+     "Der Leuchtturm. Weiß mit rotem Band.",
+     "Ein langer Tisch mit Akten in drei ordentlichen Stapeln und einer Teetasse.",
+     "Eine Frau in Purpur, mit randloser Brille, über ihren Akten. Sie sitzt da, als gehöre ihr das Haus.",
+     "Die Tür zu Zimmer sechs.",
+     "Oder wo etwas wieder ganz wird.",
+     "Der Melder. Im Gästehaus haben die Wände offenbar Ohren.",
+     "Die anderen Schlüssel gehören nicht mir.",
+     "Diesmal nicht. Wenn der verstummt, steht in zwei Minuten jemand in der Tür.",
+     "Das zeige ich ihr nicht jetzt. Morgen. Im Licht.",
+     "Zimmer sechs ist gerichtet, stand auf der Vorladung. Dann nehme ich den.",
+     "Was werfen Sie mir vor?",
+     "Was passiert bei der Anhörung?",
+     "Auf Wiedersehen.",
+     "Eine antike Zisterne. Und in der Mitte ein Stein mit zwei Handabdrücken.",
+     "Der Torbogen. Die Treppe führt hinauf zum Klippenweg.",
+     "Alle Plätze besetzt. Niemand sagt ein Wort.",
+     "Steinbänke, zwei Reihen. Leer.",
+     "Ein rundes Gitter aus Bronze. Dahinter Dunkelheit.",
+     "Der Lichtstein. Zwei Mulden für die Hand: Eine für den Ankläger, eine für den Angeklagten.",
+     "Bei erstem Licht kommt durch das Loch gerade genug, um die eigene Hand zu sehen. Purpur wird da nichts.",
+     "Eine Bürgschaft von Brenner, Betriebsleiter der A B C Ge-em-be-ha. Purpur.",
+     "Auf meiner Karte steht sechs sechs sechs.",
+     "Die Unfallanzeige der A B C Ge-em-be-ha. Ich bin als Retter gekommen. Meine Karte ist zum ersten Mal nach dem einundzwanzigsten gefahren.",
+     "Ein Zünderdraht aus der Firste von Stollen sieben. Stufe null, Los zweitausendzweihunderteinundneunzig. Gebohrt wird an der Ortsbrust, nicht in der Firste.",
+     "Ein Streifen Leinen aus der Medaille von Vierhundertzwölf. Geschrieben mit Schneckensaft.",
+     "Eine Abschrift aus dem Beobachtungsbuch der Vogelwarte. Jeder Zug scheucht die Kolonie auf.",
+     "Und in beiden Nächten ist sie aufgeflogen. Zweimal in der Nacht zum neunten, zweimal um den einundzwanzigsten.",
+     "… Noch nicht.",
+     "Nicht in Kasten zwölf der Vogelwarte?",
+     "Der Zünder lag bis heute Nacht in Kasten zwölf, in einer Dose. Die Dose habe ich eingestrichen.",
+     "Halten Sie den Zünder ins Licht. … Nichts. Der war sauber. Und jetzt sehen Sie auf Ihre Hand.",
+     "Knoblauch. Der geht weg. Die Farbe nicht."
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/area52/m1/",
+   "date": "2026-11-15",
+   "note": "Job 14b8685117a2; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_martin_ein_paar_tropfen_auf_den": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_paar_tropfen_auf_den.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_in_der_sonne_ist_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/in_der_sonne_ist_der.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_hier_besteht_meine_karte_nicht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/hier_besteht_meine_karte_nicht.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_zwanzig_kasten_auf_verdacht_offnen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/zwanzig_kasten_auf_verdacht_offnen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_lasse_ich_in_ruhe": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/die_lasse_ich_in_ruhe.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_hinunterspringen_ich_nehme_lieber_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/hinunterspringen_ich_nehme_lieber_die.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_leser_blinkt_rot_hier": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/der_leser_blinkt_rot_hier.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_das_gehort_nicht_in_einen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/das_gehort_nicht_in_einen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_darin_brutet_etwas_ohne_den": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/darin_brutet_etwas_ohne_den.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_deckel_ist_schon_purpurn": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/der_deckel_ist_schon_purpurn.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_oben_im_leuchtturm_wo_fruher": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/oben_im_leuchtturm_wo_fruher.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_wendeltreppe_hinunter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/die_wendeltreppe_hinunter.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_erde_und_darum_eine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/die_erde_und_darum_eine.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_pult_mit_drei_monitoren": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_pult_mit_drei_monitoren.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_junge_frau_mit_zopf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/eine_junge_frau_mit_zopf.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_schwerer_vorhang_zwischen_linse": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_schwerer_vorhang_zwischen_linse.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_alte_leuchtfeuerlinse_ringe_aus": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/die_alte_leuchtfeuerlinse_ringe_aus.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_nie_gehort": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/nie_gehort.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_stadt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/eine_stadt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_finger_weg_von_fremden_satelliten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_20_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/finger_weg_von_fremden_satelliten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ich_will_hier_nichts_abbrennen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_21_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ich_will_hier_nichts_abbrennen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_ist_schwerer_als_ein": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_22_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/die_ist_schwerer_als_ein.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_kessler_ereignis": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_23_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/kessler_ereignis.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_worauf_zielt_die_probe": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_24_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/worauf_zielt_die_probe.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_gastehaus_gemutlich_wenn_man": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_25_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_gastehaus_gemutlich_wenn_man.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_haustur_zum_klippenweg": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_26_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/die_haustur_zum_klippenweg.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_haken_ist_leer_den": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_27_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_haken_ist_leer_den.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_drei_schlussel_mit_messingschildern_einer": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_28_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/drei_schlussel_mit_messingschildern_einer.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_rauchmelder_auch_hier": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_29_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_rauchmelder_auch_hier.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_tee_brot_zwei_tassen_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_30_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/tee_brot_zwei_tassen_und.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_junge_frau_mit_dutt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_31_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/eine_junge_frau_mit_dutt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_rothaariger_mann_mit_teetasse": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_32_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_rothaariger_mann_mit_teetasse.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_leuchtturm_weiss_mit_rotem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_33_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/der_leuchtturm_weiss_mit_rotem.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_langer_tisch_mit_akten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_34_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_langer_tisch_mit_akten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_frau_in_purpur_mit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_35_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/eine_frau_in_purpur_mit.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_tur_zu_zimmer_6": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_36_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/die_tur_zu_zimmer_6.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_oder_wo_etwas_wieder_ganz": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_37_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/oder_wo_etwas_wieder_ganz.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_melder_im_gastehaus_haben": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_38_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/der_melder_im_gastehaus_haben.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_anderen_schlussel_gehoren_nicht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_39_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/die_anderen_schlussel_gehoren_nicht.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_diesmal_nicht_wenn_der_verstummt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_40_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/diesmal_nicht_wenn_der_verstummt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_das_zeige_ich_ihr_nicht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_41_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/das_zeige_ich_ihr_nicht.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_zimmer_6_ist_gerichtet_stand": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_42_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/zimmer_6_ist_gerichtet_stand.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_was_werfen_sie_mir_vor": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_43_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/was_werfen_sie_mir_vor.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_was_passiert_bei_der_anhorung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_44_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/was_passiert_bei_der_anhorung.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_auf_wiedersehen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_45_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/auf_wiedersehen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_antike_zisterne_und_in": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_46_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/eine_antike_zisterne_und_in.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_torbogen_die_treppe_fuhrt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_47_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/der_torbogen_die_treppe_fuhrt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_alle_platze_besetzt_niemand_sagt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_48_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/alle_platze_besetzt_niemand_sagt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_steinbanke_zwei_reihen_leer": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_49_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/steinbanke_zwei_reihen_leer.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_rundes_gitter_aus_bronze": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_50_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_rundes_gitter_aus_bronze.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_lichtstein_zwei_mulden_fur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_51_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/der_lichtstein_zwei_mulden_fur.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_bei_erstem_licht_kommt_durch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_52_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/bei_erstem_licht_kommt_durch.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_burgschaft_von_brenner_betriebsleiter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_53_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/eine_burgschaft_von_brenner_betriebsleiter.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_auf_meiner_karte_steht_666": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_54_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/auf_meiner_karte_steht_666.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_unfallanzeige_der_abc_gmbh_2": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_55_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/die_unfallanzeige_der_abc_gmbh_2.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_zunderdraht_aus_der_firste": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_56_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_zunderdraht_aus_der_firste.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_streifen_leinen_aus_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_57_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/ein_streifen_leinen_aus_der.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_abschrift_aus_dem_beobachtungsbuch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_58_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/eine_abschrift_aus_dem_beobachtungsbuch.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_und_in_beiden_nachten_ist": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_59_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/und_in_beiden_nachten_ist.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_noch_nicht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_60_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/noch_nicht.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_nicht_in_kasten_12_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_61_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/nicht_in_kasten_12_der.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_zunder_lag_bis_heute": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_62_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/der_zunder_lag_bis_heute.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_halten_sie_den_zunder_ins": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_63_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/halten_sie_den_zunder_ins.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_knoblauch_der_geht_weg_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_64_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m1"
+   ],
+   "output": "assets/voices/martin/knoblauch_der_geht_weg_die.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_m2": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Purpur.",
+     "Die Stimme kenne ich. Von meinem Band.",
+     "Jetzt gehe ich nirgendwohin.",
+     "Die Hand lege ich erst morgen auf den Stein.",
+     "Hallo? … Niemand.",
+     "Ich bleibe lieber stehen.",
+     "Erst zur Anhörung.",
+     "Sie haben Vierhundertzwölf getötet.",
+     "Vau sind Sie.",
+     "Wo genau wurde der Zünder gefunden?",
+     "Regel drei ist interessant. Regel vier weniger.",
+     "Tage ohne Kessler-Ereignis: Tausendzweihundertvier.",
+     "Kessler. Das bin doch ich.",
+     "Ein Zählwerk mit Klappziffern. Wie am Werkstor der A B C Ge-em-be-ha.",
+     "Das lasse ich lieber, wie es ist.",
+     "Erst grün, dann blau, dann purpurn. Wie Feddersens Wäsche.",
+     "Vau hat sechs Zünder bestellt. Vierhundertzwölf hat einen behalten, als Beweis. Und dann ist er gefallen.",
+     "Ein leerer Streifen Leinen in der Sonne.",
+     "Vierzig Jahre, jeden Tag mit Uhrzeit. Und eine Spalte nur für Störungen.",
+     "Jeder Zug auf der Anzeige steht hier zur selben Minute. Auch meiner, um vierzehn Uhr zehn.",
+     "Und vier Störungen ohne Zug. In der Nacht zum neunten und in der Nacht zum einundzwanzigsten.",
+     "Am neunten ist Vierhundertzwölf gestürzt. Am einundzwanzigsten ist Stollen sieben eingebrochen.",
+     "Aus dem Buch reißt Feddersen nichts heraus. Ich auch nicht.",
+     "Der Deckel steht offen, die Dose ist weg. Und das Ei liegt kalt im Nest.",
+     "Der Deckel ist zu. So soll es bleiben, bis jemand anderes ihn öffnet.",
+     "Ein Ei, Nistmaterial und eine flache Blechdose. Vogelringe, zwei Komma acht Millimeter.",
+     "Darin ein Zünder mit Schild: Stufe null, Los zweitausendzweihunderteinundneunzig. Dieselbe Nummer wie am Draht aus Stollen sieben.",
+     "Der bleibt, wo er ist. In meinem Zimmer wäre er ein Geständnis.",
+     "Die Dose ist weg.",
+     "Eine Ringdose. Darin der sechste Zünder. Stufe null, Los zweitausendzweihunderteinundneunzig.",
+     "Ein Sturmschwalbenei. Weiß, warm.",
+     "Trockenes Gras und Federn. Die Dose liegt halb darunter.",
+     "Der Deckel ist zu.",
+     "Der Klappdeckel steht offen.",
+     "Mit der Pinzette ein paar milchige Tropfen auf die Dose. Den Zünder selbst lasse ich sauber.",
+     "Farblos. Solange es dunkel bleibt.",
+     "Fehlt nur noch, dass Vau von Kasten zwölf erfährt. Hingehen und es erzählen kann ich schlecht.",
+     "Finger weg vom Gelege.",
+     "Der bleibt zu.",
+     "Zumachen kann ich ihn, wenn ich hier fertig bin.",
+     "Außen auf den Deckel? In der Sonne wäre das sofort purpurn. Das sähe jeder.",
+     "Herausnehmen will ich die Dose gerade nicht.",
+     "Die Dose ist schon eingestrichen.",
+     "Zimmer sechs. Gerichtet, wie versprochen.",
+     "Die Tür zur Stube.",
+     "Ein schmales Eisenbett. Grau, sauber, unbequem.",
+     "Der Leuchtturm. Oben brennt kein Feuer mehr, sondern ein Leitstand.",
+     "Ein Tisch, ein Stuhl. Genug für Notizen.",
+     "Ein leerer Schrank. Bis auf drei Bügel.",
+     "Ein Rauchmelder. Der hat ein Loch zu viel.",
+     "Das ist kein Melder. Das ist ein Mikrofon.",
+     "Notiz. Gästehaus, Zimmer sechs. Wandvertäfelung, Leinölfarbe, gut erhalten.",
+     "Ich wüsste nicht, wem ich hier etwas erzählen sollte.",
+     "Notiz. Kalkputz über blaugrauer Vertäfelung. Nichts Besonderes.",
+     "Wenn ich das mit Kasten zwölf jetzt ausplaudere, ist der Zünder morgen weg, und ich habe nichts.",
+     "Notiz. Eisenbett, Anfang des Jahrhunderts. Rost an den Füßen.",
+     "Wer soll mir hier eigentlich zuhören?",
+     "Notiz. Vierhundertzwölf hat einen sechsten Zünder versteckt. Vogelwarte, Nistkasten zwölf. Hole ihn morgen vor der Anhörung.",
+     "Jetzt hat es jemand gehört. Hoffentlich der Richtige.",
+     "Ich habe nichts zum Aufhängen.",
+     "Den lasse ich in Ruhe. Er soll ruhig zuhören.",
+     "Geschlafen habe ich. Mehr oder weniger.",
+     "Das habe ich schon diktiert. Einmal reicht, sonst klingt es nach Absicht.",
+     "Tageslicht. Zum ersten Mal seit dem Museum."
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/area52/m2/",
+   "date": "2026-11-15",
+   "note": "Job 55578f7adcf5; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_martin_purpur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/purpur.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_stimme_kenne_ich_von": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/die_stimme_kenne_ich_von.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_jetzt_gehe_ich_nirgendwohin": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/jetzt_gehe_ich_nirgendwohin.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_hand_lege_ich_erst": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/die_hand_lege_ich_erst.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_hallo_niemand": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/hallo_niemand.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ich_bleibe_lieber_stehen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ich_bleibe_lieber_stehen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_erst_zur_anhorung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/erst_zur_anhorung.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_sie_haben_412_getotet": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/sie_haben_412_getotet.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_v_sind_sie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/v_sind_sie.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_wo_genau_wurde_der_zunder": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/wo_genau_wurde_der_zunder.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_regel_drei_ist_interessant_regel": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/regel_drei_ist_interessant_regel.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_tage_ohne_kessler_ereignis_1": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/tage_ohne_kessler_ereignis_1.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_kessler_das_bin_doch_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/kessler_das_bin_doch_ich.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_zahlwerk_mit_klappziffern_wie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ein_zahlwerk_mit_klappziffern_wie.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_das_lasse_ich_lieber_wie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/das_lasse_ich_lieber_wie.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_erst_grun_dann_blau_dann": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/erst_grun_dann_blau_dann.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_v_hat_sechs_zunder_bestellt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/v_hat_sechs_zunder_bestellt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_leerer_streifen_leinen_in": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ein_leerer_streifen_leinen_in.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_vierzig_jahre_jeden_tag_mit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/vierzig_jahre_jeden_tag_mit.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_jeder_zug_auf_der_anzeige": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_20_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/jeder_zug_auf_der_anzeige.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_und_vier_storungen_ohne_zug": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_21_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/und_vier_storungen_ohne_zug.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_am_9_ist_412_gesturzt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_22_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/am_9_ist_412_gesturzt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_aus_dem_buch_reisst_feddersen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_23_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/aus_dem_buch_reisst_feddersen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_deckel_steht_offen_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_24_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/der_deckel_steht_offen_die.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_deckel_ist_zu_so": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_25_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/der_deckel_ist_zu_so.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_ei_nistmaterial_und_eine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_26_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ein_ei_nistmaterial_und_eine.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_darin_ein_zunder_mit_schild": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_27_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/darin_ein_zunder_mit_schild.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_bleibt_wo_er_ist": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_28_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/der_bleibt_wo_er_ist.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_dose_ist_weg": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_29_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/die_dose_ist_weg.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_ringdose_darin_der_sechste": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_30_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/eine_ringdose_darin_der_sechste.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_sturmschwalbenei_weiss_warm": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_31_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ein_sturmschwalbenei_weiss_warm.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_trockenes_gras_und_federn_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_32_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/trockenes_gras_und_federn_die.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_deckel_ist_zu": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_33_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/der_deckel_ist_zu.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_klappdeckel_steht_offen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_34_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/der_klappdeckel_steht_offen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_mit_der_pinzette_ein_paar": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_35_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/mit_der_pinzette_ein_paar.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_farblos_solange_es_dunkel_bleibt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_36_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/farblos_solange_es_dunkel_bleibt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_fehlt_nur_noch_dass_v": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_37_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/fehlt_nur_noch_dass_v.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_finger_weg_vom_gelege": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_38_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/finger_weg_vom_gelege.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_bleibt_zu": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_39_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/der_bleibt_zu.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_zumachen_kann_ich_ihn_wenn": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_40_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/zumachen_kann_ich_ihn_wenn.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_aussen_auf_den_deckel_in": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_41_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/aussen_auf_den_deckel_in.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_herausnehmen_will_ich_die_dose": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_42_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/herausnehmen_will_ich_die_dose.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_dose_ist_schon_eingestrichen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_43_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/die_dose_ist_schon_eingestrichen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_zimmer_6_gerichtet_wie_versprochen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_44_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/zimmer_6_gerichtet_wie_versprochen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_tur_zur_stube": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_45_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/die_tur_zur_stube.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_schmales_eisenbett_grau_sauber": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_46_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ein_schmales_eisenbett_grau_sauber.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_leuchtturm_oben_brennt_kein": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_47_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/der_leuchtturm_oben_brennt_kein.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_tisch_ein_stuhl_genug": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_48_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ein_tisch_ein_stuhl_genug.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_leerer_schrank_bis_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_49_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ein_leerer_schrank_bis_auf.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_rauchmelder_der_hat_ein": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_50_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ein_rauchmelder_der_hat_ein.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_das_ist_kein_melder_das": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_51_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/das_ist_kein_melder_das.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_notiz_gastehaus_zimmer_6_wandvertafelung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_52_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/notiz_gastehaus_zimmer_6_wandvertafelung.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ich_wusste_nicht_wem_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_53_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ich_wusste_nicht_wem_ich.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_notiz_kalkputz_uber_blaugrauer_vertafelung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_54_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/notiz_kalkputz_uber_blaugrauer_vertafelung.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_wenn_ich_das_mit_kasten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_55_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/wenn_ich_das_mit_kasten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_notiz_eisenbett_anfang_des_jahrhunderts": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_56_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/notiz_eisenbett_anfang_des_jahrhunderts.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_wer_soll_mir_hier_eigentlich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_57_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/wer_soll_mir_hier_eigentlich.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_notiz_412_hat_einen_sechsten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_58_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/notiz_412_hat_einen_sechsten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_jetzt_hat_es_jemand_gehort": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_59_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/jetzt_hat_es_jemand_gehort.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ich_habe_nichts_zum_aufhangen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_60_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/ich_habe_nichts_zum_aufhangen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_den_lasse_ich_in_ruhe": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_61_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/den_lasse_ich_in_ruhe.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_geschlafen_habe_ich_mehr_oder": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_62_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/geschlafen_habe_ich_mehr_oder.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_das_habe_ich_schon_diktiert": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_63_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/das_habe_ich_schon_diktiert.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_tageslicht_zum_ersten_mal_seit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_64_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m2"
+   ],
+   "output": "assets/voices/martin/tageslicht_zum_ersten_mal_seit.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_m3": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Die Vakuumröhre. Überall dieselbe.",
+     "Ein Glaskasten für den Posten. Ein Stuhl, eine Thermoskanne, keine Zeitung.",
+     "Der Posten. Er sieht aus, als hätte er heute schon tausend schwarze Karten gesehen.",
+     "Ein Felsbogen über dem Meer. Wind, Salz und Vögel.",
+     "Eine Felstreppe nach oben.",
+     "Der Kasten gehört dem Posten.",
+     "Da geht es dreißig Meter hinunter. Nein.",
+     "Die Anzeige hängt zu hoch.",
+     "Fährt nachts manchmal etwas, das nicht auf der Anzeige steht?",
+     "Was steht auf der Anzeige?",
+     "Schönen Tag noch.",
+     "Eine Vorladung. Für mich.",
+     "Niemand hält mich hier für einen Fremden. Man hält mich für den Saboteur.",
+     "Die bleibt hängen. Sie ist ja für alle gedacht.",
+     "Dutzende Schnecken und Muscheln. Ich weiß nicht, welche.",
+     "Klares Wasser, Tang, und alles, was eine Schale hat.",
+     "Napfschnecken. Flach wie Hütchen.",
+     "Miesmuscheln.",
+     "Strandschnecken. Klein, rund, dunkel.",
+     "Kreiselschnecken, gestreift.",
+     "Dicke Schale, Knotenreihen, die Mündung innen orangerot. Die färbt.",
+     "Größere Schnecken mit Knoten auf der Schale.",
+     "Dicke Schale, Knotenreihen, die Mündung innen orangerot. Die da.",
+     "Der Hügel ist der Abfall der antiken Färber. Also liegt dort genau die Art, die färbt.",
+     "Mit der Pinzette. Sie riecht nach Knoblauch.",
+     "Zurück in den Tümpel.",
+     "Ich weiß nicht, welche.",
+     "Die färbt nicht. Ich brauche die mit den Knoten.",
+     "Mit bloßer Hand? Kontamination. Nein. Und die hier färbt.",
+     "Eine reicht mir.",
+     "Jede Fahrt mit Uhrzeit und Kartennummer. Die letzte bin ich: Vierzehn Uhr zehn, an sechs sechs sechs.",
+     "In den Nächten zum neunten und zum einundzwanzigsten ist kein Zug gefahren. Laut Anzeige.",
+     "Die Medaille von Vierhundertzwölf. Gesprungen. Und durch den Sprung riecht es nicht nach Kyphi. Eher nach Knoblauch.",
+     "Eine Schalenscherbe. Dick, mit Knotenreihen, innen orangerot.",
+     "Eine Purpurschnecke in der Pinzette. Ihr Saft ist farblos und stinkt nach Knoblauch.",
+     "Die Zielbake. Ziel Probe. Wohin sie gestellt wird, dahin zielen zweihundert Spiegel.",
+     "Die Nachricht von Vierhundertzwölf, purpurn: Sechs geholt für Vau. Fünf gegeben. Der sechste liegt bei der Sturmschwalbe, Kasten zwölf. Wenn ich falle, war es nicht der Wind.",
+     "Ein Streifen Leinen aus der Medaille. Leer, ein paar blasse, gelbgrüne Flecken. Wer versteckt ein leeres Stück Stoff?",
+     "Feddersens Abschrift: Vier Störungen ohne Zug. Nacht zum neunten, null Uhr vierzig und fünf Uhr zehn. Nacht zum einundzwanzigsten, ein Uhr fünfzehn, und elf Uhr fünfzig.",
+     "Der Schlüssel zu Zimmer sechs.",
+     "Die purpurne Karte der Revision. Ohne Nummer.",
+     "Die Kapsel ist schon offen. Leer.",
+     "Die Medaille ist eine Kapsel. Jeder Novize trägt darin eine Prise Kyphi.",
+     "Statt Harz liegt ein aufgerollter Streifen Leinen darin. Leer. Ein paar blasse, gelbgrüne Flecken.",
+     "Zitronensaft würde jetzt braun. Das hier nicht.",
+     "Die Flecken werden grün. Langsam. Und dabei bleibt es. Die Lampe ist zu schwach.",
+     "Purpur bleibt Purpur."
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/area52/m3/",
+   "date": "2026-11-15",
+   "note": "Job 45a33a0d586d; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_martin_die_vakuumrohre_uberall_dieselbe": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_vakuumrohre_uberall_dieselbe.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_glaskasten_fur_den_posten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/ein_glaskasten_fur_den_posten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_posten_er_sieht_aus": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/der_posten_er_sieht_aus.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_felsbogen_uber_dem_meer": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/ein_felsbogen_uber_dem_meer.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_felstreppe_nach_oben": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/eine_felstreppe_nach_oben.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_kasten_gehort_dem_posten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/der_kasten_gehort_dem_posten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_da_geht_es_dreissig_meter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/da_geht_es_dreissig_meter.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_anzeige_hangt_zu_hoch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_anzeige_hangt_zu_hoch.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_fahrt_nachts_manchmal_etwas_das": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/fahrt_nachts_manchmal_etwas_das.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_was_steht_auf_der_anzeige": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/was_steht_auf_der_anzeige.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_schonen_tag_noch": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/schonen_tag_noch.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_vorladung_fur_mich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/eine_vorladung_fur_mich.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_niemand_halt_mich_hier_fur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/niemand_halt_mich_hier_fur.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_bleibt_hangen_sie_ist": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_bleibt_hangen_sie_ist.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_dutzende_schnecken_und_muscheln_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/dutzende_schnecken_und_muscheln_ich.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_klares_wasser_tang_und_alles": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/klares_wasser_tang_und_alles.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_napfschnecken_flach_wie_hutchen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/napfschnecken_flach_wie_hutchen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_miesmuscheln": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/miesmuscheln.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_strandschnecken_klein_rund_dunkel": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/strandschnecken_klein_rund_dunkel.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_kreiselschnecken_gestreift": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_20_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/kreiselschnecken_gestreift.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_dicke_schale_knotenreihen_die_mundung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_21_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/dicke_schale_knotenreihen_die_mundung.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_grossere_schnecken_mit_knoten_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_22_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/grossere_schnecken_mit_knoten_auf.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_dicke_schale_knotenreihen_die_mundung_2": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_23_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/dicke_schale_knotenreihen_die_mundung_2.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_hugel_ist_der_abfall": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_24_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/der_hugel_ist_der_abfall.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_mit_der_pinzette_sie_riecht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_25_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/mit_der_pinzette_sie_riecht.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_zuruck_in_den_tumpel": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_26_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/zuruck_in_den_tumpel.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ich_weiss_nicht_welche": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_27_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/ich_weiss_nicht_welche.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_farbt_nicht_ich_brauche": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_28_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_farbt_nicht_ich_brauche.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_mit_blosser_hand_kontamination_nein": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_29_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/mit_blosser_hand_kontamination_nein.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_reicht_mir": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_30_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/eine_reicht_mir.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_jede_fahrt_mit_uhrzeit_und": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_31_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/jede_fahrt_mit_uhrzeit_und.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_in_den_nachten_zum_9": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_32_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/in_den_nachten_zum_9.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_medaille_von_412_gesprungen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_33_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_medaille_von_412_gesprungen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_schalenscherbe_dick_mit_knotenreihen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_34_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/eine_schalenscherbe_dick_mit_knotenreihen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_eine_purpurschnecke_in_der_pinzette": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_35_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/eine_purpurschnecke_in_der_pinzette.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_zielbake_ziel_probe_wohin": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_36_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_zielbake_ziel_probe_wohin.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_nachricht_von_412_purpurn": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_37_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_nachricht_von_412_purpurn.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_ein_streifen_leinen_aus_der_2": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_38_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/ein_streifen_leinen_aus_der_2.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_feddersens_abschrift_vier_storungen_ohne": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_39_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/feddersens_abschrift_vier_storungen_ohne.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_der_schlussel_zu_zimmer_6": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_40_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/der_schlussel_zu_zimmer_6.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_purpurne_karte_der_revision": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_41_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_purpurne_karte_der_revision.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_kapsel_ist_schon_offen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_42_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_kapsel_ist_schon_offen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_medaille_ist_eine_kapsel": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_43_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_medaille_ist_eine_kapsel.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_statt_harz_liegt_ein_aufgerollter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_44_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/statt_harz_liegt_ein_aufgerollter.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_zitronensaft_wurde_jetzt_braun_das": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_45_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/zitronensaft_wurde_jetzt_braun_das.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_die_flecken_werden_grun_langsam": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_46_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/die_flecken_werden_grun_langsam.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_purpur_bleibt_purpur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_47_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_m3"
+   ],
+   "output": "assets/voices/martin/purpur_bleibt_purpur.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_guard": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Purpur. Die Revision. Dann stehen Sie ab heute nicht mehr auf meiner Anzeige.",
+     "Moment. Karte.",
+     "Grau? Hier oben kommt nur Schwarz durch. Fahren Sie wieder.",
+     "Ohne Karte kommt hier keiner durch.",
+     "Karte.",
+     "Schwarz. Weiter.",
+     "… sechs sechs sechs? Für Sie hängt was im Gästehaus.",
+     "Eine Bürgschaft. Ich lese keine Bürgschaften. Ich sehe auf Farben.",
+     "Hm.",
+     "Auf der Anzeige steht alles. Jede Fahrt, jede Kartennummer.",
+     "Bis auf die Revision. Die bucht nicht.",
+     "Weil bei einundfünfzig alle hinsehen.",
+     "Alle Fahrten der letzten sechzig Tage. Datum, Uhrzeit, Kartennummer. Ihre auch."
+    ],
+    "reference_audio": "assets/voices/guard/reference.wav",
+    "reference_text": "Auf der Anzeige steht alles. Jede Fahrt, jede Kartennummer. Bis auf die Revision. Die bucht nicht.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [
+    "voice_guard_reference"
+   ],
+   "output": "work/cache/voices/area52/guard/",
+   "date": "2026-11-15",
+   "note": "Job 0b49df741573; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_guard_purpur_die_revision_dann_stehen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/purpur_die_revision_dann_stehen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_moment_karte": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/moment_karte.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_grau_hier_oben_kommt_nur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/grau_hier_oben_kommt_nur.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_ohne_karte_kommt_hier_keiner": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/ohne_karte_kommt_hier_keiner.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_karte": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/karte.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_schwarz_weiter": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/schwarz_weiter.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_666_fur_sie_hangt_was": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/666_fur_sie_hangt_was.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_eine_burgschaft_ich_lese_keine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/eine_burgschaft_ich_lese_keine.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_hm": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/hm.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_auf_der_anzeige_steht_alles": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/auf_der_anzeige_steht_alles.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_bis_auf_die_revision_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/bis_auf_die_revision_die.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_weil_bei_51_alle_hinsehen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/weil_bei_51_alle_hinsehen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_guard_alle_fahrten_der_letzten_sechzig": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_guard"
+   ],
+   "output": "assets/voices/guard/alle_fahrten_der_letzten_sechzig.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_feddersen": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Feddersen. Vogelwart. Ich war vor denen hier. Die haben die Insel gekauft und mich gleich mit.",
+     "Die Karte liegt in der Keksdose. Ich zähle Vögel, keine Kollegien.",
+     "Vögel zählen. Vierzig Jahre, jeden Tag, mit Uhrzeit. Steht alles im Buch.",
+     "Und Wäsche zeichnen. Mit Schneckensaft, wie meine Großmutter. Fragen Sie meine Finger.",
+     "Novizen sind Nummern. Ich kenne keine Nummern.",
+     "Unten in den Tümpeln. Ich melke sie und setze sie zurück. Welche? Die, die stinkt.",
+     "Was die anfasst, bleibt purpurn. Für immer. Erst im Licht, dann für immer.",
+     "Fragen Sie den Posten. Der hat einen Witz dafür. Einen.",
+     "Seit vierzig Jahren fliegt die Kolonie manchmal auf, alle auf einmal. Ich weiß bis heute nicht, warum.",
+     "Na? Was meinen Sie?",
+     "Die Falken. Hab ich geprüft. Bei Falken fliegt erst eine Ecke auf, dann der Rest. Hier fliegen alle zugleich.",
+     "Das Licht kommt selten. Die Kolonie fliegt dreimal die Woche.",
+     "Der Leuchtturm brennt seit zwanzig Jahren nicht mehr.",
+     "Der Zug. Unter der Felswand. Vierzig Jahre!",
+     "… Dann fährt bei Ihnen nachts aber einer, den es nicht gibt. Zweimal.",
+     "Aus dem Buch reiße ich nichts. Abschreiben, ja.",
+     "Zeigen Sie her.",
+     "… Das ist Mats' Schrift. Der Junge hat einen Sommer bei mir geholfen. Ich habe ihm das Zeichnen beigebracht.",
+     "Kasten zwölf. Die Sturmschwalbe brütet da. Der Vogel kennt mich. Kommen Sie.",
+     "Ein Ei und eine Blechdose. Die Dose ist nicht vom Vogel.",
+     "Den kenne ich schon. Kasten zwölf ist offen.",
+     "Ein Lappen. Hängen Sie den in die Sonne, wenn Sie wissen wollen, was drauf ist.",
+     "Eine Novizenmedaille. Die riecht nach Knoblauch. Wie mein Eimer.",
+     "Die richtige. Setzen Sie sie zurück, wenn Sie fertig sind.",
+     "Vom Hügel. Die Alten haben hier Purpur gemacht. Tausende Schnecken für ein Gramm.",
+     "Meine Schrift. Die gilt mehr als jede Anzeige.",
+     "Morgens hänge ich nichts raus. Vor zehn färbt die Sonne nicht.",
+     "Da drin ist nichts für Sie. Nur Vögel. Ausgestopfte.",
+     "Damit kann ich nichts anfangen.",
+     "Jetzt ist mein Kasten gezeichnet. Passt zum Besitzer.",
+     "Ich bestätige das. Vierzig Jahre, jeden Tag mit Uhrzeit.",
+     "Und Kasten zwölf ist heute Nacht verlassen worden. Eine Sturmschwalbe lässt ihr Ei nicht ohne Grund allein."
+    ],
+    "reference_audio": "assets/voices/feddersen/reference.wav",
+    "reference_text": "Ich war vor denen hier. Die haben die Insel gekauft und mich gleich mit. Vierzig Jahre, jeden Tag, mit Uhrzeit. Steht alles im Buch.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [
+    "voice_feddersen_reference"
+   ],
+   "output": "work/cache/voices/area52/feddersen/",
+   "date": "2026-11-15",
+   "note": "Job a42d61a430de; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_feddersen_feddersen_vogelwart_ich_war_vor": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/feddersen_vogelwart_ich_war_vor.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_die_karte_liegt_in_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/die_karte_liegt_in_der.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_vogel_zahlen_vierzig_jahre_jeden": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/vogel_zahlen_vierzig_jahre_jeden.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_und_wasche_zeichnen_mit_schneckensaft": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/und_wasche_zeichnen_mit_schneckensaft.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_novizen_sind_nummern_ich_kenne": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/novizen_sind_nummern_ich_kenne.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_unten_in_den_tumpeln_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/unten_in_den_tumpeln_ich.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_was_die_anfasst_bleibt_purpurn": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/was_die_anfasst_bleibt_purpurn.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_fragen_sie_den_posten_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/fragen_sie_den_posten_der.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_seit_vierzig_jahren_fliegt_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/seit_vierzig_jahren_fliegt_die.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_na_was_meinen_sie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/na_was_meinen_sie.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_die_falken_hab_ich_gepruft": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/die_falken_hab_ich_gepruft.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_das_licht_kommt_selten_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/das_licht_kommt_selten_die.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_der_leuchtturm_brennt_seit_zwanzig": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/der_leuchtturm_brennt_seit_zwanzig.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_der_zug_unter_der_felswand": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/der_zug_unter_der_felswand.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_dann_fahrt_bei_ihnen_nachts": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/dann_fahrt_bei_ihnen_nachts.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_aus_dem_buch_reisse_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/aus_dem_buch_reisse_ich.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_zeigen_sie_her": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/zeigen_sie_her.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_das_ist_mats_schrift_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/das_ist_mats_schrift_der.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_kasten_12_die_sturmschwalbe_brutet": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/kasten_12_die_sturmschwalbe_brutet.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_ein_ei_und_eine_blechdose": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_20_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/ein_ei_und_eine_blechdose.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_den_kenne_ich_schon_kasten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_21_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/den_kenne_ich_schon_kasten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_ein_lappen_hangen_sie_den": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_22_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/ein_lappen_hangen_sie_den.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_eine_novizenmedaille_die_riecht_nach": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_23_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/eine_novizenmedaille_die_riecht_nach.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_die_richtige_setzen_sie_sie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_24_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/die_richtige_setzen_sie_sie.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_vom_hugel_die_alten_haben": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_25_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/vom_hugel_die_alten_haben.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_meine_schrift_die_gilt_mehr": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_26_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/meine_schrift_die_gilt_mehr.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_morgens_hange_ich_nichts_raus": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_27_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/morgens_hange_ich_nichts_raus.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_da_drin_ist_nichts_fur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_28_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/da_drin_ist_nichts_fur.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_damit_kann_ich_nichts_anfangen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_29_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/damit_kann_ich_nichts_anfangen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_jetzt_ist_mein_kasten_gezeichnet": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_30_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/jetzt_ist_mein_kasten_gezeichnet.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_ich_bestatige_das_vierzig_jahre": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_31_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/ich_bestatige_das_vierzig_jahre.wav",
+   "date": "2026-11-15"
+  },
+  "voice_feddersen_und_kasten_12_ist_heute": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_32_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_feddersen"
+   ],
+   "output": "assets/voices/feddersen/und_kasten_12_ist_heute.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_voss": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Legen Sie das morgen auf den Stein, wenn es etwas taugt.",
+     "Sechs sechs sechs. Sechsundzwanzig Monate keine Fahrt, kein Beitrag. Und dann in einer Woche die Antarktis und Stollen sieben.",
+     "Sie tauchen auf, wo etwas kaputtgeht.",
+     "Das klären wir morgen. Im Licht. Dr. Voss, Revision.",
+     "Steht auf der Vorladung. Der Absturz von Vierhundertzwölf und Stollen sieben. Lesen Sie, dann reden wir.",
+     "Sie legen die Hand auf den Stein und sagen die Wahrheit. Das Licht erledigt den Rest.",
+     "Bis morgen, sechs sechs sechs. Schlafen Sie gut.",
+     "Sechs sechs sechs war sechsundzwanzig Monate verschwunden. Und taucht genau dort auf, wo ein Novize stirbt und ein Stollen einstürzt.",
+     "In beiden Nächten ist kein Zug gefahren. Sehen Sie auf die Anzeige.",
+     "Wer sagt, dass er gebucht gefahren ist?",
+     "Danke, Novize. Das bestätigt die Revision.",
+     "Stufe null, Los zweitausendzweihunderteinundneunzig. Heute Nacht in Zimmer sechs sichergestellt.",
+     "Und ein Auszug aus dem Sprengstoffbuch: Geholt hat ihn Vierhundertzwölf. Sein Handlanger.",
+     "Vau wie Vogelwart. Bei dem er einen Sommer gewohnt hat.",
+     "Vögel als Zeugen.",
+     "In Ihrem Zimmer.",
+     "Ich bin nie an diesen Kästen gewesen.",
+     "Dieser Gestank …",
+     "Sie glauben, das war meine Idee, Novize? Fragen Sie unten, wer einen Stollen bestellt, der nie ankommen darf."
+    ],
+    "reference_audio": "assets/voices/voss/reference.wav",
+    "reference_text": "Sechsundzwanzig Monate keine Fahrt, kein Beitrag. Und dann in einer Woche die Antarktis und Stollen sieben. Sie tauchen auf, wo etwas kaputtgeht.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [
+    "voice_voss_reference"
+   ],
+   "output": "work/cache/voices/area52/voss/",
+   "date": "2026-11-15",
+   "note": "Job 626c710e3df4; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_voss_legen_sie_das_morgen_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/legen_sie_das_morgen_auf.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_666_sechsundzwanzig_monate_keine_fahrt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/666_sechsundzwanzig_monate_keine_fahrt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_sie_tauchen_auf_wo_etwas": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/sie_tauchen_auf_wo_etwas.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_das_klaren_wir_morgen_im": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/das_klaren_wir_morgen_im.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_steht_auf_der_vorladung_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/steht_auf_der_vorladung_der.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_sie_legen_die_hand_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/sie_legen_die_hand_auf.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_bis_morgen_666_schlafen_sie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/bis_morgen_666_schlafen_sie.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_666_war_sechsundzwanzig_monate_verschwunden": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/666_war_sechsundzwanzig_monate_verschwunden.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_in_beiden_nachten_ist_kein": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/in_beiden_nachten_ist_kein.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_wer_sagt_dass_er_gebucht": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/wer_sagt_dass_er_gebucht.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_danke_novize_das_bestatigt_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/danke_novize_das_bestatigt_die.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_stufe_0_los_2291_heute": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/stufe_0_los_2291_heute.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_und_ein_auszug_aus_dem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/und_ein_auszug_aus_dem.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_v_wie_vogelwart_bei_dem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/v_wie_vogelwart_bei_dem.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_vogel_als_zeugen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_15_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/vogel_als_zeugen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_in_ihrem_zimmer": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_16_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/in_ihrem_zimmer.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_ich_bin_nie_an_diesen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_17_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/ich_bin_nie_an_diesen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_dieser_gestank": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_18_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/dieser_gestank.wav",
+   "date": "2026-11-15"
+  },
+  "voice_voss_sie_glauben_das_war_meine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_19_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_voss"
+   ],
+   "output": "assets/voices/voss/sie_glauben_das_war_meine.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_malin": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Tagsüber bleibt der Vorhang zu. Sonst brennt uns die Sonne durch die Linse die Bude ab.",
+     "Meine Bake! Was machen Sie mit der? … Na ja. Solange sie heute früh irgendwo steht.",
+     "Brauch ich nicht. Ich hab die Herde.",
+     "Besuch! Malin, Schichtleitung. Vorsicht mit dem Kaffee, der steht neben fünfzigtausend Satelliten.",
+     "Ich rechne Bahnen. Fünfzigtausend Satelliten, jeder mit einem Spiegel. Die Herde.",
+     "Ein paar Hundert machen eine Nacht taghell. Alle zusammen …",
+     "Aber das brauchen wir nie.",
+     "Zwei Satelliten stoßen zusammen, die Trümmer treffen die nächsten, und immer so weiter. Am Ende ist der Himmel zu.",
+     "Heißt nach irgendeinem Kessler.",
+     "Wir zielen nie auf Koordinaten. Immer auf die Bake. Dann kann sich keiner vertippen und eine Stadt treffen.",
+     "Mit zweihundert wird es nur hell. Wie ein Vormittag. Für mehr braucht man Purpur.",
+     "Die Probe läuft bei erstem Licht. Dann stehen die Satelliten schon in der Sonne und der Boden noch nicht.",
+     "… Das ist meine Bake."
+    ],
+    "reference_audio": "assets/voices/malin/reference.wav",
+    "reference_text": "Besuch! Vorsicht mit dem Kaffee, der steht neben fünfzigtausend Satelliten. Ich rechne Bahnen. Jeder mit einem Spiegel. Die Herde.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [
+    "voice_malin_reference"
+   ],
+   "output": "work/cache/voices/area52/malin/",
+   "date": "2026-11-15",
+   "note": "Job 6ac612e7b606; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_malin_tagsuber_bleibt_der_vorhang_zu": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/tagsuber_bleibt_der_vorhang_zu.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_meine_bake_was_machen_sie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/meine_bake_was_machen_sie.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_brauch_ich_nicht_ich_hab": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/brauch_ich_nicht_ich_hab.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_besuch_malin_schichtleitung_vorsicht_mit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/besuch_malin_schichtleitung_vorsicht_mit.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_ich_rechne_bahnen_funfzigtausend_satelliten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/ich_rechne_bahnen_funfzigtausend_satelliten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_ein_paar_hundert_machen_eine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/ein_paar_hundert_machen_eine.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_aber_das_brauchen_wir_nie": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/aber_das_brauchen_wir_nie.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_zwei_satelliten_stossen_zusammen_die": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/zwei_satelliten_stossen_zusammen_die.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_heisst_nach_irgendeinem_kessler": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/heisst_nach_irgendeinem_kessler.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_wir_zielen_nie_auf_koordinaten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/wir_zielen_nie_auf_koordinaten.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_mit_zweihundert_wird_es_nur": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/mit_zweihundert_wird_es_nur.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_die_probe_lauft_bei_erstem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/die_probe_lauft_bei_erstem.wav",
+   "date": "2026-11-15"
+  },
+  "voice_malin_das_ist_meine_bake": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_malin"
+   ],
+   "output": "assets/voices/malin/das_ist_meine_bake.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_candidate_f": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Sie sind sechs sechs sechs? Der mit der Vorladung? Wir kennen Sie nicht.",
+     "Regel drei kennt jeder. Durchgefallen wird an Regel vier.",
+     "Wer anklagt und nichts in der Hand hat, geht ohne Karte nach Hause.",
+     "Pst. Der Melder."
+    ],
+    "reference_audio": "assets/voices/candidate_f/reference.wav",
+    "reference_text": "Regel drei kennt jeder. Durchgefallen wird an Regel vier. Wer anklagt und nichts in der Hand hat, geht ohne Karte nach Hause.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [
+    "voice_candidate_f_reference"
+   ],
+   "output": "work/cache/voices/area52/candidate_f/",
+   "date": "2026-11-15",
+   "note": "Job b848989ac7de; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_candidate_f_sie_sind_666_der_mit": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_candidate_f"
+   ],
+   "output": "assets/voices/candidate_f/sie_sind_666_der_mit.wav",
+   "date": "2026-11-15"
+  },
+  "voice_candidate_f_regel_drei_kennt_jeder_durchgefallen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_candidate_f"
+   ],
+   "output": "assets/voices/candidate_f/regel_drei_kennt_jeder_durchgefallen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_candidate_f_wer_anklagt_und_nichts_in": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_candidate_f"
+   ],
+   "output": "assets/voices/candidate_f/wer_anklagt_und_nichts_in.wav",
+   "date": "2026-11-15"
+  },
+  "voice_candidate_f_pst_der_melder": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_candidate_f"
+   ],
+   "output": "assets/voices/candidate_f/pst_der_melder.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_candidate_m": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Wir nehmen nichts von Ihnen an. Nichts für ungut.",
+     "Wir warten seit Tagen auf die Prüfung zum schwarzen Grad. Die nimmt die Revision ab. Und die hat gerade anderes zu tun.",
+     "Im Kollegium ist seit einem halben Jahr ein Sitz frei. Er geht an den, der einen großen Fall löst.",
+     "Raten Sie, wer seit einem halben Jahr keinen kleinen mehr anfasst.",
+     "Ich sage ja nichts. Ich sage nur, dass sie noch nie einen Fall verloren hat."
+    ],
+    "reference_audio": "assets/voices/candidate_m/reference.wav",
+    "reference_text": "Im Kollegium ist seit einem halben Jahr ein Sitz frei. Raten Sie, wer seit einem halben Jahr keinen kleinen Fall mehr anfasst.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [
+    "voice_candidate_m_reference"
+   ],
+   "output": "work/cache/voices/area52/candidate_m/",
+   "date": "2026-11-15",
+   "note": "Job 72c959c20c24; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_candidate_m_wir_nehmen_nichts_von_ihnen": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_candidate_m"
+   ],
+   "output": "assets/voices/candidate_m/wir_nehmen_nichts_von_ihnen.wav",
+   "date": "2026-11-15"
+  },
+  "voice_candidate_m_wir_warten_seit_tagen_auf": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_candidate_m"
+   ],
+   "output": "assets/voices/candidate_m/wir_warten_seit_tagen_auf.wav",
+   "date": "2026-11-15"
+  },
+  "voice_candidate_m_im_kollegium_ist_seit_einem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_candidate_m"
+   ],
+   "output": "assets/voices/candidate_m/im_kollegium_ist_seit_einem.wav",
+   "date": "2026-11-15"
+  },
+  "voice_candidate_m_raten_sie_wer_seit_einem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_candidate_m"
+   ],
+   "output": "assets/voices/candidate_m/raten_sie_wer_seit_einem.wav",
+   "date": "2026-11-15"
+  },
+  "voice_candidate_m_ich_sage_ja_nichts_ich": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_candidate_m"
+   ],
+   "output": "assets/voices/candidate_m/ich_sage_ja_nichts_ich.wav",
+   "date": "2026-11-15"
+  },
+  "voices_area52_elder": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Hat der Novize eine Stimme?",
+     "Die Revision spricht von Sprengung. Aus Stollen sieben liegt uns nur ein Ereignis vor.",
+     "Hat Vierhundertzwölf selbst etwas dazu gesagt?",
+     "Die Beweise liegen auf dem Stein. Jetzt reden Sie, Novize.",
+     "Das gehört nicht hierher.",
+     "Purpur leiht dem Novizen seine Stimme. Nennen Sie Ihre Nummer.",
+     "Das ist wahr.",
+     "Ungebucht fährt nur die Revision.",
+     "Wer hat Licht bestellt?",
+     "Dann sprechen wir heute bei vollem Licht.",
+     "Das ist eine Anklage, Novize. Regel vier. Wollen Sie sie erheben?",
+     "Purpur lügt nicht. Die Karte, Revisorin.",
+     "Sie bringen Dinge in Ordnung. Die Antenne. Stollen sieben. Jetzt unsere Revision.",
+     "Kommen Sie herunter. Hier unten ist etwas, das in Ordnung gebracht werden muss. … Herr Kessler."
+    ],
+    "reference_audio": "assets/voices/elder/reference.wav",
+    "reference_text": "Hollmanns Kiste steht immer noch unten im Depot. Im Frühjahr ist Inventur. Holt sie raus, bevor der Neue sie findet.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/area52/elder/",
+   "date": "2026-11-15",
+   "note": "Job fae47b30bd3a; Sätze von Area 52, Liste work/voices/area52_lines.json"
+  },
+  "voice_elder_hat_der_novize_eine_stimme": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/hat_der_novize_eine_stimme.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_die_revision_spricht_von_sprengung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/die_revision_spricht_von_sprengung.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_hat_412_selbst_etwas_dazu": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/hat_412_selbst_etwas_dazu.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_die_beweise_liegen_auf_dem": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_04_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/die_beweise_liegen_auf_dem.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_das_gehort_nicht_hierher": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_05_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/das_gehort_nicht_hierher.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_purpur_leiht_dem_novizen_seine": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_06_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/purpur_leiht_dem_novizen_seine.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_das_ist_wahr": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_07_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/das_ist_wahr.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_ungebucht_fahrt_nur_die_revision": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_08_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/ungebucht_fahrt_nur_die_revision.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_wer_hat_licht_bestellt": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_09_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/wer_hat_licht_bestellt.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_dann_sprechen_wir_heute_bei": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_10_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/dann_sprechen_wir_heute_bei.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_das_ist_eine_anklage_novize": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_11_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/das_ist_eine_anklage_novize.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_purpur_lugt_nicht_die_karte": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_12_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/purpur_lugt_nicht_die_karte.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_sie_bringen_dinge_in_ordnung": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_13_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/sie_bringen_dinge_in_ordnung.wav",
+   "date": "2026-11-15"
+  },
+  "voice_elder_kommen_sie_herunter_hier_unten": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_14_2000.wav"
+   ],
+   "inputs": [
+    "voices_area52_elder"
+   ],
+   "output": "assets/voices/elder/kommen_sie_herunter_hier_unten.wav",
+   "date": "2026-11-15"
   }
  }
 }

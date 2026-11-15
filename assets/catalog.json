@@ -5375,6 +5375,962 @@
     "ein_zunderdraht_mit_stufenschild_stufe_2": {
      "file": "voices/martin/ein_zunderdraht_mit_stufenschild_stufe_2.wav",
      "text": "Ein Zünderdraht mit Stufenschild: Stufe 0, Los 2291. Ein Momentzünder."
+    },
+    "gut_dann_schlafe_ich_jetzt": {
+     "file": "voices/martin/gut_dann_schlafe_ich_jetzt.wav",
+     "text": "Gut. Dann schlafe ich jetzt. Oder versuche es."
+    },
+    "guten_tag_kessler": {
+     "file": "voices/martin/guten_tag_kessler.wav",
+     "text": "Guten Tag. Kessler."
+    },
+    "er_hat_ihnen_etwas_hinterlassen": {
+     "file": "voices/martin/er_hat_ihnen_etwas_hinterlassen.wav",
+     "text": "Er hat Ihnen etwas hinterlassen. Auf Leinen, in Schneckensaft."
+    },
+    "konnen_sie_mir_die_eintrage": {
+     "file": "voices/martin/konnen_sie_mir_die_eintrage.wav",
+     "text": "Können Sie mir die Einträge abschreiben?"
+    },
+    "ein_vogelbuch_und_ein_fetzen": {
+     "file": "voices/martin/ein_vogelbuch_und_ein_fetzen.wav",
+     "text": "Ein Vogelbuch und ein Fetzen Leinen. Damit überführt man keine Revisorin."
+    },
+    "v_weiss_nicht_dass_es": {
+     "file": "voices/martin/v_weiss_nicht_dass_es.wav",
+     "text": "V. weiß nicht, dass es den sechsten Zünder gibt. Wenn V. ihn holt, ist er weg, und ich kann nie beweisen, wer ihn geholt hat."
+    },
+    "was_machen_sie_hier": {
+     "file": "voices/martin/was_machen_sie_hier.wav",
+     "text": "Was machen Sie hier?"
+    },
+    "was_scheucht_ihre_seeschwalben_auf": {
+     "file": "voices/martin/was_scheucht_ihre_seeschwalben_auf.wav",
+     "text": "Was scheucht Ihre Seeschwalben auf?"
+    },
+    "kannten_sie_412": {
+     "file": "voices/martin/kannten_sie_412.wav",
+     "text": "Kannten Sie 412?"
+    },
+    "welche_schnecke_farbt": {
+     "file": "voices/martin/welche_schnecke_farbt.wav",
+     "text": "Welche Schnecke färbt?"
+    },
+    "warum_heisst_das_hier_52": {
+     "file": "voices/martin/warum_heisst_das_hier_52.wav",
+     "text": "Warum heißt das hier 52?"
+    },
+    "die_falken": {
+     "file": "voices/martin/die_falken.wav",
+     "text": "Die Falken."
+    },
+    "das_licht": {
+     "file": "voices/martin/das_licht.wav",
+     "text": "Das Licht."
+    },
+    "der_leuchtturm": {
+     "file": "voices/martin/der_leuchtturm.wav",
+     "text": "Der Leuchtturm."
+    },
+    "der_zug": {
+     "file": "voices/martin/der_zug.wav",
+     "text": "Der Zug."
+    },
+    "eine_bucht_wie_aus_dem": {
+     "file": "voices/martin/eine_bucht_wie_aus_dem.wav",
+     "text": "Eine Bucht wie aus dem Reiseführer. Bis auf den schwarzen Kreis."
+    },
+    "die_treppe_hinauf_zum_klippenweg": {
+     "file": "voices/martin/die_treppe_hinauf_zum_klippenweg.wav",
+     "text": "Die Treppe hinauf zum Klippenweg."
+    },
+    "tausende_schalen_alle_von_einer": {
+     "file": "voices/martin/tausende_schalen_alle_von_einer.wav",
+     "text": "Tausende Schalen. Alle von einer Sorte, alle an derselben Stelle aufgeschlagen."
+    },
+    "hier_hat_jemand_vor_sehr": {
+     "file": "voices/martin/hier_hat_jemand_vor_sehr.wav",
+     "text": "Hier hat jemand vor sehr langer Zeit Purpur gemacht."
+    },
+    "flache_in_den_stein_gehauene": {
+     "file": "voices/martin/flache_in_den_stein_gehauene.wav",
+     "text": "Flache, in den Stein gehauene Wannen. Am Rand dunkel verfärbt."
+    },
+    "ein_kreis_aus_glasigem_fels": {
+     "file": "voices/martin/ein_kreis_aus_glasigem_fels.wav",
+     "text": "Ein Kreis aus glasigem Fels, zehn Meter breit. Verglast. Dafür braucht man weit über tausend Grad."
+    },
+    "ein_kasten_mit_tragegriff_und": {
+     "file": "voices/martin/ein_kasten_mit_tragegriff_und.wav",
+     "text": "Ein Kasten mit Tragegriff und Antenne auf einem Dreibein. Ein Schild: „Ziel Probe“."
+    },
+    "ein_gezeitentumpel_darin_wimmelt_es": {
+     "file": "voices/martin/ein_gezeitentumpel_darin_wimmelt_es.wav",
+     "text": "Ein Gezeitentümpel. Darin wimmelt es."
+    },
+    "zuruck_an_ihren_platz": {
+     "file": "voices/martin/zuruck_an_ihren_platz.wav",
+     "text": "Zurück an ihren Platz."
+    },
+    "eine_scherbe_reicht_mir": {
+     "file": "voices/martin/eine_scherbe_reicht_mir.wav",
+     "text": "Eine Scherbe reicht mir."
+    },
+    "leer_seit_zweitausend_jahren": {
+     "file": "voices/martin/leer_seit_zweitausend_jahren.wav",
+     "text": "Leer. Seit zweitausend Jahren."
+    },
+    "glatt_und_kalt_ich_mochte": {
+     "file": "voices/martin/glatt_und_kalt_ich_mochte.wav",
+     "text": "Glatt und kalt. Ich möchte nicht wissen, wie heiß es hier war."
+    },
+    "fur_eine_wanne_voll_purpur": {
+     "file": "voices/martin/fur_eine_wanne_voll_purpur.wav",
+     "text": "Für eine Wanne voll Purpur bräuchte ich zehntausend davon."
+    },
+    "eine_scherbe_dick_mit_knotenreihen": {
+     "file": "voices/martin/eine_scherbe_dick_mit_knotenreihen.wav",
+     "text": "Eine Scherbe. Dick, mit Knotenreihen, innen orangerot."
+    },
+    "sie_hat_einen_tragegriff_jemand": {
+     "file": "voices/martin/sie_hat_einen_tragegriff_jemand.wav",
+     "text": "Sie hat einen Tragegriff. Jemand hat damit gerechnet, dass man sie umstellt. Wozu, weiß ich noch nicht."
+    },
+    "sie_hat_einen_tragegriff_jemand_2": {
+     "file": "voices/martin/sie_hat_einen_tragegriff_jemand_2.wav",
+     "text": "Sie hat einen Tragegriff. Jemand hat damit gerechnet, dass man sie umstellt."
+    },
+    "eine_hutte_eine_bank_wasche": {
+     "file": "voices/martin/eine_hutte_eine_bank_wasche.wav",
+     "text": "Eine Hütte, eine Bank, Wäsche in der Sonne. Und ein Mann, der aussieht, als wäre er mit der Insel geliefert worden."
+    },
+    "der_pfad_zuruck_zum_klippenweg": {
+     "file": "voices/martin/der_pfad_zuruck_zum_klippenweg.wav",
+     "text": "Der Pfad zurück zum Klippenweg."
+    },
+    "ein_eimer_leer_stinkt_nach": {
+     "file": "voices/martin/ein_eimer_leer_stinkt_nach.wav",
+     "text": "Ein Eimer. Leer. Stinkt nach Knoblauch."
+    },
+    "die_tur_der_hutte_zu": {
+     "file": "voices/martin/die_tur_der_hutte_zu.wav",
+     "text": "Die Tür der Hütte. Zu."
+    },
+    "feddersens_bank_daneben_liegt_sein": {
+     "file": "voices/martin/feddersens_bank_daneben_liegt_sein.wav",
+     "text": "Feddersens Bank. Daneben liegt sein Buch."
+    },
+    "jedes_stuck_hat_ein_f": {
+     "file": "voices/martin/jedes_stuck_hat_ein_f.wav",
+     "text": "Jedes Stück hat ein F. Auf dem nassen Hemd ist es grün, daneben blau, auf den trockenen purpurn."
+    },
+    "ein_spektiv_aus_messing_auf": {
+     "file": "voices/martin/ein_spektiv_aus_messing_auf.wav",
+     "text": "Ein Spektiv aus Messing, auf die Kolonie gerichtet."
+    },
+    "ein_alter_mann_mit_weissem": {
+     "file": "voices/martin/ein_alter_mann_mit_weissem.wav",
+     "text": "Ein alter Mann mit weißem Bart. Seine Fingerspitzen sind purpurn."
+    },
+    "eine_klammer_dazu_jetzt_arbeitet": {
+     "file": "voices/martin/eine_klammer_dazu_jetzt_arbeitet.wav",
+     "text": "Eine Klammer dazu. Jetzt arbeitet die Sonne."
+    },
+    "der_riecht_mir_zu_sehr": {
+     "file": "voices/martin/der_riecht_mir_zu_sehr.wav",
+     "text": "Der riecht mir zu sehr."
+    },
+    "das_ist_feddersens_platz": {
+     "file": "voices/martin/das_ist_feddersens_platz.wav",
+     "text": "Das ist Feddersens Platz."
+    },
+    "fremde_wasche_lasse_ich_hangen": {
+     "file": "voices/martin/fremde_wasche_lasse_ich_hangen.wav",
+     "text": "Fremde Wäsche lasse ich hängen."
+    },
+    "die_schrift_ist_schon_da": {
+     "file": "voices/martin/die_schrift_ist_schon_da.wav",
+     "text": "Die Schrift ist schon da. Purpurn, und sie bleibt."
+    },
+    "den_eimer_hat_feddersen_schon": {
+     "file": "voices/martin/den_eimer_hat_feddersen_schon.wav",
+     "text": "Den Eimer hat Feddersen schon genug parfümiert."
+    },
+    "eine_felseninsel_vogelschutzgebiet_betreten_verboten": {
+     "file": "voices/martin/eine_felseninsel_vogelschutzgebiet_betreten_verboten.wav",
+     "text": "Eine Felseninsel. Vogelschutzgebiet, Betreten verboten. Und ein Leuchtturm, der nicht mehr leuchtet."
+    },
+    "der_stollenmund_die_treppe_hinunter": {
+     "file": "voices/martin/der_stollenmund_die_treppe_hinunter.wav",
+     "text": "Der Stollenmund. Die Treppe hinunter zum Bahnhof."
+    },
+    "das_tor_im_fels_der": {
+     "file": "voices/martin/das_tor_im_fels_der.wav",
+     "text": "Das Tor im Fels. Der Kartenleser leuchtet grün."
+    },
+    "ein_stahltor_so_grau_gestrichen": {
+     "file": "voices/martin/ein_stahltor_so_grau_gestrichen.wav",
+     "text": "Ein Stahltor, so grau gestrichen wie der Fels. Man sieht es erst auf den zweiten Blick."
+    },
+    "ein_kartenleser_das_rote_licht": {
+     "file": "voices/martin/ein_kartenleser_das_rote_licht.wav",
+     "text": "Ein Kartenleser. Das rote Licht wartet auf eine Karte, die ich nicht habe."
+    },
+    "eine_trockenmauer_mit_zwanzig_und": {
+     "file": "voices/martin/eine_trockenmauer_mit_zwanzig_und.wav",
+     "text": "Eine Trockenmauer mit zwanzig und ein paar Nistkästen. Sturmschwalben, sagt das Schild."
+    },
+    "kasten_12_die_sturmschwalbe_ist": {
+     "file": "voices/martin/kasten_12_die_sturmschwalbe_ist.wav",
+     "text": "Kasten 12. Die Sturmschwalbe ist nicht zurückgekommen."
+    },
+    "kasten_12_der_deckel_ist": {
+     "file": "voices/martin/kasten_12_der_deckel_ist.wav",
+     "text": "Kasten 12. Der Deckel ist purpurn. Jetzt weiß jeder, dass hier jemand war."
+    },
+    "kasten_12_eine_kleine_emailleplakette": {
+     "file": "voices/martin/kasten_12_eine_kleine_emailleplakette.wav",
+     "text": "Kasten 12. Eine kleine Emailleplakette mit der 12."
+    },
+    "hunderte_seeschwalben_am_hang_alle": {
+     "file": "voices/martin/hunderte_seeschwalben_am_hang_alle.wav",
+     "text": "Hunderte Seeschwalben am Hang. Alle sehen in dieselbe Richtung, als warteten sie auf etwas."
+    },
+    "eine_holzhutte_mit_gruner_tur": {
+     "file": "voices/martin/eine_holzhutte_mit_gruner_tur.wav",
+     "text": "Eine Holzhütte mit grüner Tür. Die Vogelwarte."
+    },
+    "eine_runde_gemauerte_brustung_um": {
+     "file": "voices/martin/eine_runde_gemauerte_brustung_um.wav",
+     "text": "Eine runde, gemauerte Brüstung um ein Loch im Boden. Unten steht ein Stein im Halbdunkel."
+    },
+    "daneben_steht_malins_bake": {
+     "file": "voices/martin/daneben_steht_malins_bake.wav",
+     "text": "Daneben steht Malins Bake."
+    },
+    "eine_treppe_hinab_neben_der": {
+     "file": "voices/martin/eine_treppe_hinab_neben_der.wav",
+     "text": "Eine Treppe hinab, neben der Brüstung."
+    },
+    "ein_weiss_gekalktes_haus_mit": {
+     "file": "voices/martin/ein_weiss_gekalktes_haus_mit.wav",
+     "text": "Ein weiß gekalktes Haus mit Schieferdach. Das Gästehaus."
+    },
+    "der_leuchtturm_weiss_ein_rotes": {
+     "file": "voices/martin/der_leuchtturm_weiss_ein_rotes.wav",
+     "text": "Der Leuchtturm. Weiß, ein rotes Band, schwarze Laterne. Oben sitzt kein Licht mehr, sondern ein Leitstand."
+    },
+    "eine_holztreppe_die_klippe_hinab": {
+     "file": "voices/martin/eine_holztreppe_die_klippe_hinab.wav",
+     "text": "Eine Holztreppe die Klippe hinab."
+    },
+    "die_bake_nehme_ich_wieder": {
+     "file": "voices/martin/die_bake_nehme_ich_wieder.wav",
+     "text": "Die Bake nehme ich wieder mit."
+    },
+    "direkt_an_die_offnung_zweihundert": {
+     "file": "voices/martin/direkt_an_die_offnung_zweihundert.wav",
+     "text": "Direkt an die Öffnung. Zweihundert Spiegel. Hell wie ein Vormittag, sagt Malin. Hoffentlich hat sie richtig gezählt."
+    },
+    "ein_paar_tropfen_auf_den": {
+     "file": "voices/martin/ein_paar_tropfen_auf_den.wav",
+     "text": "Ein paar Tropfen auf den Deckel …"
+    },
+    "in_der_sonne_ist_der": {
+     "file": "voices/martin/in_der_sonne_ist_der.wav",
+     "text": "In der Sonne ist der Saft schneller als jeder Dieb. Jetzt sieht ihn jeder, und abfärben tut er auch nicht mehr."
+    },
+    "hier_besteht_meine_karte_nicht": {
+     "file": "voices/martin/hier_besteht_meine_karte_nicht.wav",
+     "text": "Hier besteht meine Karte nicht einmal die Sichtprüfung."
+    },
+    "zwanzig_kasten_auf_verdacht_offnen": {
+     "file": "voices/martin/zwanzig_kasten_auf_verdacht_offnen.wav",
+     "text": "Zwanzig Kästen auf Verdacht öffnen? Die Vögel würden sich bedanken."
+    },
+    "die_lasse_ich_in_ruhe": {
+     "file": "voices/martin/die_lasse_ich_in_ruhe.wav",
+     "text": "Die lasse ich in Ruhe."
+    },
+    "hinunterspringen_ich_nehme_lieber_die": {
+     "file": "voices/martin/hinunterspringen_ich_nehme_lieber_die.wav",
+     "text": "Hinunterspringen? Ich nehme lieber die Treppe."
+    },
+    "der_leser_blinkt_rot_hier": {
+     "file": "voices/martin/der_leser_blinkt_rot_hier.wav",
+     "text": "Der Leser blinkt rot. Hier zählt nur Purpur."
+    },
+    "das_gehort_nicht_in_einen": {
+     "file": "voices/martin/das_gehort_nicht_in_einen.wav",
+     "text": "Das gehört nicht in einen Nistkasten."
+    },
+    "darin_brutet_etwas_ohne_den": {
+     "file": "voices/martin/darin_brutet_etwas_ohne_den.wav",
+     "text": "Darin brütet etwas. Ohne den Vogelwart fasse ich den Kasten nicht an."
+    },
+    "der_deckel_ist_schon_purpurn": {
+     "file": "voices/martin/der_deckel_ist_schon_purpurn.wav",
+     "text": "Der Deckel ist schon purpurn genug."
+    },
+    "oben_im_leuchtturm_wo_fruher": {
+     "file": "voices/martin/oben_im_leuchtturm_wo_fruher.wav",
+     "text": "Oben im Leuchtturm, wo früher die Lampe stand. Jetzt stehen hier Bildschirme."
+    },
+    "die_wendeltreppe_hinunter": {
+     "file": "voices/martin/die_wendeltreppe_hinunter.wav",
+     "text": "Die Wendeltreppe hinunter."
+    },
+    "die_erde_und_darum_eine": {
+     "file": "voices/martin/die_erde_und_darum_eine.wav",
+     "text": "Die Erde. Und darum eine Wolke aus Punkten. Zehntausende."
+    },
+    "ein_pult_mit_drei_monitoren": {
+     "file": "voices/martin/ein_pult_mit_drei_monitoren.wav",
+     "text": "Ein Pult mit drei Monitoren. Bahnen, Zeiten, Zahlen."
+    },
+    "eine_junge_frau_mit_zopf": {
+     "file": "voices/martin/eine_junge_frau_mit_zopf.wav",
+     "text": "Eine junge Frau mit Zopf und Headset. Sie sieht aus, als liebe sie ihre Arbeit."
+    },
+    "ein_schwerer_vorhang_zwischen_linse": {
+     "file": "voices/martin/ein_schwerer_vorhang_zwischen_linse.wav",
+     "text": "Ein schwerer Vorhang zwischen Linse und Fenstern. Zugezogen."
+    },
+    "die_alte_leuchtfeuerlinse_ringe_aus": {
+     "file": "voices/martin/die_alte_leuchtfeuerlinse_ringe_aus.wav",
+     "text": "Die alte Leuchtfeuerlinse. Ringe aus Glasprismen in Messing, größer als ich."
+    },
+    "nie_gehort": {
+     "file": "voices/martin/nie_gehort.wav",
+     "text": "Nie gehört."
+    },
+    "eine_stadt": {
+     "file": "voices/martin/eine_stadt.wav",
+     "text": "Eine Stadt?"
+    },
+    "finger_weg_von_fremden_satelliten": {
+     "file": "voices/martin/finger_weg_von_fremden_satelliten.wav",
+     "text": "Finger weg von fremden Satelliten."
+    },
+    "ich_will_hier_nichts_abbrennen": {
+     "file": "voices/martin/ich_will_hier_nichts_abbrennen.wav",
+     "text": "Ich will hier nichts abbrennen."
+    },
+    "die_ist_schwerer_als_ein": {
+     "file": "voices/martin/die_ist_schwerer_als_ein.wav",
+     "text": "Die ist schwerer als ein Auto."
+    },
+    "kessler_ereignis": {
+     "file": "voices/martin/kessler_ereignis.wav",
+     "text": "Kessler-Ereignis?"
+    },
+    "worauf_zielt_die_probe": {
+     "file": "voices/martin/worauf_zielt_die_probe.wav",
+     "text": "Worauf zielt die Probe?"
+    },
+    "ein_gastehaus_gemutlich_wenn_man": {
+     "file": "voices/martin/ein_gastehaus_gemutlich_wenn_man.wav",
+     "text": "Ein Gästehaus. Gemütlich, wenn man die Akten auf dem langen Tisch übersieht."
+    },
+    "die_haustur_zum_klippenweg": {
+     "file": "voices/martin/die_haustur_zum_klippenweg.wav",
+     "text": "Die Haustür zum Klippenweg."
+    },
+    "ein_haken_ist_leer_den": {
+     "file": "voices/martin/ein_haken_ist_leer_den.wav",
+     "text": "Ein Haken ist leer. Den Schlüssel zu Zimmer 6 habe ich."
+    },
+    "drei_schlussel_mit_messingschildern_einer": {
+     "file": "voices/martin/drei_schlussel_mit_messingschildern_einer.wav",
+     "text": "Drei Schlüssel mit Messingschildern. Einer hat die 6."
+    },
+    "ein_rauchmelder_auch_hier": {
+     "file": "voices/martin/ein_rauchmelder_auch_hier.wav",
+     "text": "Ein Rauchmelder. Auch hier."
+    },
+    "tee_brot_zwei_tassen_und": {
+     "file": "voices/martin/tee_brot_zwei_tassen_und.wav",
+     "text": "Tee, Brot, zwei Tassen. Und zwei Leute, die schon zu lange hier frühstücken."
+    },
+    "eine_junge_frau_mit_dutt": {
+     "file": "voices/martin/eine_junge_frau_mit_dutt.wav",
+     "text": "Eine junge Frau mit Dutt. Sie liest in einem kleinen grauen Heft und bewegt dabei die Lippen."
+    },
+    "ein_rothaariger_mann_mit_teetasse": {
+     "file": "voices/martin/ein_rothaariger_mann_mit_teetasse.wav",
+     "text": "Ein rothaariger Mann mit Teetasse. Er sieht aus, als wüsste er über jeden hier etwas."
+    },
+    "der_leuchtturm_weiss_mit_rotem": {
+     "file": "voices/martin/der_leuchtturm_weiss_mit_rotem.wav",
+     "text": "Der Leuchtturm. Weiß mit rotem Band."
+    },
+    "ein_langer_tisch_mit_akten": {
+     "file": "voices/martin/ein_langer_tisch_mit_akten.wav",
+     "text": "Ein langer Tisch mit Akten in drei ordentlichen Stapeln und einer Teetasse."
+    },
+    "eine_frau_in_purpur_mit": {
+     "file": "voices/martin/eine_frau_in_purpur_mit.wav",
+     "text": "Eine Frau in Purpur, mit randloser Brille, über ihren Akten. Sie sitzt da, als gehöre ihr das Haus."
+    },
+    "die_tur_zu_zimmer_6": {
+     "file": "voices/martin/die_tur_zu_zimmer_6.wav",
+     "text": "Die Tür zu Zimmer 6."
+    },
+    "oder_wo_etwas_wieder_ganz": {
+     "file": "voices/martin/oder_wo_etwas_wieder_ganz.wav",
+     "text": "Oder wo etwas wieder ganz wird."
+    },
+    "der_melder_im_gastehaus_haben": {
+     "file": "voices/martin/der_melder_im_gastehaus_haben.wav",
+     "text": "Der Melder. Im Gästehaus haben die Wände offenbar Ohren."
+    },
+    "die_anderen_schlussel_gehoren_nicht": {
+     "file": "voices/martin/die_anderen_schlussel_gehoren_nicht.wav",
+     "text": "Die anderen Schlüssel gehören nicht mir."
+    },
+    "diesmal_nicht_wenn_der_verstummt": {
+     "file": "voices/martin/diesmal_nicht_wenn_der_verstummt.wav",
+     "text": "Diesmal nicht. Wenn der verstummt, steht in zwei Minuten jemand in der Tür."
+    },
+    "das_zeige_ich_ihr_nicht": {
+     "file": "voices/martin/das_zeige_ich_ihr_nicht.wav",
+     "text": "Das zeige ich ihr nicht jetzt. Morgen. Im Licht."
+    },
+    "zimmer_6_ist_gerichtet_stand": {
+     "file": "voices/martin/zimmer_6_ist_gerichtet_stand.wav",
+     "text": "Zimmer 6 ist gerichtet, stand auf der Vorladung. Dann nehme ich den."
+    },
+    "was_werfen_sie_mir_vor": {
+     "file": "voices/martin/was_werfen_sie_mir_vor.wav",
+     "text": "Was werfen Sie mir vor?"
+    },
+    "was_passiert_bei_der_anhorung": {
+     "file": "voices/martin/was_passiert_bei_der_anhorung.wav",
+     "text": "Was passiert bei der Anhörung?"
+    },
+    "auf_wiedersehen": {
+     "file": "voices/martin/auf_wiedersehen.wav",
+     "text": "Auf Wiedersehen."
+    },
+    "eine_antike_zisterne_und_in": {
+     "file": "voices/martin/eine_antike_zisterne_und_in.wav",
+     "text": "Eine antike Zisterne. Und in der Mitte ein Stein mit zwei Handabdrücken."
+    },
+    "der_torbogen_die_treppe_fuhrt": {
+     "file": "voices/martin/der_torbogen_die_treppe_fuhrt.wav",
+     "text": "Der Torbogen. Die Treppe führt hinauf zum Klippenweg."
+    },
+    "alle_platze_besetzt_niemand_sagt": {
+     "file": "voices/martin/alle_platze_besetzt_niemand_sagt.wav",
+     "text": "Alle Plätze besetzt. Niemand sagt ein Wort."
+    },
+    "steinbanke_zwei_reihen_leer": {
+     "file": "voices/martin/steinbanke_zwei_reihen_leer.wav",
+     "text": "Steinbänke, zwei Reihen. Leer."
+    },
+    "ein_rundes_gitter_aus_bronze": {
+     "file": "voices/martin/ein_rundes_gitter_aus_bronze.wav",
+     "text": "Ein rundes Gitter aus Bronze. Dahinter Dunkelheit."
+    },
+    "der_lichtstein_zwei_mulden_fur": {
+     "file": "voices/martin/der_lichtstein_zwei_mulden_fur.wav",
+     "text": "Der Lichtstein. Zwei Mulden für die Hand: eine für den Ankläger, eine für den Angeklagten."
+    },
+    "bei_erstem_licht_kommt_durch": {
+     "file": "voices/martin/bei_erstem_licht_kommt_durch.wav",
+     "text": "Bei erstem Licht kommt durch das Loch gerade genug, um die eigene Hand zu sehen. Purpur wird da nichts."
+    },
+    "eine_burgschaft_von_brenner_betriebsleiter": {
+     "file": "voices/martin/eine_burgschaft_von_brenner_betriebsleiter.wav",
+     "text": "Eine Bürgschaft von Brenner, Betriebsleiter der ABC GmbH. Purpur."
+    },
+    "auf_meiner_karte_steht_666": {
+     "file": "voices/martin/auf_meiner_karte_steht_666.wav",
+     "text": "Auf meiner Karte steht 666."
+    },
+    "die_unfallanzeige_der_abc_gmbh_2": {
+     "file": "voices/martin/die_unfallanzeige_der_abc_gmbh_2.wav",
+     "text": "Die Unfallanzeige der ABC GmbH. Ich bin als Retter gekommen. Meine Karte ist zum ersten Mal nach dem 21. gefahren."
+    },
+    "ein_zunderdraht_aus_der_firste": {
+     "file": "voices/martin/ein_zunderdraht_aus_der_firste.wav",
+     "text": "Ein Zünderdraht aus der Firste von Stollen 7. Stufe 0, Los 2291. Gebohrt wird an der Ortsbrust, nicht in der Firste."
+    },
+    "ein_streifen_leinen_aus_der": {
+     "file": "voices/martin/ein_streifen_leinen_aus_der.wav",
+     "text": "Ein Streifen Leinen aus der Medaille von 412. Geschrieben mit Schneckensaft."
+    },
+    "eine_abschrift_aus_dem_beobachtungsbuch": {
+     "file": "voices/martin/eine_abschrift_aus_dem_beobachtungsbuch.wav",
+     "text": "Eine Abschrift aus dem Beobachtungsbuch der Vogelwarte. Jeder Zug scheucht die Kolonie auf."
+    },
+    "und_in_beiden_nachten_ist": {
+     "file": "voices/martin/und_in_beiden_nachten_ist.wav",
+     "text": "Und in beiden Nächten ist sie aufgeflogen. Zweimal in der Nacht zum 9., zweimal um den 21."
+    },
+    "noch_nicht": {
+     "file": "voices/martin/noch_nicht.wav",
+     "text": "… Noch nicht."
+    },
+    "nicht_in_kasten_12_der": {
+     "file": "voices/martin/nicht_in_kasten_12_der.wav",
+     "text": "Nicht in Kasten 12 der Vogelwarte?"
+    },
+    "der_zunder_lag_bis_heute": {
+     "file": "voices/martin/der_zunder_lag_bis_heute.wav",
+     "text": "Der Zünder lag bis heute Nacht in Kasten 12, in einer Dose. Die Dose habe ich eingestrichen."
+    },
+    "halten_sie_den_zunder_ins": {
+     "file": "voices/martin/halten_sie_den_zunder_ins.wav",
+     "text": "Halten Sie den Zünder ins Licht. … Nichts. Der war sauber. Und jetzt sehen Sie auf Ihre Hand."
+    },
+    "knoblauch_der_geht_weg_die": {
+     "file": "voices/martin/knoblauch_der_geht_weg_die.wav",
+     "text": "Knoblauch. Der geht weg. Die Farbe nicht."
+    },
+    "purpur": {
+     "file": "voices/martin/purpur.wav",
+     "text": "Purpur."
+    },
+    "die_stimme_kenne_ich_von": {
+     "file": "voices/martin/die_stimme_kenne_ich_von.wav",
+     "text": "Die Stimme kenne ich. Von meinem Band."
+    },
+    "jetzt_gehe_ich_nirgendwohin": {
+     "file": "voices/martin/jetzt_gehe_ich_nirgendwohin.wav",
+     "text": "Jetzt gehe ich nirgendwohin."
+    },
+    "die_hand_lege_ich_erst": {
+     "file": "voices/martin/die_hand_lege_ich_erst.wav",
+     "text": "Die Hand lege ich erst morgen auf den Stein."
+    },
+    "hallo_niemand": {
+     "file": "voices/martin/hallo_niemand.wav",
+     "text": "Hallo? … Niemand."
+    },
+    "ich_bleibe_lieber_stehen": {
+     "file": "voices/martin/ich_bleibe_lieber_stehen.wav",
+     "text": "Ich bleibe lieber stehen."
+    },
+    "erst_zur_anhorung": {
+     "file": "voices/martin/erst_zur_anhorung.wav",
+     "text": "Erst zur Anhörung."
+    },
+    "sie_haben_412_getotet": {
+     "file": "voices/martin/sie_haben_412_getotet.wav",
+     "text": "Sie haben 412 getötet."
+    },
+    "v_sind_sie": {
+     "file": "voices/martin/v_sind_sie.wav",
+     "text": "V. sind Sie."
+    },
+    "wo_genau_wurde_der_zunder": {
+     "file": "voices/martin/wo_genau_wurde_der_zunder.wav",
+     "text": "Wo genau wurde der Zünder gefunden?"
+    },
+    "regel_drei_ist_interessant_regel": {
+     "file": "voices/martin/regel_drei_ist_interessant_regel.wav",
+     "text": "Regel drei ist interessant. Regel vier weniger."
+    },
+    "tage_ohne_kessler_ereignis_1": {
+     "file": "voices/martin/tage_ohne_kessler_ereignis_1.wav",
+     "text": "„Tage ohne Kessler-Ereignis: 1.204.“"
+    },
+    "kessler_das_bin_doch_ich": {
+     "file": "voices/martin/kessler_das_bin_doch_ich.wav",
+     "text": "Kessler. Das bin doch ich."
+    },
+    "ein_zahlwerk_mit_klappziffern_wie": {
+     "file": "voices/martin/ein_zahlwerk_mit_klappziffern_wie.wav",
+     "text": "Ein Zählwerk mit Klappziffern. Wie am Werkstor der ABC GmbH."
+    },
+    "das_lasse_ich_lieber_wie": {
+     "file": "voices/martin/das_lasse_ich_lieber_wie.wav",
+     "text": "Das lasse ich lieber, wie es ist."
+    },
+    "erst_grun_dann_blau_dann": {
+     "file": "voices/martin/erst_grun_dann_blau_dann.wav",
+     "text": "Erst grün, dann blau, dann purpurn. Wie Feddersens Wäsche."
+    },
+    "v_hat_sechs_zunder_bestellt": {
+     "file": "voices/martin/v_hat_sechs_zunder_bestellt.wav",
+     "text": "V. hat sechs Zünder bestellt. 412 hat einen behalten, als Beweis. Und dann ist er gefallen."
+    },
+    "ein_leerer_streifen_leinen_in": {
+     "file": "voices/martin/ein_leerer_streifen_leinen_in.wav",
+     "text": "Ein leerer Streifen Leinen in der Sonne."
+    },
+    "vierzig_jahre_jeden_tag_mit": {
+     "file": "voices/martin/vierzig_jahre_jeden_tag_mit.wav",
+     "text": "Vierzig Jahre, jeden Tag mit Uhrzeit. Und eine Spalte nur für Störungen."
+    },
+    "jeder_zug_auf_der_anzeige": {
+     "file": "voices/martin/jeder_zug_auf_der_anzeige.wav",
+     "text": "Jeder Zug auf der Anzeige steht hier zur selben Minute. Auch meiner, um 14:10."
+    },
+    "und_vier_storungen_ohne_zug": {
+     "file": "voices/martin/und_vier_storungen_ohne_zug.wav",
+     "text": "Und vier Störungen ohne Zug. In der Nacht zum 9. und in der Nacht zum 21."
+    },
+    "am_9_ist_412_gesturzt": {
+     "file": "voices/martin/am_9_ist_412_gesturzt.wav",
+     "text": "Am 9. ist 412 gestürzt. Am 21. ist Stollen 7 eingebrochen."
+    },
+    "aus_dem_buch_reisst_feddersen": {
+     "file": "voices/martin/aus_dem_buch_reisst_feddersen.wav",
+     "text": "Aus dem Buch reißt Feddersen nichts heraus. Ich auch nicht."
+    },
+    "der_deckel_steht_offen_die": {
+     "file": "voices/martin/der_deckel_steht_offen_die.wav",
+     "text": "Der Deckel steht offen, die Dose ist weg. Und das Ei liegt kalt im Nest."
+    },
+    "der_deckel_ist_zu_so": {
+     "file": "voices/martin/der_deckel_ist_zu_so.wav",
+     "text": "Der Deckel ist zu. So soll es bleiben, bis jemand anderes ihn öffnet."
+    },
+    "ein_ei_nistmaterial_und_eine": {
+     "file": "voices/martin/ein_ei_nistmaterial_und_eine.wav",
+     "text": "Ein Ei, Nistmaterial und eine flache Blechdose. „Vogelringe 2,8 mm“."
+    },
+    "darin_ein_zunder_mit_schild": {
+     "file": "voices/martin/darin_ein_zunder_mit_schild.wav",
+     "text": "Darin ein Zünder mit Schild: Stufe 0, Los 2291. Dieselbe Nummer wie am Draht aus Stollen 7."
+    },
+    "der_bleibt_wo_er_ist": {
+     "file": "voices/martin/der_bleibt_wo_er_ist.wav",
+     "text": "Der bleibt, wo er ist. In meinem Zimmer wäre er ein Geständnis."
+    },
+    "die_dose_ist_weg": {
+     "file": "voices/martin/die_dose_ist_weg.wav",
+     "text": "Die Dose ist weg."
+    },
+    "eine_ringdose_darin_der_sechste": {
+     "file": "voices/martin/eine_ringdose_darin_der_sechste.wav",
+     "text": "Eine Ringdose. Darin der sechste Zünder. Stufe 0, Los 2291."
+    },
+    "ein_sturmschwalbenei_weiss_warm": {
+     "file": "voices/martin/ein_sturmschwalbenei_weiss_warm.wav",
+     "text": "Ein Sturmschwalbenei. Weiß, warm."
+    },
+    "trockenes_gras_und_federn_die": {
+     "file": "voices/martin/trockenes_gras_und_federn_die.wav",
+     "text": "Trockenes Gras und Federn. Die Dose liegt halb darunter."
+    },
+    "der_deckel_ist_zu": {
+     "file": "voices/martin/der_deckel_ist_zu.wav",
+     "text": "Der Deckel ist zu."
+    },
+    "der_klappdeckel_steht_offen": {
+     "file": "voices/martin/der_klappdeckel_steht_offen.wav",
+     "text": "Der Klappdeckel steht offen."
+    },
+    "mit_der_pinzette_ein_paar": {
+     "file": "voices/martin/mit_der_pinzette_ein_paar.wav",
+     "text": "Mit der Pinzette ein paar milchige Tropfen auf die Dose. Den Zünder selbst lasse ich sauber."
+    },
+    "farblos_solange_es_dunkel_bleibt": {
+     "file": "voices/martin/farblos_solange_es_dunkel_bleibt.wav",
+     "text": "Farblos. Solange es dunkel bleibt."
+    },
+    "fehlt_nur_noch_dass_v": {
+     "file": "voices/martin/fehlt_nur_noch_dass_v.wav",
+     "text": "Fehlt nur noch, dass V. von Kasten 12 erfährt. Hingehen und es erzählen kann ich schlecht."
+    },
+    "finger_weg_vom_gelege": {
+     "file": "voices/martin/finger_weg_vom_gelege.wav",
+     "text": "Finger weg vom Gelege."
+    },
+    "der_bleibt_zu": {
+     "file": "voices/martin/der_bleibt_zu.wav",
+     "text": "Der bleibt zu."
+    },
+    "zumachen_kann_ich_ihn_wenn": {
+     "file": "voices/martin/zumachen_kann_ich_ihn_wenn.wav",
+     "text": "Zumachen kann ich ihn, wenn ich hier fertig bin."
+    },
+    "aussen_auf_den_deckel_in": {
+     "file": "voices/martin/aussen_auf_den_deckel_in.wav",
+     "text": "Außen auf den Deckel? In der Sonne wäre das sofort purpurn. Das sähe jeder."
+    },
+    "herausnehmen_will_ich_die_dose": {
+     "file": "voices/martin/herausnehmen_will_ich_die_dose.wav",
+     "text": "Herausnehmen will ich die Dose gerade nicht."
+    },
+    "die_dose_ist_schon_eingestrichen": {
+     "file": "voices/martin/die_dose_ist_schon_eingestrichen.wav",
+     "text": "Die Dose ist schon eingestrichen."
+    },
+    "zimmer_6_gerichtet_wie_versprochen": {
+     "file": "voices/martin/zimmer_6_gerichtet_wie_versprochen.wav",
+     "text": "Zimmer 6. Gerichtet, wie versprochen."
+    },
+    "die_tur_zur_stube": {
+     "file": "voices/martin/die_tur_zur_stube.wav",
+     "text": "Die Tür zur Stube."
+    },
+    "ein_schmales_eisenbett_grau_sauber": {
+     "file": "voices/martin/ein_schmales_eisenbett_grau_sauber.wav",
+     "text": "Ein schmales Eisenbett. Grau, sauber, unbequem."
+    },
+    "der_leuchtturm_oben_brennt_kein": {
+     "file": "voices/martin/der_leuchtturm_oben_brennt_kein.wav",
+     "text": "Der Leuchtturm. Oben brennt kein Feuer mehr, sondern ein Leitstand."
+    },
+    "ein_tisch_ein_stuhl_genug": {
+     "file": "voices/martin/ein_tisch_ein_stuhl_genug.wav",
+     "text": "Ein Tisch, ein Stuhl. Genug für Notizen."
+    },
+    "ein_leerer_schrank_bis_auf": {
+     "file": "voices/martin/ein_leerer_schrank_bis_auf.wav",
+     "text": "Ein leerer Schrank. Bis auf drei Bügel."
+    },
+    "ein_rauchmelder_der_hat_ein": {
+     "file": "voices/martin/ein_rauchmelder_der_hat_ein.wav",
+     "text": "Ein Rauchmelder. Der hat ein Loch zu viel."
+    },
+    "das_ist_kein_melder_das": {
+     "file": "voices/martin/das_ist_kein_melder_das.wav",
+     "text": "Das ist kein Melder. Das ist ein Mikrofon."
+    },
+    "notiz_gastehaus_zimmer_6_wandvertafelung": {
+     "file": "voices/martin/notiz_gastehaus_zimmer_6_wandvertafelung.wav",
+     "text": "Notiz. Gästehaus, Zimmer 6. Wandvertäfelung, Leinölfarbe, gut erhalten."
+    },
+    "ich_wusste_nicht_wem_ich": {
+     "file": "voices/martin/ich_wusste_nicht_wem_ich.wav",
+     "text": "Ich wüsste nicht, wem ich hier etwas erzählen sollte."
+    },
+    "notiz_kalkputz_uber_blaugrauer_vertafelung": {
+     "file": "voices/martin/notiz_kalkputz_uber_blaugrauer_vertafelung.wav",
+     "text": "Notiz. Kalkputz über blaugrauer Vertäfelung. Nichts Besonderes."
+    },
+    "wenn_ich_das_mit_kasten": {
+     "file": "voices/martin/wenn_ich_das_mit_kasten.wav",
+     "text": "Wenn ich das mit Kasten 12 jetzt ausplaudere, ist der Zünder morgen weg, und ich habe nichts."
+    },
+    "notiz_eisenbett_anfang_des_jahrhunderts": {
+     "file": "voices/martin/notiz_eisenbett_anfang_des_jahrhunderts.wav",
+     "text": "Notiz. Eisenbett, Anfang des Jahrhunderts. Rost an den Füßen."
+    },
+    "wer_soll_mir_hier_eigentlich": {
+     "file": "voices/martin/wer_soll_mir_hier_eigentlich.wav",
+     "text": "Wer soll mir hier eigentlich zuhören?"
+    },
+    "notiz_412_hat_einen_sechsten": {
+     "file": "voices/martin/notiz_412_hat_einen_sechsten.wav",
+     "text": "Notiz. 412 hat einen sechsten Zünder versteckt. Vogelwarte, Nistkasten 12. Hole ihn morgen vor der Anhörung."
+    },
+    "jetzt_hat_es_jemand_gehort": {
+     "file": "voices/martin/jetzt_hat_es_jemand_gehort.wav",
+     "text": "Jetzt hat es jemand gehört. Hoffentlich der Richtige."
+    },
+    "ich_habe_nichts_zum_aufhangen": {
+     "file": "voices/martin/ich_habe_nichts_zum_aufhangen.wav",
+     "text": "Ich habe nichts zum Aufhängen."
+    },
+    "den_lasse_ich_in_ruhe": {
+     "file": "voices/martin/den_lasse_ich_in_ruhe.wav",
+     "text": "Den lasse ich in Ruhe. Er soll ruhig zuhören."
+    },
+    "geschlafen_habe_ich_mehr_oder": {
+     "file": "voices/martin/geschlafen_habe_ich_mehr_oder.wav",
+     "text": "Geschlafen habe ich. Mehr oder weniger."
+    },
+    "das_habe_ich_schon_diktiert": {
+     "file": "voices/martin/das_habe_ich_schon_diktiert.wav",
+     "text": "Das habe ich schon diktiert. Einmal reicht, sonst klingt es nach Absicht."
+    },
+    "tageslicht_zum_ersten_mal_seit": {
+     "file": "voices/martin/tageslicht_zum_ersten_mal_seit.wav",
+     "text": "Tageslicht. Zum ersten Mal seit dem Museum."
+    },
+    "die_vakuumrohre_uberall_dieselbe": {
+     "file": "voices/martin/die_vakuumrohre_uberall_dieselbe.wav",
+     "text": "Die Vakuumröhre. Überall dieselbe."
+    },
+    "ein_glaskasten_fur_den_posten": {
+     "file": "voices/martin/ein_glaskasten_fur_den_posten.wav",
+     "text": "Ein Glaskasten für den Posten. Ein Stuhl, eine Thermoskanne, keine Zeitung."
+    },
+    "der_posten_er_sieht_aus": {
+     "file": "voices/martin/der_posten_er_sieht_aus.wav",
+     "text": "Der Posten. Er sieht aus, als hätte er heute schon tausend schwarze Karten gesehen."
+    },
+    "ein_felsbogen_uber_dem_meer": {
+     "file": "voices/martin/ein_felsbogen_uber_dem_meer.wav",
+     "text": "Ein Felsbogen über dem Meer. Wind, Salz und Vögel."
+    },
+    "eine_felstreppe_nach_oben": {
+     "file": "voices/martin/eine_felstreppe_nach_oben.wav",
+     "text": "Eine Felstreppe nach oben."
+    },
+    "der_kasten_gehort_dem_posten": {
+     "file": "voices/martin/der_kasten_gehort_dem_posten.wav",
+     "text": "Der Kasten gehört dem Posten."
+    },
+    "da_geht_es_dreissig_meter": {
+     "file": "voices/martin/da_geht_es_dreissig_meter.wav",
+     "text": "Da geht es dreißig Meter hinunter. Nein."
+    },
+    "die_anzeige_hangt_zu_hoch": {
+     "file": "voices/martin/die_anzeige_hangt_zu_hoch.wav",
+     "text": "Die Anzeige hängt zu hoch."
+    },
+    "fahrt_nachts_manchmal_etwas_das": {
+     "file": "voices/martin/fahrt_nachts_manchmal_etwas_das.wav",
+     "text": "Fährt nachts manchmal etwas, das nicht auf der Anzeige steht?"
+    },
+    "was_steht_auf_der_anzeige": {
+     "file": "voices/martin/was_steht_auf_der_anzeige.wav",
+     "text": "Was steht auf der Anzeige?"
+    },
+    "schonen_tag_noch": {
+     "file": "voices/martin/schonen_tag_noch.wav",
+     "text": "Schönen Tag noch."
+    },
+    "eine_vorladung_fur_mich": {
+     "file": "voices/martin/eine_vorladung_fur_mich.wav",
+     "text": "Eine Vorladung. Für mich."
+    },
+    "niemand_halt_mich_hier_fur": {
+     "file": "voices/martin/niemand_halt_mich_hier_fur.wav",
+     "text": "Niemand hält mich hier für einen Fremden. Man hält mich für den Saboteur."
+    },
+    "die_bleibt_hangen_sie_ist": {
+     "file": "voices/martin/die_bleibt_hangen_sie_ist.wav",
+     "text": "Die bleibt hängen. Sie ist ja für alle gedacht."
+    },
+    "dutzende_schnecken_und_muscheln_ich": {
+     "file": "voices/martin/dutzende_schnecken_und_muscheln_ich.wav",
+     "text": "Dutzende Schnecken und Muscheln. Ich weiß nicht, welche."
+    },
+    "klares_wasser_tang_und_alles": {
+     "file": "voices/martin/klares_wasser_tang_und_alles.wav",
+     "text": "Klares Wasser, Tang, und alles, was eine Schale hat."
+    },
+    "napfschnecken_flach_wie_hutchen": {
+     "file": "voices/martin/napfschnecken_flach_wie_hutchen.wav",
+     "text": "Napfschnecken. Flach wie Hütchen."
+    },
+    "miesmuscheln": {
+     "file": "voices/martin/miesmuscheln.wav",
+     "text": "Miesmuscheln."
+    },
+    "strandschnecken_klein_rund_dunkel": {
+     "file": "voices/martin/strandschnecken_klein_rund_dunkel.wav",
+     "text": "Strandschnecken. Klein, rund, dunkel."
+    },
+    "kreiselschnecken_gestreift": {
+     "file": "voices/martin/kreiselschnecken_gestreift.wav",
+     "text": "Kreiselschnecken, gestreift."
+    },
+    "dicke_schale_knotenreihen_die_mundung": {
+     "file": "voices/martin/dicke_schale_knotenreihen_die_mundung.wav",
+     "text": "Dicke Schale, Knotenreihen, die Mündung innen orangerot. Die färbt."
+    },
+    "grossere_schnecken_mit_knoten_auf": {
+     "file": "voices/martin/grossere_schnecken_mit_knoten_auf.wav",
+     "text": "Größere Schnecken mit Knoten auf der Schale."
+    },
+    "dicke_schale_knotenreihen_die_mundung_2": {
+     "file": "voices/martin/dicke_schale_knotenreihen_die_mundung_2.wav",
+     "text": "Dicke Schale, Knotenreihen, die Mündung innen orangerot. Die da."
+    },
+    "der_hugel_ist_der_abfall": {
+     "file": "voices/martin/der_hugel_ist_der_abfall.wav",
+     "text": "Der Hügel ist der Abfall der antiken Färber. Also liegt dort genau die Art, die färbt."
+    },
+    "mit_der_pinzette_sie_riecht": {
+     "file": "voices/martin/mit_der_pinzette_sie_riecht.wav",
+     "text": "Mit der Pinzette. Sie riecht nach Knoblauch."
+    },
+    "zuruck_in_den_tumpel": {
+     "file": "voices/martin/zuruck_in_den_tumpel.wav",
+     "text": "Zurück in den Tümpel."
+    },
+    "ich_weiss_nicht_welche": {
+     "file": "voices/martin/ich_weiss_nicht_welche.wav",
+     "text": "Ich weiß nicht, welche."
+    },
+    "die_farbt_nicht_ich_brauche": {
+     "file": "voices/martin/die_farbt_nicht_ich_brauche.wav",
+     "text": "Die färbt nicht. Ich brauche die mit den Knoten."
+    },
+    "mit_blosser_hand_kontamination_nein": {
+     "file": "voices/martin/mit_blosser_hand_kontamination_nein.wav",
+     "text": "Mit bloßer Hand? Kontamination. Nein. Und die hier färbt."
+    },
+    "eine_reicht_mir": {
+     "file": "voices/martin/eine_reicht_mir.wav",
+     "text": "Eine reicht mir."
+    },
+    "jede_fahrt_mit_uhrzeit_und": {
+     "file": "voices/martin/jede_fahrt_mit_uhrzeit_und.wav",
+     "text": "Jede Fahrt mit Uhrzeit und Kartennummer. Die letzte bin ich: 14:10, an 666."
+    },
+    "in_den_nachten_zum_9": {
+     "file": "voices/martin/in_den_nachten_zum_9.wav",
+     "text": "In den Nächten zum 9. und zum 21. ist kein Zug gefahren. Laut Anzeige."
+    },
+    "die_medaille_von_412_gesprungen": {
+     "file": "voices/martin/die_medaille_von_412_gesprungen.wav",
+     "text": "Die Medaille von 412. Gesprungen. Und durch den Sprung riecht es nicht nach Kyphi. Eher nach Knoblauch."
+    },
+    "eine_schalenscherbe_dick_mit_knotenreihen": {
+     "file": "voices/martin/eine_schalenscherbe_dick_mit_knotenreihen.wav",
+     "text": "Eine Schalenscherbe. Dick, mit Knotenreihen, innen orangerot."
+    },
+    "eine_purpurschnecke_in_der_pinzette": {
+     "file": "voices/martin/eine_purpurschnecke_in_der_pinzette.wav",
+     "text": "Eine Purpurschnecke in der Pinzette. Ihr Saft ist farblos und stinkt nach Knoblauch."
+    },
+    "die_zielbake_ziel_probe_wohin": {
+     "file": "voices/martin/die_zielbake_ziel_probe_wohin.wav",
+     "text": "Die Zielbake. „Ziel Probe“. Wohin sie gestellt wird, dahin zielen zweihundert Spiegel."
+    },
+    "die_nachricht_von_412_purpurn": {
+     "file": "voices/martin/die_nachricht_von_412_purpurn.wav",
+     "text": "Die Nachricht von 412, purpurn: „Sechs geholt für V. Fünf gegeben. Der sechste liegt bei der Sturmschwalbe, Kasten 12. Wenn ich falle, war es nicht der Wind.“"
+    },
+    "ein_streifen_leinen_aus_der_2": {
+     "file": "voices/martin/ein_streifen_leinen_aus_der_2.wav",
+     "text": "Ein Streifen Leinen aus der Medaille. Leer, ein paar blasse, gelbgrüne Flecken. Wer versteckt ein leeres Stück Stoff?"
+    },
+    "feddersens_abschrift_vier_storungen_ohne": {
+     "file": "voices/martin/feddersens_abschrift_vier_storungen_ohne.wav",
+     "text": "Feddersens Abschrift: vier Störungen ohne Zug. Nacht zum 9., 00:40 und 05:10. Nacht zum 21., 01:15, und 11:50."
+    },
+    "der_schlussel_zu_zimmer_6": {
+     "file": "voices/martin/der_schlussel_zu_zimmer_6.wav",
+     "text": "Der Schlüssel zu Zimmer 6."
+    },
+    "die_purpurne_karte_der_revision": {
+     "file": "voices/martin/die_purpurne_karte_der_revision.wav",
+     "text": "Die purpurne Karte der Revision. Ohne Nummer."
+    },
+    "die_kapsel_ist_schon_offen": {
+     "file": "voices/martin/die_kapsel_ist_schon_offen.wav",
+     "text": "Die Kapsel ist schon offen. Leer."
+    },
+    "die_medaille_ist_eine_kapsel": {
+     "file": "voices/martin/die_medaille_ist_eine_kapsel.wav",
+     "text": "Die Medaille ist eine Kapsel. Jeder Novize trägt darin eine Prise Kyphi."
+    },
+    "statt_harz_liegt_ein_aufgerollter": {
+     "file": "voices/martin/statt_harz_liegt_ein_aufgerollter.wav",
+     "text": "Statt Harz liegt ein aufgerollter Streifen Leinen darin. Leer. Ein paar blasse, gelbgrüne Flecken."
+    },
+    "zitronensaft_wurde_jetzt_braun_das": {
+     "file": "voices/martin/zitronensaft_wurde_jetzt_braun_das.wav",
+     "text": "Zitronensaft würde jetzt braun. Das hier nicht."
+    },
+    "die_flecken_werden_grun_langsam": {
+     "file": "voices/martin/die_flecken_werden_grun_langsam.wav",
+     "text": "Die Flecken werden grün. Langsam. Und dabei bleibt es. Die Lampe ist zu schwach."
+    },
+    "purpur_bleibt_purpur": {
+     "file": "voices/martin/purpur_bleibt_purpur.wav",
+     "text": "Purpur bleibt Purpur."
     }
    }
   },
@@ -5525,6 +6481,62 @@
      "text": "… Hollmanns Kiste steht immer noch unten im Depot. Im Frühjahr ist Inventur. Holt sie raus, bevor der Neue sie findet.",
      "filtered": "voices/elder/hollmanns_box_recorder.wav",
      "filter": "Diktiergerät-Klang"
+    },
+    "hat_der_novize_eine_stimme": {
+     "file": "voices/elder/hat_der_novize_eine_stimme.wav",
+     "text": "Hat der Novize eine Stimme?"
+    },
+    "die_revision_spricht_von_sprengung": {
+     "file": "voices/elder/die_revision_spricht_von_sprengung.wav",
+     "text": "Die Revision spricht von Sprengung. Aus Stollen 7 liegt uns nur ein Ereignis vor."
+    },
+    "hat_412_selbst_etwas_dazu": {
+     "file": "voices/elder/hat_412_selbst_etwas_dazu.wav",
+     "text": "Hat 412 selbst etwas dazu gesagt?"
+    },
+    "die_beweise_liegen_auf_dem": {
+     "file": "voices/elder/die_beweise_liegen_auf_dem.wav",
+     "text": "Die Beweise liegen auf dem Stein. Jetzt reden Sie, Novize."
+    },
+    "das_gehort_nicht_hierher": {
+     "file": "voices/elder/das_gehort_nicht_hierher.wav",
+     "text": "Das gehört nicht hierher."
+    },
+    "purpur_leiht_dem_novizen_seine": {
+     "file": "voices/elder/purpur_leiht_dem_novizen_seine.wav",
+     "text": "Purpur leiht dem Novizen seine Stimme. Nennen Sie Ihre Nummer."
+    },
+    "das_ist_wahr": {
+     "file": "voices/elder/das_ist_wahr.wav",
+     "text": "Das ist wahr."
+    },
+    "ungebucht_fahrt_nur_die_revision": {
+     "file": "voices/elder/ungebucht_fahrt_nur_die_revision.wav",
+     "text": "Ungebucht fährt nur die Revision."
+    },
+    "wer_hat_licht_bestellt": {
+     "file": "voices/elder/wer_hat_licht_bestellt.wav",
+     "text": "Wer hat Licht bestellt?"
+    },
+    "dann_sprechen_wir_heute_bei": {
+     "file": "voices/elder/dann_sprechen_wir_heute_bei.wav",
+     "text": "Dann sprechen wir heute bei vollem Licht."
+    },
+    "das_ist_eine_anklage_novize": {
+     "file": "voices/elder/das_ist_eine_anklage_novize.wav",
+     "text": "Das ist eine Anklage, Novize. Regel vier. Wollen Sie sie erheben?"
+    },
+    "purpur_lugt_nicht_die_karte": {
+     "file": "voices/elder/purpur_lugt_nicht_die_karte.wav",
+     "text": "Purpur lügt nicht. Die Karte, Revisorin."
+    },
+    "sie_bringen_dinge_in_ordnung": {
+     "file": "voices/elder/sie_bringen_dinge_in_ordnung.wav",
+     "text": "Sie bringen Dinge in Ordnung. Die Antenne. Stollen 7. Jetzt unsere Revision."
+    },
+    "kommen_sie_herunter_hier_unten": {
+     "file": "voices/elder/kommen_sie_herunter_hier_unten.wav",
+     "text": "Kommen Sie herunter. Hier unten ist etwas, das in Ordnung gebracht werden muss. … Herr Kessler."
     }
    }
   },
@@ -6207,6 +7219,386 @@
     "hallo_oben_mein_bein_ist": {
      "file": "voices/mirko/hallo_oben_mein_bein_ist.wav",
      "text": "Hallo, oben! Mein Bein ist eingeschlafen. Das ist das gute Zeichen, sagt der Chef."
+    }
+   }
+  },
+  "guard": {
+   "name": "Posten",
+   "reference": "voices/guard/reference.wav",
+   "lines": {
+    "purpur_die_revision_dann_stehen": {
+     "file": "voices/guard/purpur_die_revision_dann_stehen.wav",
+     "text": "Purpur. Die Revision. Dann stehen Sie ab heute nicht mehr auf meiner Anzeige."
+    },
+    "moment_karte": {
+     "file": "voices/guard/moment_karte.wav",
+     "text": "Moment. Karte."
+    },
+    "grau_hier_oben_kommt_nur": {
+     "file": "voices/guard/grau_hier_oben_kommt_nur.wav",
+     "text": "Grau? Hier oben kommt nur Schwarz durch. Fahren Sie wieder."
+    },
+    "ohne_karte_kommt_hier_keiner": {
+     "file": "voices/guard/ohne_karte_kommt_hier_keiner.wav",
+     "text": "Ohne Karte kommt hier keiner durch."
+    },
+    "karte": {
+     "file": "voices/guard/karte.wav",
+     "text": "Karte."
+    },
+    "schwarz_weiter": {
+     "file": "voices/guard/schwarz_weiter.wav",
+     "text": "Schwarz. Weiter."
+    },
+    "666_fur_sie_hangt_was": {
+     "file": "voices/guard/666_fur_sie_hangt_was.wav",
+     "text": "… 666? Für Sie hängt was im Gästehaus."
+    },
+    "eine_burgschaft_ich_lese_keine": {
+     "file": "voices/guard/eine_burgschaft_ich_lese_keine.wav",
+     "text": "Eine Bürgschaft. Ich lese keine Bürgschaften. Ich sehe auf Farben."
+    },
+    "hm": {
+     "file": "voices/guard/hm.wav",
+     "text": "Hm."
+    },
+    "auf_der_anzeige_steht_alles": {
+     "file": "voices/guard/auf_der_anzeige_steht_alles.wav",
+     "text": "Auf der Anzeige steht alles. Jede Fahrt, jede Kartennummer."
+    },
+    "bis_auf_die_revision_die": {
+     "file": "voices/guard/bis_auf_die_revision_die.wav",
+     "text": "Bis auf die Revision. Die bucht nicht."
+    },
+    "weil_bei_51_alle_hinsehen": {
+     "file": "voices/guard/weil_bei_51_alle_hinsehen.wav",
+     "text": "Weil bei 51 alle hinsehen."
+    },
+    "alle_fahrten_der_letzten_sechzig": {
+     "file": "voices/guard/alle_fahrten_der_letzten_sechzig.wav",
+     "text": "Alle Fahrten der letzten sechzig Tage. Datum, Uhrzeit, Kartennummer. Ihre auch."
+    }
+   }
+  },
+  "feddersen": {
+   "name": "Feddersen",
+   "reference": "voices/feddersen/reference.wav",
+   "lines": {
+    "feddersen_vogelwart_ich_war_vor": {
+     "file": "voices/feddersen/feddersen_vogelwart_ich_war_vor.wav",
+     "text": "Feddersen. Vogelwart. Ich war vor denen hier. Die haben die Insel gekauft und mich gleich mit."
+    },
+    "die_karte_liegt_in_der": {
+     "file": "voices/feddersen/die_karte_liegt_in_der.wav",
+     "text": "Die Karte liegt in der Keksdose. Ich zähle Vögel, keine Kollegien."
+    },
+    "vogel_zahlen_vierzig_jahre_jeden": {
+     "file": "voices/feddersen/vogel_zahlen_vierzig_jahre_jeden.wav",
+     "text": "Vögel zählen. Vierzig Jahre, jeden Tag, mit Uhrzeit. Steht alles im Buch."
+    },
+    "und_wasche_zeichnen_mit_schneckensaft": {
+     "file": "voices/feddersen/und_wasche_zeichnen_mit_schneckensaft.wav",
+     "text": "Und Wäsche zeichnen. Mit Schneckensaft, wie meine Großmutter. Fragen Sie meine Finger."
+    },
+    "novizen_sind_nummern_ich_kenne": {
+     "file": "voices/feddersen/novizen_sind_nummern_ich_kenne.wav",
+     "text": "Novizen sind Nummern. Ich kenne keine Nummern."
+    },
+    "unten_in_den_tumpeln_ich": {
+     "file": "voices/feddersen/unten_in_den_tumpeln_ich.wav",
+     "text": "Unten in den Tümpeln. Ich melke sie und setze sie zurück. Welche? Die, die stinkt."
+    },
+    "was_die_anfasst_bleibt_purpurn": {
+     "file": "voices/feddersen/was_die_anfasst_bleibt_purpurn.wav",
+     "text": "Was die anfasst, bleibt purpurn. Für immer. Erst im Licht, dann für immer."
+    },
+    "fragen_sie_den_posten_der": {
+     "file": "voices/feddersen/fragen_sie_den_posten_der.wav",
+     "text": "Fragen Sie den Posten. Der hat einen Witz dafür. Einen."
+    },
+    "seit_vierzig_jahren_fliegt_die": {
+     "file": "voices/feddersen/seit_vierzig_jahren_fliegt_die.wav",
+     "text": "Seit vierzig Jahren fliegt die Kolonie manchmal auf, alle auf einmal. Ich weiß bis heute nicht, warum."
+    },
+    "na_was_meinen_sie": {
+     "file": "voices/feddersen/na_was_meinen_sie.wav",
+     "text": "Na? Was meinen Sie?"
+    },
+    "die_falken_hab_ich_gepruft": {
+     "file": "voices/feddersen/die_falken_hab_ich_gepruft.wav",
+     "text": "Die Falken. Hab ich geprüft. Bei Falken fliegt erst eine Ecke auf, dann der Rest. Hier fliegen alle zugleich."
+    },
+    "das_licht_kommt_selten_die": {
+     "file": "voices/feddersen/das_licht_kommt_selten_die.wav",
+     "text": "Das Licht kommt selten. Die Kolonie fliegt dreimal die Woche."
+    },
+    "der_leuchtturm_brennt_seit_zwanzig": {
+     "file": "voices/feddersen/der_leuchtturm_brennt_seit_zwanzig.wav",
+     "text": "Der Leuchtturm brennt seit zwanzig Jahren nicht mehr."
+    },
+    "der_zug_unter_der_felswand": {
+     "file": "voices/feddersen/der_zug_unter_der_felswand.wav",
+     "text": "Der Zug. Unter der Felswand. Vierzig Jahre!"
+    },
+    "dann_fahrt_bei_ihnen_nachts": {
+     "file": "voices/feddersen/dann_fahrt_bei_ihnen_nachts.wav",
+     "text": "… Dann fährt bei Ihnen nachts aber einer, den es nicht gibt. Zweimal."
+    },
+    "aus_dem_buch_reisse_ich": {
+     "file": "voices/feddersen/aus_dem_buch_reisse_ich.wav",
+     "text": "Aus dem Buch reiße ich nichts. Abschreiben, ja."
+    },
+    "zeigen_sie_her": {
+     "file": "voices/feddersen/zeigen_sie_her.wav",
+     "text": "Zeigen Sie her."
+    },
+    "das_ist_mats_schrift_der": {
+     "file": "voices/feddersen/das_ist_mats_schrift_der.wav",
+     "text": "… Das ist Mats' Schrift. Der Junge hat einen Sommer bei mir geholfen. Ich habe ihm das Zeichnen beigebracht."
+    },
+    "kasten_12_die_sturmschwalbe_brutet": {
+     "file": "voices/feddersen/kasten_12_die_sturmschwalbe_brutet.wav",
+     "text": "Kasten 12. Die Sturmschwalbe brütet da. Der Vogel kennt mich. Kommen Sie."
+    },
+    "ein_ei_und_eine_blechdose": {
+     "file": "voices/feddersen/ein_ei_und_eine_blechdose.wav",
+     "text": "Ein Ei und eine Blechdose. Die Dose ist nicht vom Vogel."
+    },
+    "den_kenne_ich_schon_kasten": {
+     "file": "voices/feddersen/den_kenne_ich_schon_kasten.wav",
+     "text": "Den kenne ich schon. Kasten 12 ist offen."
+    },
+    "ein_lappen_hangen_sie_den": {
+     "file": "voices/feddersen/ein_lappen_hangen_sie_den.wav",
+     "text": "Ein Lappen. Hängen Sie den in die Sonne, wenn Sie wissen wollen, was drauf ist."
+    },
+    "eine_novizenmedaille_die_riecht_nach": {
+     "file": "voices/feddersen/eine_novizenmedaille_die_riecht_nach.wav",
+     "text": "Eine Novizenmedaille. Die riecht nach Knoblauch. Wie mein Eimer."
+    },
+    "die_richtige_setzen_sie_sie": {
+     "file": "voices/feddersen/die_richtige_setzen_sie_sie.wav",
+     "text": "Die richtige. Setzen Sie sie zurück, wenn Sie fertig sind."
+    },
+    "vom_hugel_die_alten_haben": {
+     "file": "voices/feddersen/vom_hugel_die_alten_haben.wav",
+     "text": "Vom Hügel. Die Alten haben hier Purpur gemacht. Tausende Schnecken für ein Gramm."
+    },
+    "meine_schrift_die_gilt_mehr": {
+     "file": "voices/feddersen/meine_schrift_die_gilt_mehr.wav",
+     "text": "Meine Schrift. Die gilt mehr als jede Anzeige."
+    },
+    "morgens_hange_ich_nichts_raus": {
+     "file": "voices/feddersen/morgens_hange_ich_nichts_raus.wav",
+     "text": "Morgens hänge ich nichts raus. Vor zehn färbt die Sonne nicht."
+    },
+    "da_drin_ist_nichts_fur": {
+     "file": "voices/feddersen/da_drin_ist_nichts_fur.wav",
+     "text": "Da drin ist nichts für Sie. Nur Vögel. Ausgestopfte."
+    },
+    "damit_kann_ich_nichts_anfangen": {
+     "file": "voices/feddersen/damit_kann_ich_nichts_anfangen.wav",
+     "text": "Damit kann ich nichts anfangen."
+    },
+    "jetzt_ist_mein_kasten_gezeichnet": {
+     "file": "voices/feddersen/jetzt_ist_mein_kasten_gezeichnet.wav",
+     "text": "Jetzt ist mein Kasten gezeichnet. Passt zum Besitzer."
+    },
+    "ich_bestatige_das_vierzig_jahre": {
+     "file": "voices/feddersen/ich_bestatige_das_vierzig_jahre.wav",
+     "text": "Ich bestätige das. Vierzig Jahre, jeden Tag mit Uhrzeit."
+    },
+    "und_kasten_12_ist_heute": {
+     "file": "voices/feddersen/und_kasten_12_ist_heute.wav",
+     "text": "Und Kasten 12 ist heute Nacht verlassen worden. Eine Sturmschwalbe lässt ihr Ei nicht ohne Grund allein."
+    }
+   }
+  },
+  "voss": {
+   "name": "Dr. Voss",
+   "reference": "voices/voss/reference.wav",
+   "lines": {
+    "legen_sie_das_morgen_auf": {
+     "file": "voices/voss/legen_sie_das_morgen_auf.wav",
+     "text": "Legen Sie das morgen auf den Stein, wenn es etwas taugt."
+    },
+    "666_sechsundzwanzig_monate_keine_fahrt": {
+     "file": "voices/voss/666_sechsundzwanzig_monate_keine_fahrt.wav",
+     "text": "666. Sechsundzwanzig Monate keine Fahrt, kein Beitrag. Und dann in einer Woche die Antarktis und Stollen 7."
+    },
+    "sie_tauchen_auf_wo_etwas": {
+     "file": "voices/voss/sie_tauchen_auf_wo_etwas.wav",
+     "text": "Sie tauchen auf, wo etwas kaputtgeht."
+    },
+    "das_klaren_wir_morgen_im": {
+     "file": "voices/voss/das_klaren_wir_morgen_im.wav",
+     "text": "Das klären wir morgen. Im Licht. Dr. Voss, Revision."
+    },
+    "steht_auf_der_vorladung_der": {
+     "file": "voices/voss/steht_auf_der_vorladung_der.wav",
+     "text": "Steht auf der Vorladung. Der Absturz von 412 und Stollen 7. Lesen Sie, dann reden wir."
+    },
+    "sie_legen_die_hand_auf": {
+     "file": "voices/voss/sie_legen_die_hand_auf.wav",
+     "text": "Sie legen die Hand auf den Stein und sagen die Wahrheit. Das Licht erledigt den Rest."
+    },
+    "bis_morgen_666_schlafen_sie": {
+     "file": "voices/voss/bis_morgen_666_schlafen_sie.wav",
+     "text": "Bis morgen, 666. Schlafen Sie gut."
+    },
+    "666_war_sechsundzwanzig_monate_verschwunden": {
+     "file": "voices/voss/666_war_sechsundzwanzig_monate_verschwunden.wav",
+     "text": "666 war sechsundzwanzig Monate verschwunden. Und taucht genau dort auf, wo ein Novize stirbt und ein Stollen einstürzt."
+    },
+    "in_beiden_nachten_ist_kein": {
+     "file": "voices/voss/in_beiden_nachten_ist_kein.wav",
+     "text": "In beiden Nächten ist kein Zug gefahren. Sehen Sie auf die Anzeige."
+    },
+    "wer_sagt_dass_er_gebucht": {
+     "file": "voices/voss/wer_sagt_dass_er_gebucht.wav",
+     "text": "Wer sagt, dass er gebucht gefahren ist?"
+    },
+    "danke_novize_das_bestatigt_die": {
+     "file": "voices/voss/danke_novize_das_bestatigt_die.wav",
+     "text": "Danke, Novize. Das bestätigt die Revision."
+    },
+    "stufe_0_los_2291_heute": {
+     "file": "voices/voss/stufe_0_los_2291_heute.wav",
+     "text": "Stufe 0, Los 2291. Heute Nacht in Zimmer 6 sichergestellt."
+    },
+    "und_ein_auszug_aus_dem": {
+     "file": "voices/voss/und_ein_auszug_aus_dem.wav",
+     "text": "Und ein Auszug aus dem Sprengstoffbuch: Geholt hat ihn 412. Sein Handlanger."
+    },
+    "v_wie_vogelwart_bei_dem": {
+     "file": "voices/voss/v_wie_vogelwart_bei_dem.wav",
+     "text": "V. wie Vogelwart. Bei dem er einen Sommer gewohnt hat."
+    },
+    "vogel_als_zeugen": {
+     "file": "voices/voss/vogel_als_zeugen.wav",
+     "text": "Vögel als Zeugen."
+    },
+    "in_ihrem_zimmer": {
+     "file": "voices/voss/in_ihrem_zimmer.wav",
+     "text": "In Ihrem Zimmer."
+    },
+    "ich_bin_nie_an_diesen": {
+     "file": "voices/voss/ich_bin_nie_an_diesen.wav",
+     "text": "Ich bin nie an diesen Kästen gewesen."
+    },
+    "dieser_gestank": {
+     "file": "voices/voss/dieser_gestank.wav",
+     "text": "Dieser Gestank …"
+    },
+    "sie_glauben_das_war_meine": {
+     "file": "voices/voss/sie_glauben_das_war_meine.wav",
+     "text": "Sie glauben, das war meine Idee, Novize? Fragen Sie unten, wer einen Stollen bestellt, der nie ankommen darf."
+    }
+   }
+  },
+  "malin": {
+   "name": "Malin",
+   "reference": "voices/malin/reference.wav",
+   "lines": {
+    "tagsuber_bleibt_der_vorhang_zu": {
+     "file": "voices/malin/tagsuber_bleibt_der_vorhang_zu.wav",
+     "text": "Tagsüber bleibt der Vorhang zu. Sonst brennt uns die Sonne durch die Linse die Bude ab."
+    },
+    "meine_bake_was_machen_sie": {
+     "file": "voices/malin/meine_bake_was_machen_sie.wav",
+     "text": "Meine Bake! Was machen Sie mit der? … Na ja. Solange sie heute früh irgendwo steht."
+    },
+    "brauch_ich_nicht_ich_hab": {
+     "file": "voices/malin/brauch_ich_nicht_ich_hab.wav",
+     "text": "Brauch ich nicht. Ich hab die Herde."
+    },
+    "besuch_malin_schichtleitung_vorsicht_mit": {
+     "file": "voices/malin/besuch_malin_schichtleitung_vorsicht_mit.wav",
+     "text": "Besuch! Malin, Schichtleitung. Vorsicht mit dem Kaffee, der steht neben fünfzigtausend Satelliten."
+    },
+    "ich_rechne_bahnen_funfzigtausend_satelliten": {
+     "file": "voices/malin/ich_rechne_bahnen_funfzigtausend_satelliten.wav",
+     "text": "Ich rechne Bahnen. Fünfzigtausend Satelliten, jeder mit einem Spiegel. Die Herde."
+    },
+    "ein_paar_hundert_machen_eine": {
+     "file": "voices/malin/ein_paar_hundert_machen_eine.wav",
+     "text": "Ein paar Hundert machen eine Nacht taghell. Alle zusammen …"
+    },
+    "aber_das_brauchen_wir_nie": {
+     "file": "voices/malin/aber_das_brauchen_wir_nie.wav",
+     "text": "Aber das brauchen wir nie."
+    },
+    "zwei_satelliten_stossen_zusammen_die": {
+     "file": "voices/malin/zwei_satelliten_stossen_zusammen_die.wav",
+     "text": "Zwei Satelliten stoßen zusammen, die Trümmer treffen die nächsten, und immer so weiter. Am Ende ist der Himmel zu."
+    },
+    "heisst_nach_irgendeinem_kessler": {
+     "file": "voices/malin/heisst_nach_irgendeinem_kessler.wav",
+     "text": "Heißt nach irgendeinem Kessler."
+    },
+    "wir_zielen_nie_auf_koordinaten": {
+     "file": "voices/malin/wir_zielen_nie_auf_koordinaten.wav",
+     "text": "Wir zielen nie auf Koordinaten. Immer auf die Bake. Dann kann sich keiner vertippen und eine Stadt treffen."
+    },
+    "mit_zweihundert_wird_es_nur": {
+     "file": "voices/malin/mit_zweihundert_wird_es_nur.wav",
+     "text": "Mit zweihundert wird es nur hell. Wie ein Vormittag. Für mehr braucht man Purpur."
+    },
+    "die_probe_lauft_bei_erstem": {
+     "file": "voices/malin/die_probe_lauft_bei_erstem.wav",
+     "text": "Die Probe läuft bei erstem Licht. Dann stehen die Satelliten schon in der Sonne und der Boden noch nicht."
+    },
+    "das_ist_meine_bake": {
+     "file": "voices/malin/das_ist_meine_bake.wav",
+     "text": "… Das ist meine Bake."
+    }
+   }
+  },
+  "candidate_f": {
+   "name": "Anwärterin",
+   "reference": "voices/candidate_f/reference.wav",
+   "lines": {
+    "sie_sind_666_der_mit": {
+     "file": "voices/candidate_f/sie_sind_666_der_mit.wav",
+     "text": "Sie sind 666? Der mit der Vorladung? Wir kennen Sie nicht."
+    },
+    "regel_drei_kennt_jeder_durchgefallen": {
+     "file": "voices/candidate_f/regel_drei_kennt_jeder_durchgefallen.wav",
+     "text": "Regel drei kennt jeder. Durchgefallen wird an Regel vier."
+    },
+    "wer_anklagt_und_nichts_in": {
+     "file": "voices/candidate_f/wer_anklagt_und_nichts_in.wav",
+     "text": "Wer anklagt und nichts in der Hand hat, geht ohne Karte nach Hause."
+    },
+    "pst_der_melder": {
+     "file": "voices/candidate_f/pst_der_melder.wav",
+     "text": "Pst. Der Melder."
+    }
+   }
+  },
+  "candidate_m": {
+   "name": "Anwärter",
+   "reference": "voices/candidate_m/reference.wav",
+   "lines": {
+    "wir_nehmen_nichts_von_ihnen": {
+     "file": "voices/candidate_m/wir_nehmen_nichts_von_ihnen.wav",
+     "text": "Wir nehmen nichts von Ihnen an. Nichts für ungut."
+    },
+    "wir_warten_seit_tagen_auf": {
+     "file": "voices/candidate_m/wir_warten_seit_tagen_auf.wav",
+     "text": "Wir warten seit Tagen auf die Prüfung zum schwarzen Grad. Die nimmt die Revision ab. Und die hat gerade anderes zu tun."
+    },
+    "im_kollegium_ist_seit_einem": {
+     "file": "voices/candidate_m/im_kollegium_ist_seit_einem.wav",
+     "text": "Im Kollegium ist seit einem halben Jahr ein Sitz frei. Er geht an den, der einen großen Fall löst."
+    },
+    "raten_sie_wer_seit_einem": {
+     "file": "voices/candidate_m/raten_sie_wer_seit_einem.wav",
+     "text": "Raten Sie, wer seit einem halben Jahr keinen kleinen mehr anfasst."
+    },
+    "ich_sage_ja_nichts_ich": {
+     "file": "voices/candidate_m/ich_sage_ja_nichts_ich.wav",
+     "text": "Ich sage ja nichts. Ich sage nur, dass sie noch nie einen Fall verloren hat."
     }
    }
   }
