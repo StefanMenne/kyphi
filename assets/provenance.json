@@ -5699,6 +5699,737 @@
    "output": "assets/characters/mirko/",
    "date": "2026-11-15",
    "note": "idle, talk_small, talk_open; 110 px, Kammer, liegend unter dem Träger"
+  },
+  "cup_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single open white paper cup like from a water cooler, no lid at all, the round open rim on top and the empty white inside clearly visible from above, plain without print, single object, centered, the whole object fully visible with margin, three-quarter view from above, isolated on a plain flat solid magenta background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 40012,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/cup/draft.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3-4"
+  },
+  "core_lump_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single broken piece of a grey stone drill core, a short thick cylinder of grey clay rock as thick as an arm, one end flat, the other end rough and broken, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid magenta background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 40101,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/core_lump/draft.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3-4"
+  },
+  "material_slip_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single small printed paper form, a pale yellow carbon-copy requisition slip with ruled lines, boxes and a blank signature line, slightly curled, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid magenta background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 40202,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/material_slip/draft.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3-4"
+  },
+  "hydraulic_hose_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single new black rubber hydraulic hose, coiled in one loop, with a shiny brass quick coupling at each end, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid magenta background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 40301,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/hydraulic_hose/draft.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3-4"
+  },
+  "bucket_water_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single galvanised steel bucket with a wire handle, half full of clear water, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid magenta background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 40402,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/bucket_water/draft.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3-4"
+  },
+  "timber_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single square wooden beam, a piece of rough sawn pine timber as long as an arm, lying diagonally, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid magenta background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 40501,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/timber/draft.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3-4"
+  },
+  "detonator_wire_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single short coil of thin red electric wire with stripped copper ends, a small white plastic tag tied to it with a large black number \"0\" printed on it, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid magenta background, no shadow, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 40600,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/detonator_wire/draft.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3-4"
+  },
+  "guarantee_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single folded letter on thick cream paper with a typed text block, a handwritten blue ink signature and a round purple wax seal at the bottom, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid magenta background, no shadow, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 40701,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/guarantee/draft.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3-4"
+  },
+  "accident_report_src": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single official form of two stapled white pages, a dark blue printed header bar across the top, ruled fields filled with small grey typewriter lines, a round plain blue ink stamp in the lower corner and a blue signature, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid magenta background, no shadow, no readable text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 40823,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/accident_report/src.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3-4"
+  },
+  "cup_water_draft": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The paper cup is filled almost to the rim with clear water; the light blue water surface is visible inside the cup. Keep the cup, its shape, the outlines, the drawing style and the plain magenta background exactly unchanged.",
+    "images": [
+     "cup_draft"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seed": 40021,
+    "count": 1
+   },
+   "inputs": [
+    "cup_draft"
+   ],
+   "output": "work/cache/items/cup_water/draft.png",
+   "date": "2026-11-15"
+  },
+  "cup_clay_draft": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The paper cup is filled almost to the rim with a thick, swollen, glossy grey clay paste like wet cement, bulging up a little over the rim. Keep the cup, its shape, the outlines, the drawing style and the plain magenta background exactly unchanged.",
+    "images": [
+     "cup_draft"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seed": 40030,
+    "count": 1
+   },
+   "inputs": [
+    "cup_draft"
+   ],
+   "output": "work/cache/items/cup_clay/draft.png",
+   "date": "2026-11-15"
+  },
+  "cup_salt_water_draft": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The paper cup is filled almost to the rim with slightly cloudy water, and a few small white salt crystals lie on the inside wall of the cup just above the water surface. Keep the cup, its shape, the outlines, the drawing style and the plain magenta background exactly unchanged.",
+    "images": [
+     "cup_draft"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seed": 40041,
+    "count": 1
+   },
+   "inputs": [
+    "cup_draft"
+   ],
+   "output": "work/cache/items/cup_salt_water/draft.png",
+   "date": "2026-11-15"
+  },
+  "cup_lump_draft": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The paper cup is filled almost to the rim with clear water, and one small solid grey lump of stone lies at the bottom, clearly visible through the water, with sharp edges. Keep the cup, its shape, the outlines, the drawing style and the plain magenta background exactly unchanged.",
+    "images": [
+     "cup_draft"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seed": 40050,
+    "count": 1
+   },
+   "inputs": [
+    "cup_draft"
+   ],
+   "output": "work/cache/items/cup_lump/draft.png",
+   "date": "2026-11-15"
+  },
+  "material_slip_signed_draft": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "Add a quick handwritten signature in blue ink on the signature line at the bottom of the yellow slip, and a small round red rubber stamp next to it. Keep the slip, its lines and boxes, the outlines, the drawing style and the plain magenta background exactly unchanged.",
+    "images": [
+     "material_slip_draft"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seed": 40210,
+    "count": 1
+   },
+   "inputs": [
+    "material_slip_draft"
+   ],
+   "output": "work/cache/items/material_slip_signed/draft.png",
+   "date": "2026-11-15"
+  },
+  "accident_report_draft": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "Remove the word in the dark blue header bar at the top of the form; the header bar is plain dark blue without any letters. Keep the pages, the lines, the stamp, the signature, the outlines, the drawing style and the plain magenta background exactly unchanged.",
+    "images": [
+     "accident_report_src"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seed": 40830,
+    "count": 1
+   },
+   "inputs": [
+    "accident_report_src"
+   ],
+   "output": "work/cache/items/accident_report/draft.png",
+   "date": "2026-11-15"
+  },
+  "cup_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "cup_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "cup_draft"
+   ],
+   "output": "work/cache/items/cup/cutout.png",
+   "date": "2026-11-15"
+  },
+  "cup": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128",
+    "--fill-holes"
+   ],
+   "inputs": [
+    "cup_cutout"
+   ],
+   "output": "assets/items/cup.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch cup_128.png"
+  },
+  "cup_water_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "cup_water_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "cup_water_draft"
+   ],
+   "output": "work/cache/items/cup_water/cutout.png",
+   "date": "2026-11-15"
+  },
+  "cup_water": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128",
+    "--fill-holes"
+   ],
+   "inputs": [
+    "cup_water_cutout"
+   ],
+   "output": "assets/items/cup_water.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch cup_water_128.png"
+  },
+  "cup_clay_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "cup_clay_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "cup_clay_draft"
+   ],
+   "output": "work/cache/items/cup_clay/cutout.png",
+   "date": "2026-11-15"
+  },
+  "cup_clay": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128",
+    "--fill-holes"
+   ],
+   "inputs": [
+    "cup_clay_cutout"
+   ],
+   "output": "assets/items/cup_clay.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch cup_clay_128.png"
+  },
+  "cup_salt_water_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "cup_salt_water_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "cup_salt_water_draft"
+   ],
+   "output": "work/cache/items/cup_salt_water/cutout.png",
+   "date": "2026-11-15"
+  },
+  "cup_salt_water": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128",
+    "--fill-holes"
+   ],
+   "inputs": [
+    "cup_salt_water_cutout"
+   ],
+   "output": "assets/items/cup_salt_water.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch cup_salt_water_128.png"
+  },
+  "cup_lump_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "cup_lump_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "cup_lump_draft"
+   ],
+   "output": "work/cache/items/cup_lump/cutout.png",
+   "date": "2026-11-15"
+  },
+  "cup_lump": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128",
+    "--fill-holes"
+   ],
+   "inputs": [
+    "cup_lump_cutout"
+   ],
+   "output": "assets/items/cup_lump.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch cup_lump_128.png"
+  },
+  "core_lump_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "core_lump_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "core_lump_draft"
+   ],
+   "output": "work/cache/items/core_lump/cutout.png",
+   "date": "2026-11-15"
+  },
+  "core_lump": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "core_lump_cutout"
+   ],
+   "output": "assets/items/core_lump.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch core_lump_128.png"
+  },
+  "material_slip_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "material_slip_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "material_slip_draft"
+   ],
+   "output": "work/cache/items/material_slip/cutout.png",
+   "date": "2026-11-15"
+  },
+  "material_slip": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "material_slip_cutout"
+   ],
+   "output": "assets/items/material_slip.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch material_slip_128.png"
+  },
+  "material_slip_signed_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "material_slip_signed_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "material_slip_signed_draft"
+   ],
+   "output": "work/cache/items/material_slip_signed/cutout.png",
+   "date": "2026-11-15"
+  },
+  "material_slip_signed": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "material_slip_signed_cutout"
+   ],
+   "output": "assets/items/material_slip_signed.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch material_slip_signed_128.png"
+  },
+  "hydraulic_hose_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "hydraulic_hose_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "hydraulic_hose_draft"
+   ],
+   "output": "work/cache/items/hydraulic_hose/cutout.png",
+   "date": "2026-11-15"
+  },
+  "hydraulic_hose": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "hydraulic_hose_cutout"
+   ],
+   "output": "assets/items/hydraulic_hose.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch hydraulic_hose_128.png"
+  },
+  "bucket_water_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "bucket_water_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "bucket_water_draft"
+   ],
+   "output": "work/cache/items/bucket_water/cutout.png",
+   "date": "2026-11-15"
+  },
+  "bucket_water": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "bucket_water_cutout"
+   ],
+   "output": "assets/items/bucket_water.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch bucket_water_128.png"
+  },
+  "timber_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "timber_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "timber_draft"
+   ],
+   "output": "work/cache/items/timber/cutout.png",
+   "date": "2026-11-15"
+  },
+  "timber": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "timber_cutout"
+   ],
+   "output": "assets/items/timber.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch timber_128.png"
+  },
+  "detonator_wire_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "detonator_wire_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "detonator_wire_draft"
+   ],
+   "output": "work/cache/items/detonator_wire/cutout.png",
+   "date": "2026-11-15"
+  },
+  "detonator_wire": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "detonator_wire_cutout"
+   ],
+   "output": "assets/items/detonator_wire.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch detonator_wire_128.png"
+  },
+  "guarantee_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "guarantee_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "guarantee_draft"
+   ],
+   "output": "work/cache/items/guarantee/cutout.png",
+   "date": "2026-11-15"
+  },
+  "guarantee": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "guarantee_cutout"
+   ],
+   "output": "assets/items/guarantee.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch guarantee_128.png"
+  },
+  "accident_report_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "accident_report_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "accident_report_draft"
+   ],
+   "output": "work/cache/items/accident_report/cutout.png",
+   "date": "2026-11-15"
+  },
+  "accident_report": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "accident_report_cutout"
+   ],
+   "output": "assets/items/accident_report.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch accident_report_128.png"
   }
  }
 }

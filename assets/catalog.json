@@ -309,6 +309,118 @@
    "use": "bestellen in der Kantine (besseres Menü)",
    "icon": "items/id_card_black.png",
    "icon_small": "items/id_card_black_128.png"
+  },
+  "cup": {
+   "name": "Becher",
+   "found": "Kaffeeecke in der Werkstatt (ABC GmbH)",
+   "use": "Wasser holen am Waschbecken",
+   "icon": "items/cup.png",
+   "icon_small": "items/cup_128.png",
+   "part": 2
+  },
+  "cup_water": {
+   "name": "Becher mit Wasser",
+   "found": "Waschbecken der Werkstatt",
+   "use": "Bohrkernbrocken quellen lassen oder Salzwasser",
+   "icon": "items/cup_water.png",
+   "icon_small": "items/cup_water_128.png",
+   "part": 2
+  },
+  "cup_clay": {
+   "name": "Becher mit Tonbrei",
+   "found": "Bohrkernbrocken in Wasser",
+   "use": "zeigt: Bentonit quillt",
+   "icon": "items/cup_clay.png",
+   "icon_small": "items/cup_clay_128.png",
+   "part": 2
+  },
+  "cup_salt_water": {
+   "name": "Becher mit Salzwasser",
+   "found": "Salz in Wasser",
+   "use": "Bohrkernbrocken darin quillt nicht",
+   "icon": "items/cup_salt_water.png",
+   "icon_small": "items/cup_salt_water_128.png",
+   "part": 2
+  },
+  "cup_lump": {
+   "name": "Becher mit festem Brocken",
+   "found": "Bohrkernbrocken in Salzwasser",
+   "use": "Kowalke: Streusalz in den Spültank",
+   "icon": "items/cup_lump.png",
+   "icon_small": "items/cup_lump_128.png",
+   "part": 2
+  },
+  "core_lump": {
+   "name": "Bohrkernbrocken",
+   "found": "Bohrkernkisten in der Maschinenhalle",
+   "use": "Tonversuch mit Wasser und Salzwasser",
+   "icon": "items/core_lump.png",
+   "icon_small": "items/core_lump_128.png",
+   "part": 2
+  },
+  "material_slip": {
+   "name": "Materialschein",
+   "found": "Siebert, Lohnbüro",
+   "use": "unterschreiben lassen (Brenner, über die Versorgungsbohrung)",
+   "icon": "items/material_slip.png",
+   "icon_small": "items/material_slip_128.png",
+   "part": 2
+  },
+  "material_slip_signed": {
+   "name": "Materialschein, unterschrieben",
+   "found": "Brenner, zurück durch die Versorgungsbohrung",
+   "use": "Kowalke: Hydraulikschlauch",
+   "icon": "items/material_slip_signed.png",
+   "icon_small": "items/material_slip_signed_128.png",
+   "part": 2
+  },
+  "hydraulic_hose": {
+   "name": "Hydraulikschlauch",
+   "found": "Kowalke, aus dem Materiallager",
+   "use": "Bohrwagen in der Kammer",
+   "icon": "items/hydraulic_hose.png",
+   "icon_small": "items/hydraulic_hose_128.png",
+   "part": 2
+  },
+  "bucket_water": {
+   "name": "Eimer mit Tropfwasser",
+   "found": "Tropfstelle in der Kammer",
+   "use": "Tank des Bohrwagens",
+   "icon": "items/bucket_water.png",
+   "icon_small": "items/bucket_water_128.png",
+   "part": 2
+  },
+  "timber": {
+   "name": "Kantholz",
+   "found": "Stapel in der Kammer",
+   "use": "Stahlbogen unterbauen",
+   "icon": "items/timber.png",
+   "icon_small": "items/timber_128.png",
+   "part": 2
+  },
+  "detonator_wire": {
+   "name": "Zünderdraht mit Stufenschild",
+   "found": "Firste der Kammer",
+   "use": "Sprengstoffbuch; Area 52, Anhörung",
+   "icon": "items/detonator_wire.png",
+   "icon_small": "items/detonator_wire_128.png",
+   "part": 2
+  },
+  "guarantee": {
+   "name": "Bürgschaft von Brenner",
+   "found": "Brenner, Büro",
+   "use": "Area 52, Anhörung",
+   "icon": "items/guarantee.png",
+   "icon_small": "items/guarantee_128.png",
+   "part": 2
+  },
+  "accident_report": {
+   "name": "Unfallanzeige",
+   "found": "Siebert, nach der Rettung",
+   "use": "Area 52, Anhörung",
+   "icon": "items/accident_report.png",
+   "icon_small": "items/accident_report_128.png",
+   "part": 2
   }
  },
  "scenes": {
