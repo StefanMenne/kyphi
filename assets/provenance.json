@@ -13002,6 +13002,735 @@
    "output": "assets/scenes/area_52_kessler_board/",
    "date": "2026-11-15",
    "note": "Fixpunkt-Draft: generate_image seed 12701 (job 182180a2922d), Prompt in work/concept/area_52_prompts.md; zero Edit seed 13701."
+  },
+  "feddersen_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "Feddersen, an old bird warden on a remote island, a weathered wiry man of about seventy with a white full beard, bushy white eyebrows, sun-tanned wrinkled face and calm grumpy eyes, wearing a faded navy blue knitted fisherman's sweater, an old olive-green canvas vest with many pockets, brown corduroy trousers and black rubber boots, binoculars on a leather strap around his neck; his fingertips are stained dark purple; standing upright facing the viewer, arms hanging at his sides, both feet on the ground, full body from head to boots, uncropped, plain flat solid magenta background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 832,
+    "height": 1248,
+    "seed": 34002,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/feddersen/front.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 4 (job 96bbfb97c117)"
+  },
+  "feddersen_pose": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same old man now sits on a plain wooden bench without a back, seen straight from the front, facing the viewer, both boots on the ground, his hands resting on his knees, relaxed, looking at the viewer with calm grumpy eyes. Only the man is in the picture, the bench is not visible; he sits as if on an invisible seat. The whole man is visible, uncropped. Keep his face, white beard, sweater, vest, binoculars, purple-stained fingertips, trousers, boots, colors, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "feddersen_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 34100,
+    "count": 1
+   },
+   "inputs": [
+    "feddersen_front"
+   ],
+   "output": "work/cache/characters/feddersen/pose.png",
+   "date": "2026-11-15",
+   "note": "job 53acb023730f; gewählt aus count 3"
+  },
+  "feddersen_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "Remove the wooden bench under the man. He keeps sitting in exactly the same pose, as if on an invisible seat; where the bench was, there is only the plain flat magenta background. Keep the man, his face, beard, clothes, hands, boots, colors and the drawing style exactly the same.",
+    "images": [
+     "feddersen_pose"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 34201,
+    "count": 1
+   },
+   "inputs": [
+    "feddersen_pose"
+   ],
+   "output": "work/cache/characters/feddersen/idle_src.png",
+   "date": "2026-11-15",
+   "note": "job e4a8a56cabf7; gewählt aus count 3"
+  },
+  "feddersen_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The old man is speaking: his mouth is slightly open in his white beard, a narrow opening, as in a soft vowel. Change only his mouth. Keep his face, eyes, beard, hair, pose, hands, clothes, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "feddersen_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 34300,
+    "count": 1
+   },
+   "inputs": [
+    "feddersen_idle_src"
+   ],
+   "output": "work/cache/characters/feddersen/talk_small.png",
+   "date": "2026-11-15",
+   "note": "job dc0cea07bcf9"
+  },
+  "feddersen_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The old man is speaking: his mouth is open in his white beard in the middle of a word. Change only his mouth. Keep his face, eyes, beard, hair, pose, hands, clothes, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "feddersen_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 34400,
+    "count": 1
+   },
+   "inputs": [
+    "feddersen_idle_src"
+   ],
+   "output": "work/cache/characters/feddersen/talk_open.png",
+   "date": "2026-11-15",
+   "note": "job d6f6afb8b76d"
+  },
+  "feddersen_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "feddersen_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "feddersen_idle_src"
+   ],
+   "output": "work/cache/characters/feddersen/idle_cutout.png",
+   "date": "2026-11-15",
+   "note": "job 64f9be90a517 (alle sechs Figuren in einem Auftrag)"
+  },
+  "feddersen": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/feddersen/",
+    "--mouth",
+    "370",
+    "225",
+    "450",
+    "285",
+    "--height",
+    "240"
+   ],
+   "inputs": [
+    "feddersen_idle_src",
+    "feddersen_talk_small_src",
+    "feddersen_talk_open_src",
+    "feddersen_idle_cutout"
+   ],
+   "output": "assets/characters/feddersen/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 240 px, auf der Bank vor der Vogelwarte"
+  },
+  "voss_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "Dr. Voss, a cool, elegant female auditor of a secret society, a slim woman in her late forties with short smooth dark grey hair in a sharp bob, narrow rimless glasses, thin lips and an attentive, polite, unsmiling face, wearing a perfectly cut dark aubergine-purple trouser suit, a high-necked white blouse, a small round purple pin on her lapel and flat black shoes, holding a thin grey file folder under her left arm, standing upright facing the viewer, the other arm at her side, both feet on the ground, full body from head to shoes, uncropped, plain flat solid green background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 832,
+    "height": 1248,
+    "seed": 35000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/voss/front.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 4 (job ea4992380343)"
+  },
+  "voss_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same woman now sits upright, seen straight from the front, facing the viewer, as if behind a desk: her forearms lie forward horizontally at the height of her lower chest as if resting on a desk top, her hands loosely folded, the file folder is gone. Only the woman is in the picture, no chair and no desk are visible. The whole woman is visible, uncropped. Keep her face, glasses, grey bob, purple suit, white blouse, purple pin, colors, the drawing style and the plain flat green background exactly the same.",
+    "images": [
+     "voss_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 35100,
+    "count": 1
+   },
+   "inputs": [
+    "voss_front"
+   ],
+   "output": "work/cache/characters/voss/idle_src.png",
+   "date": "2026-11-15",
+   "note": "job a8c810979e80; gewählt aus count 3"
+  },
+  "voss_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The woman is speaking: her mouth is slightly open, a narrow opening, as in a soft vowel. Change only her mouth. Keep her face, eyes, glasses, hair, pose, hands, suit, the desk edge, the plain green background and everything else in the picture exactly unchanged.",
+    "images": [
+     "voss_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 35200,
+    "count": 1
+   },
+   "inputs": [
+    "voss_idle_src"
+   ],
+   "output": "work/cache/characters/voss/talk_small.png",
+   "date": "2026-11-15",
+   "note": "job 112ea04a0d41"
+  },
+  "voss_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The woman is speaking: her mouth is open in the middle of a word. Change only her mouth. Keep her face, eyes, glasses, hair, pose, hands, suit, the desk edge, the plain green background and everything else in the picture exactly unchanged.",
+    "images": [
+     "voss_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 35300,
+    "count": 1
+   },
+   "inputs": [
+    "voss_idle_src"
+   ],
+   "output": "work/cache/characters/voss/talk_open.png",
+   "date": "2026-11-15",
+   "note": "job b1bfbc71a93a"
+  },
+  "voss_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "voss_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "voss_idle_src"
+   ],
+   "output": "work/cache/characters/voss/idle_cutout.png",
+   "date": "2026-11-15",
+   "note": "job 64f9be90a517 (alle sechs Figuren in einem Auftrag)"
+  },
+  "voss": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/voss/",
+    "--mouth",
+    "350",
+    "280",
+    "425",
+    "330",
+    "--height",
+    "170"
+   ],
+   "inputs": [
+    "voss_idle_src",
+    "voss_talk_small_src",
+    "voss_talk_open_src",
+    "voss_idle_cutout"
+   ],
+   "output": "assets/characters/voss/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 170 px, hinter dem langen Tisch im Gästehaus, unten an der Tischkante abgeschnitten"
+  },
+  "malin_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "Malin, a young shift supervisor in a control room, a woman of about twenty-five with a long blond braid, freckles and a proud, cheerful, focused face, wearing a black zip-up fleece jacket over a grey t-shirt, black cargo trousers and grey sneakers, a slim headset with microphone around her neck, standing upright facing the viewer, arms at her sides, both feet on the ground, full body from head to shoes, uncropped, plain flat solid magenta background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 832,
+    "height": 1248,
+    "seed": 36002,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/malin/front.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 4 (job 9307fb4c1b79)"
+  },
+  "malin_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same young woman now sits on a black office swivel chair, seen straight from the front, facing the viewer, both sneakers on the ground, one hand on her knee and the other raised a little as if explaining something, smiling proudly. The whole chair and the whole woman are visible, uncropped. Keep her face, blond braid, freckles, headset, black fleece jacket, grey t-shirt, black trousers, sneakers, colors, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "malin_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 36100,
+    "count": 1
+   },
+   "inputs": [
+    "malin_front"
+   ],
+   "output": "work/cache/characters/malin/idle_src.png",
+   "date": "2026-11-15",
+   "note": "job 2e3953f5841f; gewählt aus count 3"
+  },
+  "malin_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The young woman is speaking: her mouth is slightly open, a narrow opening, as in a soft vowel. Change only her mouth. Keep her face, eyes, freckles, braid, headset, pose, hands, clothes, chair, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "malin_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 36200,
+    "count": 1
+   },
+   "inputs": [
+    "malin_idle_src"
+   ],
+   "output": "work/cache/characters/malin/talk_small.png",
+   "date": "2026-11-15",
+   "note": "job 71e6772b4e2c"
+  },
+  "malin_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The young woman is speaking: her mouth is open in the middle of a word. Change only her mouth. Keep her face, eyes, freckles, braid, headset, pose, hands, clothes, chair, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "malin_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 36300,
+    "count": 1
+   },
+   "inputs": [
+    "malin_idle_src"
+   ],
+   "output": "work/cache/characters/malin/talk_open.png",
+   "date": "2026-11-15",
+   "note": "job f1e27cdfb2f2"
+  },
+  "malin_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "malin_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "malin_idle_src"
+   ],
+   "output": "work/cache/characters/malin/idle_cutout.png",
+   "date": "2026-11-15",
+   "note": "job 64f9be90a517 (alle sechs Figuren in einem Auftrag)"
+  },
+  "malin": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/malin/",
+    "--mouth",
+    "335",
+    "215",
+    "410",
+    "265",
+    "--height",
+    "270"
+   ],
+   "inputs": [
+    "malin_idle_src",
+    "malin_talk_small_src",
+    "malin_talk_open_src",
+    "malin_idle_cutout"
+   ],
+   "output": "assets/characters/malin/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 270 px, auf ihrem Drehstuhl vor dem Pult im Leitstand"
+  },
+  "guard_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "A bored middle-aged station guard of a secret island facility, a heavy man of about fifty with a round face, a grey moustache and drooping eyelids, wearing a dark grey uniform jacket buttoned up to the collar, a black peaked cap without any badge, dark grey trousers and black boots, standing upright facing the viewer, arms at his sides, both feet on the ground, full body from head to boots, uncropped, plain flat solid magenta background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 832,
+    "height": 1248,
+    "seed": 37001,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/guard/front.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 4 (job 2371987afa0a)"
+  },
+  "guard_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same man now sits on a plain grey chair, seen straight from the front, facing the viewer, his arms folded on his belly, bored, half-closed eyes. The whole chair and the whole man are visible, uncropped. Keep his face, moustache, cap, grey uniform, boots, colors, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "guard_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 37100,
+    "count": 1
+   },
+   "inputs": [
+    "guard_front"
+   ],
+   "output": "work/cache/characters/guard/idle_src.png",
+   "date": "2026-11-15",
+   "note": "job fe73d43bb9e4; gewählt aus count 3"
+  },
+  "guard_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is slightly open under his moustache, a narrow opening, as in a soft vowel. Change only his mouth. Keep his face, eyes, moustache, cap, pose, arms, uniform, chair, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "guard_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 37200,
+    "count": 1
+   },
+   "inputs": [
+    "guard_idle_src"
+   ],
+   "output": "work/cache/characters/guard/talk_small.png",
+   "date": "2026-11-15",
+   "note": "job 43fc4dfd0656"
+  },
+  "guard_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is open under his moustache in the middle of a word. Change only his mouth. Keep his face, eyes, moustache, cap, pose, arms, uniform, chair, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "guard_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 37300,
+    "count": 1
+   },
+   "inputs": [
+    "guard_idle_src"
+   ],
+   "output": "work/cache/characters/guard/talk_open.png",
+   "date": "2026-11-15",
+   "note": "job 3a81ed946735"
+  },
+  "guard_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "guard_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "guard_idle_src"
+   ],
+   "output": "work/cache/characters/guard/idle_cutout.png",
+   "date": "2026-11-15",
+   "note": "job 64f9be90a517 (alle sechs Figuren in einem Auftrag)"
+  },
+  "guard": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/guard/",
+    "--mouth",
+    "365",
+    "280",
+    "450",
+    "335",
+    "--height",
+    "120"
+   ],
+   "inputs": [
+    "guard_idle_src",
+    "guard_talk_small_src",
+    "guard_talk_open_src",
+    "guard_idle_cutout"
+   ],
+   "output": "assets/characters/guard/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 120 px, im Glaskasten am Bahnhof, Bahnhofsgröße"
+  },
+  "candidate_f_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "A young female candidate of a secret society, a serious, diligent woman of about thirty with dark hair in a tight bun, round glasses and a pale earnest face, wearing a plain light grey buttoned cardigan over a white blouse, a grey pleated skirt, grey tights and black flat shoes, holding a small grey booklet in both hands in front of her chest, standing upright facing the viewer, both feet on the ground, full body from head to shoes, uncropped, plain flat solid magenta background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 832,
+    "height": 1248,
+    "seed": 38001,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/candidate_f/front.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 4 (job d1e251b08a42)"
+  },
+  "candidate_f_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same woman now sits upright on an invisible chair, seen exactly from the side, her body and face turned to the right of the picture, both feet on the ground, knees bent at a right angle, reading in the small grey booklet that she holds in both hands in front of her. Only the woman is in the picture, no chair is visible. The whole woman is visible, uncropped. Keep her face, glasses, hair bun, grey cardigan, white blouse, grey skirt, tights, shoes, colors, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "candidate_f_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 38100,
+    "count": 1
+   },
+   "inputs": [
+    "candidate_f_front"
+   ],
+   "output": "work/cache/characters/candidate_f/idle_src.png",
+   "date": "2026-11-15",
+   "note": "job 19cc7c463efb; gewählt aus count 3"
+  },
+  "candidate_f_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The woman is speaking: her mouth is slightly open, a narrow opening, as in a soft vowel. Change only her mouth. Keep her face, eyes, glasses, hair bun, pose, hands, booklet, clothes, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "candidate_f_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 38200,
+    "count": 1
+   },
+   "inputs": [
+    "candidate_f_idle_src"
+   ],
+   "output": "work/cache/characters/candidate_f/talk_small.png",
+   "date": "2026-11-15",
+   "note": "job c18f1580a15a"
+  },
+  "candidate_f_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The woman is speaking: her mouth is open in the middle of a word. Change only her mouth. Keep her face, eyes, glasses, hair bun, pose, hands, booklet, clothes, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "candidate_f_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 38300,
+    "count": 1
+   },
+   "inputs": [
+    "candidate_f_idle_src"
+   ],
+   "output": "work/cache/characters/candidate_f/talk_open.png",
+   "date": "2026-11-15",
+   "note": "job 4eda3c8d0696"
+  },
+  "candidate_f_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "candidate_f_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "candidate_f_idle_src"
+   ],
+   "output": "work/cache/characters/candidate_f/idle_cutout.png",
+   "date": "2026-11-15",
+   "note": "job 64f9be90a517 (alle sechs Figuren in einem Auftrag)"
+  },
+  "candidate_f": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/candidate_f/",
+    "--mouth",
+    "425",
+    "255",
+    "490",
+    "305",
+    "--height",
+    "240"
+   ],
+   "inputs": [
+    "candidate_f_idle_src",
+    "candidate_f_talk_small_src",
+    "candidate_f_talk_open_src",
+    "candidate_f_idle_cutout"
+   ],
+   "output": "assets/characters/candidate_f/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 240 px, am Frühstückstisch links, Blick nach rechts"
+  },
+  "candidate_m_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "A young male candidate of a secret society, a chatty, gossipy man of about thirty with messy ginger hair, a thin ginger moustache and a curious, sly grin, wearing a light grey sweater vest over a white shirt with rolled-up sleeves, light grey trousers and brown loafers, standing upright facing the viewer, arms at his sides, both feet on the ground, full body from head to shoes, uncropped, plain flat solid magenta background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 832,
+    "height": 1248,
+    "seed": 39002,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/candidate_m/front.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 4 (job 3e08e8f311f8)"
+  },
+  "candidate_m_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same man now sits relaxed on an invisible chair, seen from the side in a three-quarter view, his body turned to the left of the picture and his face turned towards the viewer with a sly grin, both feet on the ground, knees bent at a right angle, one elbow resting forward as if on a table, holding a teacup in that hand. Only the man is in the picture, no chair and no table are visible. The whole man is visible, uncropped. Keep his face, ginger hair, moustache, grey sweater vest, white shirt, grey trousers, loafers, colors, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "candidate_m_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 39102,
+    "count": 1
+   },
+   "inputs": [
+    "candidate_m_front"
+   ],
+   "output": "work/cache/characters/candidate_m/idle_src.png",
+   "date": "2026-11-15",
+   "note": "job cc04f120f593; gewählt aus count 3"
+  },
+  "candidate_m_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is slightly open under his moustache, a narrow opening, as in a soft vowel. Change only his mouth. Keep his face, eyes, ginger hair, moustache, pose, hands, teacup, clothes, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "candidate_m_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 39200,
+    "count": 1
+   },
+   "inputs": [
+    "candidate_m_idle_src"
+   ],
+   "output": "work/cache/characters/candidate_m/talk_small.png",
+   "date": "2026-11-15",
+   "note": "job b8b23fa8637b"
+  },
+  "candidate_m_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is open under his moustache in the middle of a word. Change only his mouth. Keep his face, eyes, ginger hair, moustache, pose, hands, teacup, clothes, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "candidate_m_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 39300,
+    "count": 1
+   },
+   "inputs": [
+    "candidate_m_idle_src"
+   ],
+   "output": "work/cache/characters/candidate_m/talk_open.png",
+   "date": "2026-11-15",
+   "note": "job 2335e4d8b264"
+  },
+  "candidate_m_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "candidate_m_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "candidate_m_idle_src"
+   ],
+   "output": "work/cache/characters/candidate_m/idle_cutout.png",
+   "date": "2026-11-15",
+   "note": "job 64f9be90a517 (alle sechs Figuren in einem Auftrag)"
+  },
+  "candidate_m": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/candidate_m/",
+    "--mouth",
+    "345",
+    "270",
+    "430",
+    "330",
+    "--height",
+    "240"
+   ],
+   "inputs": [
+    "candidate_m_idle_src",
+    "candidate_m_talk_small_src",
+    "candidate_m_talk_open_src",
+    "candidate_m_idle_cutout"
+   ],
+   "output": "assets/characters/candidate_m/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 240 px, am Frühstückstisch rechts, mit Teetasse"
   }
  }
 }
