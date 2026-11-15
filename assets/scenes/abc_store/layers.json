@@ -5,5 +5,24 @@
   768
  ],
  "background": "background.png",
- "layers": {}
+ "layers": {
+  "hose_taken": {
+   "name": "ein Schlauch weg",
+   "type": "state",
+   "file": "sprites/hose_taken.png",
+   "x": 827,
+   "y": 260,
+   "w": 179,
+   "h": 206
+  },
+  "salt_taken": {
+   "name": "zwei Säcke weniger",
+   "type": "state",
+   "file": "sprites/salt_taken.png",
+   "x": 1158,
+   "y": 347,
+   "w": 186,
+   "h": 277
+  }
+ }
 }

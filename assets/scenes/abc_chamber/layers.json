@@ -59,6 +59,24 @@
    "y": 294,
    "w": 566,
    "h": 371
+  },
+  "capsule_gone": {
+   "name": "Kapsel weg",
+   "type": "state",
+   "file": "sprites/capsule_gone.png",
+   "x": 432,
+   "y": 154,
+   "w": 89,
+   "h": 528
+  },
+  "capsule": {
+   "name": "Rettungskapsel",
+   "type": "state",
+   "file": "sprites/capsule.png",
+   "x": 432,
+   "y": 114,
+   "w": 87,
+   "h": 561
   }
  }
 }

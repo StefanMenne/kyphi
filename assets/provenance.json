@@ -4886,10 +4886,22 @@
     "--name",
     "ABC GmbH: Materiallager",
     "--base",
-    "work/assets/scenes/abc_store/draft.png"
+    "work/assets/scenes/abc_store/draft.png",
+    "--layer",
+    "hose_taken",
+    "state",
+    "work/assets/scenes/abc_store/draft_hose_taken.png",
+    "ein Schlauch weg",
+    "--layer",
+    "salt_taken",
+    "state",
+    "work/assets/scenes/abc_store/draft_salt_taken.png",
+    "zwei Säcke weniger"
    ],
    "inputs": [
-    "work/assets/scenes/abc_store/draft.png"
+    "work/assets/scenes/abc_store/draft.png",
+    "work/assets/scenes/abc_store/draft_hose_taken.png",
+    "work/assets/scenes/abc_store/draft_salt_taken.png"
    ],
    "output": "assets/scenes/abc_store/",
    "date": "2026-11-15",
@@ -5017,7 +5029,22 @@
     "clean",
     "state",
     "work/assets/scenes/abc_chamber/draft_clean.png",
-    "ohne Bohrarm und Träger"
+    "ohne Bohrarm und Träger",
+    "--layer",
+    "capsule_gone",
+    "state",
+    "work/assets/scenes/abc_chamber/draft_capsule_gone.png",
+    "Kapsel weg",
+    "--whole",
+    "capsule_gone",
+    "--sprite",
+    "capsule",
+    "state",
+    "work/cache/scenes/abc_chamber/capsule.png",
+    "432",
+    "114",
+    "561",
+    "Rettungskapsel"
    ],
    "inputs": [
     "work/assets/scenes/abc_chamber/draft.png",
@@ -5026,7 +5053,9 @@
     "work/assets/scenes/abc_chamber/draft_timbers_0.png",
     "work/assets/scenes/abc_chamber/draft_bucket_taken.png",
     "work/assets/scenes/abc_chamber/draft_wire_taken.png",
-    "work/assets/scenes/abc_chamber/draft_clean.png"
+    "work/assets/scenes/abc_chamber/draft_clean.png",
+    "work/assets/scenes/abc_chamber/draft_capsule_gone.png",
+    "abc_chamber_capsule"
    ],
    "output": "assets/scenes/abc_chamber/",
    "date": "2026-11-15",
@@ -5066,6 +5095,22 @@
    "output": "assets/scenes/abc_rig_panel/",
    "date": "2026-11-15",
    "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_chamber_capsule": {
+   "tool": "script",
+   "script": "work/scripts/poly_cut.py",
+   "args": [
+    "work/assets/scenes/abc_chamber/draft.png",
+    "work/cache/scenes/abc_chamber/capsule.png",
+    "472,116 481,116 481,338 472,338",
+    "466,336 486,336 487,356 515,416 516,580 486,642 494,672 458,672 466,642 436,580 434,416 465,356"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_chamber/draft.png"
+   ],
+   "output": "work/cache/scenes/abc_chamber/capsule.png",
+   "date": "2026-11-15",
+   "note": "Rettungskapsel mit Seil als eigenes Sprite (fährt hoch); Polygone von Hand."
   }
  }
 }

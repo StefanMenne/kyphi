@@ -1163,7 +1163,26 @@
     1344,
     768
    ],
-   "layers": {}
+   "layers": {
+    "hose_taken": {
+     "name": "ein Schlauch weg",
+     "type": "state",
+     "file": "scenes/abc_store/sprites/hose_taken.png",
+     "x": 827,
+     "y": 260,
+     "w": 179,
+     "h": 206
+    },
+    "salt_taken": {
+     "name": "zwei Säcke weniger",
+     "type": "state",
+     "file": "scenes/abc_store/sprites/salt_taken.png",
+     "x": 1158,
+     "y": 347,
+     "w": 186,
+     "h": 277
+    }
+   }
   },
   "abc_payroll_office": {
    "name": "ABC GmbH: Lohnbüro",
@@ -1300,6 +1319,24 @@
      "y": 294,
      "w": 566,
      "h": 371
+    },
+    "capsule_gone": {
+     "name": "Kapsel weg",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/capsule_gone.png",
+     "x": 432,
+     "y": 154,
+     "w": 89,
+     "h": 528
+    },
+    "capsule": {
+     "name": "Rettungskapsel",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/capsule.png",
+     "x": 432,
+     "y": 114,
+     "w": 87,
+     "h": 561
     }
    }
   },
