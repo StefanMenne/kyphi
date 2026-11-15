@@ -197,12 +197,10 @@ func present(item: String) -> void:
 ## Schritt 6: das Licht der Spiegel fällt durch die Öffnung
 func the_light() -> void:
 	Game.set_flag("hearing", 6)
-	if not Game.fast:
-		light.visible = true
-		light.modulate.a = 0.0
-		await create_tween().tween_property(light, "modulate:a", 1.0, 2.0).finished
+	# erstes und letztes Bild sind der Saal dunkel und hell mit Martin am Stein: harter Schnitt hin und zurück
+	await Game.main.ui.play_video("res://assets/videos/area_52_light.ogv")
 	refresh()
-	await narrate("[Eine Lichtsäule fällt durch die Öffnung auf den Stein. Der Saal wird hell wie ein Vormittag.]")
+	Game.main.ui.fade.color.a = 0.0
 	await voice("Wer hat Licht bestellt?")
 	await Game.say("malin", "… Das ist meine Bake.")
 	await voice("Dann sprechen wir heute bei vollem Licht.")
@@ -227,7 +225,8 @@ func win() -> void:
 	await narrate("[Ihre Hand auf dem Stein ist blau geworden. Die Bänke werden unruhig.]")
 	await say("Der Zünder lag bis heute Nacht in Kasten 12, in einer Dose. Die Dose habe ich eingestrichen.")
 	await say("Halten Sie den Zünder ins Licht. … Nichts. Der war sauber. Und jetzt sehen Sie auf Ihre Hand.")
-	await narrate("[Voss' Hand ist purpurn.]")
+	await Game.main.ui.play_video("res://assets/videos/area_52_hand.ogv")
+	Game.main.ui.fade.color.a = 0.0
 	await voss("Dieser Gestank …")
 	await say("Knoblauch. Der geht weg. Die Farbe nicht.")
 	await voice("Purpur lügt nicht. Die Karte, Revisorin.")

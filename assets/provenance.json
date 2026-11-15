@@ -19273,6 +19273,260 @@
    ],
    "output": "assets/voices/elder/kommen_sie_herunter_hier_unten.wav",
    "date": "2026-11-15"
+  },
+  "area_52_video_keys": {
+   "tool": "script",
+   "script": "work/scripts/a52_video_keys.py",
+   "args": [
+    "work/cache/videos/area_52/"
+   ],
+   "inputs": [
+    "area_52_station",
+    "area_52_cliff_path",
+    "area_52_hall"
+   ],
+   "output": "work/cache/videos/area_52/",
+   "date": "2026-11-15",
+   "note": "station_arch, cliff_day, hall_dark, hall_light (mit Martin aus assets/characters/martin/stand_fr_00.png)"
+  },
+  "area_52_night_img": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "It is deep night: a dark navy blue sky with many small stars and a half moon, pale cold moonlight on the stone wall with the nest boxes, on the hut and on the path, the sea almost black with a silver moon reflection, the seabirds on the slope are dark shapes. No lamps anywhere. Keep the rock, the gate, the wall, the row of nest boxes, the hut, the round parapet, the path, the camera view and the drawing style exactly the same.",
+    "images": [
+     "work/cache/videos/area_52/cliff_day.png"
+    ],
+    "width": 1344,
+    "height": 768,
+    "seed": 14000,
+    "count": 1
+   },
+   "inputs": [
+    "area_52_video_keys"
+   ],
+   "output": "work/cache/videos/area_52/img/night.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3 (job 5e8d10ccbef3)"
+  },
+  "area_52_hand_img": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "Close-up of a woman's slim right hand with neat short nails, resting flat in a shallow hand-shaped hollow in the flat top of a block of pale polished stone. A narrow white sleeve cuff and the edge of a dark aubergine-purple suit sleeve are visible at the wrist. Bright white daylight falls straight down onto the hand and the stone from above, the surroundings fade into dark grey stone. The skin of the hand has a faint greenish tint. Hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style, close-up, seen from above at a slight angle, no text",
+    "width": 1344,
+    "height": 768,
+    "seed": 14100,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/videos/area_52/img/hand.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 4 (job 632a183f9d2b)"
+  },
+  "area_52_hand_purple_img": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The skin of the hand is now stained a deep, vivid royal purple, the whole palm side and the fingers, strongest at the fingertips, as if dyed with ink; the white cuff stays white. Keep the hand pose, the stone, the light, the sleeve and the drawing style exactly the same.",
+    "images": [
+     "area_52_hand_img"
+    ],
+    "width": 1344,
+    "height": 768,
+    "seed": 14200,
+    "count": 1
+   },
+   "inputs": [
+    "area_52_hand_img"
+   ],
+   "output": "work/cache/videos/area_52/img/hand_purple.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3 (job 7e32d5ec2011)"
+  },
+  "area_52_arrival_video": {
+   "tool": "gb10-assets/generate_video",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "ltx-2.5",
+    "prompt": "Hand-drawn comic style, a station hall in a basalt cavern with a wide natural rock arch that opens onto a bright sky and the sea far below, a glass guard booth and a black display board on the left, an iron railing in the arch, stone steps on the right. The camera stays completely still. Outside the arch, hundreds of small white seabirds with black caps suddenly rise up from below the railing all at once, a dense swirling white cloud of terns that flies up past the arch, circles over the sea and slowly scatters into the distance until only a few birds remain in the sky. Nothing inside the hall moves. Bright daylight through the arch. Sounds: a sudden roar of hundreds of wings, a loud chorus of shrill tern cries, wind and the sea far below, then the cries fade.",
+    "images": [
+     "work/cache/videos/area_52/station_arch.png",
+     "work/cache/videos/area_52/station_arch.png"
+    ],
+    "width": 1344,
+    "height": 768,
+    "duration_s": 5,
+    "fps": 24,
+    "frames": false,
+    "enhance_prompt": false,
+    "seed": 44002,
+    "count": 1
+   },
+   "inputs": [
+    "area_52_video_keys"
+   ],
+   "output": "work/cache/videos/area_52/arrival/video_44002.mp4",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3; die Vögel fliegen in allen Varianten auch durch die Halle (job 0ceaa656b6c4). Ton aus dem Video."
+  },
+  "area_52_arrival_ogv": {
+   "tool": "script",
+   "script": "ffmpeg",
+   "args": [
+    "-c:v",
+    "libtheora",
+    "-q:v",
+    "7",
+    "-c:a",
+    "libvorbis",
+    "-q:a",
+    "5"
+   ],
+   "inputs": [
+    "area_52_arrival_video"
+   ],
+   "output": "assets/videos/area_52_arrival.ogv",
+   "date": "2026-11-15"
+  },
+  "area_52_light_video": {
+   "tool": "gb10-assets/generate_video",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "ltx-2.5",
+    "prompt": "Hand-drawn comic style, an ancient round stone cistern used as an assembly hall, dark and dim, a waist-high pale stone block in the centre and a man in a long brown coat standing still beside it. The camera stays completely still and nothing moves except the light. A pale grey glimmer comes through the round opening in the domed ceiling, then grows quickly brighter until a broad brilliant white column of daylight falls straight down onto the stone block, and the whole hall becomes bright as a late morning, with sharp shadows behind the benches. Dust glitters in the light column. Sounds: a deep rising hum, a soft whoosh as the light arrives, then a quiet ringing echo in the stone hall and murmuring people.",
+    "images": [
+     "work/cache/videos/area_52/hall_dark.png",
+     "work/cache/videos/area_52/hall_light.png"
+    ],
+    "width": 1344,
+    "height": 768,
+    "duration_s": 5,
+    "fps": 24,
+    "frames": false,
+    "enhance_prompt": false,
+    "seed": 44101,
+    "count": 1
+   },
+   "inputs": [
+    "area_52_video_keys"
+   ],
+   "output": "work/cache/videos/area_52/light/video_44101.mp4",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3 (job 96e59516ae70). Ton aus dem Video."
+  },
+  "area_52_light_ogv": {
+   "tool": "script",
+   "script": "ffmpeg",
+   "args": [
+    "-c:v",
+    "libtheora",
+    "-q:v",
+    "7",
+    "-c:a",
+    "libvorbis",
+    "-q:a",
+    "5"
+   ],
+   "inputs": [
+    "area_52_light_video"
+   ],
+   "output": "assets/videos/area_52_light.ogv",
+   "date": "2026-11-15"
+  },
+  "area_52_night_video": {
+   "tool": "gb10-assets/generate_video",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "ltx-2.5",
+    "prompt": "Hand-drawn comic style, night on a rocky island, moonlight, a low dry-stone wall with a row of small wooden nest boxes, a hut and a round stone parapet behind, the dark sea. The camera stays completely still. A dark slim figure in a long coat, seen only as a shadowy silhouette, walks quickly in from the left along the path to the wall, opens the lid of one nest box in the middle of the row, a small dark seabird bursts out and flutters away into the night. The figure takes something small out of the box, closes the lid, turns and throws a small object in a high arc far over the wall towards the sea, then hurries back out of the picture to the left. Sounds: wind, distant waves, quick footsteps on gravel, a wooden lid creaking, the sharp flutter and cry of a small bird, a faint splash far below.",
+    "images": [
+     "work/cache/videos/area_52/img/night.png",
+     "work/cache/videos/area_52/img/night.png"
+    ],
+    "width": 1344,
+    "height": 768,
+    "duration_s": 7,
+    "fps": 24,
+    "frames": false,
+    "enhance_prompt": false,
+    "seed": 44201,
+    "count": 1
+   },
+   "inputs": [
+    "area_52_night_img"
+   ],
+   "output": "work/cache/videos/area_52/night/video_44201.mp4",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 4 (job 009087472fc9). Ton aus dem Video."
+  },
+  "area_52_night_ogv": {
+   "tool": "script",
+   "script": "ffmpeg",
+   "args": [
+    "-c:v",
+    "libtheora",
+    "-q:v",
+    "7",
+    "-c:a",
+    "libvorbis",
+    "-q:a",
+    "5"
+   ],
+   "inputs": [
+    "area_52_night_video"
+   ],
+   "output": "assets/videos/area_52_night.ogv",
+   "date": "2026-11-15"
+  },
+  "area_52_hand_video": {
+   "tool": "gb10-assets/generate_video",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "ltx-2.5",
+    "prompt": "Hand-drawn comic style, close-up of a woman's hand resting in a hand-shaped hollow of a pale stone block in bright white light, a purple suit sleeve with a white cuff. The camera stays completely still and the hand does not move. Slowly the skin of the hand changes colour: first a pale green tint, then it turns blue, and finally a deep vivid purple spreads over the fingers and the whole hand, as if ink were rising in the skin. At the end the fingers twitch slightly. Sounds: a tense silence in a stone hall, a low swelling tone, a murmur rising from an audience, a sharp intake of breath.",
+    "images": [
+     "work/cache/videos/area_52/img/hand.png",
+     "work/cache/videos/area_52/img/hand_purple.png"
+    ],
+    "width": 1344,
+    "height": 768,
+    "duration_s": 5,
+    "fps": 24,
+    "frames": false,
+    "enhance_prompt": false,
+    "seed": 44300,
+    "count": 1
+   },
+   "inputs": [
+    "area_52_hand_img",
+    "area_52_hand_purple_img"
+   ],
+   "output": "work/cache/videos/area_52/hand/video_44300.mp4",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3 (job c1bea9ebb9de). Ton aus dem Video."
+  },
+  "area_52_hand_ogv": {
+   "tool": "script",
+   "script": "ffmpeg",
+   "args": [
+    "-c:v",
+    "libtheora",
+    "-q:v",
+    "7",
+    "-c:a",
+    "libvorbis",
+    "-q:a",
+    "5"
+   ],
+   "inputs": [
+    "area_52_hand_video"
+   ],
+   "output": "assets/videos/area_52_hand.ogv",
+   "date": "2026-11-15"
   }
  }
 }

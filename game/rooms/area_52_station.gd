@@ -32,7 +32,9 @@ func refresh() -> void:
 func on_enter(from: String) -> void:
 	if not Game.flag("a52_arrived"):
 		Game.set_flag("a52_arrived")
-		await narrate("[Draußen vor dem Bogen fliegen Hunderte Seeschwalben auf, alle zugleich, und kreisen schreiend über dem Meer.]")
+		# Schnitt auf den Felsbogen: die Seeschwalben fliegen auf (rechter Bildschirm des Bahnhofs)
+		await Game.main.ui.play_video("res://assets/videos/area_52_arrival.ogv")
+		Game.main.ui.fade.color.a = 0.0
 		await say("Tageslicht. Zum ersten Mal seit dem Museum.")
 	elif from == "train_cabin" and Game.flag("hearing_done"):
 		await Game.say("guard", "Purpur. Die Revision. Dann stehen Sie ab heute nicht mehr auf meiner Anzeige.")

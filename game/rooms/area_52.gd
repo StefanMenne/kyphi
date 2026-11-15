@@ -57,8 +57,8 @@ static func night() -> void:
 	await main.ui.fade_out(1.0)
 	await main.ui.big_text("Nacht auf der Insel.\n1:30 Uhr", 2.2)
 	Game.set_flag("a52_night_done")
-	await Game.say("", "[An der Mauer mit den Nistkästen bewegt sich eine Gestalt. Ein Deckel klappt. Eine Sturmschwalbe flattert davon.]")
-	await Game.say("", "[Etwas Kleines fliegt in hohem Bogen über die Klippe.]")
+	# An der Mauer: eine Gestalt öffnet Kasten 12, die Sturmschwalbe fliegt auf, die Dose fliegt über die Klippe
+	await main.ui.play_video("res://assets/videos/area_52_night.ogv")
 	await main.ui.big_text("Eine Glocke.\nErstes Licht.", 2.2)
 	Game.set_flag("hearing", 1)
 	main._load_room("area_52_hall", "area_52_room_6")

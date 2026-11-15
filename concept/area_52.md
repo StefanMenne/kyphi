@@ -688,4 +688,7 @@ Die früher offenen Punkte sind so entschieden:
 - Anhörung im Saal: Gegenstände auf den Lichtstein (Bürgschaft, Unfallanzeige, Zünderdraht, Leinenstreifen,
   Abschrift); das Licht kommt nach dem Zünderdraht. Danach „Ende von Teil 2“; der Kartenleser am Hangartor nimmt die
   purpurne Karte an, dahinter beginnt Teil 3 (noch nicht gebaut).
-- Noch ohne eigenes Bild: Voss stehend am Stein und die Zuhörer auf den Bänken (Erzähltext), die vier Videos.
+- Videos: Ankunft (Schnitt auf den Felsbogen, die Seeschwalben fliegen auf), die Nacht an den Nistkästen (zwischen
+  den Zwischentiteln), das Licht im Saal (erstes und letztes Bild: Saal dunkel und hell mit Martin am Stein), die
+  Hand wird purpurn (Nahaufnahme). Schlüsselbilder aus work/scripts/a52_video_keys.py.
+- Noch ohne eigenes Bild: Voss stehend am Stein und die Zuhörer auf den Bänken (Erzähltext).
