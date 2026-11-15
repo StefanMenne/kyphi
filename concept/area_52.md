@@ -675,3 +675,17 @@ Die früher offenen Punkte sind so entschieden:
 - **Die Anwärter** im Gästehaus sind zwei Figuren mit Klatsch über Voss und den freien Sitz (siehe Figuren).
 - **Stollen 7:** Brenner hat auf einen zweiten Zugang unter die Insel zugehalten. Wer ihn bestellt hat und wer
   ihn verhindern wollte, klärt Teil 3.
+
+## Im Spiel (game/rooms/area_52_*.gd, gemeinsamer Zustand in game/rooms/area_52.gd)
+
+- Der Posten lässt Martin nur mit schwarzer (oder purpurner) Karte die Treppe hinauf.
+- Der Leinenstreifen entsteht mit Spatel und Medaille; an der Wäscheleine öffnet sich das Vollbild, in dem die
+  Schrift grün, blau und purpurn erscheint.
+- Feddersen öffnet Kasten 12, sobald er den beschriebenen Streifen sieht; die Abschrift gibt er nach der Antwort
+  „Der Zug.“ (Frage erst nach dem Beobachtungsbuch).
+- Die Falle: Purpurschnecke auf die Dose in der Nahansicht von Kasten 12; Martin klappt den Deckel zu. Der Köder
+  wirkt erst mit Abschrift, Falle und erkanntem Rauchmelder.
+- Anhörung im Saal: Gegenstände auf den Lichtstein (Bürgschaft, Unfallanzeige, Zünderdraht, Leinenstreifen,
+  Abschrift); das Licht kommt nach dem Zünderdraht. Danach „Ende von Teil 2“; der Kartenleser am Hangartor nimmt die
+  purpurne Karte an, dahinter beginnt Teil 3 (noch nicht gebaut).
+- Noch ohne eigenes Bild: Voss stehend am Stein und die Zuhörer auf den Bänken (Erzähltext), die vier Videos.

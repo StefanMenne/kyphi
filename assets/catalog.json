@@ -421,6 +421,70 @@
    "icon": "items/accident_report.png",
    "icon_small": "items/accident_report_128.png",
    "part": 2
+  },
+  "shell_shard": {
+   "name": "Schalenscherbe",
+   "found": "Scherbenhügel in der Purpurbucht (Area 52)",
+   "use": "die richtige Schnecke im Gezeitentümpel erkennen",
+   "icon": "items/shell_shard.png",
+   "icon_small": "items/shell_shard_128.png",
+   "part": 2
+  },
+  "sea_snail": {
+   "name": "Purpurschnecke",
+   "found": "Gezeitentümpel, mit der Pinzette (Area 52)",
+   "use": "Saft auf die Ringdose in Kasten 12",
+   "icon": "items/sea_snail.png",
+   "icon_small": "items/sea_snail_128.png",
+   "part": 2
+  },
+  "target_beacon": {
+   "name": "Zielbake",
+   "found": "Übungsfeld in der Purpurbucht (Area 52)",
+   "use": "an die Lichtöffnung des Saals stellen",
+   "icon": "items/target_beacon.png",
+   "icon_small": "items/target_beacon_128.png",
+   "part": 2
+  },
+  "linen_strip": {
+   "name": "Leinenstreifen",
+   "found": "in der Medaille von 412 (Spatel)",
+   "use": "in der Sonne an die Wäscheleine der Vogelwarte",
+   "icon": "items/linen_strip.png",
+   "icon_small": "items/linen_strip_128.png",
+   "part": 2
+  },
+  "linen_strip_written": {
+   "name": "Leinenstreifen (beschrieben)",
+   "found": "Wäscheleine der Vogelwarte",
+   "use": "Feddersen zeigen; Anhörung",
+   "icon": "items/linen_strip_written.png",
+   "icon_small": "items/linen_strip_written_128.png",
+   "part": 2
+  },
+  "logbook_copy": {
+   "name": "Abschrift aus dem Beobachtungsbuch",
+   "found": "Feddersen (Antwort „der Zug“)",
+   "use": "Anhörung",
+   "icon": "items/logbook_copy.png",
+   "icon_small": "items/logbook_copy_128.png",
+   "part": 2
+  },
+  "key_room_6": {
+   "name": "Schlüssel Zimmer 6",
+   "found": "Schlüsselbrett im Gästehaus",
+   "use": "Zimmer 6",
+   "icon": "items/key_room_6.png",
+   "icon_small": "items/key_room_6_128.png",
+   "part": 2
+  },
+  "purple_card": {
+   "name": "Purpurne Karte",
+   "found": "Dr. Voss nach der Anhörung",
+   "use": "Hangartor (Teil 3); Zeitkammer in der Innenerde",
+   "icon": "items/purple_card.png",
+   "icon_small": "items/purple_card_128.png",
+   "part": 2
   }
  },
  "scenes": {

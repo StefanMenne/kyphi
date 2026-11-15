@@ -1,0 +1,16 @@
+{
+ "floor": [[660, 740], [700, 740], [700, 768], [660, 768]],
+ "depth": [[740, 300], [768, 320]],
+ "entries": {
+  "": {"pos": [680, 760], "face": "back", "door": ""}
+ },
+ "hotspots": {
+  "back": {"area": [0, 0, 1344, 768], "walk": [680, 760], "face": "back"},
+  "pool": {"area": [150, 80, 1050, 620], "walk": [680, 760], "face": "back"},
+  "limpets": {"area": [250, 140, 330, 230], "walk": [680, 760], "face": "back"},
+  "mussels": {"area": [120, 430, 400, 300], "walk": [680, 760], "face": "back"},
+  "periwinkles": {"area": [500, 280, 330, 200], "walk": [680, 760], "face": "back"},
+  "top_shells": {"area": [780, 120, 300, 200], "walk": [680, 760], "face": "back"},
+  "murex": {"area": [800, 380, 420, 300], "walk": [680, 760], "face": "back"}
+ }
+}

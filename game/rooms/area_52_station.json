@@ -1,0 +1,20 @@
+{
+ "floor": [[60, 768], [140, 695], [2440, 695], [2600, 768]],
+ "depth": [[695, 150], [768, 190]],
+ "entries": {
+  "": {"pos": [1200, 720], "face": "right", "door": ""},
+  "train_cabin": {"pos": [1200, 720], "face": "right", "door": ""},
+  "area_52_cliff_path": {"pos": [2440, 720], "face": "left", "door": ""},
+  "area_52_trip_board": {"pos": [1720, 720], "face": "back", "door": ""}
+ },
+ "sprites": {"guard": [1754, 525]},
+ "hotspots": {
+  "tube": {"area": [110, 290, 1380, 400], "walk": [700, 720], "face": "back"},
+  "train_door": {"area": [1170, 450, 60, 130], "walk": [1200, 720], "face": "back"},
+  "board": {"area": [1525, 40, 395, 275], "walk": [1720, 720], "face": "back"},
+  "booth": {"area": [1595, 340, 300, 370], "walk": [1650, 720], "face": "back"},
+  "guard": {"area": [1754, 525, 53, 120], "walk": [1760, 720], "face": "back"},
+  "arch": {"area": [1915, 60, 560, 560], "walk": [2200, 720], "face": "back"},
+  "stairs": {"area": [2430, 540, 160, 228], "walk": [2470, 720], "face": "right"}
+ }
+}

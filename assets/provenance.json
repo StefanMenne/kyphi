@@ -13731,6 +13731,435 @@
    "output": "assets/characters/candidate_m/",
    "date": "2026-11-15",
    "note": "idle, talk_small, talk_open; 240 px, am Frühstückstisch rechts, mit Teetasse"
+  },
+  "shell_shard_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single broken piece of a large sea-snail shell, thick and pale cream with rows of small knobs on the outside, the inside of the curved shard shows a smooth orange-red glossy surface, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid green background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 41001,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/shell_shard/draft.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 3 (job d10f8de37c2c)"
+  },
+  "sea_snail_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single live sea snail with a thick pale cream knobbly spiral shell and an orange-red opening, held by its shell in the tips of a pair of slim steel tweezers, a drop of milky fluid at the snail's opening, single object, centered, the whole object fully visible with margin, side view, isolated on a plain flat solid green background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 41101,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/sea_snail/draft.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 3 (job 6d487d2e3199)"
+  },
+  "target_beacon_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single folded grey steel tripod strapped to one orange metal box with a carrying handle on top and a short black antenna, a portable survey target beacon, single object, centered, the whole object fully visible with margin, three-quarter view from slightly above, isolated on a plain flat solid magenta background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 41201,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/target_beacon/draft.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 3 (job e52010886633)"
+  },
+  "linen_strip_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single narrow strip of coarse pale linen, as long as a hand and two fingers wide, loosely rolled up at one end, with a few faint pale yellow-green stains on it, nothing written on it, single object, centered, the whole object fully visible with margin, seen from above, isolated on a plain flat solid magenta background, no shadow, no text, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 41300,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/linen_strip/draft.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 3 (job 97216f27f278)"
+  },
+  "logbook_copy_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single sheet of lined notebook paper torn out cleanly, folded once, with a few rows of short handwritten pencil notes and times in neat columns, the writing small and illegible, single object, centered, the whole object fully visible with margin, seen from above at a slight angle, isolated on a plain flat solid magenta background, no shadow, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 41400,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/logbook_copy/draft.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 3 (job 7d5ef130f430)"
+  },
+  "key_room_6_draft": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "a single old iron door key with a round brass tag on a short string, the tag shows the black number \"6\", single object, centered, the whole object fully visible with margin, lying diagonally, seen from above, isolated on a plain flat solid magenta background, no shadow, game inventory icon, hand-drawn 2D point-and-click adventure game art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1024,
+    "height": 1024,
+    "seed": 41501,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/items/key_room_6/draft.png",
+   "date": "2026-11-15",
+   "note": "Area 52; gewählt aus count 3 (job 18c807bb2f5a)"
+  },
+  "shell_shard_broken": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "Make this a broken shard instead of a whole shell: only a curved piece of the shell remains, about a third of it, with sharp jagged broken edges, the knobby pale outside and a part of the glossy orange-red inside visible. Keep the drawing style, the colors and the plain flat green background exactly the same.",
+    "images": [
+     "shell_shard_draft"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seed": 41012,
+    "count": 1
+   },
+   "inputs": [
+    "shell_shard_draft"
+   ],
+   "output": "work/cache/items/shell_shard/broken.png",
+   "date": "2026-11-15",
+   "note": "der Entwurf zeigte eine ganze Schale; gewählt aus count 3 (job 988c68dfc92c)"
+  },
+  "shell_shard_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "shell_shard_broken"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "shell_shard_broken"
+   ],
+   "output": "work/cache/items/shell_shard/cutout.png",
+   "date": "2026-11-15",
+   "note": "job bf9a3032d146"
+  },
+  "sea_snail_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "sea_snail_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "sea_snail_draft"
+   ],
+   "output": "work/cache/items/sea_snail/cutout.png",
+   "date": "2026-11-15",
+   "note": "job 0754bc4af8a4"
+  },
+  "target_beacon_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "target_beacon_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "target_beacon_draft"
+   ],
+   "output": "work/cache/items/target_beacon/cutout.png",
+   "date": "2026-11-15",
+   "note": "job 0754bc4af8a4"
+  },
+  "linen_strip_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "linen_strip_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "linen_strip_draft"
+   ],
+   "output": "work/cache/items/linen_strip/cutout.png",
+   "date": "2026-11-15",
+   "note": "job 0754bc4af8a4"
+  },
+  "logbook_copy_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "logbook_copy_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "logbook_copy_draft"
+   ],
+   "output": "work/cache/items/logbook_copy/cutout.png",
+   "date": "2026-11-15",
+   "note": "job 0754bc4af8a4"
+  },
+  "key_room_6_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "key_room_6_draft"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "key_room_6_draft"
+   ],
+   "output": "work/cache/items/key_room_6/cutout.png",
+   "date": "2026-11-15",
+   "note": "job 0754bc4af8a4"
+  },
+  "linen_strip_written_draft": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "On the flat part of the linen strip there are now three short lines of small handwriting in dark purple ink, illegible scribbles, written by hand. Keep the linen strip, its roll, its frayed edges, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "linen_strip_draft"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seed": 41310,
+    "count": 1
+   },
+   "inputs": [
+    "linen_strip_draft"
+   ],
+   "output": "work/cache/items/linen_strip_written/draft.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 3 (job 1b447fe81789)"
+  },
+  "linen_strip_written_cut": {
+   "tool": "script",
+   "script": "work/scripts/alpha_from.py",
+   "args": [
+    "--dark",
+    "0"
+   ],
+   "inputs": [
+    "linen_strip_written_draft",
+    "linen_strip_cutout"
+   ],
+   "output": "work/cache/items/linen_strip_written/cut.png",
+   "date": "2026-11-15",
+   "note": "Form des leeren Streifens"
+  },
+  "purple_card_draft": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "Make the card a plain deep royal purple plastic card instead of black, with a soft satin sheen and the same soft shading. Remove the number: the card has no number and no text at all. Keep the rounded shape, the black outline, the drawing style and the plain magenta background exactly unchanged.",
+    "images": [
+     "work/assets/items/id_card/black_magenta.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seed": 41601,
+    "count": 1
+   },
+   "inputs": [
+    "work/assets/items/id_card/black_magenta.png"
+   ],
+   "output": "work/cache/items/purple_card/draft.png",
+   "date": "2026-11-15",
+   "note": "wie die graue Karte aus dem alten schwarzen Icon; gewählt aus count 3 (job 78ecf12dc117)"
+  },
+  "purple_card_cut": {
+   "tool": "script",
+   "script": "work/scripts/alpha_from.py",
+   "args": [
+    "--dark",
+    "0"
+   ],
+   "inputs": [
+    "purple_card_draft",
+    "work/assets/items/id_card/black.png"
+   ],
+   "output": "work/cache/items/purple_card/cut.png",
+   "date": "2026-11-15",
+   "note": "Form (Alpha) des alten Icons"
+  },
+  "shell_shard": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "shell_shard_cutout"
+   ],
+   "output": "assets/items/shell_shard.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch shell_shard_128.png"
+  },
+  "sea_snail": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "sea_snail_cutout"
+   ],
+   "output": "assets/items/sea_snail.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch sea_snail_128.png"
+  },
+  "target_beacon": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "target_beacon_cutout"
+   ],
+   "output": "assets/items/target_beacon.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch target_beacon_128.png"
+  },
+  "linen_strip": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "linen_strip_cutout"
+   ],
+   "output": "assets/items/linen_strip.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch linen_strip_128.png"
+  },
+  "logbook_copy": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "logbook_copy_cutout"
+   ],
+   "output": "assets/items/logbook_copy.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch logbook_copy_128.png"
+  },
+  "key_room_6": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "key_room_6_cutout"
+   ],
+   "output": "assets/items/key_room_6.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch key_room_6_128.png"
+  },
+  "linen_strip_written": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "linen_strip_written_cut"
+   ],
+   "output": "assets/items/linen_strip_written.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch linen_strip_written_128.png"
+  },
+  "purple_card": {
+   "tool": "script",
+   "script": "work/scripts/item_icon.py",
+   "args": [
+    "--size",
+    "512",
+    "--margin",
+    "10",
+    "--small",
+    "128"
+   ],
+   "inputs": [
+    "purple_card_cut"
+   ],
+   "output": "assets/items/purple_card.png",
+   "date": "2026-11-15",
+   "note": "schreibt auch purple_card_128.png"
   }
  }
 }

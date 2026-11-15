@@ -1,0 +1,25 @@
+{
+ "floor": [[240, 768], [260, 650], [1830, 650], [1850, 768]],
+ "depth": [[650, 330], [768, 420]],
+ "entries": {
+  "": {"pos": [280, 700], "face": "right", "door": ""},
+  "area_52_cliff_path": {"pos": [280, 700], "face": "right", "door": ""},
+  "area_52_room_6": {"pos": [1810, 700], "face": "left", "door": ""},
+  "area_52_summons": {"pos": [680, 690], "face": "back", "door": ""}
+ },
+ "sprites": {"voss": [1383, 318], "candidate_f": [575, 415], "candidate_m": [985, 415]},
+ "hotspots": {
+  "door": {"area": [55, 65, 205, 680], "walk": [270, 700], "face": "left"},
+  "house_rules": {"area": [262, 250, 38, 75], "walk": [320, 690], "face": "left"},
+  "noticeboard": {"area": [575, 235, 205, 145], "walk": [680, 690], "face": "back"},
+  "keys": {"area": [822, 250, 155, 105], "walk": [900, 690], "face": "back"},
+  "detector": {"area": [830, 148, 58, 56], "walk": [860, 690], "face": "back"},
+  "table": {"area": [685, 465, 285, 100], "walk": [830, 690], "face": "back"},
+  "candidate_f": {"area": [575, 415, 116, 240], "walk": [640, 700], "face": "back"},
+  "candidate_m": {"area": [985, 415, 117, 240], "walk": [1040, 700], "face": "back"},
+  "window": {"area": [1320, 175, 255, 260], "walk": [1450, 690], "face": "back"},
+  "desk": {"area": [1315, 470, 430, 250], "walk": [1530, 700], "face": "back"},
+  "voss": {"area": [1383, 318, 135, 170], "walk": [1450, 700], "face": "back"},
+  "room_door": {"area": [1840, 80, 155, 665], "walk": [1810, 700], "face": "right"}
+ }
+}

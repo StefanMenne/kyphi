@@ -1,0 +1,17 @@
+{
+ "floor": [[140, 768], [240, 610], [1120, 610], [1344, 720], [1344, 768]],
+ "depth": [[610, 240], [768, 300]],
+ "entries": {
+  "": {"pos": [250, 640], "face": "right", "door": ""},
+  "area_52_cliff_path": {"pos": [250, 640], "face": "right", "door": ""},
+  "area_52_hall_rules": {"pos": [880, 640], "face": "back", "door": ""},
+  "area_52_room_6": {"pos": [790, 650], "face": "left", "door": ""}
+ },
+ "hotspots": {
+  "arch": {"area": [60, 220, 200, 370], "walk": [250, 640], "face": "left"},
+  "benches": {"area": [245, 480, 270, 80], "walk": [380, 630], "face": "back"},
+  "grille": {"area": [545, 295, 145, 150], "walk": [620, 630], "face": "back"},
+  "tablet": {"area": [828, 260, 118, 197], "walk": [880, 640], "face": "back"},
+  "stone": {"area": [517, 494, 200, 118], "walk": [790, 650], "face": "left"}
+ }
+}

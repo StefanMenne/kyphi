@@ -1,0 +1,20 @@
+{
+ "floor": [[240, 768], [270, 640], [1650, 640], [1680, 700], [2000, 700], [2048, 768]],
+ "depth": [[640, 350], [768, 440]],
+ "entries": {
+  "": {"pos": [300, 700], "face": "right", "door": ""},
+  "area_52_cliff_path": {"pos": [300, 700], "face": "right", "door": ""},
+  "area_52_kessler_board": {"pos": [1420, 690], "face": "left", "door": ""}
+ },
+ "sprites": {"malin": [1198, 370]},
+ "hotspots": {
+  "stairs": {"area": [30, 90, 240, 620], "walk": [290, 700], "face": "left"},
+  "display": {"area": [515, 135, 440, 320], "walk": [730, 680], "face": "back"},
+  "desk": {"area": [965, 400, 585, 230], "walk": [1460, 690], "face": "left"},
+  "malin": {"area": [1198, 370, 143, 270], "walk": [1150, 690], "face": "right"},
+  "board": {"area": [1195, 210, 135, 115], "walk": [1420, 690], "face": "left"},
+  "plan": {"area": [1370, 280, 58, 85], "walk": [1400, 690], "face": "back"},
+  "curtain": {"area": [1510, 115, 165, 500], "walk": [1580, 690], "face": "back"},
+  "lens": {"area": [1680, 160, 255, 550], "walk": [1640, 700], "face": "right"}
+ }
+}

@@ -11,7 +11,7 @@ Das Spiel besteht aus 5 Arealen (Änderungen möglich), verbunden durch einen Ho
 - **Antarktis:** weitgehend fertig, aber mit offenen Fäden, z. B. Gegenständen, die noch nicht platziert sind.
 - **ABC GmbH:** fertig und spielbar.
 - **Innenerde:** Konzept fertig, noch nicht gebaut.
-- **Area 52:** Konzept fertig, noch nicht gebaut; enthält einen abgegrenzten Bereich, der nur mit der purpurnen
+- **Area 52:** gebaut und spielbar bis zur purpurnen Karte; Stimmen und Videos fehlen noch; enthält einen abgegrenzten Bereich, der nur mit der purpurnen
   Karte betreten werden kann (Teil 3, Konzept fertig, noch nicht gebaut).
 
 Das Areal Museum bildet den ersten Teil. Am Ende von Teil 1 hat der Spieler den verborgenen Zugang zu einem unterirdischen Tunnelsystem gefunden. Eine mächtige **Sekte** hat es gebaut und nutzt es im Verborgenen. Alle Areale sind dann zugänglich bis auf den unterirdischen

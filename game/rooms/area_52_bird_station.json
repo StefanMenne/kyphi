@@ -1,0 +1,21 @@
+{
+ "floor": [[0, 768], [0, 640], [380, 612], [1800, 612], [2048, 650], [2048, 768]],
+ "depth": [[612, 285], [768, 385]],
+ "entries": {
+  "": {"pos": [90, 690], "face": "right", "door": ""},
+  "area_52_cliff_path": {"pos": [90, 690], "face": "right", "door": ""},
+  "area_52_logbook": {"pos": [1020, 660], "face": "back", "door": ""},
+  "area_52_linen_strip": {"pos": [1450, 650], "face": "back", "door": ""}
+ },
+ "sprites": {"feddersen": [860, 400]},
+ "hotspots": {
+  "path": {"area": [0, 520, 120, 248], "walk": [80, 690], "face": "left"},
+  "bucket": {"area": [500, 515, 90, 90], "walk": [545, 650], "face": "back"},
+  "door": {"area": [615, 235, 190, 355], "walk": [700, 640], "face": "back"},
+  "bench": {"area": [980, 400, 200, 230], "walk": [1100, 660], "face": "back"},
+  "logbook": {"area": [955, 470, 140, 60], "walk": [1020, 660], "face": "back"},
+  "feddersen": {"area": [860, 400, 112, 240], "walk": [820, 670], "face": "right"},
+  "line": {"area": [1185, 265, 525, 220], "walk": [1450, 650], "face": "back"},
+  "scope": {"area": [1780, 355, 220, 340], "walk": [1720, 690], "face": "right"}
+ }
+}

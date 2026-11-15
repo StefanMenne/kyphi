@@ -1,0 +1,16 @@
+{
+ "floor": [[40, 768], [220, 645], [680, 630], [1140, 630], [1344, 700], [1344, 768]],
+ "depth": [[630, 330], [768, 440]],
+ "entries": {
+  "": {"pos": [230, 700], "face": "right", "door": ""},
+  "area_52_guest_house": {"pos": [230, 700], "face": "right", "door": ""}
+ },
+ "hotspots": {
+  "door": {"area": [20, 78, 155, 645], "walk": [220, 700], "face": "left"},
+  "bed": {"area": [217, 367, 440, 255], "walk": [440, 670], "face": "back"},
+  "window": {"area": [640, 183, 190, 245], "walk": [730, 650], "face": "back"},
+  "table": {"area": [722, 433, 180, 155], "walk": [810, 660], "face": "back"},
+  "wardrobe": {"area": [940, 189, 195, 433], "walk": [1030, 660], "face": "back"},
+  "detector": {"area": [610, 26, 92, 60], "walk": [650, 660], "face": "back"}
+ }
+}

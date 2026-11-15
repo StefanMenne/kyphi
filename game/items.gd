@@ -32,7 +32,7 @@ const LOOK := {
 	"runner_broken": "412s Steigschutzläufer. Die Feder ist gebrochen.",
 	"runner": "Ein neuer Steigschutzläufer.",
 	"duct_tape": "Gewebeband. Hält alles, was nicht halten will.",
-	"medal": "Die Medaille von 412. Quer durch läuft ein Sprung.",
+	"medal": "Die Medaille von 412. Gesprungen. Und durch den Sprung riecht es nicht nach Kyphi. Eher nach Knoblauch.",
 	"spare_brush": "Eine Kohlebürste mit Kupferlitze. Graphit mit Kupfer, schwer für ihre Größe.",
 	"emery_cloth": "Ein Streifen Schleifleinen, so lang wie mein Arm.",
 	"evidence_bag_coal": "Feiner schwarzer Staub mit einem Kupferschimmer. Ein echtes Pigment.",
@@ -51,6 +51,14 @@ const LOOK := {
 	"detonator_wire": "Ein Zünderdraht mit Stufenschild: Stufe 0, Los 2291. Ein Momentzünder.",
 	"guarantee": "Brenners Bürgschaft, mit purpurnem Siegel: „Ich war mit ihm unter Tage.“",
 	"accident_report": "Die Unfallanzeige der ABC GmbH. Retter: Martin Kessler. Zeuge: Mirko.",
+	"shell_shard": "Eine Schalenscherbe. Dick, mit Knotenreihen, innen orangerot.",
+	"sea_snail": "Eine Purpurschnecke in der Pinzette. Ihr Saft ist farblos und stinkt nach Knoblauch.",
+	"target_beacon": "Die Zielbake. „Ziel Probe“. Wohin sie gestellt wird, dahin zielen zweihundert Spiegel.",
+	"linen_strip_written": "Die Nachricht von 412, purpurn: „Sechs geholt für V. Fünf gegeben. Der sechste liegt bei der Sturmschwalbe, Kasten 12. Wenn ich falle, war es nicht der Wind.“",
+	"linen_strip": "Ein Streifen Leinen aus der Medaille. Leer, ein paar blasse, gelbgrüne Flecken. Wer versteckt ein leeres Stück Stoff?",
+	"logbook_copy": "Feddersens Abschrift: vier Störungen ohne Zug. Nacht zum 9., 00:40 und 05:10. Nacht zum 21., 01:15, und 11:50.",
+	"key_room_6": "Der Schlüssel zu Zimmer 6.",
+	"purple_card": "Die purpurne Karte der Revision. Ohne Nummer.",
 }
 
 ## Becher und was hineinkommt: [Becher vorher, Zutat, Becher nachher, Zutat verbraucht, Satz]
@@ -141,6 +149,20 @@ func combine(a: String, b: String) -> void:
 				await say("Eine Schicht abgeschabt. Restaurieren geht auch rückwärts.")
 		["cone_saucer", "lighter"]:
 			await say("Brennt schon.")
+		["medal", "spatula"]:
+			if Game.flag("medal_opened"):
+				await say("Die Kapsel ist schon offen. Leer.")
+			else:
+				Game.set_flag("medal_opened")
+				Game.add_item("linen_strip")
+				await say("Die Medaille ist eine Kapsel. Jeder Novize trägt darin eine Prise Kyphi.")
+				await say("Statt Harz liegt ein aufgerollter Streifen Leinen darin. Leer. Ein paar blasse, gelbgrüne Flecken.")
+		["lighter", "linen_strip"]:
+			await say("Zitronensaft würde jetzt braun. Das hier nicht.")
+		["linen_strip", "uv_lamp"]:
+			await say("Die Flecken werden grün. Langsam. Und dabei bleibt es. Die Lampe ist zu schwach.")
+		["linen_strip_written", "uv_lamp"]:
+			await say("Purpur bleibt Purpur.")
 		["core_lump", "cup"]:
 			await say("Trocken passiert da gar nichts. Erst Wasser in den Becher.")
 		["cup_clay", "salt"]:

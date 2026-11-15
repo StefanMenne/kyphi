@@ -1,0 +1,28 @@
+{
+ "floor": [[0, 768], [0, 640], [1000, 628], [1820, 628], [1880, 690], [2380, 690], [2450, 640], [2688, 640], [2688, 768]],
+ "depth": [[628, 230], [768, 320]],
+ "entries": {
+  "": {"pos": [150, 680], "face": "right", "door": ""},
+  "area_52_station": {"pos": [150, 680], "face": "right", "door": ""},
+  "area_52_bird_station": {"pos": [1800, 650], "face": "left", "door": ""},
+  "area_52_hall": {"pos": [2220, 710], "face": "left", "door": ""},
+  "area_52_guest_house": {"pos": [2420, 660], "face": "left", "door": ""},
+  "area_52_control_room": {"pos": [2470, 660], "face": "left", "door": ""},
+  "area_52_bay": {"pos": [2600, 670], "face": "left", "door": ""},
+  "area_52_nest_box": {"pos": [1395, 650], "face": "back", "door": ""}
+ },
+ "hotspots": {
+  "tunnel": {"area": [40, 300, 160, 320], "walk": [130, 660], "face": "left"},
+  "gate": {"area": [480, 280, 315, 320], "walk": [640, 650], "face": "back"},
+  "reader": {"area": [815, 420, 40, 55], "walk": [830, 650], "face": "back"},
+  "wall": {"area": [1030, 450, 720, 135], "walk": [1250, 650], "face": "back"},
+  "box12": {"area": [1378, 460, 38, 62], "walk": [1395, 650], "face": "back"},
+  "colony": {"area": [1530, 380, 230, 100], "walk": [1640, 640], "face": "back"},
+  "hut": {"area": [1750, 250, 315, 200], "walk": [1800, 640], "face": "back"},
+  "opening": {"area": [1880, 485, 490, 190], "walk": [2050, 705], "face": "back"},
+  "hall_steps": {"area": [2145, 580, 150, 100], "walk": [2220, 705], "face": "back"},
+  "guest_house": {"area": [2150, 185, 270, 130], "walk": [2300, 655], "face": "back"},
+  "lighthouse": {"area": [2420, 30, 85, 285], "walk": [2460, 655], "face": "back"},
+  "bay_stairs": {"area": [2510, 355, 178, 240], "walk": [2620, 660], "face": "back"}
+ }
+}

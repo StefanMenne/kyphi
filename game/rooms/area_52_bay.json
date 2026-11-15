@@ -1,0 +1,17 @@
+{
+ "floor": [[380, 768], [420, 610], [1650, 610], [1700, 700], [2040, 700], [2048, 768]],
+ "depth": [[610, 240], [768, 320]],
+ "entries": {
+  "": {"pos": [440, 660], "face": "right", "door": ""},
+  "area_52_cliff_path": {"pos": [440, 660], "face": "right", "door": ""},
+  "area_52_tide_pool": {"pos": [1720, 700], "face": "back", "door": ""}
+ },
+ "hotspots": {
+  "stairs": {"area": [150, 215, 350, 385], "walk": [430, 650], "face": "left"},
+  "mound": {"area": [505, 340, 430, 240], "walk": [720, 640], "face": "back"},
+  "basins": {"area": [680, 510, 520, 150], "walk": [940, 680], "face": "back"},
+  "circle": {"area": [1170, 540, 440, 120], "walk": [1290, 700], "face": "back"},
+  "beacon": {"area": [1360, 265, 125, 345], "walk": [1420, 690], "face": "back"},
+  "tide_pool": {"area": [1660, 530, 355, 105], "walk": [1780, 700], "face": "back"}
+ }
+}
