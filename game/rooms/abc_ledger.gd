@@ -48,8 +48,8 @@ func use_item(hid: String, item: String) -> void:
 ## Zünderdraht mit Stufenschild im Buch nachschlagen
 func check_wire() -> void:
 	await Game.main.flush_gesture()
-	await say("Stufe 0. Ein Momentzünder. Mal sehen, wer so etwas geholt hat …")
-	await Game.note("02.10.  Zünder St. 0, 6 St.  –  Unterschrift: „412“")
+	await say("Stufe 0, Los 2291. Mal sehen, wer so etwas geholt hat …")
+	await Game.note("10.  Zünder St. 0, Los 2291, 6 St.  –  Unterschrift: „412“")
 	Game.set_flag("ledger_412")
 	await say("412. Der Novize von der Antenne. Sechs Wochen vor dem Einsturz holt er sechs Zünder, die in keinem Sprengplan stehen.")
 	await say("Wer sie vor elf Tagen gezündet hat, steht hier nicht.")

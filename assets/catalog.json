@@ -4156,10 +4156,6 @@
      "file": "voices/martin/kowalke_ich_bin_unten_beide.wav",
      "text": "Kowalke? Ich bin unten. Beide leben."
     },
-    "ein_zunderdraht_mit_stufenschild_0": {
-     "file": "voices/martin/ein_zunderdraht_mit_stufenschild_0.wav",
-     "text": "Ein Zünderdraht mit Stufenschild. „0“."
-    },
     "das_wusste_ich_auch_gern": {
      "file": "voices/martin/das_wusste_ich_auch_gern.wav",
      "text": "Das wüsste ich auch gern."
@@ -4271,10 +4267,6 @@
     "wenn_ich_wusste_wonach_ich": {
      "file": "voices/martin/wenn_ich_wusste_wonach_ich.wav",
      "text": "Wenn ich wüsste, wonach ich suche …"
-    },
-    "stufe_0_ein_momentzunder_mal": {
-     "file": "voices/martin/stufe_0_ein_momentzunder_mal.wav",
-     "text": "Stufe 0. Ein Momentzünder. Mal sehen, wer so etwas geholt hat …"
     },
     "412_der_novize_von_der": {
      "file": "voices/martin/412_der_novize_von_der.wav",
@@ -5016,10 +5008,6 @@
      "file": "voices/martin/ein_kantholz_kurz_schwer_eckig.wav",
      "text": "Ein Kantholz. Kurz, schwer, eckig."
     },
-    "ein_zunderdraht_mit_stufenschild_darauf": {
-     "file": "voices/martin/ein_zunderdraht_mit_stufenschild_darauf.wav",
-     "text": "Ein Zünderdraht mit Stufenschild. Darauf steht „0“: ein Momentzünder."
-    },
     "brenners_burgschaft_mit_purpurnem_siegel": {
      "file": "voices/martin/brenners_burgschaft_mit_purpurnem_siegel.wav",
      "text": "Brenners Bürgschaft, mit purpurnem Siegel: „Ich war mit ihm unter Tage.“"
@@ -5067,6 +5055,18 @@
     "das_foto_bleibt_an_der": {
      "file": "voices/martin/das_foto_bleibt_an_der.wav",
      "text": "Das Foto bleibt an der Wand. Es gehört Brenner."
+    },
+    "ein_zunderdraht_mit_stufenschild_stufe": {
+     "file": "voices/martin/ein_zunderdraht_mit_stufenschild_stufe.wav",
+     "text": "Ein Zünderdraht mit Stufenschild. Stufe 0, Los 2291."
+    },
+    "stufe_0_los_2291_mal": {
+     "file": "voices/martin/stufe_0_los_2291_mal.wav",
+     "text": "Stufe 0, Los 2291. Mal sehen, wer so etwas geholt hat …"
+    },
+    "ein_zunderdraht_mit_stufenschild_stufe_2": {
+     "file": "voices/martin/ein_zunderdraht_mit_stufenschild_stufe_2.wav",
+     "text": "Ein Zünderdraht mit Stufenschild: Stufe 0, Los 2291. Ein Momentzünder."
     }
    }
   },

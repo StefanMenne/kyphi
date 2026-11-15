@@ -48,7 +48,7 @@ const LOOK := {
 	"hydraulic_hose": "Ein Hydraulikschlauch mit zwei Steckkupplungen aus Messing.",
 	"bucket_water": "Ein Eimer klares Tropfwasser.",
 	"timber": "Ein Kantholz. Kurz, schwer, eckig.",
-	"detonator_wire": "Ein Zünderdraht mit Stufenschild. Darauf steht „0“: ein Momentzünder.",
+	"detonator_wire": "Ein Zünderdraht mit Stufenschild: Stufe 0, Los 2291. Ein Momentzünder.",
 	"guarantee": "Brenners Bürgschaft, mit purpurnem Siegel: „Ich war mit ihm unter Tage.“",
 	"accident_report": "Die Unfallanzeige der ABC GmbH. Retter: Martin Kessler. Zeuge: Mirko.",
 }

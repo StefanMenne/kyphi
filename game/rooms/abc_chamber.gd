@@ -238,7 +238,7 @@ func take_wire() -> void:
 		return
 	Game.set_flag("wires_seen")
 	await take("detonator_wire")
-	await say("Ein Zünderdraht mit Stufenschild. „0“.")
+	await say("Ein Zünderdraht mit Stufenschild. Stufe 0, Los 2291.")
 	await Game.say("brenner", "In der Firste hat keiner was zu bohren. Wer hat da gebohrt?")
 	await say("Das wüsste ich auch gern.")
 
