@@ -69,7 +69,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Werkstatt | `abc_workshop` | 2048×768 | 1,5, scrollt | normal, etwa 300 / 500 px |
 | Materiallager | `abc_store` | 1344×768 | 1 | normal |
 | Lohnbüro | `abc_payroll_office` | 1344×768 | 1 | normal |
-| Maschinenhalle | `abc_machine_hall` | 2688×768 | 2, scrollt | mittel, etwa 230 / 320 px |
+| Maschinenhalle | `abc_machine_hall` | 2944×768 | 2,2, scrollt | mittel, etwa 230 / 320 px |
 | Kammer in Stollen 7 | `abc_chamber` | 2048×768 | 1,5, scrollt | normal |
 | Brenners Büro | `abc_manager_office` | 1344×768 | 1 | normal |
 | Tafel „Unfallfrei“ (Nahansicht) | `abc_safety_board` | 1344×768 | Vollbild | nicht zu sehen |
@@ -111,7 +111,7 @@ Gegenstände zum Mitnehmen: keine.
 ### 2. Werkstatt
 
 Anderthalb Bildschirme. Von links nach rechts: Tür zum Werkstor (linke Wand); Kaffeeecke mit Spüle, Kaffeemaschine
-und Becherstapel; Stahlregal mit dem Ladegerät in Brusthöhe; lange Werkbank mit Schraubstock, darüber die
+und Becherstapel; Stahlregal mit dem Ladegerät; eine grüne Tür in der Rückwand (verschlossen, ohne Funktion); lange Werkbank mit Schraubstock, darüber die
 Lochwand mit Werkzeug; Tür zum Materiallager (rechte Wand). Kowalke steht vor der Werkbank. Er nimmt Gegenstände
 hier und später am Bohrplatz an.
 
@@ -123,6 +123,7 @@ hier und später am Bohrplatz an.
 | Kaffeeecke, Becherstapel | Becher nehmen (beliebig oft). |
 | Waschbecken | Becher benutzen: Becher mit Wasser. |
 | Tür | Materiallager |
+| Tür in der Rückwand | Verschlossen. Kowalke: „Da ist nur das alte Kabellager. Abgeschlossen, seit der Schlüssel weg ist.“ |
 
 An Kowalke geben:
 

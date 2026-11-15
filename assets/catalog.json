@@ -1062,6 +1062,283 @@
     768
    ],
    "layers": {}
+  },
+  "abc_station": {
+   "name": "ABC GmbH: Werkstor",
+   "background": "scenes/abc_station/background.png",
+   "size": [
+    2688,
+    768
+   ],
+   "layers": {
+    "board_zero": {
+     "name": "Tafel auf 0",
+     "type": "state",
+     "file": "scenes/abc_station/sprites/board_zero.png",
+     "x": 1982,
+     "y": 82,
+     "w": 246,
+     "h": 97
+    }
+   }
+  },
+  "abc_safety_board": {
+   "name": "ABC GmbH: Tafel „Unfallfrei“",
+   "background": "scenes/abc_safety_board/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {
+    "zero": {
+     "name": "Zählwerk auf 0",
+     "type": "state",
+     "file": "scenes/abc_safety_board/sprites/zero.png",
+     "x": 348,
+     "y": 264,
+     "w": 662,
+     "h": 238
+    }
+   }
+  },
+  "abc_blast_plan": {
+   "name": "ABC GmbH: Sprengplan",
+   "background": "scenes/abc_blast_plan/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "abc_ledger": {
+   "name": "ABC GmbH: Sprengstoffbuch",
+   "background": "scenes/abc_ledger/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "abc_workshop": {
+   "name": "ABC GmbH: Werkstatt",
+   "background": "scenes/abc_workshop/background.png",
+   "size": [
+    2048,
+    768
+   ],
+   "layers": {
+    "battery_charging": {
+     "name": "Akku lädt",
+     "type": "state",
+     "file": "scenes/abc_workshop/sprites/battery_charging.png",
+     "x": 901,
+     "y": 284,
+     "w": 174,
+     "h": 141
+    },
+    "battery_ready": {
+     "name": "Akku geladen",
+     "type": "state",
+     "file": "scenes/abc_workshop/sprites/battery_ready.png",
+     "x": 901,
+     "y": 284,
+     "w": 174,
+     "h": 141
+    },
+    "tape_taken": {
+     "name": "Gewebeband weg",
+     "type": "state",
+     "file": "scenes/abc_workshop/sprites/tape_taken.png",
+     "x": 1474,
+     "y": 418,
+     "w": 126,
+     "h": 62
+    }
+   }
+  },
+  "abc_store": {
+   "name": "ABC GmbH: Materiallager",
+   "background": "scenes/abc_store/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "abc_payroll_office": {
+   "name": "ABC GmbH: Lohnbüro",
+   "background": "scenes/abc_payroll_office/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {
+    "desk": {
+     "name": "Schreibtisch",
+     "type": "foreground",
+     "file": "scenes/abc_payroll_office/sprites/desk.png",
+     "x": 391,
+     "y": 408,
+     "w": 502,
+     "h": 282
+    }
+   }
+  },
+  "abc_manager_office": {
+   "name": "ABC GmbH: Brenners Büro",
+   "background": "scenes/abc_manager_office/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
+  },
+  "abc_machine_hall": {
+   "name": "ABC GmbH: Maschinenhalle",
+   "background": "scenes/abc_machine_hall/background.png",
+   "size": [
+    2944,
+    768
+   ],
+   "layers": {
+    "rig_running": {
+     "name": "Bohrung läuft",
+     "type": "state",
+     "file": "scenes/abc_machine_hall/sprites/rig_running.png",
+     "x": 2027,
+     "y": 350,
+     "w": 630,
+     "h": 390
+    },
+    "bore_through": {
+     "name": "Kapsel am Mast",
+     "type": "state",
+     "file": "scenes/abc_machine_hall/sprites/bore_through.png",
+     "x": 1728,
+     "y": 190,
+     "w": 189,
+     "h": 543
+    },
+    "trestles_empty": {
+     "name": "Böcke leer",
+     "type": "state",
+     "file": "scenes/abc_machine_hall/sprites/trestles_empty.png",
+     "x": 367,
+     "y": 524,
+     "w": 445,
+     "h": 185
+    },
+    "supply_down": {
+     "name": "Versorgungskapsel unten",
+     "type": "state",
+     "file": "scenes/abc_machine_hall/sprites/supply_down.png",
+     "x": 2706,
+     "y": 308,
+     "w": 127,
+     "h": 370
+    }
+   }
+  },
+  "abc_chamber": {
+   "name": "ABC GmbH: Kammer in Stollen 7",
+   "background": "scenes/abc_chamber/background.png",
+   "size": [
+    2048,
+    768
+   ],
+   "layers": {
+    "timbers_2": {
+     "name": "zwei Kanthölzer",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/timbers_2.png",
+     "x": 1159,
+     "y": 479,
+     "w": 65,
+     "h": 182
+    },
+    "timbers_1": {
+     "name": "ein Kantholz",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/timbers_1.png",
+     "x": 1138,
+     "y": 463,
+     "w": 86,
+     "h": 200
+    },
+    "timbers_0": {
+     "name": "keine Kanthölzer",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/timbers_0.png",
+     "x": 1083,
+     "y": 463,
+     "w": 141,
+     "h": 204
+    },
+    "bucket_taken": {
+     "name": "Eimer weg",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/bucket_taken.png",
+     "x": 548,
+     "y": 470,
+     "w": 192,
+     "h": 218
+    },
+    "wire_taken": {
+     "name": "ein Draht weniger",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/wire_taken.png",
+     "x": 1232,
+     "y": 84,
+     "w": 96,
+     "h": 254
+    },
+    "clean": {
+     "name": "ohne Bohrarm und Träger",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/clean.png",
+     "x": 1390,
+     "y": 294,
+     "w": 566,
+     "h": 371
+    }
+   }
+  },
+  "abc_rig_panel": {
+   "name": "ABC GmbH: Wartungsklappe",
+   "background": "scenes/abc_rig_panel/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {
+    "hose_new": {
+     "name": "neuer Schlauch",
+     "type": "state",
+     "file": "scenes/abc_rig_panel/sprites/hose_new.png",
+     "x": 650,
+     "y": 101,
+     "w": 345,
+     "h": 588
+    },
+    "tank_half": {
+     "name": "Schauglas halb",
+     "type": "state",
+     "file": "scenes/abc_rig_panel/sprites/tank_half.png",
+     "x": 395,
+     "y": 261,
+     "w": 97,
+     "h": 237
+    },
+    "tank_full": {
+     "name": "Schauglas voll",
+     "type": "state",
+     "file": "scenes/abc_rig_panel/sprites/tank_full.png",
+     "x": 395,
+     "y": 261,
+     "w": 97,
+     "h": 237
+    }
+   }
   }
  },
  "characters": {

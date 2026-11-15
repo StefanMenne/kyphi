@@ -1,0 +1,19 @@
+{
+ "name": "ABC GmbH: Lohnbüro",
+ "size": [
+  1344,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "desk": {
+   "name": "Schreibtisch",
+   "type": "foreground",
+   "file": "sprites/desk.png",
+   "x": 391,
+   "y": 408,
+   "w": 502,
+   "h": 282
+  }
+ }
+}

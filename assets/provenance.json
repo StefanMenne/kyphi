@@ -4758,6 +4758,314 @@
    ],
    "output": "assets/voices/martin/tageslange_plus_siebenundvierzig_sekunden_plus.wav",
    "date": "2026-11-15"
+  },
+  "abc_station": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_station",
+    "--name",
+    "ABC GmbH: Werkstor",
+    "--base",
+    "work/assets/scenes/abc_station/draft.png",
+    "--size",
+    "2688x777",
+    "--crop-top",
+    "9",
+    "--layer",
+    "board_zero",
+    "state",
+    "work/assets/scenes/abc_station/draft_board_zero.png",
+    "Tafel auf 0"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_station/draft.png",
+    "work/assets/scenes/abc_station/draft_board_zero.png"
+   ],
+   "output": "assets/scenes/abc_station/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_safety_board": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_safety_board",
+    "--name",
+    "ABC GmbH: Tafel „Unfallfrei“",
+    "--base",
+    "work/assets/scenes/abc_safety_board/draft.png",
+    "--layer",
+    "zero",
+    "state",
+    "work/assets/scenes/abc_safety_board/draft_zero.png",
+    "Zählwerk auf 0"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_safety_board/draft.png",
+    "work/assets/scenes/abc_safety_board/draft_zero.png"
+   ],
+   "output": "assets/scenes/abc_safety_board/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_blast_plan": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_blast_plan",
+    "--name",
+    "ABC GmbH: Sprengplan",
+    "--base",
+    "work/assets/scenes/abc_blast_plan/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_blast_plan/draft.png"
+   ],
+   "output": "assets/scenes/abc_blast_plan/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_ledger": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_ledger",
+    "--name",
+    "ABC GmbH: Sprengstoffbuch",
+    "--base",
+    "work/assets/scenes/abc_ledger/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_ledger/draft.png"
+   ],
+   "output": "assets/scenes/abc_ledger/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_workshop": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_workshop",
+    "--name",
+    "ABC GmbH: Werkstatt",
+    "--base",
+    "work/assets/scenes/abc_workshop/draft.png",
+    "--layer",
+    "battery_charging",
+    "state",
+    "work/assets/scenes/abc_workshop/draft_battery_charging.png",
+    "Akku lädt",
+    "--layer",
+    "battery_ready",
+    "state",
+    "work/assets/scenes/abc_workshop/draft_battery_ready.png",
+    "Akku geladen",
+    "--layer",
+    "tape_taken",
+    "state",
+    "work/assets/scenes/abc_workshop/draft_tape_taken.png",
+    "Gewebeband weg"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_workshop/draft.png",
+    "work/assets/scenes/abc_workshop/draft_battery_charging.png",
+    "work/assets/scenes/abc_workshop/draft_battery_ready.png",
+    "work/assets/scenes/abc_workshop/draft_tape_taken.png"
+   ],
+   "output": "assets/scenes/abc_workshop/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_store": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_store",
+    "--name",
+    "ABC GmbH: Materiallager",
+    "--base",
+    "work/assets/scenes/abc_store/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_store/draft.png"
+   ],
+   "output": "assets/scenes/abc_store/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_payroll_office": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_payroll_office",
+    "--name",
+    "ABC GmbH: Lohnbüro",
+    "--base",
+    "work/assets/scenes/abc_payroll_office/draft.png",
+    "--fg",
+    "desk",
+    "work/assets/scenes/abc_payroll_office/draft_no_desk.png",
+    "Schreibtisch"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_payroll_office/draft.png",
+    "work/assets/scenes/abc_payroll_office/draft_no_desk.png"
+   ],
+   "output": "assets/scenes/abc_payroll_office/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_manager_office": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_manager_office",
+    "--name",
+    "ABC GmbH: Brenners Büro",
+    "--base",
+    "work/assets/scenes/abc_manager_office/draft.png"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_manager_office/draft.png"
+   ],
+   "output": "assets/scenes/abc_manager_office/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_machine_hall": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_machine_hall",
+    "--name",
+    "ABC GmbH: Maschinenhalle",
+    "--base",
+    "work/assets/scenes/abc_machine_hall/draft.png",
+    "--size",
+    "2944x778",
+    "--crop-top",
+    "10",
+    "--layer",
+    "rig_running",
+    "state",
+    "work/assets/scenes/abc_machine_hall/draft_rig_running.png",
+    "Bohrung läuft",
+    "--layer",
+    "bore_through",
+    "state",
+    "work/assets/scenes/abc_machine_hall/draft_bore_through.png",
+    "Kapsel am Mast",
+    "--layer",
+    "trestles_empty",
+    "state",
+    "work/assets/scenes/abc_machine_hall/draft_trestles_empty.png",
+    "Böcke leer",
+    "--layer",
+    "supply_down",
+    "state",
+    "work/assets/scenes/abc_machine_hall/draft_supply_down.png",
+    "Versorgungskapsel unten"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_machine_hall/draft.png",
+    "work/assets/scenes/abc_machine_hall/draft_rig_running.png",
+    "work/assets/scenes/abc_machine_hall/draft_bore_through.png",
+    "work/assets/scenes/abc_machine_hall/draft_trestles_empty.png",
+    "work/assets/scenes/abc_machine_hall/draft_supply_down.png"
+   ],
+   "output": "assets/scenes/abc_machine_hall/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_chamber": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_chamber",
+    "--name",
+    "ABC GmbH: Kammer in Stollen 7",
+    "--base",
+    "work/assets/scenes/abc_chamber/draft.png",
+    "--layer",
+    "timbers_2",
+    "state",
+    "work/assets/scenes/abc_chamber/draft_timbers_2.png",
+    "zwei Kanthölzer",
+    "--layer",
+    "timbers_1",
+    "state",
+    "work/assets/scenes/abc_chamber/draft_timbers_1.png",
+    "ein Kantholz",
+    "--layer",
+    "timbers_0",
+    "state",
+    "work/assets/scenes/abc_chamber/draft_timbers_0.png",
+    "keine Kanthölzer",
+    "--layer",
+    "bucket_taken",
+    "state",
+    "work/assets/scenes/abc_chamber/draft_bucket_taken.png",
+    "Eimer weg",
+    "--layer",
+    "wire_taken",
+    "state",
+    "work/assets/scenes/abc_chamber/draft_wire_taken.png",
+    "ein Draht weniger",
+    "--layer",
+    "clean",
+    "state",
+    "work/assets/scenes/abc_chamber/draft_clean.png",
+    "ohne Bohrarm und Träger"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_chamber/draft.png",
+    "work/assets/scenes/abc_chamber/draft_timbers_2.png",
+    "work/assets/scenes/abc_chamber/draft_timbers_1.png",
+    "work/assets/scenes/abc_chamber/draft_timbers_0.png",
+    "work/assets/scenes/abc_chamber/draft_bucket_taken.png",
+    "work/assets/scenes/abc_chamber/draft_wire_taken.png",
+    "work/assets/scenes/abc_chamber/draft_clean.png"
+   ],
+   "output": "assets/scenes/abc_chamber/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_rig_panel": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_rig_panel",
+    "--name",
+    "ABC GmbH: Wartungsklappe",
+    "--base",
+    "work/assets/scenes/abc_rig_panel/draft.png",
+    "--layer",
+    "hose_new",
+    "state",
+    "work/assets/scenes/abc_rig_panel/draft_hose_new.png",
+    "neuer Schlauch",
+    "--layer",
+    "tank_half",
+    "state",
+    "work/assets/scenes/abc_rig_panel/draft_tank_half.png",
+    "Schauglas halb",
+    "--layer",
+    "tank_full",
+    "state",
+    "work/assets/scenes/abc_rig_panel/draft_tank_full.png",
+    "Schauglas voll"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_rig_panel/draft.png",
+    "work/assets/scenes/abc_rig_panel/draft_hose_new.png",
+    "work/assets/scenes/abc_rig_panel/draft_tank_half.png",
+    "work/assets/scenes/abc_rig_panel/draft_tank_full.png"
+   ],
+   "output": "assets/scenes/abc_rig_panel/",
+   "date": "2026-11-15",
+   "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
   }
  }
 }

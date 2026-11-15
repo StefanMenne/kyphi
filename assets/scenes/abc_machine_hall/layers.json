@@ -1,0 +1,46 @@
+{
+ "name": "ABC GmbH: Maschinenhalle",
+ "size": [
+  2944,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "rig_running": {
+   "name": "Bohrung läuft",
+   "type": "state",
+   "file": "sprites/rig_running.png",
+   "x": 2027,
+   "y": 350,
+   "w": 630,
+   "h": 390
+  },
+  "bore_through": {
+   "name": "Kapsel am Mast",
+   "type": "state",
+   "file": "sprites/bore_through.png",
+   "x": 1728,
+   "y": 190,
+   "w": 189,
+   "h": 543
+  },
+  "trestles_empty": {
+   "name": "Böcke leer",
+   "type": "state",
+   "file": "sprites/trestles_empty.png",
+   "x": 367,
+   "y": 524,
+   "w": 445,
+   "h": 185
+  },
+  "supply_down": {
+   "name": "Versorgungskapsel unten",
+   "type": "state",
+   "file": "sprites/supply_down.png",
+   "x": 2706,
+   "y": 308,
+   "w": 127,
+   "h": 370
+  }
+ }
+}

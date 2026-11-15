@@ -1,0 +1,37 @@
+{
+ "name": "ABC GmbH: Wartungsklappe",
+ "size": [
+  1344,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "hose_new": {
+   "name": "neuer Schlauch",
+   "type": "state",
+   "file": "sprites/hose_new.png",
+   "x": 650,
+   "y": 101,
+   "w": 345,
+   "h": 588
+  },
+  "tank_half": {
+   "name": "Schauglas halb",
+   "type": "state",
+   "file": "sprites/tank_half.png",
+   "x": 395,
+   "y": 261,
+   "w": 97,
+   "h": 237
+  },
+  "tank_full": {
+   "name": "Schauglas voll",
+   "type": "state",
+   "file": "sprites/tank_full.png",
+   "x": 395,
+   "y": 261,
+   "w": 97,
+   "h": 237
+  }
+ }
+}

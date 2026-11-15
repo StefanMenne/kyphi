@@ -1,0 +1,64 @@
+{
+ "name": "ABC GmbH: Kammer in Stollen 7",
+ "size": [
+  2048,
+  768
+ ],
+ "background": "background.png",
+ "layers": {
+  "timbers_2": {
+   "name": "zwei Kanthölzer",
+   "type": "state",
+   "file": "sprites/timbers_2.png",
+   "x": 1159,
+   "y": 479,
+   "w": 65,
+   "h": 182
+  },
+  "timbers_1": {
+   "name": "ein Kantholz",
+   "type": "state",
+   "file": "sprites/timbers_1.png",
+   "x": 1138,
+   "y": 463,
+   "w": 86,
+   "h": 200
+  },
+  "timbers_0": {
+   "name": "keine Kanthölzer",
+   "type": "state",
+   "file": "sprites/timbers_0.png",
+   "x": 1083,
+   "y": 463,
+   "w": 141,
+   "h": 204
+  },
+  "bucket_taken": {
+   "name": "Eimer weg",
+   "type": "state",
+   "file": "sprites/bucket_taken.png",
+   "x": 548,
+   "y": 470,
+   "w": 192,
+   "h": 218
+  },
+  "wire_taken": {
+   "name": "ein Draht weniger",
+   "type": "state",
+   "file": "sprites/wire_taken.png",
+   "x": 1232,
+   "y": 84,
+   "w": 96,
+   "h": 254
+  },
+  "clean": {
+   "name": "ohne Bohrarm und Träger",
+   "type": "state",
+   "file": "sprites/clean.png",
+   "x": 1390,
+   "y": 294,
+   "w": 566,
+   "h": 371
+  }
+ }
+}
