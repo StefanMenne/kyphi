@@ -1446,10 +1446,10 @@
      "name": "Kapsel weg",
      "type": "state",
      "file": "scenes/abc_chamber/sprites/capsule_gone.png",
-     "x": 432,
-     "y": 154,
-     "w": 89,
-     "h": 528
+     "x": 425,
+     "y": 106,
+     "w": 101,
+     "h": 577
     },
     "capsule": {
      "name": "Rettungskapsel",
@@ -1525,6 +1525,15 @@
      "h": 237
     }
    }
+  },
+  "abc_photo": {
+   "name": "ABC GmbH: Foto in Brenners Büro",
+   "background": "scenes/abc_photo/background.png",
+   "size": [
+    1344,
+    768
+   ],
+   "layers": {}
   }
  },
  "characters": {
@@ -4475,10 +4484,6 @@
      "file": "voices/martin/brenner_der_arm_in_der.wav",
      "text": "Brenner. Der Arm in der Schlinge, frisches Hemd, und schon wieder im Dienst."
     },
-    "zwei_junge_manner_in_pionieruniform": {
-     "file": "voices/martin/zwei_junge_manner_in_pionieruniform.wav",
-     "text": "Zwei junge Männer in Pionieruniform. Der linke ist Brenner."
-    },
     "der_rechte_ist_hollmann": {
      "file": "voices/martin/der_rechte_ist_hollmann.wav",
      "text": "Der rechte … ist Hollmann."
@@ -5050,6 +5055,18 @@
     "im_salzwasser_bleibt_der_brocken": {
      "file": "voices/martin/im_salzwasser_bleibt_der_brocken.wav",
      "text": "Im Salzwasser bleibt der Brocken, wie er ist. Kein Quellen."
+    },
+    "zwei_junge_manner_in_arbeitsuniform": {
+     "file": "voices/martin/zwei_junge_manner_in_arbeitsuniform.wav",
+     "text": "Zwei junge Männer in Arbeitsuniform, an einem Fluss. Der linke ist Brenner."
+    },
+    "hollmann_zwanzig_jahre_alt_er": {
+     "file": "voices/martin/hollmann_zwanzig_jahre_alt_er.wav",
+     "text": "Hollmann, zwanzig Jahre alt. Er lacht. So habe ich ihn mir nie vorgestellt."
+    },
+    "das_foto_bleibt_an_der": {
+     "file": "voices/martin/das_foto_bleibt_an_der.wav",
+     "text": "Das Foto bleibt an der Wand. Es gehört Brenner."
     }
    }
   },
@@ -5781,10 +5798,6 @@
      "file": "voices/brenner/damit_kann_ich_nichts_anfangen.wav",
      "text": "Damit kann ich nichts anfangen."
     },
-    "hollmann_und_ich_pionierlager_lange": {
-     "file": "voices/brenner/hollmann_und_ich_pionierlager_lange.wav",
-     "text": "Hollmann und ich. Pionierlager, lange her. Danach haben wir uns aus den Augen verloren."
-    },
     "vor_gut_zwei_jahren_rief": {
      "file": "voices/brenner/vor_gut_zwei_jahren_rief.wav",
      "text": "Vor gut zwei Jahren rief er mich an. Wie man eine Stahltür unsichtbar in eine Altbauwand setzt, wollte er wissen."
@@ -5836,6 +5849,10 @@
     "dann_graben_wir_sie_wieder": {
      "file": "voices/brenner/dann_graben_wir_sie_wieder.wav",
      "text": "Dann graben wir sie wieder aus. Irgendwann."
+    },
+    "hollmann_und_ich_bei_den": {
+     "file": "voices/brenner/hollmann_und_ich_bei_den.wav",
+     "text": "Hollmann und ich, bei den Pionieren. Brücken bauen, Bunker bauen. Danach haben wir uns aus den Augen verloren."
     }
    }
   },

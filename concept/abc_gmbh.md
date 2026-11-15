@@ -76,6 +76,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Sprengplan (Nahansicht) | `abc_blast_plan` | 1344×768 | Vollbild | nicht zu sehen |
 | Sprengstoffbuch (Nahansicht) | `abc_ledger` | 1344×768 | Vollbild | nicht zu sehen |
 | Bohrwagen, Wartungsklappe (Nahansicht) | `abc_rig_panel` | 1344×768 | Vollbild | nicht zu sehen |
+| Foto in Brenners Büro (Nahansicht) | `abc_photo` | 1344×768 | Vollbild | nicht zu sehen |
 
 Die englischen Raumbeschreibungen und Bildprompts mit allen Zuständen stehen in
 `work/concept/abc_gmbh_prompts.md`.
@@ -240,7 +241,7 @@ ein großes Grubenbild (Kulisse), rechts Garderobe mit weißem Helm und ein Lede
 | Objekt | Aktion |
 |---|---|
 | Brenner | Reden: gibt die Bürgschaft von Brenner („Ich war mit Ihnen unter Tage.“). Lässt Siebert die Unfallanzeige schreiben (Martin als Retter, Mirko als Zeuge). Tafel am Werkstor: 0. |
-| Foto an der Wand | Ansehen: Brenner und Hollmann jung in Pionieruniform. Brenner: Hollmann rief vor gut zwei Jahren an und fragte, wie man eine Stahltür unsichtbar in eine Altbauwand setzt. Mehr weiß er nicht. |
+| Foto an der Wand | Ansehen (Nahansicht): Brenner und Hollmann mit etwa zwanzig, bei den Pionieren (Bautruppe: Brücken, Bunker), in olivgrüner Arbeitsuniform an einem Flussufer, verblasstes Farbfoto der Siebziger. Hollmann: groß, schmal, runde Drahtbrille, längeres dunkles Haar. Brenner: Hollmann rief vor gut zwei Jahren an und fragte, wie man eine Stahltür unsichtbar in eine Altbauwand setzt. Mehr weiß er nicht. |
 
 ## Ablauf mit allen Kombinationen
 

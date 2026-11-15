@@ -64,10 +64,10 @@
    "name": "Kapsel weg",
    "type": "state",
    "file": "sprites/capsule_gone.png",
-   "x": 432,
-   "y": 154,
-   "w": 89,
-   "h": 528
+   "x": 425,
+   "y": 106,
+   "w": 101,
+   "h": 577
   },
   "capsule": {
    "name": "Rettungskapsel",

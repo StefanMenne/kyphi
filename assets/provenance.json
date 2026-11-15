@@ -5047,13 +5047,14 @@
     "state",
     "work/assets/scenes/abc_chamber/draft_clean.png",
     "ohne Bohrarm und Träger",
-    "--layer",
+    "--sprite",
     "capsule_gone",
     "state",
-    "work/assets/scenes/abc_chamber/draft_capsule_gone.png",
+    "work/cache/scenes/abc_chamber/capsule_gone.png",
+    "425",
+    "106",
+    "577",
     "Kapsel weg",
-    "--whole",
-    "capsule_gone",
     "--sprite",
     "capsule",
     "state",
@@ -5095,9 +5096,9 @@
     "work/assets/scenes/abc_chamber/draft_bucket_taken.png",
     "work/assets/scenes/abc_chamber/draft_wire_taken.png",
     "work/assets/scenes/abc_chamber/draft_clean.png",
-    "work/assets/scenes/abc_chamber/draft_capsule_gone.png",
     "abc_chamber_capsule",
-    "abc_chamber_parts"
+    "abc_chamber_parts",
+    "abc_chamber_capsule_gone"
    ],
    "output": "assets/scenes/abc_chamber/",
    "date": "2026-11-15",
@@ -5137,6 +5138,24 @@
    "output": "assets/scenes/abc_rig_panel/",
    "date": "2026-11-15",
    "note": "Fixpunkt-Drafts in work/assets/scenes/; Entstehung (Prompts, Seeds, Ausschnitte, align_patch.py, patch.py, Skripte) in work/concept/abc_gmbh_prompts.md, Runden 1-5."
+  },
+  "abc_chamber_capsule_gone": {
+   "tool": "script",
+   "script": "work/scripts/poly_cut.py",
+   "args": [
+    "work/assets/scenes/abc_chamber/draft_capsule_gone.png",
+    "work/cache/scenes/abc_chamber/capsule_gone.png",
+    "466,110 488,110 488,342 466,342",
+    "461,332 491,332 492,352 520,412 521,584 491,646 499,678 453,678 461,646 431,584 429,412 460,352",
+    "--feather",
+    "1.5"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_chamber/draft_capsule_gone.png"
+   ],
+   "output": "work/cache/scenes/abc_chamber/capsule_gone.png",
+   "date": "2026-11-15",
+   "note": "Kammer ohne Kapsel nur in der Form von Seil und Kapsel (etwas größer), statt eines ganzen Rechtecks: kein Versatz am Träger, und das Seil im Deckenloch ist mit weg (die Differenzmaske hatte das dünne Seil weggefiltert)."
   },
   "abc_chamber_capsule": {
    "tool": "script",
@@ -8534,19 +8553,6 @@
     "voices_abc_m2"
    ],
    "output": "assets/voices/martin/brenner_der_arm_in_der.wav",
-   "date": "2026-11-15"
-  },
-  "voice_martin_zwei_junge_manner_in_pionieruniform": {
-   "tool": "script",
-   "script": "work/scripts/pick.py",
-   "args": [
-    "--name",
-    "speech_04_2000.wav"
-   ],
-   "inputs": [
-    "voices_abc_m2"
-   ],
-   "output": "assets/voices/martin/zwei_junge_manner_in_pionieruniform.wav",
    "date": "2026-11-15"
   },
   "voice_martin_der_rechte_ist_hollmann": {
@@ -12038,19 +12044,6 @@
    "output": "assets/voices/brenner/damit_kann_ich_nichts_anfangen.wav",
    "date": "2026-11-15"
   },
-  "voice_brenner_hollmann_und_ich_pionierlager_lange": {
-   "tool": "script",
-   "script": "work/scripts/pick.py",
-   "args": [
-    "--name",
-    "speech_36_2000.wav"
-   ],
-   "inputs": [
-    "voices_abc_brenner"
-   ],
-   "output": "assets/voices/brenner/hollmann_und_ich_pionierlager_lange.wav",
-   "date": "2026-11-15"
-  },
   "voice_brenner_vor_gut_zwei_jahren_rief": {
    "tool": "script",
    "script": "work/scripts/pick.py",
@@ -12483,6 +12476,151 @@
     "abc_descent_chamber_video"
    ],
    "output": "assets/videos/abc_descent_chamber.ogv",
+   "date": "2026-11-15"
+  },
+  "abc_photo_src": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "Close-up, seen straight on, of one old faded color photograph from the 1970s with yellowish tones and a white border, in a simple dark wooden frame hanging on dark walnut wood paneling. The photograph shows two cheerful young men of about twenty, bareheaded, in plain olive-green work fatigues with rolled-up sleeves, standing side by side on a sunny river bank next to a small yellow inflatable boat and a stack of wooden planks, laughing into the camera. The left one is broad-shouldered and stocky, with a square jaw and short light brown hair. The right one is tall and lanky, with a narrow face, round wire-rimmed glasses and longer dark hair. The framed photo fills the middle of the picture, with paneling visible all around.\n\nhand-drawn 2D point-and-click adventure game background art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style, close-up, no text",
+    "width": 1344,
+    "height": 768,
+    "seed": 9011,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/scenes/abc_photo/src_9011.png",
+   "date": "2026-11-15",
+   "note": "Brenner (links) und Hollmann (rechts) jung, bei den Pionieren; gewählt aus seed 9010 count 4 (job 9471ecdc6ae4). Ein erster Versuch in feldgrauen Uniformen (seed 9000) wirkte wie Weltkrieg und wurde verworfen."
+  },
+  "abc_photo_edit": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "Make the stocky man on the left in the photograph look much younger, about twenty years old, with a full head of thick short light brown hair and a smooth young face, still broad-shouldered and laughing. Give the whole photograph slightly faded, warm yellowish 1970s colors. Keep the man on the right, the poses, the clothes, the river, the boat, the planks, the frame, the wood paneling and the drawing style exactly the same.",
+    "images": [
+     "abc_photo_src"
+    ],
+    "width": 1344,
+    "height": 768,
+    "seed": 9021,
+    "count": 1
+   },
+   "inputs": [
+    "abc_photo_src"
+   ],
+   "output": "work/cache/scenes/abc_photo/image_9021.png",
+   "date": "2026-11-15",
+   "note": "Brenner jünger, Farben verblasst; gewählt aus seed 9020 count 4 (job 0807d1ac2637)."
+  },
+  "abc_photo": {
+   "tool": "script",
+   "script": "work/scripts/scene.py",
+   "args": [
+    "abc_photo",
+    "--name",
+    "ABC GmbH: Foto in Brenners Büro",
+    "--base",
+    "work/cache/scenes/abc_photo/image_9021.png"
+   ],
+   "inputs": [
+    "abc_photo_edit"
+   ],
+   "output": "assets/scenes/abc_photo/",
+   "date": "2026-11-15"
+  },
+  "voices_abc_r6_martin": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Zwei junge Männer in Arbeitsuniform, an einem Fluss. Der linke ist Brenner.",
+     "Hollmann, zwanzig Jahre alt. Er lacht. So habe ich ihn mir nie vorgestellt.",
+     "Das Foto bleibt an der Wand. Es gehört Brenner."
+    ],
+    "reference_audio": "assets/voices/martin/reference.wav",
+    "reference_text": "Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/voices/abc/r6_martin/",
+   "date": "2026-11-15",
+   "note": "Job df65a400abc2; Sätze zum Foto in Brenners Büro (Nahansicht abc_photo)"
+  },
+  "voice_martin_zwei_junge_manner_in_arbeitsuniform": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_abc_r6_martin"
+   ],
+   "output": "assets/voices/martin/zwei_junge_manner_in_arbeitsuniform.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_hollmann_zwanzig_jahre_alt_er": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_02_2000.wav"
+   ],
+   "inputs": [
+    "voices_abc_r6_martin"
+   ],
+   "output": "assets/voices/martin/hollmann_zwanzig_jahre_alt_er.wav",
+   "date": "2026-11-15"
+  },
+  "voice_martin_das_foto_bleibt_an_der": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_03_2000.wav"
+   ],
+   "inputs": [
+    "voices_abc_r6_martin"
+   ],
+   "output": "assets/voices/martin/das_foto_bleibt_an_der.wav",
+   "date": "2026-11-15"
+  },
+  "voices_abc_r6_brenner": {
+   "tool": "gb10-assets/speak",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "texts": [
+     "Hollmann und ich, bei den Pionieren. Brücken bauen, Bunker bauen. Danach haben wir uns aus den Augen verloren."
+    ],
+    "reference_audio": "assets/voices/brenner/reference.wav",
+    "reference_text": "Dann hören Sie zu. Mirkos Bein liegt unter einem Stahlträger. Ich wollte ihn mit dem Bohrwagen anheben, dabei ist der Hydraulikschlauch gerissen.",
+    "language": "de",
+    "seed": 2000,
+    "count": 1
+   },
+   "inputs": [
+    "voice_brenner_reference"
+   ],
+   "output": "work/cache/voices/abc/r6_brenner/",
+   "date": "2026-11-15",
+   "note": "Job 0483c2c4d80e; Sätze zum Foto in Brenners Büro (Nahansicht abc_photo)"
+  },
+  "voice_brenner_hollmann_und_ich_bei_den": {
+   "tool": "script",
+   "script": "work/scripts/pick.py",
+   "args": [
+    "--name",
+    "speech_01_2000.wav"
+   ],
+   "inputs": [
+    "voices_abc_r6_brenner"
+   ],
+   "output": "assets/voices/brenner/hollmann_und_ich_bei_den.wav",
    "date": "2026-11-15"
   }
  }

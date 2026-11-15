@@ -1,6 +1,6 @@
 extends Room
 ## ABC GmbH: Brenners Büro (concept/abc_gmbh.md, „Brenners Büro“), erst nach der Rettung. Gepolsterte Tür zum
-## Lohnbüro links, Foto an der Wand, Grubenbild hinter dem Schreibtisch (Vordergrund vor Brenner), Garderobe mit
+## Lohnbüro links, Foto an der Wand (Nahansicht abc_photo), Grubenbild hinter dem Schreibtisch (Vordergrund vor Brenner), Garderobe mit
 ## weißem Helm, Ledersofa. Brenner gibt die Bürgschaft und lässt Siebert die Unfallanzeige schreiben.
 
 var brenner: Npc
@@ -90,11 +90,12 @@ func use_item(hid: String, item: String) -> void:
 
 
 func look_photo() -> void:
-	await say("Zwei junge Männer in Pionieruniform. Der linke ist Brenner.")
+	await go("abc_photo")
+	await say("Zwei junge Männer in Arbeitsuniform, an einem Fluss. Der linke ist Brenner.")
 	await say("Der rechte … ist Hollmann.")
 	if not Game.flag("photo_told"):
 		Game.set_flag("photo_told")
-		await Game.say("brenner", "Hollmann und ich. Pionierlager, lange her. Danach haben wir uns aus den Augen verloren.")
+		await Game.say("brenner", "Hollmann und ich, bei den Pionieren. Brücken bauen, Bunker bauen. Danach haben wir uns aus den Augen verloren.")
 		await Game.say("brenner", "Vor gut zwei Jahren rief er mich an. Wie man eine Stahltür unsichtbar in eine Altbauwand setzt, wollte er wissen.")
 		await say("Im Museum. Hinter dem Altarraum.")
 		await Game.say("brenner", "Mehr hat er nicht gesagt. Und ich habe nicht gefragt. Das war ein Fehler, oder?")

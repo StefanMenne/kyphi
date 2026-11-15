@@ -3,7 +3,8 @@
  "depth": [[545, 370], [768, 540]],
  "entries": {
   "": {"pos": [240, 720], "face": "right", "door": ""},
-  "abc_payroll_office": {"pos": [240, 720], "face": "right", "door": ""}
+  "abc_payroll_office": {"pos": [240, 720], "face": "right", "door": ""},
+  "abc_photo": {"pos": [260, 700], "face": "back", "door": ""}
  },
  "sprites": {"brenner": [575, 335]},
  "hotspots": {

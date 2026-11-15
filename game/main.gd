@@ -36,6 +36,7 @@ const ROOMS := {
 	"abc_machine_hall": preload("res://game/rooms/abc_machine_hall.gd"),
 	"abc_chamber": preload("res://game/rooms/abc_chamber.gd"),
 	"abc_rig_panel": preload("res://game/rooms/abc_rig_panel.gd"),
+	"abc_photo": preload("res://game/rooms/abc_photo.gd"),
 }
 const SPEAKER_COLORS := {
 	"martin": Color("f4e8c8"),

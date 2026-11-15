@@ -682,6 +682,10 @@ func abc_gmbh() -> void:
 	await act("brenner")
 	check(Game.has("guarantee") and Game.flag("board_zero"), "Bürgschaft, Tafel auf 0")
 	await act("photo", "", "look")
+	in_room("abc_photo")
+	await act("photo", "", "look")
+	await act("back")
+	in_room("abc_manager_office")
 	await act("door")
 	Game.choice_script = ["Unfallanzeige"]
 	await act("siebert")
