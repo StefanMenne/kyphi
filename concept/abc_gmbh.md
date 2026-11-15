@@ -323,8 +323,6 @@ Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der 
 - Akku als Rätsel weiterhin zu einfach.
 - **Einfahrt:** Video; erstes Bild ist die Maschinenhalle, wie der Spieler sie in dem Moment sieht, letztes Bild
   der linke Teil der Kammer. Bis dahin Blende mit Erzähltext.
-- **Stimmen:** Kowalke, Siebert, Brenner und Mirko haben noch keine Stimme; alle Zeilen der ABC GmbH (auch
-  Martins) sind noch nicht vertont.
 
 ## Im Spiel (game/rooms/abc_*.gd, gemeinsamer Zustand in game/rooms/abc.gd)
 

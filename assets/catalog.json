@@ -3950,6 +3950,1106 @@
     "tageslange_plus_siebenundvierzig_sekunden_plus": {
      "file": "voices/martin/tageslange_plus_siebenundvierzig_sekunden_plus.wav",
      "text": "„Tageslänge plus siebenundvierzig Sekunden.“ Plus? Seit wann werden Tage länger?"
+    },
+    "der_lehrring_erst_wenn_das": {
+     "file": "voices/martin/der_lehrring_erst_wenn_das.wav",
+     "text": "Der Lehrring. Erst wenn das Loch fertig ist, muss ich wissen, ob ich hindurchpasse."
+    },
+    "guten_tag_martin_kessler": {
+     "file": "voices/martin/guten_tag_martin_kessler.wav",
+     "text": "Guten Tag. Martin Kessler."
+    },
+    "ich_bin_nicht_von_der": {
+     "file": "voices/martin/ich_bin_nicht_von_der.wav",
+     "text": "Ich bin nicht von der Zentrale."
+    },
+    "und_welche_woche_haben_wir": {
+     "file": "voices/martin/und_welche_woche_haben_wir.wav",
+     "text": "Und welche Woche haben wir?"
+    },
+    "der_betriebsleiter_sitzt_58_meter": {
+     "file": "voices/martin/der_betriebsleiter_sitzt_58_meter.wav",
+     "text": "Der Betriebsleiter sitzt 58 Meter tiefer."
+    },
+    "angesagt_der_mann_der_damit": {
+     "file": "voices/martin/angesagt_der_mann_der_damit.wav",
+     "text": "Angesägt? Der Mann, der damit gestürzt ist, war ein Novize."
+    },
+    "ich_weiss_selbst_noch_nicht": {
+     "file": "voices/martin/ich_weiss_selbst_noch_nicht.wav",
+     "text": "Ich weiß selbst noch nicht genau, worauf ich hinauswill."
+    },
+    "ihr_bohrkern_in_klarem_wasser": {
+     "file": "voices/martin/ihr_bohrkern_in_klarem_wasser.wav",
+     "text": "Ihr Bohrkern. In klarem Wasser quillt er zu Brei. In Salzwasser bleibt er hart."
+    },
+    "sie_spulen_ihre_bohrung_mit": {
+     "file": "voices/martin/sie_spulen_ihre_bohrung_mit.wav",
+     "text": "Sie spülen Ihre Bohrung mit Wasser. Da unten quillt der Ton und hält den Meißel fest."
+    },
+    "passt_knapp_aber_es_passt": {
+     "file": "voices/martin/passt_knapp_aber_es_passt.wav",
+     "text": "Passt. Knapp, aber es passt."
+    },
+    "was_ist_hier_passiert": {
+     "file": "voices/martin/was_ist_hier_passiert.wav",
+     "text": "Was ist hier passiert?"
+    },
+    "warum_steht_die_bohrung": {
+     "file": "voices/martin/warum_steht_die_bohrung.wav",
+     "text": "Warum steht die Bohrung?"
+    },
+    "was_ist_mit_dem_spulungszusatz": {
+     "file": "voices/martin/was_ist_mit_dem_spulungszusatz.wav",
+     "text": "Was ist mit dem Spülungszusatz?"
+    },
+    "ich_brauche_einen_hydraulikschlauch": {
+     "file": "voices/martin/ich_brauche_einen_hydraulikschlauch.wav",
+     "text": "Ich brauche einen Hydraulikschlauch."
+    },
+    "haben_sie_hydraulikflussigkeit": {
+     "file": "voices/martin/haben_sie_hydraulikflussigkeit.wav",
+     "text": "Haben Sie Hydraulikflüssigkeit?"
+    },
+    "was_ist_das_fur_eine_2": {
+     "file": "voices/martin/was_ist_das_fur_eine_2.wav",
+     "text": "Was ist das für eine Kapsel in der Halle?"
+    },
+    "wie_komme_ich_da_runter": {
+     "file": "voices/martin/wie_komme_ich_da_runter.wav",
+     "text": "Wie komme ich da runter?"
+    },
+    "kann_ich_hier_einen_akku": {
+     "file": "voices/martin/kann_ich_hier_einen_akku.wav",
+     "text": "Kann ich hier einen Akku laden?"
+    },
+    "wofur_steht_eigentlich_abc": {
+     "file": "voices/martin/wofur_steht_eigentlich_abc.wav",
+     "text": "Wofür steht eigentlich ABC?"
+    },
+    "der_sprengplan_fur_stollen_7": {
+     "file": "voices/martin/der_sprengplan_fur_stollen_7.wav",
+     "text": "Der Sprengplan für Stollen 7. Jedes Bohrloch mit seiner Zündstufe."
+    },
+    "die_ortsbrust_von_vorn_die": {
+     "file": "voices/martin/die_ortsbrust_von_vorn_die.wav",
+     "text": "Die Ortsbrust von vorn. Die Löcher in der Mitte zünden zuerst, Stufe 1, dann nach außen bis Stufe 6."
+    },
+    "der_stollen_von_der_seite": {
+     "file": "voices/martin/der_stollen_von_der_seite.wav",
+     "text": "Der Stollen von der Seite. Gebohrt wird nur waagerecht in die Ortsbrust. Die Firste bleibt unberührt."
+    },
+    "aber_in_der_kammer_hangen": {
+     "file": "voices/martin/aber_in_der_kammer_hangen.wav",
+     "text": "Aber in der Kammer hängen Drähte aus der Firste. Die stehen in keinem Plan."
+    },
+    "den_lasse_ich_hangen_den": {
+     "file": "voices/martin/den_lasse_ich_hangen_den.wav",
+     "text": "Den lasse ich hängen. Den brauchen die hier noch."
+    },
+    "stufe_0_die_kommt_im": {
+     "file": "voices/martin/stufe_0_die_kommt_im.wav",
+     "text": "Stufe 0. Die kommt im ganzen Plan nicht vor. Die kleinste Stufe ist 1."
+    },
+    "einen_schlauch_und_glykol": {
+     "file": "voices/martin/einen_schlauch_und_glykol.wav",
+     "text": "Einen Schlauch. Und Glykol."
+    },
+    "der_bruch_tonnen_von_gestein": {
+     "file": "voices/martin/der_bruch_tonnen_von_gestein.wav",
+     "text": "Der Bruch. Tonnen von Gestein. Dahinter geht Stollen 7 weiter, irgendwohin."
+    },
+    "die_dahlbusch_bombe_mein_ruckweg": {
+     "file": "voices/martin/die_dahlbusch_bombe_mein_ruckweg.wav",
+     "text": "Die Dahlbusch-Bombe. Mein Rückweg."
+    },
+    "von_der_firste_tropft_wasser": {
+     "file": "voices/martin/von_der_firste_tropft_wasser.wav",
+     "text": "Von der Firste tropft Wasser. Seit elf Tagen, schätze ich."
+    },
+    "ein_eimer_unter_der_tropfstelle": {
+     "file": "voices/martin/ein_eimer_unter_der_tropfstelle.wav",
+     "text": "Ein Eimer unter der Tropfstelle, halb voll mit klarem Wasser."
+    },
+    "das_rohr_der_versorgungsbohrung_daruber": {
+     "file": "voices/martin/das_rohr_der_versorgungsbohrung_daruber.wav",
+     "text": "Das Rohr der Versorgungsbohrung. Darüber kommen Wasser und Brote. Und Materialscheine."
+    },
+    "das_grubentelefon_am_anderen_ende": {
+     "file": "voices/martin/das_grubentelefon_am_anderen_ende.wav",
+     "text": "Das Grubentelefon. Am anderen Ende sitzt Kowalke."
+    },
+    "kantholzer_drei_stuck_zum_unterbauen": {
+     "file": "voices/martin/kantholzer_drei_stuck_zum_unterbauen.wav",
+     "text": "Kanthölzer, drei Stück. Zum Unterbauen."
+    },
+    "noch_zwei_kantholzer": {
+     "file": "voices/martin/noch_zwei_kantholzer.wav",
+     "text": "Noch zwei Kanthölzer."
+    },
+    "das_letzte_kantholz": {
+     "file": "voices/martin/das_letzte_kantholz.wav",
+     "text": "Das letzte Kantholz."
+    },
+    "alle_kantholzer_sind_verbaut": {
+     "file": "voices/martin/alle_kantholzer_sind_verbaut.wav",
+     "text": "Alle Kanthölzer sind verbaut."
+    },
+    "dunne_drahte_gelb_und_rot": {
+     "file": "voices/martin/dunne_drahte_gelb_und_rot.wav",
+     "text": "Dünne Drähte, gelb und rot, aus kurzen Bohrlöchern in der Firste. Jeder mit einem kleinen Stufenschild."
+    },
+    "zunderdrahte_uber_dem_bruch": {
+     "file": "voices/martin/zunderdrahte_uber_dem_bruch.wav",
+     "text": "Zünderdrähte. Über dem Bruch."
+    },
+    "die_wartungsklappe_des_bohrwagens_sie": {
+     "file": "voices/martin/die_wartungsklappe_des_bohrwagens_sie.wav",
+     "text": "Die Wartungsklappe des Bohrwagens. Sie steht offen."
+    },
+    "die_handpumpe_der_hydraulik_fur": {
+     "file": "voices/martin/die_handpumpe_der_hydraulik_fur.wav",
+     "text": "Die Handpumpe der Hydraulik. Für den Notbetrieb, mit langem Hebel."
+    },
+    "der_bohrarm_darauf_liegt_der": {
+     "file": "voices/martin/der_bohrarm_darauf_liegt_der.wav",
+     "text": "Der Bohrarm. Darauf liegt der Stahlträger."
+    },
+    "der_trager_liegt_jetzt_auf": {
+     "file": "voices/martin/der_trager_liegt_jetzt_auf.wav",
+     "text": "Der Träger liegt jetzt auf drei Kanthölzern. Darunter ist niemand mehr."
+    },
+    "ein_stahltrager_aus_dem_ausbau": {
+     "file": "voices/martin/ein_stahltrager_aus_dem_ausbau.wav",
+     "text": "Ein Stahlträger aus dem Ausbau. Ein Ende im Bruch, das andere auf dem Bohrarm. Darunter Mirkos Bein."
+    },
+    "ein_stuck_gehoben_jetzt_muss": {
+     "file": "voices/martin/ein_stuck_gehoben_jetzt_muss.wav",
+     "text": "Ein Stück gehoben. Jetzt muss Holz drunter."
+    },
+    "gehoben_und_unterbaut_es_geht": {
+     "file": "voices/martin/gehoben_und_unterbaut_es_geht.wav",
+     "text": "Gehoben und unterbaut. Es geht voran."
+    },
+    "brenner_der_betriebsleiter_den_rechten": {
+     "file": "voices/martin/brenner_der_betriebsleiter_den_rechten.wav",
+     "text": "Brenner, der Betriebsleiter. Den rechten Arm in der Schlinge. Er sieht aus, als hätte er elf Tage nicht geschlafen."
+    },
+    "mirko_frei_aber_das_bein": {
+     "file": "voices/martin/mirko_frei_aber_das_bein.wav",
+     "text": "Mirko. Frei, aber das Bein ist hin."
+    },
+    "mirko_der_hauer_sein_unterschenkel": {
+     "file": "voices/martin/mirko_der_hauer_sein_unterschenkel.wav",
+     "text": "Mirko, der Hauer. Sein Unterschenkel steckt unter dem Träger."
+    },
+    "kowalke_ich_bin_unten_beide": {
+     "file": "voices/martin/kowalke_ich_bin_unten_beide.wav",
+     "text": "Kowalke? Ich bin unten. Beide leben."
+    },
+    "ein_zunderdraht_mit_stufenschild_0": {
+     "file": "voices/martin/ein_zunderdraht_mit_stufenschild_0.wav",
+     "text": "Ein Zünderdraht mit Stufenschild. „0“."
+    },
+    "das_wusste_ich_auch_gern": {
+     "file": "voices/martin/das_wusste_ich_auch_gern.wav",
+     "text": "Das wüsste ich auch gern."
+    },
+    "noch_ein_stuck_jetzt_wieder": {
+     "file": "voices/martin/noch_ein_stuck_jetzt_wieder.wav",
+     "text": "Noch ein Stück. Jetzt wieder Holz drunter."
+    },
+    "unterbaut_halt": {
+     "file": "voices/martin/unterbaut_halt.wav",
+     "text": "Unterbaut. Hält."
+    },
+    "moment_die_drahte_in_der": {
+     "file": "voices/martin/moment_die_drahte_in_der.wav",
+     "text": "Moment. Die Drähte in der Firste. Einen nehme ich mit, bevor hier wieder jemand aufräumt."
+    },
+    "wie_geht_es_dem_bein": {
+     "file": "voices/martin/wie_geht_es_dem_bein.wav",
+     "text": "Wie geht es dem Bein?"
+    },
+    "halten_sie_durch": {
+     "file": "voices/martin/halten_sie_durch.wav",
+     "text": "Halten Sie durch."
+    },
+    "mit_blossen_handen_der_wiegt": {
+     "file": "voices/martin/mit_blossen_handen_der_wiegt.wav",
+     "text": "Mit bloßen Händen? Der wiegt eine halbe Tonne."
+    },
+    "der_ist_voll_genug": {
+     "file": "voices/martin/der_ist_voll_genug.wav",
+     "text": "Der ist voll genug."
+    },
+    "das_holz_gehort_unter_den": {
+     "file": "voices/martin/das_holz_gehort_unter_den.wav",
+     "text": "Das Holz gehört unter den Träger."
+    },
+    "es_sind_keine_mehr_da": {
+     "file": "voices/martin/es_sind_keine_mehr_da.wav",
+     "text": "Es sind keine mehr da."
+    },
+    "eins_nach_dem_anderen_erst": {
+     "file": "voices/martin/eins_nach_dem_anderen_erst.wav",
+     "text": "Eins nach dem anderen. Erst baue ich das hier ein."
+    },
+    "einen_habe_ich_die_anderen": {
+     "file": "voices/martin/einen_habe_ich_die_anderen.wav",
+     "text": "Einen habe ich. Die anderen lasse ich hängen."
+    },
+    "mit_dem_gerissenen_schlauch_dann": {
+     "file": "voices/martin/mit_dem_gerissenen_schlauch_dann.wav",
+     "text": "Mit dem gerissenen Schlauch? Dann pumpe ich alles auf die Sohle."
+    },
+    "die_pumpe_zieht_luft_der": {
+     "file": "voices/martin/die_pumpe_zieht_luft_der.wav",
+     "text": "Die Pumpe zieht Luft. Der Tank ist nicht voll."
+    },
+    "mirko_ist_frei_das_heben": {
+     "file": "voices/martin/mirko_ist_frei_das_heben.wav",
+     "text": "Mirko ist frei. Das Heben ist vorbei."
+    },
+    "wenn_der_schlauch_noch_einmal": {
+     "file": "voices/martin/wenn_der_schlauch_noch_einmal.wav",
+     "text": "Wenn der Schlauch noch einmal reißt, liegt alles wieder auf seinem Bein. Erst unterbauen."
+    },
+    "hoher_geht_der_arm_nicht": {
+     "file": "voices/martin/hoher_geht_der_arm_nicht.wav",
+     "text": "Höher geht der Arm nicht."
+    },
+    "der_liegt_sicher": {
+     "file": "voices/martin/der_liegt_sicher.wav",
+     "text": "Der liegt sicher."
+    },
+    "da_ist_kein_platz_erst": {
+     "file": "voices/martin/da_ist_kein_platz_erst.wav",
+     "text": "Da ist kein Platz. Erst muss der Träger ein Stück hoch."
+    },
+    "ohne_mirko_fahre_ich_nicht": {
+     "file": "voices/martin/ohne_mirko_fahre_ich_nicht.wav",
+     "text": "Ohne Mirko fahre ich nicht."
+    },
+    "tropfwasser_klar_und_kalt": {
+     "file": "voices/martin/tropfwasser_klar_und_kalt.wav",
+     "text": "Tropfwasser. Klar und kalt."
+    },
+    "ein_kantholz": {
+     "file": "voices/martin/ein_kantholz.wav",
+     "text": "Ein Kantholz."
+    },
+    "was_ist_passiert": {
+     "file": "voices/martin/was_ist_passiert.wav",
+     "text": "Was ist passiert?"
+    },
+    "konnen_sie_den_schlauch_tauschen": {
+     "file": "voices/martin/konnen_sie_den_schlauch_tauschen.wav",
+     "text": "Können Sie den Schlauch tauschen?"
+    },
+    "was_sind_das_fur_drahte": {
+     "file": "voices/martin/was_sind_das_fur_drahte.wav",
+     "text": "Was sind das für Drähte in der Firste?"
+    },
+    "gleich_geht_es_weiter": {
+     "file": "voices/martin/gleich_geht_es_weiter.wav",
+     "text": "Gleich geht es weiter."
+    },
+    "ausgaben_mengen_unterschriften_seitenweise": {
+     "file": "voices/martin/ausgaben_mengen_unterschriften_seitenweise.wav",
+     "text": "Ausgaben, Mengen, Unterschriften. Seitenweise."
+    },
+    "wenn_ich_wusste_wonach_ich": {
+     "file": "voices/martin/wenn_ich_wusste_wonach_ich.wav",
+     "text": "Wenn ich wüsste, wonach ich suche …"
+    },
+    "stufe_0_ein_momentzunder_mal": {
+     "file": "voices/martin/stufe_0_ein_momentzunder_mal.wav",
+     "text": "Stufe 0. Ein Momentzünder. Mal sehen, wer so etwas geholt hat …"
+    },
+    "412_der_novize_von_der": {
+     "file": "voices/martin/412_der_novize_von_der.wav",
+     "text": "412. Der Novize von der Antenne. Sechs Wochen vor dem Einsturz holt er sechs Zünder, die in keinem Sprengplan stehen."
+    },
+    "wer_sie_vor_elf_tagen": {
+     "file": "voices/martin/wer_sie_vor_elf_tagen.wav",
+     "text": "Wer sie vor elf Tagen gezündet hat, steht hier nicht."
+    },
+    "der_einsturz_war_kein_ereignis": {
+     "file": "voices/martin/der_einsturz_war_kein_ereignis.wav",
+     "text": "Der Einsturz war kein Ereignis. Er war gesprengt."
+    },
+    "eine_halle_wie_ein_kirchenschiff": {
+     "file": "voices/martin/eine_halle_wie_ein_kirchenschiff.wav",
+     "text": "Eine Halle wie ein Kirchenschiff. Und mittendrin eine Bohranlage, die steht."
+    },
+    "das_tor_zum_werkstor": {
+     "file": "voices/martin/das_tor_zum_werkstor.wav",
+     "text": "Das Tor zum Werkstor."
+    },
+    "ein_roter_stahlring_an_einem": {
+     "file": "voices/martin/ein_roter_stahlring_an_einem.wav",
+     "text": "Ein roter Stahlring an einem Haken. Ein Lehrring: 38,5 Zentimeter. So weit ist die Kapsel."
+    },
+    "wer_da_nicht_durchpasst_passt": {
+     "file": "voices/martin/wer_da_nicht_durchpasst_passt.wav",
+     "text": "Wer da nicht durchpasst, passt auch nicht in die Kapsel."
+    },
+    "die_dahlbusch_bombe_hangt_uber": {
+     "file": "voices/martin/die_dahlbusch_bombe_hangt_uber.wav",
+     "text": "Die Dahlbusch-Bombe hängt über dem Bohrloch. Bereit."
+    },
+    "eine_dahlbusch_bombe_eine_rettungskapsel": {
+     "file": "voices/martin/eine_dahlbusch_bombe_eine_rettungskapsel.wav",
+     "text": "Eine Dahlbusch-Bombe. Eine Rettungskapsel für einen Menschen, schmal wie ein Ofenrohr. Lengede, 1963."
+    },
+    "das_schneidrad_einer_tunnelbohrmaschine_neun": {
+     "file": "voices/martin/das_schneidrad_einer_tunnelbohrmaschine_neun.wav",
+     "text": "Das Schneidrad einer Tunnelbohrmaschine, neun Meter. Damit bohren die hier ihre Tunnel für die Sekte."
+    },
+    "bohrkerne_aus_der_rettungsbohrung_meter": {
+     "file": "voices/martin/bohrkerne_aus_der_rettungsbohrung_meter.wav",
+     "text": "Bohrkerne aus der Rettungsbohrung, Meter für Meter. Bei 41 Metern endet der Kern in grauem Bruch."
+    },
+    "die_rettungsbohranlage_steht_bei_41": {
+     "file": "voices/martin/die_rettungsbohranlage_steht_bei_41.wav",
+     "text": "Die Rettungsbohranlage. Steht. Bei 41 Metern sitzt der Meißel fest."
+    },
+    "die_bohrung_ist_durch_das": {
+     "file": "voices/martin/die_bohrung_ist_durch_das.wav",
+     "text": "Die Bohrung ist durch. Das Gestänge ist gezogen."
+    },
+    "sie_lauft_die_leuchte_ist": {
+     "file": "voices/martin/sie_lauft_die_leuchte_ist.wav",
+     "text": "Sie läuft! Die Leuchte ist grün, und das Gestänge dreht sich."
+    },
+    "das_standrohr_darunter_geht_es": {
+     "file": "voices/martin/das_standrohr_darunter_geht_es.wav",
+     "text": "Das Standrohr. Darunter geht es 58 Meter in die Tiefe."
+    },
+    "der_spultank_grauer_schlamm_dick": {
+     "file": "voices/martin/der_spultank_grauer_schlamm_dick.wav",
+     "text": "Der Spültank. Grauer Schlamm, dick wie Pudding."
+    },
+    "der_spultank_jetzt_nur_noch": {
+     "file": "voices/martin/der_spultank_jetzt_nur_noch.wav",
+     "text": "Der Spültank. Jetzt nur noch dünne braune Brühe."
+    },
+    "leere_sacke_spulungszusatz_kcl_toninhibitor": {
+     "file": "voices/martin/leere_sacke_spulungszusatz_kcl_toninhibitor.wav",
+     "text": "Leere Säcke: „Spülungszusatz KCl – Toninhibitor“. Kaliumchlorid. Alle leer."
+    },
+    "die_versorgungsbohrung_ein_rohr_so": {
+     "file": "voices/martin/die_versorgungsbohrung_ein_rohr_so.wav",
+     "text": "Die Versorgungsbohrung. Ein Rohr, so dick wie ein Arm, darüber ein Dreibein mit Winde."
+    },
+    "die_kapsel_ist_unten": {
+     "file": "voices/martin/die_kapsel_ist_unten.wav",
+     "text": "Die Kapsel ist unten."
+    },
+    "daran_hangt_eine_kleine_kapsel": {
+     "file": "voices/martin/daran_hangt_eine_kleine_kapsel.wav",
+     "text": "Daran hängt eine kleine Kapsel für Wasser und Brote."
+    },
+    "das_grubentelefon_das_kabel_lauft": {
+     "file": "voices/martin/das_grubentelefon_das_kabel_lauft.wav",
+     "text": "Das Grubentelefon. Das Kabel läuft ins Rohr, bis hinunter."
+    },
+    "kowalke_er_lasst_die_anlage": {
+     "file": "voices/martin/kowalke_er_lasst_die_anlage.wav",
+     "text": "Kowalke. Er lässt die Anlage nicht aus den Augen."
+    },
+    "zuruck_in_die_kiste": {
+     "file": "voices/martin/zuruck_in_die_kiste.wav",
+     "text": "Zurück in die Kiste."
+    },
+    "der_materialschein_liegt_in_der": {
+     "file": "voices/martin/der_materialschein_liegt_in_der.wav",
+     "text": "Der Materialschein liegt in der Kapsel."
+    },
+    "der_materialschein_unterschrieben_mit_stempel": {
+     "file": "voices/martin/der_materialschein_unterschrieben_mit_stempel.wav",
+     "text": "Der Materialschein. Unterschrieben, mit Stempel. Brenner hat da unten sogar einen Stempel."
+    },
+    "der_schein_ist_noch_leer": {
+     "file": "voices/martin/der_schein_ist_noch_leer.wav",
+     "text": "Der Schein ist noch leer. Ich hätte Brenner vorher Bescheid sagen sollen."
+    },
+    "martin_kessler_ich_will_helfen": {
+     "file": "voices/martin/martin_kessler_ich_will_helfen.wav",
+     "text": "Martin Kessler. Ich will helfen."
+    },
+    "einen_brocken_habe_ich_schon": {
+     "file": "voices/martin/einen_brocken_habe_ich_schon.wav",
+     "text": "Einen Brocken habe ich schon."
+    },
+    "von_bohranlagen_lasse_ich_die": {
+     "file": "voices/martin/von_bohranlagen_lasse_ich_die.wav",
+     "text": "Von Bohranlagen lasse ich die Finger. Das ist Kowalkes Sache."
+    },
+    "da_greife_ich_nicht_hinein": {
+     "file": "voices/martin/da_greife_ich_nicht_hinein.wav",
+     "text": "Da greife ich nicht hinein."
+    },
+    "leer": {
+     "file": "voices/martin/leer.wav",
+     "text": "Leer."
+    },
+    "neun_meter_stahl_das_lasse": {
+     "file": "voices/martin/neun_meter_stahl_das_lasse.wav",
+     "text": "Neun Meter Stahl. Das lasse ich stehen."
+    },
+    "die_kapsel_ist_fur_wasser": {
+     "file": "voices/martin/die_kapsel_ist_fur_wasser.wav",
+     "text": "Die Kapsel ist für Wasser und Brote. Und dafür ist sie schon zu klein."
+    },
+    "den_schlamm_will_ich_nicht": {
+     "file": "voices/martin/den_schlamm_will_ich_nicht.wav",
+     "text": "Den Schlamm will ich nicht im Becher."
+    },
+    "den_becher_kippe_ich_da": {
+     "file": "voices/martin/den_becher_kippe_ich_da.wav",
+     "text": "Den Becher kippe ich da nicht hinein. Das muss Kowalke machen, mit mehr als einem Becher."
+    },
+    "erst_muss_ich_selbst_hinein": {
+     "file": "voices/martin/erst_muss_ich_selbst_hinein.wav",
+     "text": "Erst muss ich selbst hinein. Das nehme ich dann mit."
+    },
+    "die_kapsel_ist_unten_erst": {
+     "file": "voices/martin/die_kapsel_ist_unten_erst.wav",
+     "text": "Die Kapsel ist unten. Erst muss ich sie heraufholen."
+    },
+    "unten_ist_niemand_mehr": {
+     "file": "voices/martin/unten_ist_niemand_mehr.wav",
+     "text": "Unten ist niemand mehr."
+    },
+    "unten_ist_niemand_mehr_und": {
+     "file": "voices/martin/unten_ist_niemand_mehr_und.wav",
+     "text": "Unten ist niemand mehr. Und zum Spaß fahre ich da nicht hinunter."
+    },
+    "erst_braucht_die_bombe_ein": {
+     "file": "voices/martin/erst_braucht_die_bombe_ein.wav",
+     "text": "Erst braucht die Bombe ein Loch."
+    },
+    "ein_brocken_vom_ende_des": {
+     "file": "voices/martin/ein_brocken_vom_ende_des.wav",
+     "text": "Ein Brocken vom Ende des Kerns. Grauer Ton, schwer und speckig."
+    },
+    "in_der_kapsel_liegt_ein": {
+     "file": "voices/martin/in_der_kapsel_liegt_ein.wav",
+     "text": "In der Kapsel liegt ein Materialschein."
+    },
+    "was_brauchen_sie": {
+     "file": "voices/martin/was_brauchen_sie.wav",
+     "text": "Was brauchen Sie?"
+    },
+    "wie_geht_es_mirko": {
+     "file": "voices/martin/wie_geht_es_mirko.wav",
+     "text": "Wie geht es Mirko?"
+    },
+    "die_bohrung_lauft_wieder": {
+     "file": "voices/martin/die_bohrung_lauft_wieder.wav",
+     "text": "Die Bohrung läuft wieder!"
+    },
+    "die_gepolsterte_tur_zum_lohnburo": {
+     "file": "voices/martin/die_gepolsterte_tur_zum_lohnburo.wav",
+     "text": "Die gepolsterte Tür zum Lohnbüro."
+    },
+    "ein_grubenbild_stollen_in_alle": {
+     "file": "voices/martin/ein_grubenbild_stollen_in_alle.wav",
+     "text": "Ein Grubenbild. Stollen in alle Richtungen, wie ein Spinnennetz. Stollen 7 ist rot schraffiert."
+    },
+    "ein_schwarzes_telefon_mit_wahlscheibe": {
+     "file": "voices/martin/ein_schwarzes_telefon_mit_wahlscheibe.wav",
+     "text": "Ein schwarzes Telefon mit Wählscheibe."
+    },
+    "ein_weisser_helm_und_eine": {
+     "file": "voices/martin/ein_weisser_helm_und_eine.wav",
+     "text": "Ein weißer Helm und eine Warnjacke. Weiß tragen die Steiger."
+    },
+    "ein_ledersofa_darauf_hat_brenner": {
+     "file": "voices/martin/ein_ledersofa_darauf_hat_brenner.wav",
+     "text": "Ein Ledersofa. Darauf hat Brenner wohl öfter übernachtet als zu Hause."
+    },
+    "brenner_der_arm_in_der": {
+     "file": "voices/martin/brenner_der_arm_in_der.wav",
+     "text": "Brenner. Der Arm in der Schlinge, frisches Hemd, und schon wieder im Dienst."
+    },
+    "zwei_junge_manner_in_pionieruniform": {
+     "file": "voices/martin/zwei_junge_manner_in_pionieruniform.wav",
+     "text": "Zwei junge Männer in Pionieruniform. Der linke ist Brenner."
+    },
+    "der_rechte_ist_hollmann": {
+     "file": "voices/martin/der_rechte_ist_hollmann.wav",
+     "text": "Der rechte … ist Hollmann."
+    },
+    "im_museum_hinter_dem_altarraum": {
+     "file": "voices/martin/im_museum_hinter_dem_altarraum.wav",
+     "text": "Im Museum. Hinter dem Altarraum."
+    },
+    "danke_das_kann_ich_vermutlich": {
+     "file": "voices/martin/danke_das_kann_ich_vermutlich.wav",
+     "text": "Danke. Das kann ich vermutlich gut gebrauchen."
+    },
+    "die_urkunde_war_in_stollen": {
+     "file": "voices/martin/die_urkunde_war_in_stollen.wav",
+     "text": "Die Urkunde war in Stollen 7."
+    },
+    "wen_sollte_ich_anrufen": {
+     "file": "voices/martin/wen_sollte_ich_anrufen.wav",
+     "text": "Wen sollte ich anrufen?"
+    },
+    "wenn_ich_mich_jetzt_hinsetze": {
+     "file": "voices/martin/wenn_ich_mich_jetzt_hinsetze.wav",
+     "text": "Wenn ich mich jetzt hinsetze, stehe ich nicht mehr auf."
+    },
+    "den_helm_hat_er_sich": {
+     "file": "voices/martin/den_helm_hat_er_sich.wav",
+     "text": "Den Helm hat er sich verdient. Nicht ich."
+    },
+    "das_hangt_hier_gut": {
+     "file": "voices/martin/das_hangt_hier_gut.wav",
+     "text": "Das hängt hier gut."
+    },
+    "wer_hat_die_zunder_in": {
+     "file": "voices/martin/wer_hat_die_zunder_in.wav",
+     "text": "Wer hat die Zünder in die Firste gebohrt?"
+    },
+    "wer_ist_auf_dem_foto": {
+     "file": "voices/martin/wer_ist_auf_dem_foto.wav",
+     "text": "Wer ist auf dem Foto?"
+    },
+    "erholen_sie_sich": {
+     "file": "voices/martin/erholen_sie_sich.wav",
+     "text": "Erholen Sie sich."
+    },
+    "ich_bin_auch_nicht_auf": {
+     "file": "voices/martin/ich_bin_auch_nicht_auf.wav",
+     "text": "Ich bin auch nicht auf Ihrer Lohnliste."
+    },
+    "die_tur_zum_werkstor": {
+     "file": "voices/martin/die_tur_zum_werkstor.wav",
+     "text": "Die Tür zum Werkstor."
+    },
+    "666_das_ist_die_nummer": {
+     "file": "voices/martin/666_das_ist_die_nummer.wav",
+     "text": "666. Das ist die Nummer auf meiner Karte."
+    },
+    "ich_habe_die_karte_gefunden": {
+     "file": "voices/martin/ich_habe_die_karte_gefunden.wav",
+     "text": "Ich habe die Karte gefunden."
+    },
+    "fur_brenner_und_mirko_hoffe": {
+     "file": "voices/martin/fur_brenner_und_mirko_hoffe.wav",
+     "text": "Für Brenner und Mirko hoffe ich auf Arbeitszeit."
+    },
+    "ordner_nach_jahren_der_alteste": {
+     "file": "voices/martin/ordner_nach_jahren_der_alteste.wav",
+     "text": "Ordner, nach Jahren. Der älteste ist von 1974."
+    },
+    "eine_schreibmaschine_sie_ist_warm": {
+     "file": "voices/martin/eine_schreibmaschine_sie_ist_warm.wav",
+     "text": "Eine Schreibmaschine. Sie ist warm."
+    },
+    "herr_siebert_armelschoner_brille_bleistift": {
+     "file": "voices/martin/herr_siebert_armelschoner_brille_bleistift.wav",
+     "text": "Herr Siebert. Ärmelschoner, Brille, Bleistift. Der Mann ist eine Buchhaltung."
+    },
+    "die_tur_zur_betriebsleitung_brenner": {
+     "file": "voices/martin/die_tur_zur_betriebsleitung_brenner.wav",
+     "text": "Die Tür zur Betriebsleitung. Brenner ist wieder da."
+    },
+    "die_betriebsleitung_gepolstert_damit_keiner": {
+     "file": "voices/martin/die_betriebsleitung_gepolstert_damit_keiner.wav",
+     "text": "Die Betriebsleitung. Gepolstert, damit keiner hört, was drinnen gesagt wird."
+    },
+    "ein_gummibaum_unter_tage_er": {
+     "file": "voices/martin/ein_gummibaum_unter_tage_er.wav",
+     "text": "Ein Gummibaum. Unter Tage. Er sieht besser aus als ich."
+    },
+    "fur_einen_hydraulikschlauch_fur_brenner": {
+     "file": "voices/martin/fur_einen_hydraulikschlauch_fur_brenner.wav",
+     "text": "Für einen Hydraulikschlauch. Für Brenner. Unten."
+    },
+    "der_betriebsleiter_liegt_58_meter": {
+     "file": "voices/martin/der_betriebsleiter_liegt_58_meter.wav",
+     "text": "Der Betriebsleiter liegt 58 Meter unter uns."
+    },
+    "und_wo_ist_die": {
+     "file": "voices/martin/und_wo_ist_die.wav",
+     "text": "Und wo ist die?"
+    },
+    "abgeschlossen_der_betriebsleiter_ist_nicht": {
+     "file": "voices/martin/abgeschlossen_der_betriebsleiter_ist_nicht.wav",
+     "text": "Abgeschlossen. Der Betriebsleiter ist nicht da."
+    },
+    "das_bleibt_hangen": {
+     "file": "voices/martin/das_bleibt_hangen.wav",
+     "text": "Das bleibt hängen."
+    },
+    "die_sind_sieberts_heiligtum": {
+     "file": "voices/martin/die_sind_sieberts_heiligtum.wav",
+     "text": "Die sind Sieberts Heiligtum."
+    },
+    "lieber_nicht_siebert_sieht_zu": {
+     "file": "voices/martin/lieber_nicht_siebert_sieht_zu.wav",
+     "text": "Lieber nicht. Siebert sieht zu."
+    },
+    "der_hat_es_schwer_genug": {
+     "file": "voices/martin/der_hat_es_schwer_genug.wav",
+     "text": "Der hat es schwer genug."
+    },
+    "ich_brauche_einen_materialschein": {
+     "file": "voices/martin/ich_brauche_einen_materialschein.wav",
+     "text": "Ich brauche einen Materialschein."
+    },
+    "herr_brenner_sagt_sie_schreiben": {
+     "file": "voices/martin/herr_brenner_sagt_sie_schreiben.wav",
+     "text": "Herr Brenner sagt, Sie schreiben eine Unfallanzeige."
+    },
+    "was_ist_mit_brenner_und": {
+     "file": "voices/martin/was_ist_mit_brenner_und.wav",
+     "text": "Was ist mit Brenner und Mirko?"
+    },
+    "der_tank_ist_leer_der": {
+     "file": "voices/martin/der_tank_ist_leer_der.wav",
+     "text": "Der Tank ist leer, der Schlauch zerfetzt. Alles, was drin war, liegt als Pfütze auf der Sohle."
+    },
+    "das_schauglas_ist_voll_wasser": {
+     "file": "voices/martin/das_schauglas_ist_voll_wasser.wav",
+     "text": "Das Schauglas ist voll. Wasser und Glykol, wie es sich gehört."
+    },
+    "halb_voll_nur_glykol_hfc": {
+     "file": "voices/martin/halb_voll_nur_glykol_hfc.wav",
+     "text": "Halb voll, nur Glykol. HFC ist zur Hälfte Wasser."
+    },
+    "halb_voll_nur_wasser_ohne": {
+     "file": "voices/martin/halb_voll_nur_wasser_ohne.wav",
+     "text": "Halb voll, nur Wasser. Ohne Glykol ist das keine HFC."
+    },
+    "der_hydrauliktank_das_schauglas_ist": {
+     "file": "voices/martin/der_hydrauliktank_das_schauglas_ist.wav",
+     "text": "Der Hydrauliktank. Das Schauglas ist leer."
+    },
+    "der_neue_schlauch_sitzt_die": {
+     "file": "voices/martin/der_neue_schlauch_sitzt_die.wav",
+     "text": "Der neue Schlauch sitzt. Die Kupplungen sind eingerastet."
+    },
+    "der_schlauch_ist_geplatzt_zwischen": {
+     "file": "voices/martin/der_schlauch_ist_geplatzt_zwischen.wav",
+     "text": "Der Schlauch ist geplatzt, zwischen zwei Steckkupplungen aus Messing."
+    },
+    "alten_schlauch_ab_neuen_auf": {
+     "file": "voices/martin/alten_schlauch_ab_neuen_auf.wav",
+     "text": "Alten Schlauch ab, neuen auf. Klick, klick. Ohne Werkzeug."
+    },
+    "voll_halb_glykol_halb_wasser": {
+     "file": "voices/martin/voll_halb_glykol_halb_wasser.wav",
+     "text": "Voll. Halb Glykol, halb Wasser. HFC, wie im Lehrbuch."
+    },
+    "der_sitzt": {
+     "file": "voices/martin/der_sitzt.wav",
+     "text": "Der sitzt."
+    },
+    "ohne_neuen_schlauch_nutzt_es": {
+     "file": "voices/martin/ohne_neuen_schlauch_nutzt_es.wav",
+     "text": "Ohne neuen Schlauch nützt es nichts, den alten abzuziehen."
+    },
+    "da_muss_etwas_hinein_mit": {
+     "file": "voices/martin/da_muss_etwas_hinein_mit.wav",
+     "text": "Da muss etwas hinein. Mit den Händen geht das schlecht."
+    },
+    "ein_becher_damit_stehe_ich": {
+     "file": "voices/martin/ein_becher_damit_stehe_ich.wav",
+     "text": "Ein Becher. Damit stehe ich morgen noch hier."
+    },
+    "davon_ist_schon_genug_drin": {
+     "file": "voices/martin/davon_ist_schon_genug_drin.wav",
+     "text": "Davon ist schon genug drin."
+    },
+    "unfallfrei_seit_null_tagen_ehrlicher": {
+     "file": "voices/martin/unfallfrei_seit_null_tagen_ehrlicher.wav",
+     "text": "Unfallfrei seit null Tagen. Ehrlicher war die Tafel nie."
+    },
+    "unfallfrei_seit_4_012_tagen": {
+     "file": "voices/martin/unfallfrei_seit_4_012_tagen.wav",
+     "text": "„Unfallfrei seit 4.012 Tagen.“ Seit elf Tagen liegen zwei Leute im Berg, und die Tafel zählt weiter."
+    },
+    "null": {
+     "file": "voices/martin/null.wav",
+     "text": "Null."
+    },
+    "4_012_ein_zahlwerk_mit": {
+     "file": "voices/martin/4_012_ein_zahlwerk_mit.wav",
+     "text": "4.012. Ein Zählwerk mit Klappziffern. Offiziell war es ja kein Unfall, sondern ein Ereignis."
+    },
+    "die_bleibt_jetzt_so": {
+     "file": "voices/martin/die_bleibt_jetzt_so.wav",
+     "text": "Die bleibt jetzt so."
+    },
+    "die_ziffern_zuruckdrehen_das_ist": {
+     "file": "voices/martin/die_ziffern_zuruckdrehen_das_ist.wav",
+     "text": "Die Ziffern zurückdrehen? Das ist nicht meine Aufgabe. Noch nicht."
+    },
+    "abc_gmbh_eine_firma_mitten": {
+     "file": "voices/martin/abc_gmbh_eine_firma_mitten.wav",
+     "text": "„ABC GmbH“. Eine Firma, mitten im Berg. Mit Stechuhr."
+    },
+    "die_vakuumrohre_auch_hier_dieselbe": {
+     "file": "voices/martin/die_vakuumrohre_auch_hier_dieselbe.wav",
+     "text": "Die Vakuumröhre. Auch hier dieselbe Bauart."
+    },
+    "der_zug_wartet": {
+     "file": "voices/martin/der_zug_wartet.wav",
+     "text": "Der Zug wartet."
+    },
+    "ein_sprengstofflager_stahltur_warnraute_zwei": {
+     "file": "voices/martin/ein_sprengstofflager_stahltur_warnraute_zwei.wav",
+     "text": "Ein Sprengstofflager. Stahltür, Warnraute, zwei Schlösser."
+    },
+    "die_ausgabeluke_zu_hier_wird": {
+     "file": "voices/martin/die_ausgabeluke_zu_hier_wird.wav",
+     "text": "Die Ausgabeluke. Zu. Hier wird Sprengstoff gegen Unterschrift ausgegeben."
+    },
+    "das_sprengstoffbuch_an_einer_kette": {
+     "file": "voices/martin/das_sprengstoffbuch_an_einer_kette.wav",
+     "text": "Das Sprengstoffbuch, an einer Kette. Damit es niemand mitnimmt. Oder umschreibt."
+    },
+    "eine_stechuhr_die_karten_von": {
+     "file": "voices/martin/eine_stechuhr_die_karten_von.wav",
+     "text": "Eine Stechuhr. Die Karten von Brenner und Mirko sind bis heute gestempelt."
+    },
+    "jemand_stempelt_fur_die_beiden": {
+     "file": "voices/martin/jemand_stempelt_fur_die_beiden.wav",
+     "text": "Jemand stempelt für die beiden. Seit elf Tagen."
+    },
+    "stempelkarten_sauberlich_nach_nummern": {
+     "file": "voices/martin/stempelkarten_sauberlich_nach_nummern.wav",
+     "text": "Stempelkarten, säuberlich nach Nummern."
+    },
+    "werkstatt": {
+     "file": "voices/martin/werkstatt.wav",
+     "text": "„Werkstatt“."
+    },
+    "lohnburo": {
+     "file": "voices/martin/lohnburo.wav",
+     "text": "„Lohnbüro“."
+    },
+    "das_werkstor_doppelt_so_hoch": {
+     "file": "voices/martin/das_werkstor_doppelt_so_hoch.wav",
+     "text": "Das Werkstor. Doppelt so hoch wie eine Tür, mit einer Schlupftür. Dahinter dröhnt es."
+    },
+    "abgeschlossen_zum_gluck": {
+     "file": "voices/martin/abgeschlossen_zum_gluck.wav",
+     "text": "Abgeschlossen. Zum Glück."
+    },
+    "die_luke_ist_zu_da": {
+     "file": "voices/martin/die_luke_ist_zu_da.wav",
+     "text": "Die Luke ist zu. Da sitzt heute niemand."
+    },
+    "ich_arbeite_hier_nicht_noch": {
+     "file": "voices/martin/ich_arbeite_hier_nicht_noch.wav",
+     "text": "Ich arbeite hier nicht. Noch nicht."
+    },
+    "fremde_stempelkarten_fasse_ich_nicht": {
+     "file": "voices/martin/fremde_stempelkarten_fasse_ich_nicht.wav",
+     "text": "Fremde Stempelkarten fasse ich nicht an."
+    },
+    "die_stechuhr_nimmt_nur_stempelkarten": {
+     "file": "voices/martin/die_stechuhr_nimmt_nur_stempelkarten.wav",
+     "text": "Die Stechuhr nimmt nur Stempelkarten."
+    },
+    "kleinteile_schrauben_dubel_kabelbinder_alles": {
+     "file": "voices/martin/kleinteile_schrauben_dubel_kabelbinder_alles.wav",
+     "text": "Kleinteile. Schrauben, Dübel, Kabelbinder, alles beschriftet."
+    },
+    "sicherungen_in_allen_grossen_auch": {
+     "file": "voices/martin/sicherungen_in_allen_grossen_auch.wav",
+     "text": "Sicherungen in allen Größen. Auch zehn mal achtunddreißig."
+    },
+    "eine_kiste_voller_sicherungen_lauter": {
+     "file": "voices/martin/eine_kiste_voller_sicherungen_lauter.wav",
+     "text": "Eine Kiste voller Sicherungen. Lauter verschiedene Größen."
+    },
+    "ein_drahtgitter_bis_unter_die": {
+     "file": "voices/martin/ein_drahtgitter_bis_unter_die.wav",
+     "text": "Ein Drahtgitter bis unter die Decke. Dahinter lagert das Wertvolle."
+    },
+    "ein_vorhangeschloss_den_schlussel_hat": {
+     "file": "voices/martin/ein_vorhangeschloss_den_schlussel_hat.wav",
+     "text": "Ein Vorhängeschloss. Den Schlüssel hat bestimmt Kowalke."
+    },
+    "ein_haken_ist_leer_der": {
+     "file": "voices/martin/ein_haken_ist_leer_der.wav",
+     "text": "Ein Haken ist leer. Der Schlauch ist auf dem Weg nach unten."
+    },
+    "hydraulikschlauche_aufgerollt_neu_nur_gegen": {
+     "file": "voices/martin/hydraulikschlauche_aufgerollt_neu_nur_gegen.wav",
+     "text": "Hydraulikschläuche, aufgerollt. Neu nur gegen Materialschein, nehme ich an."
+    },
+    "ein_fass_hfc_roter_anhanger": {
+     "file": "voices/martin/ein_fass_hfc_roter_anhanger.wav",
+     "text": "Ein Fass „HFC“. Roter Anhänger: „LEER – Lieferung KW 47“."
+    },
+    "das_ist_die_flussigkeit_die": {
+     "file": "voices/martin/das_ist_die_flussigkeit_die.wav",
+     "text": "Das ist die Flüssigkeit, die unten ausgelaufen ist."
+    },
+    "streusalz_zwei_sacke_fehlen_die": {
+     "file": "voices/martin/streusalz_zwei_sacke_fehlen_die.wav",
+     "text": "Streusalz. Zwei Säcke fehlen. Die sind jetzt im Spültank."
+    },
+    "winterdienst_streusalz_eine_ganze_palette": {
+     "file": "voices/martin/winterdienst_streusalz_eine_ganze_palette.wav",
+     "text": "„Winterdienst – Streusalz“. Eine ganze Palette. Im Berg schneit es selten."
+    },
+    "eine_sicherung_reicht_mir": {
+     "file": "voices/martin/eine_sicherung_reicht_mir.wav",
+     "text": "Eine Sicherung reicht mir."
+    },
+    "ich_weiss_nicht_welche_ich": {
+     "file": "voices/martin/ich_weiss_nicht_welche_ich.wav",
+     "text": "Ich weiß nicht, welche. Ich müsste das Maß kennen."
+    },
+    "kleinteile_brauche_ich_gerade_keine": {
+     "file": "voices/martin/kleinteile_brauche_ich_gerade_keine.wav",
+     "text": "Kleinteile brauche ich gerade keine."
+    },
+    "abgeschlossen_da_komme_ich_nicht": {
+     "file": "voices/martin/abgeschlossen_da_komme_ich_nicht.wav",
+     "text": "Abgeschlossen. Da komme ich nicht ran."
+    },
+    "dafur_brauche_ich_einen_materialschein": {
+     "file": "voices/martin/dafur_brauche_ich_einen_materialschein.wav",
+     "text": "Dafür brauche ich einen Materialschein. Und jemanden mit Schlüssel."
+    },
+    "leer_und_hinter_dem_gitter": {
+     "file": "voices/martin/leer_und_hinter_dem_gitter.wav",
+     "text": "Leer. Und hinter dem Gitter."
+    },
+    "da_komme_ich_nicht_ran": {
+     "file": "voices/martin/da_komme_ich_nicht_ran.wav",
+     "text": "Da komme ich nicht ran."
+    },
+    "den_schein_muss_ich_kowalke": {
+     "file": "voices/martin/den_schein_muss_ich_kowalke.wav",
+     "text": "Den Schein muss ich Kowalke geben. Er hat den Schlüssel."
+    },
+    "ohne_unterschrift_ist_der_schein": {
+     "file": "voices/martin/ohne_unterschrift_ist_der_schein.wav",
+     "text": "Ohne Unterschrift ist der Schein nichts wert. Und den Schlüssel hat Kowalke."
+    },
+    "ich_weiss_nicht_welche_grosse": {
+     "file": "voices/martin/ich_weiss_nicht_welche_grosse.wav",
+     "text": "Ich weiß nicht, welche Größe ich suche. Messen muss ich die Sicherung, die fehlt."
+    },
+    "zehn_mal_achtunddreissig_die_passt": {
+     "file": "voices/martin/zehn_mal_achtunddreissig_die_passt.wav",
+     "text": "Zehn mal achtunddreißig. Die passt in die Schleuse der Antarktis."
+    },
+    "eine_werkstatt_wie_aus_dem": {
+     "file": "voices/martin/eine_werkstatt_wie_aus_dem.wav",
+     "text": "Eine Werkstatt wie aus dem Lehrbuch. Und ein Werkmeister wie aus dem Lehrbuch."
+    },
+    "zwei_kaffeemaschinen_eine_fur_kaffee": {
+     "file": "voices/martin/zwei_kaffeemaschinen_eine_fur_kaffee.wav",
+     "text": "Zwei Kaffeemaschinen. Eine für Kaffee, eine für Notfälle."
+    },
+    "ein_stapel_becher_mehr_als": {
+     "file": "voices/martin/ein_stapel_becher_mehr_als.wav",
+     "text": "Ein Stapel Becher. Mehr, als hier Leute arbeiten."
+    },
+    "eine_spule_das_wasser_lauft": {
+     "file": "voices/martin/eine_spule_das_wasser_lauft.wav",
+     "text": "Eine Spüle. Das Wasser läuft."
+    },
+    "mein_akku_steckt_im_ladegerat": {
+     "file": "voices/martin/mein_akku_steckt_im_ladegerat.wav",
+     "text": "Mein Akku steckt im Ladegerät. Die Leuchte ist rot."
+    },
+    "die_leuchte_ist_grun_der": {
+     "file": "voices/martin/die_leuchte_ist_grun_der.wav",
+     "text": "Die Leuchte ist grün. Der Akku ist voll."
+    },
+    "ein_ladegerat_fur_akkuwerkzeug_dieselbe": {
+     "file": "voices/martin/ein_ladegerat_fur_akkuwerkzeug_dieselbe.wav",
+     "text": "Ein Ladegerät für Akkuwerkzeug. Dieselbe Bauart wie mein Akkuschrauber."
+    },
+    "werkzeugkoffer_kisten_ein_ladegerat": {
+     "file": "voices/martin/werkzeugkoffer_kisten_ein_ladegerat.wav",
+     "text": "Werkzeugkoffer, Kisten, ein Ladegerät."
+    },
+    "eine_grune_stahltur_in_der": {
+     "file": "voices/martin/eine_grune_stahltur_in_der.wav",
+     "text": "Eine grüne Stahltür in der Rückwand. Abgeschlossen."
+    },
+    "schraubenschlussel_der_grosse_nach_hier": {
+     "file": "voices/martin/schraubenschlussel_der_grosse_nach_hier.wav",
+     "text": "Schraubenschlüssel, der Größe nach. Hier hat jemand Ordnung."
+    },
+    "eine_lange_werkbank_mit_schraubstock": {
+     "file": "voices/martin/eine_lange_werkbank_mit_schraubstock.wav",
+     "text": "Eine lange Werkbank mit Schraubstock."
+    },
+    "eine_rolle_gewebeband": {
+     "file": "voices/martin/eine_rolle_gewebeband.wav",
+     "text": "Eine Rolle Gewebeband."
+    },
+    "die_tur_zum_materiallager": {
+     "file": "voices/martin/die_tur_zum_materiallager.wav",
+     "text": "Die Tür zum Materiallager."
+    },
+    "kowalke_der_werkmeister_ein_bleistift": {
+     "file": "voices/martin/kowalke_der_werkmeister_ein_bleistift.wav",
+     "text": "Kowalke, der Werkmeister. Ein Bleistift hinter dem Ohr, einer in der Brusttasche."
+    },
+    "passt_die_leuchte_ist_rot": {
+     "file": "voices/martin/passt_die_leuchte_ist_rot.wav",
+     "text": "Passt. Die Leuchte ist rot. Das dauert."
+    },
+    "ein_becher_wasser": {
+     "file": "voices/martin/ein_becher_wasser.wav",
+     "text": "Ein Becher Wasser."
+    },
+    "ausgekippt_einen_leeren_becher_habe": {
+     "file": "voices/martin/ausgekippt_einen_leeren_becher_habe.wav",
+     "text": "Ausgekippt. Einen leeren Becher habe ich schon, den hier stelle ich zurück."
+    },
+    "ausgekippt_und_ausgespult": {
+     "file": "voices/martin/ausgekippt_und_ausgespult.wav",
+     "text": "Ausgekippt und ausgespült."
+    },
+    "zuruck_auf_den_stapel": {
+     "file": "voices/martin/zuruck_auf_den_stapel.wav",
+     "text": "Zurück auf den Stapel."
+    },
+    "ein_becher": {
+     "file": "voices/martin/ein_becher.wav",
+     "text": "Ein Becher."
+    },
+    "voll_geladen": {
+     "file": "voices/martin/voll_geladen.wav",
+     "text": "Voll geladen."
+    },
+    "ich_habe_heute_schon_kaffee": {
+     "file": "voices/martin/ich_habe_heute_schon_kaffee.wav",
+     "text": "Ich habe heute schon Kaffee gehabt. Glaube ich."
+    },
+    "meine_hande_sind_sauber_genug": {
+     "file": "voices/martin/meine_hande_sind_sauber_genug.wav",
+     "text": "Meine Hände sind sauber genug."
+    },
+    "das_ist_kowalkes_werkzeug_das": {
+     "file": "voices/martin/das_ist_kowalkes_werkzeug_das.wav",
+     "text": "Das ist Kowalkes Werkzeug. Das lasse ich hier."
+    },
+    "da_passt_nur_ein_akku": {
+     "file": "voices/martin/da_passt_nur_ein_akku.wav",
+     "text": "Da passt nur ein Akku hinein."
+    },
+    "einen_becher_wasser_habe_ich": {
+     "file": "voices/martin/einen_becher_wasser_habe_ich.wav",
+     "text": "Einen Becher Wasser habe ich schon."
+    },
+    "einen_leeren_becher_habe_ich": {
+     "file": "voices/martin/einen_leeren_becher_habe_ich.wav",
+     "text": "Einen leeren Becher habe ich schon."
+    },
+    "noch_rot_der_braucht_zeit": {
+     "file": "voices/martin/noch_rot_der_braucht_zeit.wav",
+     "text": "Noch rot. Der braucht Zeit."
+    },
+    "ohne_akku_ladt_es_nichts": {
+     "file": "voices/martin/ohne_akku_ladt_es_nichts.wav",
+     "text": "Ohne Akku lädt es nichts."
+    },
+    "gewebeband_kann_man_immer_brauchen": {
+     "file": "voices/martin/gewebeband_kann_man_immer_brauchen.wav",
+     "text": "Gewebeband. Kann man immer brauchen."
+    },
+    "ein_leerer_becher_aus_der": {
+     "file": "voices/martin/ein_leerer_becher_aus_der.wav",
+     "text": "Ein leerer Becher aus der Werkstatt."
+    },
+    "ein_becher_leitungswasser": {
+     "file": "voices/martin/ein_becher_leitungswasser.wav",
+     "text": "Ein Becher Leitungswasser."
+    },
+    "grauer_brei_der_brocken_ist": {
+     "file": "voices/martin/grauer_brei_der_brocken_ist.wav",
+     "text": "Grauer Brei. Der Brocken ist im Wasser aufgequollen und läuft über den Rand."
+    },
+    "salzwasser_ein_paar_kristalle_hangen": {
+     "file": "voices/martin/salzwasser_ein_paar_kristalle_hangen.wav",
+     "text": "Salzwasser. Ein paar Kristalle hängen noch am Rand."
+    },
+    "der_brocken_liegt_im_salzwasser": {
+     "file": "voices/martin/der_brocken_liegt_im_salzwasser.wav",
+     "text": "Der Brocken liegt im Salzwasser und bleibt hart. Nichts quillt."
+    },
+    "ein_brocken_vom_bohrkern_grauer": {
+     "file": "voices/martin/ein_brocken_vom_bohrkern_grauer.wav",
+     "text": "Ein Brocken vom Bohrkern. Grauer Ton, fettig. Wie die Tonerde, mit der wir Salze aus Mauern ziehen."
+    },
+    "ein_materialschein_1_hydraulikschlauch_dn": {
+     "file": "voices/martin/ein_materialschein_1_hydraulikschlauch_dn.wav",
+     "text": "Ein Materialschein: „1 Hydraulikschlauch DN 16“. Unterschrift Betriebsleiter: leer."
+    },
+    "der_materialschein_unterschrieben_und_gestempelt": {
+     "file": "voices/martin/der_materialschein_unterschrieben_und_gestempelt.wav",
+     "text": "Der Materialschein, unterschrieben und gestempelt. Die Unterschrift ist etwas krakelig. Links eben."
+    },
+    "ein_hydraulikschlauch_mit_zwei_steckkupplungen": {
+     "file": "voices/martin/ein_hydraulikschlauch_mit_zwei_steckkupplungen.wav",
+     "text": "Ein Hydraulikschlauch mit zwei Steckkupplungen aus Messing."
+    },
+    "ein_eimer_klares_tropfwasser": {
+     "file": "voices/martin/ein_eimer_klares_tropfwasser.wav",
+     "text": "Ein Eimer klares Tropfwasser."
+    },
+    "ein_kantholz_kurz_schwer_eckig": {
+     "file": "voices/martin/ein_kantholz_kurz_schwer_eckig.wav",
+     "text": "Ein Kantholz. Kurz, schwer, eckig."
+    },
+    "ein_zunderdraht_mit_stufenschild_darauf": {
+     "file": "voices/martin/ein_zunderdraht_mit_stufenschild_darauf.wav",
+     "text": "Ein Zünderdraht mit Stufenschild. Darauf steht „0“: ein Momentzünder."
+    },
+    "brenners_burgschaft_mit_purpurnem_siegel": {
+     "file": "voices/martin/brenners_burgschaft_mit_purpurnem_siegel.wav",
+     "text": "Brenners Bürgschaft, mit purpurnem Siegel: „Ich war mit ihm unter Tage.“"
+    },
+    "die_unfallanzeige_der_abc_gmbh": {
+     "file": "voices/martin/die_unfallanzeige_der_abc_gmbh.wav",
+     "text": "Die Unfallanzeige der ABC GmbH. Retter: Martin Kessler. Zeuge: Mirko."
+    },
+    "trocken_passiert_da_gar_nichts": {
+     "file": "voices/martin/trocken_passiert_da_gar_nichts.wav",
+     "text": "Trocken passiert da gar nichts. Erst Wasser in den Becher."
+    },
+    "zu_spat_der_brei_ist": {
+     "file": "voices/martin/zu_spat_der_brei_ist.wav",
+     "text": "Zu spät. Der Brei ist schon gequollen. Ich bräuchte erst Salzwasser und dann den Brocken."
+    },
+    "mischen_kann_ich_das_auch": {
+     "file": "voices/martin/mischen_kann_ich_das_auch.wav",
+     "text": "Mischen kann ich das auch gleich im Tank."
+    },
+    "so_einen_becher_habe_ich": {
+     "file": "voices/martin/so_einen_becher_habe_ich.wav",
+     "text": "So einen Becher habe ich schon."
+    },
+    "bentonit_trinkt_wasser_und_wird": {
+     "file": "voices/martin/bentonit_trinkt_wasser_und_wird.wav",
+     "text": "Bentonit. Trinkt Wasser und wird dreimal so dick. Und die spülen ihre Bohrung mit Wasser."
+    },
+    "eine_prise_salz_der_streuer": {
+     "file": "voices/martin/eine_prise_salz_der_streuer.wav",
+     "text": "Eine Prise Salz. Der Streuer ist noch fast voll."
+    },
+    "im_salzwasser_bleibt_der_brocken": {
+     "file": "voices/martin/im_salzwasser_bleibt_der_brocken.wav",
+     "text": "Im Salzwasser bleibt der Brocken, wie er ist. Kein Quellen."
     }
    }
   },
@@ -4250,6 +5350,538 @@
     "linseneintopf_mit_wurstchen_das_hatten": {
      "file": "voices/guest/linseneintopf_mit_wurstchen_das_hatten.wav",
      "text": "Linseneintopf mit Würstchen? Das hätten Sie gleich sagen können!"
+    }
+   }
+  },
+  "kowalke": {
+   "name": "Kowalke",
+   "reference": "voices/kowalke/reference.wav",
+   "lines": {
+    "kowalke_werkmeister_wenn_sie_von": {
+     "file": "voices/kowalke/kowalke_werkmeister_wenn_sie_von.wav",
+     "text": "Kowalke, Werkmeister. Wenn Sie von der Zentrale sind: Wir tun, was wir können."
+    },
+    "dann_sind_sie_mir_doppelt": {
+     "file": "voices/kowalke/dann_sind_sie_mir_doppelt.wav",
+     "text": "Dann sind Sie mir doppelt willkommen."
+    },
+    "sie_haben_die_beiden_rausgeholt": {
+     "file": "voices/kowalke/sie_haben_die_beiden_rausgeholt.wav",
+     "text": "Sie haben die beiden rausgeholt. Das ist passiert. Den Rest schreibt Siebert auf."
+    },
+    "vor_elf_tagen_ist_stollen": {
+     "file": "voices/kowalke/vor_elf_tagen_ist_stollen.wav",
+     "text": "Vor elf Tagen ist Stollen 7 eingebrochen. Brenner, unser Betriebsleiter, ist rein, um Mirko zu holen."
+    },
+    "dann_kam_der_zweite_bruch": {
+     "file": "voices/kowalke/dann_kam_der_zweite_bruch.wav",
+     "text": "Dann kam der zweite Bruch. Jetzt sitzen beide unten, 58 Meter unter der Halle."
+    },
+    "wir_versorgen_sie_durch_ein": {
+     "file": "voices/kowalke/wir_versorgen_sie_durch_ein.wav",
+     "text": "Wir versorgen sie durch ein Rohr, so dick wie ein Arm. Offiziell ist das übrigens kein Unfall. Sondern ein Ereignis."
+    },
+    "bei_41_metern_sitzt_der": {
+     "file": "voices/kowalke/bei_41_metern_sitzt_der.wav",
+     "text": "Bei 41 Metern sitzt der Meißel fest. Je mehr wir spülen, desto fester. Als ob der Berg zuwächst."
+    },
+    "ist_alle_kommt_in_kw": {
+     "file": "voices/kowalke/ist_alle_kommt_in_kw.wav",
+     "text": "Ist alle. Kommt in KW 47."
+    },
+    "fragen_sie_nicht": {
+     "file": "voices/kowalke/fragen_sie_nicht.wav",
+     "text": "Fragen Sie nicht."
+    },
+    "liegt_hinter_dem_gitter_im": {
+     "file": "voices/kowalke/liegt_hinter_dem_gitter_im.wav",
+     "text": "Liegt hinter dem Gitter im Lager. Gegen Materialschein. Den stellt Siebert aus, unterschreiben muss der Betriebsleiter."
+    },
+    "vorschrift_ist_vorschrift_ich_habe": {
+     "file": "voices/kowalke/vorschrift_ist_vorschrift_ich_habe.wav",
+     "text": "Vorschrift ist Vorschrift. Ich habe die nicht gemacht."
+    },
+    "unten_fahrt_alles_mit_hfc": {
+     "file": "voices/kowalke/unten_fahrt_alles_mit_hfc.wav",
+     "text": "Unten fährt alles mit HFC. Das Fass im Lager ist leer, Lieferung KW 47."
+    },
+    "hfc_ist_wasser_mit_glykol": {
+     "file": "voices/kowalke/hfc_ist_wasser_mit_glykol.wav",
+     "text": "HFC ist Wasser mit Glykol. Öl darf nicht runter, das brennt."
+    },
+    "eine_dahlbusch_bombe_damit_haben": {
+     "file": "voices/kowalke/eine_dahlbusch_bombe_damit_haben.wav",
+     "text": "Eine Dahlbusch-Bombe. Damit haben sie 1963 in Lengede die Kumpel rausgeholt. Unsere ist fertig."
+    },
+    "fehlt_nur_das_loch": {
+     "file": "voices/kowalke/fehlt_nur_das_loch.wav",
+     "text": "Fehlt nur das Loch."
+    },
+    "mit_der_bombe_aber_nur": {
+     "file": "voices/kowalke/mit_der_bombe_aber_nur.wav",
+     "text": "Mit der Bombe. Aber nur, wer durch den Lehrring passt. 38,5 Zentimeter."
+    },
+    "ich_passe_da_nicht_durch": {
+     "file": "voices/kowalke/ich_passe_da_nicht_durch.wav",
+     "text": "Ich passe da nicht durch. Ich habe es probiert. Zweimal."
+    },
+    "ladegerat_steht_in_der_werkstatt": {
+     "file": "voices/kowalke/ladegerat_steht_in_der_werkstatt.wav",
+     "text": "Ladegerät steht in der Werkstatt im Regal. Dauert, bis er voll ist. Bedienen Sie sich."
+    },
+    "ein_steigschutzlaufer_zeigen_sie_mal": {
+     "file": "voices/kowalke/ein_steigschutzlaufer_zeigen_sie_mal.wav",
+     "text": "Ein Steigschutzläufer. Zeigen Sie mal."
+    },
+    "die_feder_ist_angesagt_den": {
+     "file": "voices/kowalke/die_feder_ist_angesagt_den.wav",
+     "text": "Die Feder ist angesägt. Den habe ich vor sechs Wochen geprüft, da war sie heil."
+    },
+    "dann_hat_ihn_jemand_nicht": {
+     "file": "voices/kowalke/dann_hat_ihn_jemand_nicht.wav",
+     "text": "Dann hat ihn jemand nicht leiden können. Hier, ein neuer. Neu nur gegen Alt."
+    },
+    "da_fehlt_die_unterschrift_vom": {
+     "file": "voices/kowalke/da_fehlt_die_unterschrift_vom.wav",
+     "text": "Da fehlt die Unterschrift vom Betriebsleiter. Ohne die rühre ich das Gitter nicht an."
+    },
+    "unterschrieben_mit_links_aber_unterschrieben": {
+     "file": "voices/kowalke/unterschrieben_mit_links_aber_unterschrieben.wav",
+     "text": "Unterschrieben. Mit links, aber unterschrieben. Moment."
+    },
+    "sechzehner_zwei_meter_steckkupplungen_geht": {
+     "file": "voices/kowalke/sechzehner_zwei_meter_steckkupplungen_geht.wav",
+     "text": "Sechzehner, zwei Meter, Steckkupplungen. Geht ohne Werkzeug. Für Brenner das Beste, was wir haben."
+    },
+    "die_bohrung_lauft_doch_schon": {
+     "file": "voices/kowalke/die_bohrung_lauft_doch_schon.wav",
+     "text": "Die Bohrung läuft doch schon."
+    },
+    "ein_stein_in_salzwasser_und": {
+     "file": "voices/kowalke/ein_stein_in_salzwasser_und.wav",
+     "text": "Ein Stein in Salzwasser. Und?"
+    },
+    "deshalb_das_kaliumchlorid_und_das": {
+     "file": "voices/kowalke/deshalb_das_kaliumchlorid_und_das.wav",
+     "text": "Deshalb das Kaliumchlorid. Und das ist alle …"
+    },
+    "aber_salz_ist_salz_streusalz": {
+     "file": "voices/kowalke/aber_salz_ist_salz_streusalz.wav",
+     "text": "Aber Salz ist Salz. Streusalz haben wir palettenweise!"
+    },
+    "sie_lauft_der_meissel_ist": {
+     "file": "voices/kowalke/sie_lauft_der_meissel_ist.wav",
+     "text": "Sie läuft! Der Meißel ist frei! Das dauert jetzt noch, bis wir unten sind."
+    },
+    "ich_gehe_an_die_anlage": {
+     "file": "voices/kowalke/ich_gehe_an_die_anlage.wav",
+     "text": "Ich gehe an die Anlage. Wenn Sie mich brauchen: am Bohrplatz."
+    },
+    "tonbrei_genau_das_zeug_haben": {
+     "file": "voices/kowalke/tonbrei_genau_das_zeug_haben.wav",
+     "text": "Tonbrei. Genau das Zeug haben wir unten im Loch."
+    },
+    "danke_ich_habe_kaffee": {
+     "file": "voices/kowalke/danke_ich_habe_kaffee.wav",
+     "text": "Danke, ich habe Kaffee."
+    },
+    "das_zeug_vom_meissel_grau": {
+     "file": "voices/kowalke/das_zeug_vom_meissel_grau.wav",
+     "text": "Das Zeug vom Meißel. Grau und klebrig. Klebt wie Kleister, sobald es nass wird."
+    },
+    "glykol_das_ist_schon_die": {
+     "file": "voices/kowalke/glykol_das_ist_schon_die.wav",
+     "text": "Glykol! Das ist schon die halbe HFC. Die andere Hälfte ist Wasser."
+    },
+    "ladegerat_steht_im_regal_in": {
+     "file": "voices/kowalke/ladegerat_steht_im_regal_in.wav",
+     "text": "Ladegerät steht im Regal in der Werkstatt. Bedienen Sie sich."
+    },
+    "der_gehort_nach_unten_nicht": {
+     "file": "voices/kowalke/der_gehort_nach_unten_nicht.wav",
+     "text": "Der gehört nach unten. Nicht mir."
+    },
+    "ein_zunderdraht_stufe_0_die": {
+     "file": "voices/kowalke/ein_zunderdraht_stufe_0_die.wav",
+     "text": "Ein Zünderdraht. Stufe 0? Die verwenden wir nicht. Fragen Sie im Sprengstofflager nach, im Buch steht jeder Zünder."
+    },
+    "dann_sind_sie_unser_mann": {
+     "file": "voices/kowalke/dann_sind_sie_unser_mann.wav",
+     "text": "Dann sind Sie unser Mann. Ich komme da nicht mal mit einem Arm durch."
+    },
+    "arbeit_bau_irgendwas_mit_c": {
+     "file": "voices/kowalke/arbeit_bau_irgendwas_mit_c.wav",
+     "text": "Arbeit, Bau, … irgendwas mit C. Fragen Sie Siebert, der hat die Urkunde."
+    },
+    "ausbau_bohren_ce_cement_nein": {
+     "file": "voices/kowalke/ausbau_bohren_ce_cement_nein.wav",
+     "text": "Ausbau, Bohren, Ce… Cement? Nein. Das hieß schon so, als ich anfing."
+    },
+    "wenn_sie_es_rauskriegen_sagen": {
+     "file": "voices/kowalke/wenn_sie_es_rauskriegen_sagen.wav",
+     "text": "Wenn Sie es rauskriegen, sagen Sie es mir."
+    },
+    "gott_sei_dank_rufen_sie": {
+     "file": "voices/kowalke/gott_sei_dank_rufen_sie.wav",
+     "text": "Gott sei Dank. Rufen Sie, wenn ich ziehen soll."
+    },
+    "sie_haben_die_beiden_rausgeholt_2": {
+     "file": "voices/kowalke/sie_haben_die_beiden_rausgeholt_2.wav",
+     "text": "Sie haben die beiden rausgeholt. Ich stemple heute nicht mehr für sie. Das war das Schönste, was ich je nicht getan habe."
+    },
+    "die_bombe_ist_fertig_fehlt": {
+     "file": "voices/kowalke/die_bombe_ist_fertig_fehlt.wav",
+     "text": "Die Bombe ist fertig. Fehlt nur das Loch."
+    },
+    "was_soll_ich_damit": {
+     "file": "voices/kowalke/was_soll_ich_damit.wav",
+     "text": "Was soll ich damit?"
+    },
+    "halt_erst_durch_den_lehrring": {
+     "file": "voices/kowalke/halt_erst_durch_den_lehrring.wav",
+     "text": "Halt! Erst durch den Lehrring. Wenn Sie in 30 Metern stecken bleiben, holt Sie keiner mehr raus."
+    },
+    "ohne_schlauch_und_hydraulikflussigkeit_fahren": {
+     "file": "voices/kowalke/ohne_schlauch_und_hydraulikflussigkeit_fahren.wav",
+     "text": "Ohne Schlauch und Hydraulikflüssigkeit fahren Sie mir nicht runter. Mit leeren Händen nützen Sie da unten keinem."
+    },
+    "hfc_ist_wasser_mit_glykol_2": {
+     "file": "voices/kowalke/hfc_ist_wasser_mit_glykol_2.wav",
+     "text": "HFC ist Wasser mit Glykol. Ohne Glykol brauchen Sie es gar nicht erst zu versuchen."
+    },
+    "schlauch_glykol_helm_arme_nach": {
+     "file": "voices/kowalke/schlauch_glykol_helm_arme_nach.wav",
+     "text": "Schlauch, Glykol, Helm. Arme nach oben. Und nicht an den Wänden festhalten."
+    },
+    "da_ist_nur_das_alte": {
+     "file": "voices/kowalke/da_ist_nur_das_alte.wav",
+     "text": "Da ist nur das alte Kabellager. Abgeschlossen, seit der Schlüssel weg ist."
+    }
+   }
+  },
+  "siebert": {
+   "name": "Siebert",
+   "reference": "voices/siebert/reference.wav",
+   "lines": {
+    "sie_sind_nicht_auf_meiner": {
+     "file": "voices/siebert/sie_sind_nicht_auf_meiner.wav",
+     "text": "Sie sind nicht auf meiner Liste."
+    },
+    "dann_sind_sie_mir_ein": {
+     "file": "voices/siebert/dann_sind_sie_mir_ein.wav",
+     "text": "Dann sind Sie mir ein Rätsel. Siebert, Lohnbuchhaltung. Was wollen Sie?"
+    },
+    "sie_sind_666_dann_schulden": {
+     "file": "voices/siebert/sie_sind_666_dann_schulden.wav",
+     "text": "Sie sind 666? Dann schulden Sie sechsundzwanzig Monatsbeiträge."
+    },
+    "wer_die_karte_hat_hat": {
+     "file": "voices/siebert/wer_die_karte_hat_hat.wav",
+     "text": "Wer die Karte hat, hat die Beiträge. So steht es in der Satzung."
+    },
+    "herr_brenner_ist_zur_zeit": {
+     "file": "voices/siebert/herr_brenner_ist_zur_zeit.wav",
+     "text": "Herr Brenner ist zur Zeit unter Tage. Ich notiere gern einen Termin."
+    },
+    "ausgestellt_ist_er_fehlt_die": {
+     "file": "voices/siebert/ausgestellt_ist_er_fehlt_die.wav",
+     "text": "Ausgestellt ist er. Fehlt die Unterschrift des Betriebsleiters."
+    },
+    "ordnungsgemass_den_geben_sie_kowalke": {
+     "file": "voices/siebert/ordnungsgemass_den_geben_sie_kowalke.wav",
+     "text": "Ordnungsgemäß. Den geben Sie Kowalke, nicht mir."
+    },
+    "666_sechsundzwanzig_monate_ruckstand_barzahlung": {
+     "file": "voices/siebert/666_sechsundzwanzig_monate_ruckstand_barzahlung.wav",
+     "text": "666. Sechsundzwanzig Monate Rückstand. Barzahlung ist auch möglich."
+    },
+    "das_kann_ich_nicht_verbuchen": {
+     "file": "voices/siebert/das_kann_ich_nicht_verbuchen.wav",
+     "text": "Das kann ich nicht verbuchen."
+    },
+    "wofur": {
+     "file": "voices/siebert/wofur.wav",
+     "text": "Wofür?"
+    },
+    "bitte_sehr_unterschrift_betriebsleiter_vorschrift": {
+     "file": "voices/siebert/bitte_sehr_unterschrift_betriebsleiter_vorschrift.wav",
+     "text": "Bitte sehr. Unterschrift Betriebsleiter. Vorschrift ist Vorschrift."
+    },
+    "dann_wird_er_da_unten": {
+     "file": "voices/siebert/dann_wird_er_da_unten.wav",
+     "text": "Dann wird er da unten ja wohl einen Stift haben."
+    },
+    "schon_geschrieben_die_erste_seit": {
+     "file": "voices/siebert/schon_geschrieben_die_erste_seit.wav",
+     "text": "Schon geschrieben. Die erste seit 4.012 Tagen. Sie als Retter, Herr Mirko als Zeuge."
+    },
+    "ein_durchschlag_fur_sie_fur": {
+     "file": "voices/siebert/ein_durchschlag_fur_sie_fur.wav",
+     "text": "Ein Durchschlag für Sie. Für die Ablage."
+    },
+    "offiziell_ist_das_kein_unfall": {
+     "file": "voices/siebert/offiziell_ist_das_kein_unfall.wav",
+     "text": "Offiziell ist das kein Unfall, sondern ein Ereignis. Die Zentrale prüft noch, ob Verschüttetsein Arbeitszeit ist."
+    },
+    "bis_dahin_stempelt_kowalke_fur": {
+     "file": "voices/siebert/bis_dahin_stempelt_kowalke_fur.wav",
+     "text": "Bis dahin stempelt Kowalke für die beiden. Damit die Liste stimmt."
+    },
+    "das_steht_in_der_grundungsurkunde": {
+     "file": "voices/siebert/das_steht_in_der_grundungsurkunde.wav",
+     "text": "Das steht in der Gründungsurkunde."
+    },
+    "im_archiv_das_archiv_war": {
+     "file": "voices/siebert/im_archiv_das_archiv_war.wav",
+     "text": "Im Archiv. Das Archiv war in Stollen 7."
+    }
+   }
+  },
+  "brenner": {
+   "name": "Brenner",
+   "reference": "voices/brenner/reference.wav",
+   "lines": {
+    "mensch_da_ist_einer_mirko": {
+     "file": "voices/brenner/mensch_da_ist_einer_mirko.wav",
+     "text": "Mensch. Da ist einer. Mirko, da ist wirklich einer!"
+    },
+    "das_ist_besser_als_bier": {
+     "file": "voices/brenner/das_ist_besser_als_bier.wav",
+     "text": "Das ist besser als Bier. Fast."
+    },
+    "mit_einem_arm_kriege_ich": {
+     "file": "voices/brenner/mit_einem_arm_kriege_ich.wav",
+     "text": "Mit einem Arm kriege ich die Kupplungen nicht zusammen. Die Klappe ist am Bohrwagen. Machen Sie das."
+    },
+    "glykol_gut_hfc_ist_zur": {
+     "file": "voices/brenner/glykol_gut_hfc_ist_zur.wav",
+     "text": "Glykol. Gut. HFC ist zur Hälfte Wasser, das wissen Sie?"
+    },
+    "stufe_0_momentzunder_bei_uns": {
+     "file": "voices/brenner/stufe_0_momentzunder_bei_uns.wav",
+     "text": "Stufe 0. Momentzünder. Bei uns benutzt die keiner."
+    },
+    "in_der_firste_hat_keiner": {
+     "file": "voices/brenner/in_der_firste_hat_keiner.wav",
+     "text": "In der Firste hat keiner was zu bohren. Wer hat da gebohrt?"
+    },
+    "einen_zoll_heben_einen_zoll": {
+     "file": "voices/brenner/einen_zoll_heben_einen_zoll.wav",
+     "text": "Einen Zoll heben, einen Zoll unterbauen. Holz drunter, schnell!"
+    },
+    "jetzt_mirko_auf_drei_eins": {
+     "file": "voices/brenner/jetzt_mirko_auf_drei_eins.wav",
+     "text": "Jetzt! Mirko, auf drei. Eins, zwei …"
+    },
+    "ja_ja_das_bist_du": {
+     "file": "voices/brenner/ja_ja_das_bist_du.wav",
+     "text": "Ja. Ja, das bist du."
+    },
+    "kessler_ich_weiss_nicht_wer": {
+     "file": "voices/brenner/kessler_ich_weiss_nicht_wer.wav",
+     "text": "Kessler. Ich weiß nicht, wer Sie sind. Aber jetzt fahren wir hier raus. Mirko zuerst."
+    },
+    "erster_bruch_mirko_dahinter_ich": {
+     "file": "voices/brenner/erster_bruch_mirko_dahinter_ich.wav",
+     "text": "Erster Bruch, Mirko dahinter. Ich bin rein, ihn holen. Dann kam der zweite Bruch, genau über uns."
+    },
+    "der_trager_hat_mirko_erwischt": {
+     "file": "voices/brenner/der_trager_hat_mirko_erwischt.wav",
+     "text": "Der Träger hat Mirko erwischt. Ich wollte ihn mit dem Bohrarm anheben, da ist der Schlauch geplatzt."
+    },
+    "zwei_bruche_in_einer_woche": {
+     "file": "voices/brenner/zwei_bruche_in_einer_woche.wav",
+     "text": "Zwei Brüche in einer Woche. In dreißig Jahren habe ich so etwas nicht gesehen."
+    },
+    "mit_einem_arm_die_kupplungen": {
+     "file": "voices/brenner/mit_einem_arm_die_kupplungen.wav",
+     "text": "Mit einem Arm? Die Kupplungen gehen schwer. Machen Sie das, Sie haben zwei."
+    },
+    "zunderdrahte_die_gehoren_da_nicht": {
+     "file": "voices/brenner/zunderdrahte_die_gehoren_da_nicht.wav",
+     "text": "Zünderdrähte. Die gehören da nicht hin. Gesprengt wird an der Ortsbrust, nicht in der Firste."
+    },
+    "das_war_kein_bruch_kessler": {
+     "file": "voices/brenner/das_war_kein_bruch_kessler.wav",
+     "text": "Das war kein Bruch, Kessler. Das hat jemand gemacht."
+    },
+    "das_weiss_nicht_mal_siebert": {
+     "file": "voices/brenner/das_weiss_nicht_mal_siebert.wav",
+     "text": "Das weiß nicht mal Siebert. Und Siebert weiß alles."
+    },
+    "ja_mirko_das_ist_gut": {
+     "file": "voices/brenner/ja_mirko_das_ist_gut.wav",
+     "text": "Ja, Mirko. Das ist gut."
+    },
+    "brenner_wer_ist_da_kowalke": {
+     "file": "voices/brenner/brenner_wer_ist_da_kowalke.wav",
+     "text": "Brenner. Wer ist da? Kowalke hat gesagt, oben läuft einer herum, der nicht zu uns gehört."
+    },
+    "dann_horen_sie_zu_mirkos": {
+     "file": "voices/brenner/dann_horen_sie_zu_mirkos.wav",
+     "text": "Dann hören Sie zu. Mirkos Bein liegt unter einem Stahlträger. Ich wollte ihn mit dem Bohrwagen anheben."
+    },
+    "dabei_ist_der_hydraulikschlauch_gerissen": {
+     "file": "voices/brenner/dabei_ist_der_hydraulikschlauch_gerissen.wav",
+     "text": "Dabei ist der Hydraulikschlauch gerissen. Die ganze Flüssigkeit ist ausgelaufen, und der Arm ist wieder abgesackt."
+    },
+    "ich_habe_nur_einen_arm": {
+     "file": "voices/brenner/ich_habe_nur_einen_arm.wav",
+     "text": "Ich habe nur einen Arm. Wir brauchen einen neuen Schlauch, Hydraulikflüssigkeit und jemanden, der hier runterkommt."
+    },
+    "was_sollen_wir_sonst_tun": {
+     "file": "voices/brenner/was_sollen_wir_sonst_tun.wav",
+     "text": "Was sollen wir sonst tun."
+    },
+    "ein_materialschein_fur_meinen_eigenen": {
+     "file": "voices/brenner/ein_materialschein_fur_meinen_eigenen.wav",
+     "text": "Ein Materialschein. Für meinen eigenen Schlauch, in meinem eigenen Betrieb."
+    },
+    "unterschrieben_mit_links_ziehen_sie": {
+     "file": "voices/brenner/unterschrieben_mit_links_ziehen_sie.wav",
+     "text": "Unterschrieben. Mit links. Ziehen Sie hoch."
+    },
+    "einen_hydraulikschlauch_sechzehner_und_hydraulikflussigkeit": {
+     "file": "voices/brenner/einen_hydraulikschlauch_sechzehner_und_hydraulikflussigkeit.wav",
+     "text": "Einen Hydraulikschlauch, Sechzehner, und Hydraulikflüssigkeit. HFC. Kein Öl, Öl brennt."
+    },
+    "und_jemanden_der_zwei_hande": {
+     "file": "voices/brenner/und_jemanden_der_zwei_hande.wav",
+     "text": "Und jemanden, der zwei Hände hat. Durch das Rohr hier passt nur ein Butterbrot."
+    },
+    "er_flucht_noch_solange_er": {
+     "file": "voices/brenner/er_flucht_noch_solange_er.wav",
+     "text": "Er flucht noch. Solange er flucht, ist alles in Ordnung."
+    },
+    "ich_hore_es_der_ganze": {
+     "file": "voices/brenner/ich_hore_es_der_ganze.wav",
+     "text": "Ich höre es. Der ganze Stoß zittert. Das schönste Geräusch seit elf Tagen."
+    },
+    "ich_habe_58_meter_fels": {
+     "file": "voices/brenner/ich_habe_58_meter_fels.wav",
+     "text": "Ich habe 58 Meter Fels über mir, und Sie fragen das? Fragen Sie Siebert."
+    },
+    "kessler_kommen_sie_rein_setzen": {
+     "file": "voices/brenner/kessler_kommen_sie_rein_setzen.wav",
+     "text": "Kessler. Kommen Sie rein. Setzen Sie sich, wenn Sie wollen. Ich bleibe lieber sitzen."
+    },
+    "stufe_0_den_momentzunder_benutzt": {
+     "file": "voices/brenner/stufe_0_den_momentzunder_benutzt.wav",
+     "text": "Stufe 0. Den Momentzünder benutzt bei uns keiner. Schauen Sie ins Sprengstoffbuch, da steht jeder Zünder drin."
+    },
+    "die_erste_unfallanzeige_seit_elf": {
+     "file": "voices/brenner/die_erste_unfallanzeige_seit_elf.wav",
+     "text": "Die erste Unfallanzeige seit elf Jahren. Ich unterschreibe sie gern."
+    },
+    "behalten_sie_die_die_gilt": {
+     "file": "voices/brenner/behalten_sie_die_die_gilt.wav",
+     "text": "Behalten Sie die. Die gilt, solange ich lebe. Und das verdanke ich Ihnen."
+    },
+    "damit_kann_ich_nichts_anfangen": {
+     "file": "voices/brenner/damit_kann_ich_nichts_anfangen.wav",
+     "text": "Damit kann ich nichts anfangen."
+    },
+    "hollmann_und_ich_pionierlager_lange": {
+     "file": "voices/brenner/hollmann_und_ich_pionierlager_lange.wav",
+     "text": "Hollmann und ich. Pionierlager, lange her. Danach haben wir uns aus den Augen verloren."
+    },
+    "vor_gut_zwei_jahren_rief": {
+     "file": "voices/brenner/vor_gut_zwei_jahren_rief.wav",
+     "text": "Vor gut zwei Jahren rief er mich an. Wie man eine Stahltür unsichtbar in eine Altbauwand setzt, wollte er wissen."
+    },
+    "mehr_hat_er_nicht_gesagt": {
+     "file": "voices/brenner/mehr_hat_er_nicht_gesagt.wav",
+     "text": "Mehr hat er nicht gesagt. Und ich habe nicht gefragt. Das war ein Fehler, oder?"
+    },
+    "ich_habe_ein_paar_dinge": {
+     "file": "voices/brenner/ich_habe_ein_paar_dinge.wav",
+     "text": "Ich habe ein paar Dinge zu erledigen, und die erste sind Sie."
+    },
+    "eine_burgschaft_wer_immer_sie": {
+     "file": "voices/brenner/eine_burgschaft_wer_immer_sie.wav",
+     "text": "Eine Bürgschaft. Wer immer Sie fragt, wer Sie sind: Ich war mit Ihnen unter Tage."
+    },
+    "und_die_unfallanzeige_schreibt_siebert": {
+     "file": "voices/brenner/und_die_unfallanzeige_schreibt_siebert.wav",
+     "text": "Und die Unfallanzeige schreibt Siebert. Sie als Retter, Mirko als Zeuge. Holen Sie sich einen Durchschlag."
+    },
+    "siebert_und_stellen_sie_die": {
+     "file": "voices/brenner/siebert_und_stellen_sie_die.wav",
+     "text": "Siebert! Und stellen Sie die Tafel draußen auf null. Es war ein Unfall."
+    },
+    "spater_erst_die_arbeit": {
+     "file": "voices/brenner/spater_erst_die_arbeit.wav",
+     "text": "Später. Erst die Arbeit."
+    },
+    "gebrochen_aber_er_behalt_das": {
+     "file": "voices/brenner/gebrochen_aber_er_behalt_das.wav",
+     "text": "Gebrochen, aber er behält das Bein. Er will morgen wieder einfahren. Ich habe es ihm verboten."
+    },
+    "412_der_kam_ab_und": {
+     "file": "voices/brenner/412_der_kam_ab_und.wav",
+     "text": "412? Der kam ab und zu wegen Material. Ein stiller Mensch. Den hätte ich nie im Verdacht gehabt."
+    },
+    "aber_geholt_ist_nicht_gezundet": {
+     "file": "voices/brenner/aber_geholt_ist_nicht_gezundet.wav",
+     "text": "Aber geholt ist nicht gezündet. Wer vor elf Tagen bei Stollen 7 war, steht in keinem Buch."
+    },
+    "keiner_von_meinen_leuten_wer": {
+     "file": "voices/brenner/keiner_von_meinen_leuten_wer.wav",
+     "text": "Keiner von meinen Leuten. Wer Zünder holt, steht im Sprengstoffbuch. Schauen Sie nach."
+    },
+    "hat_ihnen_siebert_das_nicht": {
+     "file": "voices/brenner/hat_ihnen_siebert_das_nicht.wav",
+     "text": "Hat Ihnen Siebert das nicht gesagt?"
+    },
+    "dann_graben_wir_sie_wieder": {
+     "file": "voices/brenner/dann_graben_wir_sie_wieder.wav",
+     "text": "Dann graben wir sie wieder aus. Irgendwann."
+    }
+   }
+  },
+  "mirko": {
+   "name": "Mirko",
+   "reference": "voices/mirko/reference.wav",
+   "lines": {
+    "hat_er_bier_dabei": {
+     "file": "voices/mirko/hat_er_bier_dabei.wav",
+     "text": "Hat er Bier dabei?"
+    },
+    "danke_aber_wasser_hatten_wir": {
+     "file": "voices/mirko/danke_aber_wasser_hatten_wir.wav",
+     "text": "Danke. Aber Wasser hatten wir elf Tage lang. Mach lieber den Bohrwagen damit satt."
+    },
+    "aah_er_bewegt_sich": {
+     "file": "voices/mirko/aah_er_bewegt_sich.wav",
+     "text": "Aah! Er bewegt sich!"
+    },
+    "drei_aaah": {
+     "file": "voices/mirko/drei_aaah.wav",
+     "text": "Drei! Aaah!"
+    },
+    "draussen_ich_bin_draussen_chef": {
+     "file": "voices/mirko/draussen_ich_bin_draussen_chef.wav",
+     "text": "Draußen. Ich bin draußen! Chef, ich bin draußen!"
+    },
+    "ich_geb_dir_ein_bier": {
+     "file": "voices/mirko/ich_geb_dir_ein_bier.wav",
+     "text": "Ich geb dir ein Bier aus. Wenn es hier unten je wieder Bier gibt."
+    },
+    "spure_ich_nicht_mehr_ist": {
+     "file": "voices/mirko/spure_ich_nicht_mehr_ist.wav",
+     "text": "Spüre ich nicht mehr. Ist das gut?"
+    },
+    "wohin_sollte_ich_auch_gehen": {
+     "file": "voices/mirko/wohin_sollte_ich_auch_gehen.wav",
+     "text": "Wohin sollte ich auch gehen?"
+    },
+    "ausbau_bohren_chaos_sagt_kowalke": {
+     "file": "voices/mirko/ausbau_bohren_chaos_sagt_kowalke.wav",
+     "text": "Ausbau, Bohren, Chaos. Sagt Kowalke immer."
+    },
+    "hallo_oben_mein_bein_ist": {
+     "file": "voices/mirko/hallo_oben_mein_bein_ist.wav",
+     "text": "Hallo, oben! Mein Bein ist eingeschlafen. Das ist das gute Zeichen, sagt der Chef."
     }
    }
   }

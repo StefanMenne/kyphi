@@ -129,11 +129,15 @@ func look(hid: String) -> void:
 		"phone":
 			await say("Das Grubentelefon. Am anderen Ende sitzt Kowalke.")
 		"timbers":
-			var left := 3 - int(Game.value("timbers_taken", 0))
-			if left > 0:
-				await say("Kanthölzer, %s Stück. Zum Unterbauen." % ["", "eins", "zwei", "drei"][left])
-			else:
-				await say("Alle Kanthölzer sind verbaut.")
+			match 3 - int(Game.value("timbers_taken", 0)):
+				3:
+					await say("Kanthölzer, drei Stück. Zum Unterbauen.")
+				2:
+					await say("Noch zwei Kanthölzer.")
+				1:
+					await say("Das letzte Kantholz.")
+				_:
+					await say("Alle Kanthölzer sind verbaut.")
 		"wires":
 			Game.set_flag("wires_seen")
 			await say("Dünne Drähte, gelb und rot, aus kurzen Bohrlöchern in der Firste. Jeder mit einem kleinen Stufenschild.")
@@ -149,9 +153,10 @@ func look(hid: String) -> void:
 				await say("Der Träger liegt jetzt auf drei Kanthölzern. Darunter ist niemand mehr.")
 			else:
 				await say("Ein Stahlträger aus dem Ausbau. Ein Ende im Bruch, das andere auf dem Bohrarm. Darunter Mirkos Bein.")
-				if level() > 0:
-					await say("Gehoben um %d Stufe%s, unterbaut mit %d Kantholz%s." % [level(), "" if level() == 1 else "n",
-						cribbed(), "" if cribbed() == 1 else "hölzern"])
+				if level() > cribbed():
+					await say("Ein Stück gehoben. Jetzt muss Holz drunter.")
+				elif level() > 0:
+					await say("Gehoben und unterbaut. Es geht voran.")
 		"brenner":
 			await say("Brenner, der Betriebsleiter. Den rechten Arm in der Schlinge. Er sieht aus, als hätte er elf Tage nicht geschlafen.")
 		"mirko":
@@ -327,7 +332,7 @@ func talk_brenner() -> void:
 				return
 			"Was ist passiert?":
 				await Game.say("brenner", "Erster Bruch, Mirko dahinter. Ich bin rein, ihn holen. Dann kam der zweite Bruch, genau über uns.")
-				await Game.say("brenner", "Der Bogen hat Mirko erwischt. Ich wollte ihn mit dem Bohrarm anheben, da ist der Schlauch geplatzt.")
+				await Game.say("brenner", "Der Träger hat Mirko erwischt. Ich wollte ihn mit dem Bohrarm anheben, da ist der Schlauch geplatzt.")
 				await Game.say("brenner", "Zwei Brüche in einer Woche. In dreißig Jahren habe ich so etwas nicht gesehen.")
 			"Können Sie den Schlauch tauschen?":
 				await Game.say("brenner", "Mit einem Arm? Die Kupplungen gehen schwer. Machen Sie das, Sie haben zwei.")
