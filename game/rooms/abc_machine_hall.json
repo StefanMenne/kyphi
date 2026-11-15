@@ -1,0 +1,25 @@
+{
+ "floor": [[30, 768], [385, 700], [2930, 700], [2944, 768]],
+ "depth": [[655, 230], [768, 320]],
+ "entries": {
+  "": {"pos": [470, 730], "face": "right", "door": ""},
+  "abc_station": {"pos": [470, 730], "face": "right", "door": ""},
+  "abc_chamber": {"pos": [1860, 730], "face": "right", "door": ""}
+ },
+ "sprites": {"kowalke": [2100, 480]},
+ "hotspots": {
+  "gate": {"area": [60, 60, 330, 680], "walk": [420, 725], "face": "left"},
+  "ring": {"area": [530, 265, 155, 195], "walk": [610, 725], "face": "back"},
+  "bomb": {"area": [415, 540, 355, 150], "walk": [590, 730], "face": "back"},
+  "cutter": {"area": [750, 50, 650, 600], "walk": [1080, 725], "face": "back"},
+  "cores": {"area": [1475, 555, 290, 90], "walk": [1620, 730], "face": "back"},
+  "rig": {"area": [1800, 55, 400, 690], "walk": [2000, 740], "face": "back"},
+  "standpipe": {"area": [1785, 675, 130, 50], "walk": [1850, 740], "face": "back"},
+  "bomb_hanging": {"area": [1745, 300, 150, 420], "walk": [1820, 735], "face": "back"},
+  "tank": {"area": [2235, 505, 430, 200], "walk": [2400, 735], "face": "back"},
+  "sacks": {"area": [2520, 560, 150, 170], "walk": [2600, 740], "face": "back"},
+  "supply": {"area": [2680, 340, 140, 380], "walk": [2750, 740], "face": "back"},
+  "phone": {"area": [2868, 305, 76, 420], "walk": [2830, 740], "face": "right"},
+  "kowalke": {"area": [2100, 480, 130, 240], "walk": [2050, 740], "face": "right"}
+ }
+}

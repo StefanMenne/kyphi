@@ -1,0 +1,24 @@
+{
+ "floor": [[230, 768], [250, 700], [545, 596], [1350, 592], [1400, 600], [1420, 712], [1840, 712], [1950, 768]],
+ "depth": [[592, 310], [768, 520]],
+ "entries": {
+  "": {"pos": [300, 730], "face": "right", "door": ""},
+  "abc_station": {"pos": [300, 730], "face": "right", "door": ""},
+  "abc_store": {"pos": [1860, 740], "face": "left", "door": ""}
+ },
+ "sprites": {"kowalke": [1250, 280]},
+ "hotspots": {
+  "door": {"area": [40, 100, 195, 650], "walk": [300, 730], "face": "left"},
+  "coffee": {"area": [580, 350, 80, 90], "walk": [630, 640], "face": "back"},
+  "cups": {"area": [838, 318, 30, 115], "walk": [850, 640], "face": "back"},
+  "sink": {"area": [705, 380, 70, 60], "walk": [740, 640], "face": "back"},
+  "shelf": {"area": [895, 255, 210, 345], "walk": [1000, 640], "face": "back"},
+  "charger": {"area": [950, 345, 105, 65], "walk": [1000, 640], "face": "back"},
+  "back_door": {"area": [1145, 225, 170, 345], "walk": [1230, 640], "face": "back"},
+  "pegboard": {"area": [1610, 255, 210, 165], "walk": [1700, 740], "face": "back"},
+  "bench": {"area": [1400, 420, 440, 290], "walk": [1620, 740], "face": "back"},
+  "tape": {"area": [1535, 430, 65, 40], "walk": [1570, 740], "face": "back"},
+  "store_door": {"area": [1845, 95, 165, 660], "walk": [1860, 740], "face": "right"},
+  "kowalke": {"area": [1250, 280, 196, 360], "walk": [1170, 690], "face": "right"}
+ }
+}

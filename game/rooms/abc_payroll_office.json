@@ -1,0 +1,20 @@
+{
+ "floor": [[60, 768], [235, 688], [390, 688], [400, 705], [880, 705], [1000, 560], [1060, 560], [1215, 668], [1230, 768]],
+ "depth": [[560, 370], [768, 540]],
+ "entries": {
+  "": {"pos": [270, 722], "face": "right", "door": ""},
+  "abc_station": {"pos": [270, 722], "face": "right", "door": ""},
+  "abc_manager_office": {"pos": [1100, 640], "face": "left", "door": ""}
+ },
+ "sprites": {"siebert": [620, 330]},
+ "hotspots": {
+  "door": {"area": [35, 65, 205, 630], "walk": [270, 722], "face": "left"},
+  "board": {"area": [270, 155, 170, 210], "walk": [355, 705], "face": "back"},
+  "notice": {"area": [448, 225, 42, 82], "walk": [470, 712], "face": "back"},
+  "binders": {"area": [520, 180, 465, 350], "walk": [930, 700], "face": "back"},
+  "typewriter": {"area": [438, 355, 155, 85], "walk": [515, 722], "face": "back"},
+  "siebert": {"area": [620, 330, 131, 120], "walk": [690, 730], "face": "back"},
+  "manager_door": {"area": [1060, 100, 160, 560], "walk": [1100, 640], "face": "right"},
+  "plant": {"area": [1220, 230, 124, 538], "walk": [1150, 730], "face": "right"}
+ }
+}

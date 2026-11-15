@@ -1,0 +1,18 @@
+{
+ "floor": [[60, 768], [175, 640], [300, 548], [400, 548], [405, 628], [900, 628], [900, 768]],
+ "depth": [[545, 370], [768, 540]],
+ "entries": {
+  "": {"pos": [240, 720], "face": "right", "door": ""},
+  "abc_payroll_office": {"pos": [240, 720], "face": "right", "door": ""}
+ },
+ "sprites": {"brenner": [575, 335]},
+ "hotspots": {
+  "door": {"area": [25, 40, 155, 650], "walk": [240, 720], "face": "left"},
+  "photo": {"area": [205, 145, 72, 168], "walk": [260, 700], "face": "back"},
+  "mine_map": {"area": [480, 130, 345, 240], "walk": [650, 700], "face": "back"},
+  "phone": {"area": [500, 392, 75, 40], "walk": [540, 700], "face": "back"},
+  "coat_rack": {"area": [930, 185, 125, 355], "walk": [880, 700], "face": "right"},
+  "sofa": {"area": [1005, 400, 339, 360], "walk": [880, 720], "face": "right"},
+  "brenner": {"area": [575, 335, 143, 130], "walk": [640, 700], "face": "back"}
+ }
+}

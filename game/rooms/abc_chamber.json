@@ -1,0 +1,27 @@
+{
+ "floor": [[220, 640], [1300, 640], [1620, 646], [1640, 700], [220, 700]],
+ "depth": [[640, 300], [700, 320]],
+ "entries": {
+  "": {"pos": [520, 680], "face": "right", "door": ""},
+  "abc_machine_hall": {"pos": [520, 680], "face": "right", "door": ""},
+  "abc_rig_panel": {"pos": [1290, 690], "face": "back", "door": ""}
+ },
+ "sprites": {"brenner": [965, 400], "mirko": [1600, 560]},
+ "hotspots": {
+  "rubble_left": {"area": [0, 150, 330, 560], "walk": [300, 680], "face": "left"},
+  "bomb": {"area": [432, 300, 90, 380], "walk": [480, 690], "face": "back"},
+  "drip": {"area": [650, 140, 50, 250], "walk": [680, 660], "face": "back"},
+  "bucket": {"area": [612, 525, 120, 110], "walk": [670, 680], "face": "back"},
+  "pipe": {"area": [868, 150, 52, 190], "walk": [900, 660], "face": "back"},
+  "phone": {"area": [850, 470, 90, 85], "walk": [900, 670], "face": "back"},
+  "brenner": {"area": [965, 400, 146, 260], "walk": [920, 680], "face": "right"},
+  "timbers": {"area": [1128, 470, 100, 175], "walk": [1180, 680], "face": "back"},
+  "wires": {"area": [1100, 100, 190, 220], "walk": [1190, 670], "face": "back"},
+  "rig_panel": {"area": [1238, 455, 115, 135], "walk": [1290, 690], "face": "back"},
+  "pump": {"area": [1385, 520, 90, 70], "walk": [1430, 690], "face": "back"},
+  "mirko": {"area": [1600, 560, 287, 110], "walk": [1560, 695], "face": "right"},
+  "boom": {"area": [1440, 460, 480, 60], "walk": [1560, 690], "face": "back"},
+  "beam": {"area": [1735, 420, 170, 190], "walk": [1610, 690], "face": "right"},
+  "rubble_right": {"area": [1900, 0, 148, 700], "walk": [1630, 695], "face": "right"}
+ }
+}

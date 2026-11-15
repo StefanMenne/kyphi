@@ -37,7 +37,28 @@ const LOOK := {
 	"emery_cloth": "Ein Streifen Schleifleinen, so lang wie mein Arm.",
 	"evidence_bag_coal": "Feiner schwarzer Staub mit einem Kupferschimmer. Ein echtes Pigment.",
 	"walnut_oil": "Walnussöl. Ein trocknendes Öl, wie es Maler seit Jahrhunderten nehmen.",
+	"cup": "Ein leerer Becher aus der Werkstatt.",
+	"cup_water": "Ein Becher Leitungswasser.",
+	"cup_clay": "Grauer Brei. Der Brocken ist im Wasser aufgequollen und läuft über den Rand.",
+	"cup_salt_water": "Salzwasser. Ein paar Kristalle hängen noch am Rand.",
+	"cup_lump": "Der Brocken liegt im Salzwasser und bleibt hart. Nichts quillt.",
+	"core_lump": "Ein Brocken vom Bohrkern. Grauer Ton, fettig. Wie die Tonerde, mit der wir Salze aus Mauern ziehen.",
+	"material_slip": "Ein Materialschein: „1 Hydraulikschlauch DN 16“. Unterschrift Betriebsleiter: leer.",
+	"material_slip_signed": "Der Materialschein, unterschrieben und gestempelt. Die Unterschrift ist etwas krakelig. Links eben.",
+	"hydraulic_hose": "Ein Hydraulikschlauch mit zwei Steckkupplungen aus Messing.",
+	"bucket_water": "Ein Eimer klares Tropfwasser.",
+	"timber": "Ein Kantholz. Kurz, schwer, eckig.",
+	"detonator_wire": "Ein Zünderdraht mit Stufenschild. Darauf steht „0“: ein Momentzünder.",
+	"guarantee": "Brenners Bürgschaft, mit purpurnem Siegel: „Ich war mit ihm unter Tage.“",
+	"accident_report": "Die Unfallanzeige der ABC GmbH. Retter: Martin Kessler. Zeuge: Mirko.",
 }
+
+## Becher und was hineinkommt: [Becher vorher, Zutat, Becher nachher, Zutat verbraucht, Satz]
+const CUP_MIX := [
+	["cup_water", "core_lump", "cup_clay", true, "Bentonit. Trinkt Wasser und wird dreimal so dick. Und die spülen ihre Bohrung mit Wasser."],
+	["cup_water", "salt", "cup_salt_water", false, "Eine Prise Salz. Der Streuer ist noch fast voll."],
+	["cup_salt_water", "core_lump", "cup_lump", true, "Im Salzwasser bleibt der Brocken, wie er ist. Kein Quellen."],
+]
 
 const FIRE := ["incense_cone", "saucer", "lighter"]
 
@@ -120,11 +141,34 @@ func combine(a: String, b: String) -> void:
 				await say("Eine Schicht abgeschabt. Restaurieren geht auch rückwärts.")
 		["cone_saucer", "lighter"]:
 			await say("Brennt schon.")
+		["core_lump", "cup"]:
+			await say("Trocken passiert da gar nichts. Erst Wasser in den Becher.")
+		["cup_clay", "salt"]:
+			await say("Zu spät. Der Brei ist schon gequollen. Ich bräuchte erst Salzwasser und dann den Brocken.")
+		["bucket_water", "glycol_canister"]:
+			await say("Mischen kann ich das auch gleich im Tank.")
 		_:
+			for m in CUP_MIX:
+				if pair == [m[0], m[1]] or pair == [m[1], m[0]]:
+					await _mix(m)
+					return
 			if a in FIRE and b in FIRE:
 				await _fire(pair)
 			else:
 				await say(Room.ITEM_FAIL.pick_random())
+
+
+## Becher mit Zutat: m = [Becher vorher, Zutat, Becher nachher, Zutat verbraucht, Satz]
+func _mix(m: Array) -> void:
+	if Game.has(m[2]):
+		await say("So einen Becher habe ich schon.")
+		return
+	Game.swap_item(m[0], m[2])
+	if m[3]:
+		Game.remove_item(m[1])
+	if m[2] == "cup_clay":
+		Game.set_flag("clay_seen")
+	await say(m[4])
 
 
 ## Kegel, Untertasse und Feuerzeug: angezündet wird nur im Altarraum.

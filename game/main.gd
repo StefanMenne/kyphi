@@ -25,6 +25,17 @@ const ROOMS := {
 	"inner_earth_canteen": preload("res://game/rooms/inner_earth_canteen.gd"),
 	"inner_earth_disc_hall": preload("res://game/rooms/inner_earth_disc_hall.gd"),
 	"inner_earth_time_chamber": preload("res://game/rooms/inner_earth_time_chamber.gd"),
+	"abc_station": preload("res://game/rooms/abc_station.gd"),
+	"abc_safety_board": preload("res://game/rooms/abc_safety_board.gd"),
+	"abc_blast_plan": preload("res://game/rooms/abc_blast_plan.gd"),
+	"abc_ledger": preload("res://game/rooms/abc_ledger.gd"),
+	"abc_workshop": preload("res://game/rooms/abc_workshop.gd"),
+	"abc_store": preload("res://game/rooms/abc_store.gd"),
+	"abc_payroll_office": preload("res://game/rooms/abc_payroll_office.gd"),
+	"abc_manager_office": preload("res://game/rooms/abc_manager_office.gd"),
+	"abc_machine_hall": preload("res://game/rooms/abc_machine_hall.gd"),
+	"abc_chamber": preload("res://game/rooms/abc_chamber.gd"),
+	"abc_rig_panel": preload("res://game/rooms/abc_rig_panel.gd"),
 }
 const SPEAKER_COLORS := {
 	"martin": Color("f4e8c8"),
@@ -35,6 +46,10 @@ const SPEAKER_COLORS := {
 	"pjotr": Color("ffd27a"),
 	"cook": Color("f0f0e0"),
 	"guest": Color("c8d4ff"),
+	"kowalke": Color("b8e0a0"),
+	"siebert": Color("e8d090"),
+	"brenner": Color("d8b0f0"),
+	"mirko": Color("ffc080"),
 	"": Color("d8d8d8"),
 }
 

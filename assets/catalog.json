@@ -196,8 +196,8 @@
   },
   "drill_battery": {
    "name": "Akku (leer)",
-   "found": "Werkstatt der Abc GmbH (Akkuschrauber)",
-   "use": "Heizung des Kälteanzugs; erst laden",
+   "found": "Akkuschrauber, in der Schleuse herausgenommen (Antarktis)",
+   "use": "Heizung des Kälteanzugs; erst im Ladegerät der ABC-Werkstatt laden",
    "icon": "items/drill_battery.png",
    "icon_small": "items/drill_battery_128.png",
    "part": 2
@@ -212,7 +212,7 @@
   },
   "fuse": {
    "name": "Sicherung",
-   "found": "Kiste im Materiallager der Abc GmbH (ausgemessen)",
+   "found": "Kiste im Materiallager der ABC GmbH (mit dem Maß aus der Antarktis)",
    "use": "Torheizung der Schleuse (F7)",
    "icon": "items/fuse.png",
    "icon_small": "items/fuse_128.png",
@@ -245,14 +245,14 @@
   "runner_broken": {
    "name": "Steigschutzläufer (defekt)",
    "found": "Im Schnee am Fuß der Antenne",
-   "use": "In der Abc-Werkstatt gegen einen neuen tauschen",
+   "use": "Kowalke in der ABC-Werkstatt geben: neuer Läufer, Hinweis „Feder angesägt“",
    "icon": "items/runner_broken.png",
    "icon_small": "items/runner_broken_128.png",
    "part": 2
   },
   "runner": {
    "name": "Steigschutzläufer",
-   "found": "Abc-Werkstatt („Neu nur gegen Alt“)",
+   "found": "Kowalke in der ABC-Werkstatt, im Tausch gegen den kaputten",
    "use": "Aufstieg an der Antenne",
    "icon": "items/runner.png",
    "icon_small": "items/runner_128.png",
@@ -260,7 +260,7 @@
   },
   "duct_tape": {
    "name": "Gewebeband",
-   "found": "noch offen (Teil 1 oder Abc-Werkstatt)",
+   "found": "Werkbank in der Werkstatt (ABC GmbH)",
    "use": "XXL-Anzug abbinden",
    "icon": "items/duct_tape.png",
    "icon_small": "items/duct_tape_128.png",
@@ -1459,6 +1459,33 @@
      "y": 114,
      "w": 87,
      "h": 561
+    },
+    "plate": {
+     "name": "Platte unter Bohrarm und Träger",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/plate.png",
+     "x": 1431,
+     "y": 403,
+     "w": 505,
+     "h": 230
+    },
+    "beam": {
+     "name": "Stahlträger (dreht sich)",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/beam.png",
+     "x": 1720,
+     "y": 408,
+     "w": 200,
+     "h": 220
+    },
+    "boom": {
+     "name": "Bohrarm (dreht sich)",
+     "type": "state",
+     "file": "scenes/abc_chamber/sprites/boom.png",
+     "x": 1436,
+     "y": 450,
+     "w": 495,
+     "h": 165
     }
    }
   },

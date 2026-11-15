@@ -4947,7 +4947,13 @@
     "582",
     "318",
     "710",
-    "430"
+    "430",
+    "--fg-fill",
+    "desk",
+    "412",
+    "440",
+    "878",
+    "598"
    ],
    "inputs": [
     "work/assets/scenes/abc_manager_office/draft.png",
@@ -5055,7 +5061,31 @@
     "432",
     "114",
     "561",
-    "Rettungskapsel"
+    "Rettungskapsel",
+    "--sprite",
+    "plate",
+    "state",
+    "work/cache/scenes/abc_chamber/parts/plate.png",
+    "1431",
+    "403",
+    "230",
+    "Platte unter Bohrarm und Träger",
+    "--sprite",
+    "beam",
+    "state",
+    "work/cache/scenes/abc_chamber/parts/beam.png",
+    "1720",
+    "408",
+    "220",
+    "Stahlträger (dreht sich)",
+    "--sprite",
+    "boom",
+    "state",
+    "work/cache/scenes/abc_chamber/parts/boom.png",
+    "1436",
+    "450",
+    "165",
+    "Bohrarm (dreht sich)"
    ],
    "inputs": [
     "work/assets/scenes/abc_chamber/draft.png",
@@ -5066,7 +5096,8 @@
     "work/assets/scenes/abc_chamber/draft_wire_taken.png",
     "work/assets/scenes/abc_chamber/draft_clean.png",
     "work/assets/scenes/abc_chamber/draft_capsule_gone.png",
-    "abc_chamber_capsule"
+    "abc_chamber_capsule",
+    "abc_chamber_parts"
    ],
    "output": "assets/scenes/abc_chamber/",
    "date": "2026-11-15",
@@ -5122,6 +5153,22 @@
    "output": "work/cache/scenes/abc_chamber/capsule.png",
    "date": "2026-11-15",
    "note": "Rettungskapsel mit Seil als eigenes Sprite (fährt hoch); Polygone von Hand."
+  },
+  "abc_chamber_parts": {
+   "tool": "script",
+   "script": "work/scripts/chamber_parts.py",
+   "args": [
+    "work/assets/scenes/abc_chamber/draft.png",
+    "work/assets/scenes/abc_chamber/draft_clean.png",
+    "work/cache/scenes/abc_chamber/parts"
+   ],
+   "inputs": [
+    "work/assets/scenes/abc_chamber/draft.png",
+    "work/assets/scenes/abc_chamber/draft_clean.png"
+   ],
+   "output": "work/cache/scenes/abc_chamber/parts/",
+   "date": "2026-11-15",
+   "note": "Bohrarm (boom), Stahlträger (beam) und die saubere Platte darunter (plate) als Ebenen, die das Spiel beim Anheben um ihre Gelenke dreht; Polygone im Skript."
   },
   "kowalke_front": {
    "tool": "gb10-assets/generate_image",

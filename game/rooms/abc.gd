@@ -1,0 +1,207 @@
+class_name Abc
+extends RefCounted
+## ABC GmbH (concept/abc_gmbh.md): Zustand, den mehrere Räume brauchen, und Kowalke, der erst in der Werkstatt
+## und, sobald die Bohrung läuft, am Bohrplatz der Maschinenhalle steht. Alles in Game-Flags:
+##
+## abc_visits: wie oft Martin mit dem Zug angekommen ist (der Akku lädt, solange er weg ist)
+## battery_at: abc_visits beim Einstecken des Akkus (-1: nicht im Ladegerät)
+## rig: "stuck" (Meißel sitzt bei 41 m fest), "running"; durch ist sie, sobald Martin die Halle bei laufender
+##   Bohrung einmal verlassen hat (rig_seen_at: rooms_entered beim Betreten der Halle mit laufender Bohrung)
+## clay_seen: Martin hat den Bohrkern in klarem Wasser quellen sehen (erst dann versteht Kowalke den Becher)
+## need_hose: Brenner hat am Grubentelefon gesagt, was unten fehlt
+## supply_down, slip_in_capsule, slip_signed: Versorgungskapsel und Materialschein
+## ring_passed: Martin hat sich durch den Lehrring gezwängt
+## lift_level, cribbed: Stufen gehoben und unterbaut (Kammer), mirko_free, rescued
+## brenner_thanked, report_ordered, board_zero: nach der Rettung in Brenners Büro
+
+const DEPTH_TOTAL := 58
+
+
+static func rig() -> String:
+	return Game.value("rig", "stuck")
+
+
+static func rig_through() -> bool:
+	var seen = Game.value("rig_seen_at", -1)
+	return rig() == "running" and int(seen) >= 0 and int(Game.value("rooms_entered", 0)) > int(seen)
+
+
+static func kowalke_in_hall() -> bool:
+	return rig() != "stuck"
+
+
+static func battery_state() -> String:
+	var at := int(Game.value("battery_at", -1))
+	if at < 0:
+		return ""
+	return "ready" if int(Game.value("abc_visits", 0)) > at else "charging"
+
+
+static func rescued() -> bool:
+	return Game.flag("rescued")
+
+
+static func kowalke(text: String) -> void:
+	await Game.say("kowalke", text)
+
+
+static func martin(text: String) -> void:
+	await Game.say("martin", text)
+
+
+## Gespräch mit Kowalke (Werkstatt oder Bohrplatz)
+static func talk_kowalke() -> void:
+	if not Game.flag("kowalke_met"):
+		Game.set_flag("kowalke_met")
+		await martin("Guten Tag. Martin Kessler.")
+		await kowalke("Kowalke, Werkmeister. Wenn Sie von der Zentrale sind: Wir tun, was wir können.")
+		await martin("Ich bin nicht von der Zentrale.")
+		await kowalke("Dann sind Sie mir doppelt willkommen.")
+	while true:
+		var opts := ["Was ist hier passiert?"]
+		if not rescued() and rig() == "stuck":
+			opts.append("Warum steht die Bohrung?")
+		if Game.flag("sacks_seen") and rig() == "stuck":
+			opts.append("Was ist mit dem Spülungszusatz?")
+		if Game.flag("need_hose") and not Game.has("hydraulic_hose") and not Game.flag("hose_fetched"):
+			opts.append("Ich brauche einen Hydraulikschlauch.")
+		if Game.flag("need_hose") and not Game.flag("hfc_explained"):
+			opts.append("Haben Sie Hydraulikflüssigkeit?")
+		if Game.flag("bomb_known") and not rig_through():
+			opts.append("Was ist das für eine Kapsel in der Halle?")
+		if rig_through() and not rescued():
+			opts.append("Wie komme ich da runter?")
+		if not Game.flag("battery_hint") and Game.has("drill_battery"):
+			opts.append("Kann ich hier einen Akku laden?")
+		opts.append_array(["Wofür steht eigentlich ABC?", "Bis später."])
+		var c: String = opts[await Game.choose(opts)]
+		if c == "Bis später.":
+			return
+		await martin(c)
+		match c:
+			"Was ist hier passiert?":
+				if rescued():
+					await kowalke("Sie haben die beiden rausgeholt. Das ist passiert. Den Rest schreibt Siebert auf.")
+				else:
+					await kowalke("Vor elf Tagen ist Stollen 7 eingebrochen. Brenner, unser Betriebsleiter, ist rein, um Mirko zu holen.")
+					await kowalke("Dann kam der zweite Bruch. Jetzt sitzen beide unten, 58 Meter unter der Halle.")
+					await kowalke("Wir versorgen sie durch ein Rohr, so dick wie ein Arm. Offiziell ist das übrigens kein Unfall. Sondern ein Ereignis.")
+			"Warum steht die Bohrung?":
+				await kowalke("Bei 41 Metern sitzt der Meißel fest. Je mehr wir spülen, desto fester. Als ob der Berg zuwächst.")
+			"Was ist mit dem Spülungszusatz?":
+				await kowalke("Ist alle. Kommt in KW 47.")
+				await martin("Und welche Woche haben wir?")
+				await kowalke("Fragen Sie nicht.")
+			"Ich brauche einen Hydraulikschlauch.":
+				await kowalke("Liegt hinter dem Gitter im Lager. Gegen Materialschein. Den stellt Siebert aus, unterschreiben muss der Betriebsleiter.")
+				await martin("Der Betriebsleiter sitzt 58 Meter tiefer.")
+				await kowalke("Vorschrift ist Vorschrift. Ich habe die nicht gemacht.")
+			"Haben Sie Hydraulikflüssigkeit?":
+				Game.set_flag("hfc_explained")
+				await kowalke("Unten fährt alles mit HFC. Das Fass im Lager ist leer, Lieferung KW 47.")
+				await kowalke("HFC ist Wasser mit Glykol. Öl darf nicht runter, das brennt.")
+			"Was ist das für eine Kapsel in der Halle?":
+				await kowalke("Eine Dahlbusch-Bombe. Damit haben sie 1963 in Lengede die Kumpel rausgeholt. Unsere ist fertig.")
+				await kowalke("Fehlt nur das Loch.")
+			"Wie komme ich da runter?":
+				await kowalke("Mit der Bombe. Aber nur, wer durch den Lehrring passt. 38,5 Zentimeter.")
+				await kowalke("Ich passe da nicht durch. Ich habe es probiert. Zweimal.")
+			"Kann ich hier einen Akku laden?":
+				Game.set_flag("battery_hint")
+				await kowalke("Ladegerät steht in der Werkstatt im Regal. Dauert, bis er voll ist. Bedienen Sie sich.")
+			"Wofür steht eigentlich ABC?":
+				var n := int(Game.value("abc_asked_kowalke", 0))
+				Game.set_flag("abc_asked_kowalke", n + 1)
+				var answers := ["Arbeit, Bau, … irgendwas mit C. Fragen Sie Siebert, der hat die Urkunde.",
+					"Ausbau, Bohren, Ce… Cement? Nein. Das hieß schon so, als ich anfing.",
+					"Wenn Sie es rauskriegen, sagen Sie es mir."]
+				await kowalke(answers[mini(n, answers.size() - 1)])
+
+
+## Gegenstand an Kowalke geben; true, wenn er etwas damit anfängt
+static func give_kowalke(item: String, room: Room) -> bool:
+	match item:
+		"runner_broken":
+			await Game.main.flush_gesture()
+			await kowalke("Ein Steigschutzläufer. Zeigen Sie mal.")
+			await kowalke("Die Feder ist angesägt. Den habe ich vor sechs Wochen geprüft, da war sie heil.")
+			await martin("Angesägt? Der Mann, der damit gestürzt ist, war ein Novize.")
+			await kowalke("Dann hat ihn jemand nicht leiden können. Hier, ein neuer. Neu nur gegen Alt.")
+			Game.swap_item("runner_broken", "runner")
+			Game.set_flag("runner_sawn")
+			return true
+		"material_slip":
+			await kowalke("Da fehlt die Unterschrift vom Betriebsleiter. Ohne die rühre ich das Gitter nicht an.")
+			return true
+		"material_slip_signed":
+			await Game.main.flush_gesture()
+			await kowalke("Unterschrieben. Mit links, aber unterschrieben. Moment.")
+			Game.remove_item("material_slip_signed")
+			await Game.main.ui.fade_out(0.6)
+			Game.set_flag("hose_fetched")
+			await Game.wait(0.6)
+			await Game.main.ui.fade_in(0.6)
+			Game.add_item("hydraulic_hose")
+			await kowalke("Sechzehner, zwei Meter, Steckkupplungen. Geht ohne Werkzeug. Für Brenner das Beste, was wir haben.")
+			return true
+		"cup_lump":
+			if rig() != "stuck":
+				await kowalke("Die Bohrung läuft doch schon.")
+				return true
+			if not Game.flag("clay_seen"):
+				await kowalke("Ein Stein in Salzwasser. Und?")
+				await martin("Ich weiß selbst noch nicht genau, worauf ich hinauswill.")
+				return true
+			await Game.main.flush_gesture()
+			Game.remove_item("cup_lump")
+			await martin("Ihr Bohrkern. In klarem Wasser quillt er zu Brei. In Salzwasser bleibt er hart.")
+			await martin("Sie spülen Ihre Bohrung mit Wasser. Da unten quillt der Ton und hält den Meißel fest.")
+			await kowalke("Deshalb das Kaliumchlorid. Und das ist alle …")
+			await kowalke("Aber Salz ist Salz. Streusalz haben wir palettenweise!")
+			await Game.main.ui.fade_out(0.6)
+			Game.set_flag("rig", "running")
+			await Game.wait(0.6)
+			room.refresh()
+			await Game.main.ui.fade_in(0.6)
+			await Game.say("", "[Kowalke kippt zwei Sack Streusalz in den Spültank. In der Halle springt die Bohranlage an.]")
+			if Game.room_id == "abc_machine_hall":
+				await kowalke("Sie läuft! Der Meißel ist frei! Das dauert jetzt noch, bis wir unten sind.")
+			else:
+				await kowalke("Ich gehe an die Anlage. Wenn Sie mich brauchen: am Bohrplatz.")
+			return true
+		"cup_clay":
+			await kowalke("Tonbrei. Genau das Zeug haben wir unten im Loch.")
+			return true
+		"cup_water", "cup_salt_water", "cup":
+			await kowalke("Danke, ich habe Kaffee.")
+			return true
+		"core_lump":
+			await kowalke("Das Zeug vom Meißel. Grau und klebrig. Klebt wie Kleister, sobald es nass wird.")
+			return true
+		"glycol_canister":
+			Game.set_flag("hfc_explained")
+			await kowalke("Glykol! Das ist schon die halbe HFC. Die andere Hälfte ist Wasser.")
+			return true
+		"drill_battery":
+			Game.set_flag("battery_hint")
+			await kowalke("Ladegerät steht im Regal in der Werkstatt. Bedienen Sie sich.")
+			return true
+		"hydraulic_hose":
+			await kowalke("Der gehört nach unten. Nicht mir.")
+			return true
+		"detonator_wire":
+			await kowalke("Ein Zünderdraht. Stufe 0? Die verwenden wir nicht. Fragen Sie im Sprengstofflager nach, im Buch steht jeder Zünder.")
+			return true
+	return false
+
+
+## Lehrring benutzen: Martin passt hindurch (nur, wenn die Bohrung durch ist)
+static func use_ring() -> void:
+	if not rig_through():
+		await Game.main.room.refuse("Der Lehrring. Erst wenn das Loch fertig ist, muss ich wissen, ob ich hindurchpasse.")
+		return
+	await Game.main.flush_gesture()
+	Game.set_flag("ring_passed")
+	await Game.say("", "[Martin zwängt sich durch den Ring. Schultern schräg, Arme voraus.]")
+	await martin("Passt. Knapp, aber es passt.")
+	await kowalke("Dann sind Sie unser Mann. Ich komme da nicht mal mit einem Arm durch.")

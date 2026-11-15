@@ -77,6 +77,33 @@
    "y": 114,
    "w": 87,
    "h": 561
+  },
+  "plate": {
+   "name": "Platte unter Bohrarm und Träger",
+   "type": "state",
+   "file": "sprites/plate.png",
+   "x": 1431,
+   "y": 403,
+   "w": 505,
+   "h": 230
+  },
+  "beam": {
+   "name": "Stahlträger (dreht sich)",
+   "type": "state",
+   "file": "sprites/beam.png",
+   "x": 1720,
+   "y": 408,
+   "w": 200,
+   "h": 220
+  },
+  "boom": {
+   "name": "Bohrarm (dreht sich)",
+   "type": "state",
+   "file": "sprites/boom.png",
+   "x": 1436,
+   "y": 450,
+   "w": 495,
+   "h": 165
   }
  }
 }

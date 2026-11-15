@@ -1,11 +1,11 @@
 extends Room
 ## Im Zug: Streckenkarte mit allen fünf Zielen. Anfahren lassen sich nur Ziele mit gebautem Bahnhof
-## (Museum, Antarktis, Innenerde), und nie der Bahnhof, an dem der Zug gerade steht. Martin ist hier nicht zu sehen.
+## (Museum, Antarktis, Innenerde, ABC GmbH), und nie der Bahnhof, an dem der Zug gerade steht. Martin ist hier nicht zu sehen.
 
 ## Ziel -> [Name, Raum oder "" (noch nicht anfahrbar), Punkt auf der Karte]
 const STATIONS := {
 	"museum": ["Museum", "museum_station", Vector2(811, 137)],
-	"abc": ["ABC GmbH", "", Vector2(1027, 133)],
+	"abc": ["ABC GmbH", "abc_station", Vector2(1027, 133)],
 	"area52": ["Area 52", "", Vector2(1243, 137)],
 	"inner_earth": ["Innenerde", "inner_earth_station", Vector2(811, 340)],
 	"antarctica": ["Antarktis", "antarctica_platform", Vector2(1242, 339)],

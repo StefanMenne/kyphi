@@ -321,7 +321,19 @@ Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der 
 - Wohin Stollen 7 führt. Vorschlag: zweiter, unfertiger Zugang unter Area 52, Fluchtweg im Finale.
 - Wer 666 vorher war (Beitragsliste).
 - Akku als Rätsel weiterhin zu einfach.
-- **Engine:** In der Kammer drehen sich Bohrarm und Stahlbogen als ausgeschnittene Ebenen um ihre Gelenke (drei
-  Stufen); die Maschinenhalle braucht eine dritte Figurgröße zwischen Bahnhof und normalem Raum.
 - **Einfahrt:** Video; erstes Bild ist die Maschinenhalle, wie der Spieler sie in dem Moment sieht, letztes Bild
-  der linke Teil der Kammer.
+  der linke Teil der Kammer. Bis dahin Blende mit Erzähltext.
+- **Stimmen:** Kowalke, Siebert, Brenner und Mirko haben noch keine Stimme; alle Zeilen der ABC GmbH (auch
+  Martins) sind noch nicht vertont.
+
+## Im Spiel (game/rooms/abc_*.gd, gemeinsamer Zustand in game/rooms/abc.gd)
+
+- Der Akku ist geladen, sobald Martin einmal mit dem Zug weg und wieder da war.
+- Die Bohrung ist durch, sobald Martin die Halle bei laufender Bohrung einmal verlassen hat. Kowalke steht ab
+  dem Anspringen am Bohrplatz (kleinere Figur `kowalke_hall`).
+- Der Tonversuch braucht zwei Becher nacheinander; Becher lassen sich an der Spüle ausleeren.
+- Ohne Brenners Unterschrift kommt der Schein leer wieder herauf. Kowalke lässt Martin erst nach dem Lehrring und
+  nur mit Schlauch und Glykol einfahren.
+- In der Kammer sind Bohrarm und Stahlträger eigene Ebenen (`boom`, `beam` über der Platte `plate`, Ausschnitte
+  aus work/scripts/chamber_parts.py); jeder Hub dreht sie eine Stufe weiter. Kanthölzer nimmt Martin einzeln.
+  Ohne Zünderdraht erinnert er sich beim ersten Versuch auszufahren an die Drähte.
