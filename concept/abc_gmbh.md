@@ -321,11 +321,13 @@ Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der 
 - Wohin Stollen 7 führt. Vorschlag: zweiter, unfertiger Zugang unter Area 52, Fluchtweg im Finale.
 - Wer 666 vorher war (Beitragsliste).
 - Akku als Rätsel weiterhin zu einfach.
-- **Einfahrt:** Video; erstes Bild ist die Maschinenhalle, wie der Spieler sie in dem Moment sieht, letztes Bild
-  der linke Teil der Kammer. Bis dahin Blende mit Erzähltext.
 
 ## Im Spiel (game/rooms/abc_*.gd, gemeinsamer Zustand in game/rooms/abc.gd)
 
+- Einfahrt: zwei Videos mit Schwarzblende („58 Meter tiefer“) dazwischen. `abc_descent_hall` beginnt mit dem
+  Hallenausschnitt der Kamera (Martin schon in der Bombe), die Bombe sinkt ins Standrohr; `abc_descent_chamber`
+  zeigt die Kapsel aus der Firste kommen und Martin aussteigen und endet genau auf dem Kammerausschnitt beim
+  Ankommen (Schlüsselbilder aus work/scripts/abc_descent_keys.py). Die Ausfahrt ist eine Blende mit Text.
 - Der Akku ist geladen, sobald Martin einmal mit dem Zug weg und wieder da war.
 - Die Bohrung ist durch, sobald Martin die Halle bei laufender Bohrung einmal verlassen hat. Kowalke steht ab
   dem Anspringen am Bohrplatz (kleinere Figur `kowalke_hall`).

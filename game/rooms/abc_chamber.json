@@ -2,8 +2,8 @@
  "floor": [[220, 640], [1300, 640], [1620, 646], [1640, 700], [220, 700]],
  "depth": [[640, 300], [700, 320]],
  "entries": {
-  "": {"pos": [520, 680], "face": "right", "door": ""},
-  "abc_machine_hall": {"pos": [520, 680], "face": "right", "door": ""},
+  "": {"pos": [580, 680], "face": "right", "door": ""},
+  "abc_machine_hall": {"pos": [580, 680], "face": "right", "door": ""},
   "abc_rig_panel": {"pos": [1290, 690], "face": "back", "door": ""}
  },
  "sprites": {"brenner": [965, 400], "mirko": [1600, 560]},

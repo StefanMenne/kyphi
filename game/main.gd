@@ -473,6 +473,25 @@ func ending() -> void:
 	Game.save_game()
 
 
+## Einfahrt in Stollen 7 (ABC GmbH): Martin sitzt in der Bombe. Clip in der Halle (erstes Bild = Ausschnitt der
+## Kamera), Schwarzblende, Clip in der Kammer (letztes Bild = Ausschnitt beim Ankommen), dann harter Schnitt in den
+## Raum.
+func descent() -> void:
+	ui.show_hint("")
+	ui.set_hover("")
+	player.visible = false
+	await ui.play_video("res://assets/videos/abc_descent_hall.ogv")
+	await ui.big_text("58 Meter tiefer", 1.4)
+	await ui.play_video("res://assets/videos/abc_descent_chamber.ogv")
+	Game.set_flag("rooms_entered", int(Game.value("rooms_entered", 0)) + 1)
+	var from := room.id
+	_load_room("abc_chamber", from)
+	ui.fade.color.a = 0.0
+	await room.on_enter(from)
+	room.refresh()
+	Game.save_game()
+
+
 ## Martin ist eingestiegen: Tür und Schott schließen, der Zug fährt ab, dann das Abteil mit der Streckenkarte.
 func depart() -> void:
 	# Das erste Bild des Videos ist der Ausschnitt, den die Kamera an der Zugtür zeigt: harter Schnitt statt Blende

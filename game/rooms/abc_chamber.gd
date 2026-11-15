@@ -107,7 +107,6 @@ func is_active(hid: String) -> bool:
 func on_enter(from: String) -> void:
 	if from == "abc_machine_hall" and not Game.flag("chamber_seen"):
 		Game.set_flag("chamber_seen")
-		await narrate("[Nach endlosen Minuten öffnet sich der Fels. Martin hängt in einer Kammer, die nach Staub und Diesel riecht.]")
 		await Game.say("brenner", "Mensch. Da ist einer. Mirko, da ist wirklich einer!")
 		await Game.say("mirko", "Hat er Bier dabei?")
 		await say("Einen Schlauch. Und Glykol.")

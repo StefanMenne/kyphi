@@ -283,6 +283,6 @@ func use_bomb() -> void:
 		return
 	await Game.main.flush_gesture()
 	await Game.say("kowalke", "Schlauch, Glykol, Helm. Arme nach oben. Und nicht an den Wänden festhalten.")
-	await narrate("[Martin steigt in die Bombe. Das Seil spannt sich, und es wird dunkel.]")
+	await narrate("[Martin zwängt sich in die Bombe. Kowalke schließt die Klappe und geht an die Anlage.]")
 	Game.set_flag("descended")
-	await go("abc_chamber")
+	await Game.main.descent()
