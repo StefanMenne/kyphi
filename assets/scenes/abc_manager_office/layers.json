@@ -5,5 +5,15 @@
   768
  ],
  "background": "background.png",
- "layers": {}
+ "layers": {
+  "desk": {
+   "name": "Schreibtisch",
+   "type": "foreground",
+   "file": "sprites/desk.png",
+   "x": 393,
+   "y": 300,
+   "w": 506,
+   "h": 328
+  }
+ }
 }

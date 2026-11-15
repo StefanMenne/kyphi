@@ -4937,10 +4937,21 @@
     "--name",
     "ABC GmbH: Brenners Büro",
     "--base",
-    "work/assets/scenes/abc_manager_office/draft.png"
+    "work/assets/scenes/abc_manager_office/draft.png",
+    "--fg",
+    "desk",
+    "work/assets/scenes/abc_manager_office/draft_no_desk.png",
+    "Schreibtisch",
+    "--fg-exclude",
+    "desk",
+    "582",
+    "318",
+    "710",
+    "430"
    ],
    "inputs": [
-    "work/assets/scenes/abc_manager_office/draft.png"
+    "work/assets/scenes/abc_manager_office/draft.png",
+    "work/assets/scenes/abc_manager_office/draft_no_desk.png"
    ],
    "output": "assets/scenes/abc_manager_office/",
    "date": "2026-11-15",
@@ -5111,6 +5122,583 @@
    "output": "work/cache/scenes/abc_chamber/capsule.png",
    "date": "2026-11-15",
    "note": "Rettungskapsel mit Seil als eigenes Sprite (fährt hoch); Polygone von Hand."
+  },
+  "kowalke_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "Kowalke, the old works foreman of a small German mining company, a stocky man of about sixty with a broad friendly-gruff face, a thick grey walrus moustache, short grey hair under a dark green flat cap, reading glasses hanging on a cord around his neck, a carpenter's pencil behind his ear, wearing a dark green work jacket with many pockets over faded blue work trousers, heavy brown safety boots, a folding rule in his breast pocket, standing upright facing the viewer, arms hanging relaxed at his sides, both feet on the ground, full body from head to shoes, uncropped, plain flat solid magenta background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 832,
+    "height": 1248,
+    "seed": 30002,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/kowalke/front.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 4 (Seed 30000..)"
+  },
+  "siebert_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "Siebert, the payroll clerk of an old German company, a thin pedantic man in his sixties, unchanged since the 1970s, with a thin grey comb-over, large brown horn-rimmed glasses and a narrow mouth, wearing a brown suit with wide lapels, a beige shirt, a wide brown patterned tie, black cotton sleeve protectors over his forearms and brown shoes, standing upright facing the viewer, arms hanging at his sides, both feet on the ground, full body from head to shoes, uncropped, plain flat solid magenta background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 832,
+    "height": 1248,
+    "seed": 31002,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/siebert/front.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 4 (Seed 31000..)"
+  },
+  "brenner_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "Brenner, the mine manager of a German mining company, trapped underground for eleven days, a tall broad-shouldered man of about sixty with a weathered square face, grey stubble and short grey hair, tired but calm and dignified, wearing a dusty white hard hat, a dirty orange high-visibility work jacket over a grey shirt, dark work trousers and heavy black safety boots, his left arm in a white cloth sling across his chest, one small purple enamel pin on his collar, dust and dirt on his face and clothes, standing upright facing the viewer, both feet on the ground, full body from head to shoes, uncropped, plain flat solid magenta background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 832,
+    "height": 1248,
+    "seed": 32001,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/brenner/front.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 4 (Seed 32000..)"
+  },
+  "mirko_front": {
+   "tool": "gb10-assets/generate_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-2512",
+    "prompt": "Mirko, a young miner of about twenty-five, trapped for eleven days, with dark curly hair, a stubbly beard and a tired but cheeky face, wearing a dusty orange coverall with reflective stripes and a scratched yellow hard hat with a headlamp, lying on his back on the ground seen exactly from the side, his head on the left, propped up on his elbows, looking toward the viewer, his legs stretched out flat to the right, full body from helmet to boots, uncropped, plain flat solid magenta background, no shadow, no floor, nothing else in the picture, hand-drawn 2D point-and-click adventure game character art, clean bold black ink outlines, flat cel shading with soft gradients, muted natural colors, comic illustration style",
+    "width": 1248,
+    "height": 832,
+    "seed": 33001,
+    "count": 1
+   },
+   "inputs": [],
+   "output": "work/cache/characters/mirko/front.png",
+   "date": "2026-11-15",
+   "note": "gewählt aus count 4 (Seed 33000..)"
+  },
+  "kowalke_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same man, but his whole body and his head are turned in a three-quarter view toward the left side of the picture, looking toward the left as if at someone standing in front of him, his hands resting on his hips. Full body from head to boots, uncropped. Keep his face, moustache, cap, glasses on the cord, pencil, green work jacket, trousers, boots, colors, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "kowalke_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 30100,
+    "count": 1
+   },
+   "inputs": [
+    "kowalke_front"
+   ],
+   "output": "work/cache/characters/kowalke/idle.png",
+   "date": "2026-11-15"
+  },
+  "siebert_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same man now sits upright on a dark brown office swivel chair with a high back, seen straight from the front, facing the viewer. His forearms with the black sleeve protectors lie forward horizontally at the height of his chest as if resting on a desk top, his hands folded. The whole chair and the whole man are visible, uncropped. Keep his face, glasses, comb-over, brown suit, tie, sleeve protectors, colors, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "siebert_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 31100,
+    "count": 1
+   },
+   "inputs": [
+    "siebert_front"
+   ],
+   "output": "work/cache/characters/siebert/idle.png",
+   "date": "2026-11-15"
+  },
+  "brenner_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same man now sits on a simple low wooden crate, seen in three-quarter view turned toward the left side of the picture, leaning forward a little, his healthy right forearm resting on his knee, his left arm still in the white sling, looking toward the left as if at someone standing in front of him. The whole crate and the whole man are visible, uncropped. Keep his face, stubble, white hard hat, dirty orange jacket, purple pin, trousers, boots, colors, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "brenner_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 32100,
+    "count": 1
+   },
+   "inputs": [
+    "brenner_front"
+   ],
+   "output": "work/cache/characters/brenner/idle.png",
+   "date": "2026-11-15"
+  },
+  "brenner_office_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The same man, washed and clean, without hard hat and without the orange jacket, now wearing a clean white shirt with a dark green tie and a dark grey cardigan, the small purple enamel pin on his collar, his left arm still in the white sling. He sits upright on a high-backed brown leather office chair, seen straight from the front, facing the viewer, his right forearm lying forward horizontally at chest height as if resting on a desk top. The whole chair and the whole man are visible, uncropped. Keep his face, grey hair, stubble, colors, the drawing style and the plain flat magenta background exactly the same.",
+    "images": [
+     "brenner_front"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 32202,
+    "count": 1
+   },
+   "inputs": [
+    "brenner_front"
+   ],
+   "output": "work/cache/characters/brenner_office/idle.png",
+   "date": "2026-11-15"
+  },
+  "mirko_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The young man is speaking: his mouth is slightly open, a narrow opening, as in a soft vowel. Change only his mouth. Keep his face, eyes, beard, helmet, pose, hands, coverall, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "mirko_front"
+    ],
+    "width": 1248,
+    "height": 832,
+    "seed": 33200,
+    "count": 1
+   },
+   "inputs": [
+    "mirko_front"
+   ],
+   "output": "work/cache/characters/mirko/talk_small.png",
+   "date": "2026-11-15"
+  },
+  "mirko_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The young man is speaking: his mouth is open in the middle of a word. Change only his mouth. Keep his face, eyes, beard, helmet, pose, hands, coverall, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "mirko_front"
+    ],
+    "width": 1248,
+    "height": 832,
+    "seed": 33300,
+    "count": 1
+   },
+   "inputs": [
+    "mirko_front"
+   ],
+   "output": "work/cache/characters/mirko/talk_open.png",
+   "date": "2026-11-15"
+  },
+  "mirko_idle_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The young man's mouth is closed with a faint tired smile. Change only his mouth. Keep his face, eyes, beard, helmet, head position, pose, hands, coverall, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "mirko_talk_small_src"
+    ],
+    "width": 1248,
+    "height": 832,
+    "seed": 33401,
+    "count": 1
+   },
+   "inputs": [
+    "mirko_talk_small_src"
+   ],
+   "output": "work/cache/characters/mirko/idle.png",
+   "date": "2026-11-15"
+  },
+  "kowalke_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is slightly open under his moustache, a narrow opening, as in a soft vowel. Change only his mouth. Keep his face, eyes, moustache, cap, glasses, pose, hands, clothes, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "kowalke_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 30201,
+    "count": 1
+   },
+   "inputs": [
+    "kowalke_idle_src"
+   ],
+   "output": "work/cache/characters/kowalke/talk_small.png",
+   "date": "2026-11-15"
+  },
+  "kowalke_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is open under his moustache in the middle of a word. Change only his mouth. Keep his face, eyes, moustache, cap, glasses, pose, hands, clothes, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "kowalke_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 30300,
+    "count": 1
+   },
+   "inputs": [
+    "kowalke_idle_src"
+   ],
+   "output": "work/cache/characters/kowalke/talk_open.png",
+   "date": "2026-11-15"
+  },
+  "siebert_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is slightly open, a narrow opening, as in a soft vowel. Change only his mouth. Keep his face, eyes, glasses, hair, pose, hands, suit, chair, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "siebert_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 31201,
+    "count": 1
+   },
+   "inputs": [
+    "siebert_idle_src"
+   ],
+   "output": "work/cache/characters/siebert/talk_small.png",
+   "date": "2026-11-15"
+  },
+  "siebert_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is open in the middle of a word. Change only his mouth. Keep his face, eyes, glasses, hair, pose, hands, suit, chair, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "siebert_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 31300,
+    "count": 1
+   },
+   "inputs": [
+    "siebert_idle_src"
+   ],
+   "output": "work/cache/characters/siebert/talk_open.png",
+   "date": "2026-11-15"
+  },
+  "brenner_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is slightly open in his stubble, a narrow opening, as in a soft vowel. Change only his mouth. Keep his face, eyes, hard hat, pose, hands, sling, clothes, crate, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "brenner_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 32301,
+    "count": 1
+   },
+   "inputs": [
+    "brenner_idle_src"
+   ],
+   "output": "work/cache/characters/brenner/talk_small.png",
+   "date": "2026-11-15"
+  },
+  "brenner_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is open in his stubble in the middle of a word. Change only his mouth. Keep his face, eyes, hard hat, pose, hands, sling, clothes, crate, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "brenner_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 32400,
+    "count": 1
+   },
+   "inputs": [
+    "brenner_idle_src"
+   ],
+   "output": "work/cache/characters/brenner/talk_open.png",
+   "date": "2026-11-15"
+  },
+  "brenner_office_talk_small_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is slightly open in his stubble, a narrow opening, as in a soft vowel. Change only his mouth. Keep his face, eyes, hair, pose, hands, sling, shirt, tie, cardigan, chair, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "brenner_office_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 32501,
+    "count": 1
+   },
+   "inputs": [
+    "brenner_office_idle_src"
+   ],
+   "output": "work/cache/characters/brenner_office/talk_small.png",
+   "date": "2026-11-15"
+  },
+  "brenner_office_talk_open_src": {
+   "tool": "gb10-assets/edit_image",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "model": "qwen-image-edit-2511",
+    "prompt": "The man is speaking: his mouth is open in his stubble in the middle of a word. Change only his mouth. Keep his face, eyes, hair, pose, hands, sling, shirt, tie, cardigan, chair, the plain magenta background and everything else in the picture exactly unchanged.",
+    "images": [
+     "brenner_office_idle_src"
+    ],
+    "width": 832,
+    "height": 1248,
+    "seed": 32600,
+    "count": 1
+   },
+   "inputs": [
+    "brenner_office_idle_src"
+   ],
+   "output": "work/cache/characters/brenner_office/talk_open.png",
+   "date": "2026-11-15"
+  },
+  "kowalke_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "kowalke_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "kowalke_idle_src"
+   ],
+   "output": "work/cache/characters/kowalke/idle_cutout.png",
+   "date": "2026-11-15"
+  },
+  "siebert_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "siebert_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "siebert_idle_src"
+   ],
+   "output": "work/cache/characters/siebert/idle_cutout.png",
+   "date": "2026-11-15"
+  },
+  "brenner_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "brenner_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "brenner_idle_src"
+   ],
+   "output": "work/cache/characters/brenner/idle_cutout.png",
+   "date": "2026-11-15"
+  },
+  "brenner_office_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "brenner_office_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "brenner_office_idle_src"
+   ],
+   "output": "work/cache/characters/brenner_office/idle_cutout.png",
+   "date": "2026-11-15"
+  },
+  "mirko_idle_cutout": {
+   "tool": "gb10-assets/remove_background",
+   "version": "gb10-assets 1.3.1",
+   "request": {
+    "images": [
+     "mirko_idle_src"
+    ],
+    "mask": false
+   },
+   "inputs": [
+    "mirko_idle_src"
+   ],
+   "output": "work/cache/characters/mirko/idle_cutout.png",
+   "date": "2026-11-15"
+  },
+  "kowalke": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/kowalke/",
+    "--mouth",
+    "300",
+    "240",
+    "385",
+    "300",
+    "--height",
+    "360"
+   ],
+   "inputs": [
+    "kowalke_idle_src",
+    "kowalke_talk_small_src",
+    "kowalke_talk_open_src",
+    "kowalke_idle_cutout"
+   ],
+   "output": "assets/characters/kowalke/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 360 px, Werkstatt, vor der Werkbank"
+  },
+  "kowalke_hall": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/kowalke_hall/",
+    "--mouth",
+    "300",
+    "240",
+    "385",
+    "300",
+    "--height",
+    "240"
+   ],
+   "inputs": [
+    "kowalke_idle_src",
+    "kowalke_talk_small_src",
+    "kowalke_talk_open_src",
+    "kowalke_idle_cutout"
+   ],
+   "output": "assets/characters/kowalke_hall/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 240 px, Maschinenhalle, vor dem Steuerpult"
+  },
+  "siebert": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/siebert/",
+    "--mouth",
+    "365",
+    "250",
+    "450",
+    "305",
+    "--height",
+    "280"
+   ],
+   "inputs": [
+    "siebert_idle_src",
+    "siebert_talk_small_src",
+    "siebert_talk_open_src",
+    "siebert_idle_cutout"
+   ],
+   "output": "assets/characters/siebert/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 280 px, hinter dem Schreibtisch (Vordergrund desk)"
+  },
+  "brenner": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/brenner/",
+    "--mouth",
+    "290",
+    "285",
+    "365",
+    "345",
+    "--height",
+    "260"
+   ],
+   "inputs": [
+    "brenner_idle_src",
+    "brenner_talk_small_src",
+    "brenner_talk_open_src",
+    "brenner_idle_cutout"
+   ],
+   "output": "assets/characters/brenner/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 260 px, Kammer, auf der Kiste"
+  },
+  "brenner_office": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/brenner_office/",
+    "--mouth",
+    "395",
+    "245",
+    "475",
+    "305",
+    "--height",
+    "290"
+   ],
+   "inputs": [
+    "brenner_office_idle_src",
+    "brenner_office_talk_small_src",
+    "brenner_office_talk_open_src",
+    "brenner_office_idle_cutout"
+   ],
+   "output": "assets/characters/brenner_office/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 290 px, Büro, hinter dem Schreibtisch (Vordergrund desk)"
+  },
+  "mirko": {
+   "tool": "script",
+   "script": "work/scripts/npc_sprite.py",
+   "args": [
+    "assets/characters/mirko/",
+    "--mouth",
+    "240",
+    "450",
+    "350",
+    "530",
+    "--height",
+    "110"
+   ],
+   "inputs": [
+    "mirko_idle_src",
+    "mirko_talk_small_src",
+    "mirko_talk_open_src",
+    "mirko_idle_cutout"
+   ],
+   "output": "assets/characters/mirko/",
+   "date": "2026-11-15",
+   "note": "idle, talk_small, talk_open; 110 px, Kammer, liegend unter dem Träger"
   }
  }
 }

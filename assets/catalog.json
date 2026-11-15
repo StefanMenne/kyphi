@@ -1210,7 +1210,17 @@
     1344,
     768
    ],
-   "layers": {}
+   "layers": {
+    "desk": {
+     "name": "Schreibtisch",
+     "type": "foreground",
+     "file": "scenes/abc_manager_office/sprites/desk.png",
+     "x": 393,
+     "y": 300,
+     "w": 506,
+     "h": 328
+    }
+   }
   },
   "abc_machine_hall": {
    "name": "ABC GmbH: Maschinenhalle",
