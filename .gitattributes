@@ -1,0 +1,6 @@
+# Always LF, regardless of core.autocrlf (Godot writes .import/.tscn/.tres with LF)
+* text=auto eol=lf
+
+# Windows batch files need CRLF for cmd.exe
+*.bat text eol=crlf
+*.cmd text eol=crlf
