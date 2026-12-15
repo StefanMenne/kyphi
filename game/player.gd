@@ -255,7 +255,8 @@ func walk_fast() -> bool:
 
 
 ## "left"/"right" = vorn dreiviertel links/rechts, "back" = von hinten, sonst bleibt die Richtung; instant ohne Drehung.
-func face(d: String, instant := false) -> void:
+## at: Mitte des Hotspots (nur für Player3D, hier ohne Wirkung)
+func face(d: String, instant := false, _at: Variant = null) -> void:
 	var want: String = {"left": "fl", "right": "fr", "back": "b"}.get(d, facing)
 	if instant or Game.fast:
 		facing = want

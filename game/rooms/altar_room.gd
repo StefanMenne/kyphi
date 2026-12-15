@@ -64,7 +64,7 @@ func refresh() -> void:
 
 func _process(_dt: float) -> void:
 	smoke.emitting = Game.has("cone_saucer")
-	var p: Player = Game.main.player
+	var p: Node2D = Game.main.player
 	smoke.position = p.position + Vector2(28, -127) * p.scale
 
 

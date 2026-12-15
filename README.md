@@ -34,6 +34,14 @@ Spielstand wird bei jedem Raumwechsel gespeichert.
 Cheatmenü (nur in Debug-Builds): **F10** öffnet ein Menü, das an bestimmte Stellen der Handlung springt, z. B. die
 Geheimtür im Altarraum öffnen (weiter mit Liftfahrt und Bahnhof).
 
+Martin in 3D (Branch `martin3d`, erste Fassung): Standard ist Martin als 3D-Figur (`game/player3d.gd`), im
+Cheatmenü umschaltbar auf die Sprites (gemerkt in `user://player_3d`). Modell, Skelett und Animationen kommen aus
+dem Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) und liegen mit einer Übergabe-Info
+(`README.md`: Animationen, Lizenzen) in `assets/characters/martin3d/`; dort nicht von Hand ändern, sondern in
+kyphi-3d neu bauen und mit `./export.sh <pfad zu kyphi>` übergeben. Testbilder in sechs Räumen:
+`godot --path . res://tests/player3d_shots.tscn`. Noch offen: Kälteanzug (draußen trägt er normale Kleidung),
+Licht je Raum, Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
+
 Animations-Debug (nur in Debug-Builds): **F11** zeigt, welche Drehungen Martin aus dem Stand von einem Zustand
 (Seite rechts/links, schräg hinten rechts/links, hinten) in einen anderen abspielt, als bearbeitbare Matrix mit
 Vorschau. Die Abläufe stehen in `game/turns.json` und gelten sofort im Spiel; „Speichern“ schreibt die Datei.

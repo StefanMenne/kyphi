@@ -6,3 +6,7 @@ work/
 
 # API-Schlüssel
 .env
+
+# Martin 3D: Texturen, die Godot beim Import aus martin.glb entpackt (werden neu erzeugt)
+assets/characters/martin3d/*_Image_*.png*
+assets/characters/martin3d/*_mouth_atlas.png*
