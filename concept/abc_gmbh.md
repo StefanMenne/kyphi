@@ -79,7 +79,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Foto in Brenners Büro (Nahansicht) | `abc_photo` | 1344×768 | Vollbild | nicht zu sehen |
 
 Die englischen Raumbeschreibungen und Bildprompts mit allen Zuständen stehen in
-`work/concept/abc_gmbh_prompts.md`.
+`concept/abc_gmbh_prompts.md` (kyphi-assets).
 
 ## Räume: was dort ist und was dort geschieht
 
@@ -328,7 +328,7 @@ Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der 
 - Einfahrt: zwei Videos mit Schwarzblende („58 Meter tiefer“) dazwischen. `abc_descent_hall` beginnt mit dem
   Hallenausschnitt der Kamera (Martin schon in der Bombe), die Bombe sinkt ins Standrohr; `abc_descent_chamber`
   zeigt die Kapsel aus der Firste kommen und Martin aussteigen und endet genau auf dem Kammerausschnitt beim
-  Ankommen (Schlüsselbilder aus work/scripts/abc_descent_keys.py). Die Ausfahrt ist eine Blende mit Text.
+  Ankommen (Schlüsselbilder aus kyphi-assets scripts/abc_descent_keys.py). Die Ausfahrt ist eine Blende mit Text.
 - Der Akku ist geladen, sobald Martin einmal mit dem Zug weg und wieder da war.
 - Die Bohrung ist durch, sobald Martin die Halle bei laufender Bohrung einmal verlassen hat. Kowalke steht ab
   dem Anspringen am Bohrplatz (kleinere Figur `kowalke_hall`).
@@ -336,5 +336,5 @@ Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der 
 - Ohne Brenners Unterschrift kommt der Schein leer wieder herauf. Kowalke lässt Martin erst nach dem Lehrring und
   nur mit Schlauch und Glykol einfahren.
 - In der Kammer sind Bohrarm und Stahlträger eigene Ebenen (`boom`, `beam` über der Platte `plate`, Ausschnitte
-  aus work/scripts/chamber_parts.py); jeder Hub dreht sie eine Stufe weiter. Kanthölzer nimmt Martin einzeln.
+  aus kyphi-assets scripts/chamber_parts.py); jeder Hub dreht sie eine Stufe weiter. Kanthölzer nimmt Martin einzeln.
   Ohne Zünderdraht erinnert er sich beim ersten Versuch auszufahren an die Drähte.

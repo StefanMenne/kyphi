@@ -227,7 +227,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Startkapsel (Nahansicht) | `part_3_capsule` | 1344×768 | Vollbild | nicht zu sehen |
 
 Die englischen Raumbeschreibungen und Bildprompts mit allen Zuständen stehen in
-`work/concept/part_3_prompts.md`, die Prüfliste für die Bilder in `work/concept/part_3_image_check.md`.
+`concept/part_3_prompts.md` (kyphi-assets), die Prüfliste für die Bilder in `concept/part_3_image_check.md` (kyphi-assets).
 
 ## Räume: was dort ist und was dort geschieht
 

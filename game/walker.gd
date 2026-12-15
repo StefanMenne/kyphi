@@ -1,7 +1,7 @@
 class_name Walker
 extends RefCounted
 ## Laufen und Drehen im Stand eines Figurensatzes, ohne Abhängigkeit vom Spiel: dieselbe Logik im Spiel (Player)
-## und im Animationswerkzeug (work/run.sh anim, Bildschirm „Laufen“; dort über einen Link auf diese Datei).
+## und im Animationswerkzeug (kyphi-assets: run.sh anim, Bildschirm „Laufen“; dort über einen Link auf diese Datei).
 ##
 ## Ein Weg wird geplant als Anlaufen + n Laufzyklen + Anhalten und alles um denselben Faktor k gestreckt, damit er
 ## genau ankommt (Bildtempo mit, in Grenzen). Übergänge passen am key-Bild des Zyklus: Anlaufen endet davor,

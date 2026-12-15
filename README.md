@@ -8,11 +8,12 @@ gebaut hat. Das Spiel erscheint in Teilen; in Arbeit ist **Teil 1: Der Zugang**.
 
 | Pfad | Inhalt | Im Repo |
 |---|---|---|
-| `concept/` | Story und Rätsel der gebauten Orte (`museum.md`, `antarctica.md`); Überblick und Ideen für die übrigen in `work/concept/` | ja |
-| `assets/` | Fertige Assets: Szenen-Hintergründe mit Ebenen (`scenes/`), Videos (`videos/`, Ogg Theora), Inventar-Icons (`items/`), Verb-Icons (`ui/`), Katalog, Herkunft, Übersicht (`overview.html`) | ja |
+| `concept/` | Story und Rätsel der gebauten Orte (`museum.md`, `antarctica.md`); Überblick und Ideen für die übrigen im Repo kyphi-assets (`concept/`) | ja |
+| `assets/` | Fertige Assets: Szenen-Hintergründe mit Ebenen (`scenes/`), Videos (`videos/`, Ogg Theora), Inventar-Icons (`items/`), Verb-Icons (`ui/`), Katalog, Übersicht (`overview.html`); `characters/martin3d/` aus kyphi-3d | ja |
 | `game/` | Spielcode (Godot 4.7, GDScript): `main.gd`, Oberfläche, Martin, Räume in `rooms/` | ja |
 | `tests/` | Automatischer Durchlauf von Teil 1 | ja |
-| `work/` | Ideen für noch nicht gebaute Orte (`concept/`), Fixpunkte, Konzeptbilder und Skripte der Assets (Regeln in `work/assets.md`): eigenes privates Repo [kyphi-assets](https://github.com/StefanMenne/kyphi-assets), nach `work/` klonen | nein, eigenes Repo |
+| `../kyphi-assets` | Neben diesem Repo: Ideen für noch nicht gebaute Orte (`concept/`), Herkunft, Fixpunkte, Konzeptbilder, Skripte und Werkzeuge der Assets (Regeln in `assets.md`): eigenes privates Repo [kyphi-assets](https://github.com/StefanMenne/kyphi-assets) | nein, eigenes Repo |
+| `../kyphi-3d` | Neben diesem Repo: Martin in 3D (Modell, Rig, Animationen): eigenes privates Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) | nein, eigenes Repo |
 
 ## Spielen
 
@@ -92,8 +93,9 @@ Damit sich für jedes Asset belegen lässt, wie es entstanden ist, wird beim Üb
 Tool, Prompt, Seed, Referenzbilder und Datum. gb10-assets liefert diese Angaben pro Job (Job-ID, Parameter).
 Fremdmaterial (Fotos, Fonts, Musik, Geräusche aus anderen Quellen) kommt nur mit dokumentierter Lizenz ins Spiel.
 
-Für die Assets in `assets/` stehen diese Angaben in `assets/provenance.json` (rekonstruierbare Kette von
-Erzeugungsschritten, Schema in `work/assets.md`), für den Altbestand in `assets/provenance_old.json`.
+Für die Assets in `assets/` stehen diese Angaben im Repo kyphi-assets in `provenance.json` (rekonstruierbare Kette
+von Erzeugungsschritten, Schema in `assets.md`), für den Altbestand in `provenance_old.json`; Martin in 3D: Repo
+kyphi-3d, Übergabe-Info `assets/characters/martin3d/README.md`.
 
 Bilder entstehen in der Regel in zwei Schritten: ein Entwurf mit `generate_image` (Qwen-Image-2512), danach
 Bearbeitung und Angleichung mit `edit_image` (`qwen-image-edit`). Der Altbestand (Figuren Ackermann, Hollmann;

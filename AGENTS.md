@@ -20,10 +20,10 @@ Die Geschichte darf lustig sein, soll aber vor allem spannend bleiben und überr
 Harte Grenzen zwischen den Teilen gibt es nicht. Das Museum bleibt jederzeit betretbar.
 
 Alles Weitere zur Geschichte und zu den Rätseln steht in den Konzeptdateien, eine je Ort. Einen etwas genaueren 
-Überblick und Ideen für den Fortgang der Story befindet sich in `work/concept/story.md`. 
+Überblick und Ideen für den Fortgang der Story befindet sich im Repo kyphi-assets in `concept/story.md`. 
 Gebaute Orte und fertige Konzepte liegen im Spiel-Repo (`concept/museum.md`, `concept/antarctica.md`,
 `concept/abc_gmbh.md`, `concept/inner_earth.md`, `concept/area_52.md`, `concept/part_3.md`); Entwürfe und Ideen
-entstehen in `work/concept/`. Bei Bedarf lesen und anpassen, sobald sich der Spielablauf ändert. Ist ein Konzept
+entstehen in kyphi-assets unter `concept/`. Bei Bedarf lesen und anpassen, sobald sich der Spielablauf ändert. Ist ein Konzept
 fertig, wandert seine Datei nach `concept/`.
 
 ## Martin Kessler (Spielfigur)
@@ -57,28 +57,15 @@ Martin ist Restaurator, Mitte 30, gründlich und trocken-ironisch. Seit drei Woc
 
 ## Assets (Sprites, Animationen usw.)
 
-- Assets werden mit den Tools des `gb10-assets`-Plugins erzeugt. Fremdmaterial nur mit dokumentierter Lizenz.
-- `work/` ist ein eigenes privates Repo (`git@github.com:StefanMenne/kyphi-assets.git`), getrennt pullen,
-  committen und pushen (`git -C work …`). Fertige Assets, die das Spiel tatsächlich verwendet, liegen in `assets/`.
-- Verzeichnisse in `work/`:
-  - `work/tmp/`: neue, noch nicht ausgewählte Ergebnisse, z. B. Varianten während der Entwicklung.
-  - `work/old/`: verworfene Ergebnisse.
-  - `work/cache/`: Zwischenergebnisse, die sich aus `assets/provenance.json`, `work/assets/` und `work/scripts/`
-    wieder erzeugen lassen.
-  - `work/assets/`: alles, was für die Erzeugung der fertigen Assets nötig ist, sich aber **nicht** deterministisch
-    erzeugen lässt, z. B. von Hand bearbeitete Bilder, Konzeptbilder ohne festgehaltenen Prompt,
-    Referenzaufnahmen. Die Gliederung spiegelt `assets/` (z. B. `work/assets/items/ladder/`).
-  - `work/scripts/`: Skripte für die deterministischen lokalen Schritte (Freistellen, Zuschneiden, Sprite-Sheets).
-  - `work/tmp/`, `work/old/` und `work/cache/` werden nicht committet.
-- `work/characters/<figur>/` (martin, martin_suit): je Figurensatz `gen.json` (alle Schritte, Schema
-  wie `provenance.json`), `src/` (Bildauswahl, Arbeitsstand, eigene Skripte; committet) und `gen/`
-  (Zwischenergebnisse, nicht committet). Diese Figuren stehen nicht in `provenance.json`. Ansehen und Quellen
-  ändern mit `work/run.sh anim` (Werkzeuge in `work/tools/`, nicht Teil des Spiels).
-- `assets/provenance.json` beschreibt für jedes fertige Asset, wie es entsteht: im Idealfall eine Kette
-  deterministischer Schritte (gb10-assets-Jobs mit vollständiger Anfrage und Seed, lokale Skripte mit Parametern),
-  deren Eingaben andere Schritte oder Dateien in `work/assets/` sind. Ziel: Alle Assets lassen sich rekonstruieren,
-  und es werden so wenige Zwischenergebnisse wie möglich gespeichert. Das Plugin liefert bei gleicher Anfrage und
-  gleichem Seed pixelgleiche Ergebnisse (bei Videos die dekodierten Frames, nicht die MP4-Datei).
-- `assets/provenance_old.json`: Herkunft des Altbestands, bevor die Rekonstruierbarkeit systematisch umgesetzt
-  wurde. Einträge wandern nach `provenance.json`, sobald ein Asset neu aufgebaut wird.
-- Ablauf, Schema von `provenance.json` und Erfahrungen zur Erzeugung stehen in `work/assets.md`.
+- Fertige Assets, die das Spiel tatsächlich verwendet, liegen in `assets/` (dazu `assets/catalog.json`). Sonst
+  enthält dieses Repo nichts zur Erzeugung.
+- Erzeugt werden sie in eigenen Repos, die neben diesem liegen und nur in eine Richtung übergeben (sie schreiben nach
+  `assets/`; dieses Repo verweist nicht auf sie):
+  - `kyphi-assets` (`git@github.com:StefanMenne/kyphi-assets.git`, privat, z. B. `~/dev/kyphi-assets`): alle
+    Bilder, Videos, Stimmen und 2D-Figuren, ihre Herkunft (`provenance.json`, Altbestand `provenance_old.json`),
+    Fixpunkte, Skripte, Werkzeuge (`run.sh anim`) und die Konzepte noch nicht gebauter Orte. Regeln dort in
+    `AGENTS.md` und `assets.md`.
+  - `kyphi-3d` (`git@github.com:StefanMenne/kyphi-3d.git`, privat): Martin in 3D. Übergabe nach
+    `assets/characters/martin3d/` mit `export.sh`, dort mit einer Übergabe-Info `README.md` (Animationen, Lizenzen).
+- Ein neues Asset braucht deshalb meist zwei Commits: das Asset hier, Herkunft und Quellen im Asset-Repo.
+- Dateien in `assets/` nicht von Hand ändern, sondern im Asset-Repo neu erzeugen.
