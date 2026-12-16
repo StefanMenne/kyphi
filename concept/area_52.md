@@ -184,7 +184,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Tafel „Kessler-Ereignis“ (Nahansicht) | `area_52_kessler_board` | 1344×768 | Vollbild | nicht zu sehen |
 
 Die englischen Raumbeschreibungen und Bildprompts mit allen Zuständen stehen in
-`work/concept/area_52_prompts.md`, die Prüfliste für die Bilder in `work/concept/area_52_image_check.md`.
+`concept/area_52_prompts.md` (kyphi-assets), die Prüfliste für die Bilder in `concept/area_52_image_check.md` (kyphi-assets).
 
 ## Räume: was dort ist und was dort geschieht
 
@@ -690,5 +690,5 @@ Die früher offenen Punkte sind so entschieden:
   purpurne Karte an, dahinter beginnt Teil 3 (noch nicht gebaut).
 - Videos: Ankunft (Schnitt auf den Felsbogen, die Seeschwalben fliegen auf), die Nacht an den Nistkästen (zwischen
   den Zwischentiteln), das Licht im Saal (erstes und letztes Bild: Saal dunkel und hell mit Martin am Stein), die
-  Hand wird purpurn (Nahaufnahme). Schlüsselbilder aus work/scripts/a52_video_keys.py.
+  Hand wird purpurn (Nahaufnahme). Schlüsselbilder aus kyphi-assets scripts/a52_video_keys.py.
 - Noch ohne eigenes Bild: Voss stehend am Stein und die Zuhörer auf den Bänken (Erzähltext).

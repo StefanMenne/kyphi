@@ -8,7 +8,7 @@ extends Node2D
 ## Im Stand atmet er (Schleife); spricht er (talking) und ist das Gesicht zu sehen, läuft stattdessen die
 ## Sprech-Schleife. Gesten Nehmen/Benutzen in drei Höhen (gesture). Im Kälteanzug (set_suit) der Anzug-Satz
 ## des Figurensatzes, falls er einen hat.
-## Herkunft: work/characters/<satz>/gen.json; der alte Martin liegt im Git-Tag martin1.
+## Herkunft: Repo kyphi-assets, characters/<satz>/gen.json; der alte Martin liegt im Git-Tag martin1.
 ##
 ## Figurensatz = Verzeichnis assets/characters/<satz>/ und beschreibt sich selbst:
 ##   set.json: "anchor" Fußpunkt [x, y] und "body" Körperhöhe (Scheitel bis Sohle im Standbild) in Sprite-Pixeln,
@@ -255,7 +255,8 @@ func walk_fast() -> bool:
 
 
 ## "left"/"right" = vorn dreiviertel links/rechts, "back" = von hinten, sonst bleibt die Richtung; instant ohne Drehung.
-func face(d: String, instant := false) -> void:
+## at: Mitte des Hotspots (nur für Player3D, hier ohne Wirkung)
+func face(d: String, instant := false, _at: Variant = null) -> void:
 	var want: String = {"left": "fl", "right": "fr", "back": "b"}.get(d, facing)
 	if instant or Game.fast:
 		facing = want

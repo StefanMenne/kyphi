@@ -72,7 +72,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 Alle Räume sind 768 px hoch, auch der Bahnhof: Seine drei Ebenen sollen zugleich zu sehen sein, weil der Spieler
 daran versteht, dass Küche, Hydroponik und Kantine übereinanderliegen. Bahnhof und Scheibenhalle sind breiter als
 die 2048 px, die Qwen-Image-2512 in einem Bild erzeugt; wie sie entstehen, steht bei den Bildprompts. Die
-englischen Bildprompts mit allen Zuständen stehen in `work/concept/inner_earth_prompts.md`.
+englischen Bildprompts mit allen Zuständen stehen in `concept/inner_earth_prompts.md` (kyphi-assets).
 
 ### Bahnhof
 
