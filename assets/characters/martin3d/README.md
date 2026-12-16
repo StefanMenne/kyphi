@@ -1,6 +1,6 @@
 # Martin 3D: Übergabe an das Spiel
 
-Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `2834de6`, am 2026-12-15.
+Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `c243606`, am 2026-12-16.
 Nicht von Hand ändern: neu erzeugen und mit `export.sh` übergeben. Wie alles entsteht, steht dort in
 `martin/rig/README.md` und `martin/model/README.md`.
 
@@ -60,7 +60,7 @@ Ende. „Drehung a → b“: Blickrichtung der Hüfte am Anfang und Ende (Grad, 
 | `Talk_Explain` | einmal | 6.67 | Erklären beim Sprechen (Q) | 80_14 @60 fps, Frames 800–1200 | Drehung -1.5° → -10.2° |
 | `Turn` | einmal | 1.83 | auf der Stelle etwa 100° rechts herum (W) | 69_18 @120 fps, Frames 120–340 | Drehung 54.3° → -44.0° |
 | `Turn_B` | einmal | 3.67 | auf der Stelle etwa 165° links herum (Umschalt+W) | 69_16 @120 fps, Frames 0–440 | Drehung -97.7° → 68.4° |
-| `Use_Hip` | einmal | 4.33 | Benutzen auf Brusthöhe, Tasten drücken (6) | 79_37 @60 fps, Frames 80–340 |  |
+| `Use_Hip` | einmal | 1.47 | Benutzen auf Brusthöhe, Tasten drücken (6) | eigene Geste auf CMU 143_39 Standpose |  |
 | `Idle_UAL` | Schleife | | Stehen, Universal Animation Library (nicht benutzt) | UAL Idle_Loop | |
 
 ## `martin.json`
