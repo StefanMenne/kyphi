@@ -13,7 +13,7 @@ extends Node2D
 ##
 ## Gehen: Schritt in Metern auf dem Boden (Tempo aus martin.json), über die örtliche Abbildung Boden -> Bild in
 ## Pixel umgerechnet; vorher dreht er sich. Gesten: low/hip/high -> Pick_Up/Interact/PickUp_Table. Sprechen: Mund-
-## Aufkleber mit zufälligen Formen (fehlt zurzeit im GLB, dann ohne). Nach 30 s Stehen: Idle_ShakeOff. Schleife oder
+## Aufkleber mit zufälligen Formen (ohne Martin_Mouth im GLB ohne Mund). Nach 30 s Stehen: Idle_ShakeOff. Schleife oder
 ## einmal: loop aus martin.json. Kälteanzug: gibt es noch nicht (suit wird nur gemerkt).
 
 const GLB := "res://assets/characters/martin3d/martin.glb"

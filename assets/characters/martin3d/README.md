@@ -1,6 +1,6 @@
 # Martin 3D: Übergabe an das Spiel
 
-Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `0839640`, am 2026-12-17.
+Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `97af39e`, am 2026-12-17.
 Nicht von Hand ändern: neu erzeugen und mit `export.sh` übergeben. Wie alles entsteht, steht dort in
 `martin/rig/README.md` und `martin/model/README.md`.
 
@@ -14,7 +14,9 @@ Nicht von Hand ändern: neu erzeugen und mit `export.sh` übergeben. Wie alles e
 
 - Martin Kessler, 1,80 m, T-Pose in der Ruhelage (Knöchel 20 cm auseinander), Blick nach +Z (Godot), Füße auf y = 0.
 - Mesh `Martin`: etwa 75 000 Dreiecke, drei Texturbilder (Farbe 4096², zwei weitere 4096² und 2048²).
-- Kein Mund-Aufkleber (`Martin_Mouth`) in dieser Fassung; er kommt später wieder.
+- Mesh `Martin_Mouth`: Mund-Aufkleber zum Sprechen. Sein Material zeigt einen Atlas mit 5 Mundformen nebeneinander:
+  0 zu, 1 halb offen, 2 offen (A), 3 rund (O), 4 breit (E). Form wählen: `uv1_offset.x = form / 5.0`.
+  Material im Spiel mit Alpha-Transparenz und `render_priority = 1`, ohne Schattenwurf.
 - Skelett `Martin_Skeleton`: 73 Knochen (Rigify-Exportskelett `DEF-*`, ohne Gesicht). Für Gegenstände in der Hand:
   `DEF-hand.L`, `DEF-hand.R`; Kopf: `DEF-spine.006`.
 
@@ -95,7 +97,7 @@ C Mesh2Motion-Motion-Capture), `file` (Quelldatei in Mesh2Motion) und bei Gehsch
 
 ## Lizenzen und Herkunft
 
-- **Modell und Textur:** selbst erzeugt mit den gb10-assets-Werkzeugen (Qwen-Image-Edit, Pixal3D, Blender), wie die
+- **Modell und Textur, Mundbilder:** selbst erzeugt mit den gb10-assets-Werkzeugen (Qwen-Image-Edit, Pixal3D, Blender), wie die
   übrigen Assets des Spiels.
 - **Animationen:** Mesh2Motion (https://mesh2motion.org, github.com/Mesh2Motion), alle **CC0 1.0** (keine Nennung
   nötig). Herkunft je Animation in der Tabelle: Quaternius (Universal Animation Library, CC0), von Hand animiert
@@ -106,5 +108,5 @@ C Mesh2Motion-Motion-Capture), `file` (Quelldatei in Mesh2Motion) und bei Gehsch
 
 ## Offen
 
-- Mund-Aufkleber zum Sprechen, Kälteanzug (Antarktis).
+- Kälteanzug (Antarktis), Lippensynchronisation (zurzeit zufällige Mundformen beim Sprechen).
 - Welche der Animationen das Spiel außer den oben benutzten braucht, entscheidet sich beim Spielen.
