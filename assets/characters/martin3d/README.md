@@ -1,6 +1,6 @@
 # Martin 3D: Übergabe an das Spiel
 
-Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `c243606`, am 2026-12-16.
+Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `0839640`, am 2026-12-17.
 Nicht von Hand ändern: neu erzeugen und mit `export.sh` übergeben. Wie alles entsteht, steht dort in
 `martin/rig/README.md` und `martin/model/README.md`.
 
@@ -12,78 +12,99 @@ Nicht von Hand ändern: neu erzeugen und mit `export.sh` übergeben. Wie alles e
 
 ## Modell
 
-- Martin Kessler, 1,80 m, T-Pose in der Ruhelage, Blick nach +Z (Godot), Füße auf y = 0.
-- Mesh `Martin`: etwa 75 000 Dreiecke, eine Textur 4096 × 4096.
-- Mesh `Martin_Mouth`: Mund-Aufkleber zum Sprechen. Sein Material zeigt einen Atlas mit 5 Mundformen nebeneinander:
-  0 zu, 1 halb offen, 2 offen (A), 3 rund (O), 4 breit (E). Form wählen: `uv1_offset.x = form / 5.0`.
-  Material im Spiel mit Alpha-Transparenz und `render_priority = 1`, ohne Schattenwurf.
-- Skelett `Martin_Skeleton`: 71 Knochen (Rigify-Exportskelett `DEF-*`). Für Gegenstände in der Hand:
+- Martin Kessler, 1,80 m, T-Pose in der Ruhelage (Knöchel 20 cm auseinander), Blick nach +Z (Godot), Füße auf y = 0.
+- Mesh `Martin`: etwa 75 000 Dreiecke, drei Texturbilder (Farbe 4096², zwei weitere 4096² und 2048²).
+- Kein Mund-Aufkleber (`Martin_Mouth`) in dieser Fassung; er kommt später wieder.
+- Skelett `Martin_Skeleton`: 73 Knochen (Rigify-Exportskelett `DEF-*`, ohne Gesicht). Für Gegenstände in der Hand:
   `DEF-hand.L`, `DEF-hand.R`; Kopf: `DEF-spine.006`.
 
 ## Animationen
 
-Einmal-Aktionen stehen auf der Stelle: Die Mitte zwischen den Füßen bleibt dort, wo sie im `Idle` ist. Ausnahmen
-mit Ortswechsel haben „Ende versetzt [x, y, z]“ (Meter, Modellkoordinaten: x, y oben, z vorn): Dort stehen die Füße am
-Ende. „Drehung a → b“: Blickrichtung der Hüfte am Anfang und Ende (Grad, positiv links herum); die Figur zu Beginn um
-−a drehen und am Ende um b weiterdrehen, dann passt der Übergang ins `Idle`.
+Alle 60 Animationen laufen auf der Stelle (ohne Fortbewegung im Clip, außer Klettern, Kriechen und
+Hochziehen, die sich im Clip bewegen). Die Figur blickt am Anfang nach +Z. „Tempo“: Gehgeschwindigkeit bei
+Wiedergabetempo 1, gemessen am Fuß, der auf dem Boden steht; mit diesem Tempo bewegt das Spiel die Figur, damit die
+Füße nicht rutschen.
 
-| Name | Art | Sekunden | Zweck | Quelle (CMU-Aufnahme) | Hinweise |
+| Name | Art | Sekunden | Im Spiel benutzt | Quelle | Tempo |
 |---|---|---|---|---|---|
-| `Idle` | Schleife | 8.00 | Stehen, dezentes Atmen und Gewichtsverlagern | eigenes Idle auf CMU 143_39 Standpose |  |
-| `Idle_Stretch` | einmal | 5.33 | Strecken nach langem Stehen | 143_30 @60 fps, Frames 49–369 | Drehung 5.9° → 2.8° |
-| `Walk` | Schleife | 1.12 | Gehen (Standard, Kopie von Walk_143_32) | 143_32 @60 fps, Frames 609–676 | 1.237 m/s |
-| `Walk_07_01` | Schleife | 1.08 | – | 07_01 @120 fps, Frames 97–227 | 1.429 m/s |
-| `Walk_07_04` | Schleife | 1.50 | – | 07_04 @120 fps, Frames 18–198 | 0.928 m/s |
-| `Walk_104_19` | Schleife | 1.23 | – | 104_19 @120 fps, Frames 364–512 | 1.188 m/s |
-| `Walk_143_32` | Schleife | 1.12 | – | 143_32 @60 fps, Frames 609–676 | 1.237 m/s |
-| `Walk_91_29` | Schleife | 1.28 | – | 91_29 @120 fps, Frames 600–754 | 0.946 m/s |
-| `Walk_UAL` | Schleife |  | Gehen, Universal Animation Library (Vergleich) | UAL Walk_Loop | 0.962 m/s |
-| `Climb_Ladder` | einmal | 7.75 | Leiter hinauf und hinunter (3) | 143_37 @60 fps, Frames 30–495 |  |
-| `Climb_Ladder_B` | einmal | 12.48 | Leiter, Variante (Umschalt+3) | 13_33 @120 fps, Frames 0–1498 | Drehung 67.9° → 10.4° |
-| `Crawl` | einmal | 7.00 | hinknien, kriechen, aufstehen (9) | 133_01 @120 fps, Frames 280–1120 | Ende versetzt [-0.091, 0.032, 2.734], Drehung -0.8° → -5.6° |
-| `Crawl_B` | einmal | 7.58 | Kriechen, Variante (Umschalt+9) | 133_02 @120 fps, Frames 240–1150 | Ende versetzt [-0.308, 0.061, 2.624], Drehung -15.0° → -11.6° |
-| `Give` | einmal | 9.33 | Geben (7) | 79_16 @60 fps, Frames 100–660 |  |
-| `Hammer` | einmal | 8.00 | Hämmern (Umschalt+6) | 62_07 @60 fps, Frames 220–700 |  |
-| `Lie_Down` | einmal | 15.37 | hinlegen und aufstehen (0) | 113_08 @120 fps, Frames 0–1844 | Ende versetzt [-0.206, 0.14, -0.037], Drehung -10.7° → -3.0° |
-| `Lie_Down_B` | einmal | 10.00 | nur hinlegen, bleibt liegen (Umschalt+0) | 111_12 @120 fps, Frames 0–1200 | Ende versetzt [-0.019, 0.066, 0.403], Drehung 42.3° → -4.2° |
-| `Pick_Floor` | einmal | 1.73 | Nehmen/Benutzen am Boden (1) | 143_10 @60 fps, Frames 366–470 |  |
-| `Shake_Hands` | einmal | 6.17 | Hand geben (Umschalt+7) | 79_06 @60 fps, Frames 130–500 | Drehung -15.1° → -16.9° |
-| `Shrug` | einmal | 1.75 | Achselzucken (8) | 141_21 @120 fps, Frames 20–230 |  |
-| `Shrug_B` | einmal | 2.42 | Achselzucken, dezent (Umschalt+8) | 111_25 @120 fps, Frames 0–290 |  |
-| `Sit_Think` | einmal | 8.50 | hinsetzen, Kinn in die Hand, aufstehen (E) | 13_04 @120 fps, Frames 1230–2250 | Drehung -11.2° → 5.2° |
-| `Stairs_Down` | einmal | 2.33 | Treppe hinunter (4) | 113_19 @120 fps, Frames 380–660 | Ende versetzt [0.185, 0.003, 1.206], Drehung 42.8° → -3.9° |
-| `Stairs_Down_B` | einmal | 3.33 | Treppe hinunter, Variante (Umschalt+4) | 114_07 @120 fps, Frames 930–1330 | Ende versetzt [0.041, 0.022, 1.879] |
-| `Stairs_Up` | einmal | 2.83 | Treppe hinauf, 2 Stufen (2) | 143_17 @60 fps, Frames 0–170 | Ende versetzt [0.064, 0.448, 0.98] |
-| `Stairs_Up_B` | einmal | 2.83 | Treppe hinauf, Variante (Umschalt+2) | 113_19 @120 fps, Frames 60–400 | Ende versetzt [0.73, 0.283, 1.276], Drehung 33.5° → -127.3° |
-| `Take_High` | einmal | 4.00 | Nehmen/Benutzen oben (5) | 79_20 @60 fps, Frames 100–340 |  |
-| `Take_High_B` | einmal | 3.50 | nach oben greifen, Zehenspitzen (Umschalt+5) | 15_07 @120 fps, Frames 60–480 | Drehung -0.6° → -6.1° |
-| `Talk_Explain` | einmal | 6.67 | Erklären beim Sprechen (Q) | 80_14 @60 fps, Frames 800–1200 | Drehung -1.5° → -10.2° |
-| `Turn` | einmal | 1.83 | auf der Stelle etwa 100° rechts herum (W) | 69_18 @120 fps, Frames 120–340 | Drehung 54.3° → -44.0° |
-| `Turn_B` | einmal | 3.67 | auf der Stelle etwa 165° links herum (Umschalt+W) | 69_16 @120 fps, Frames 0–440 | Drehung -97.7° → 68.4° |
-| `Use_Hip` | einmal | 1.47 | Benutzen auf Brusthöhe, Tasten drücken (6) | eigene Geste auf CMU 143_39 Standpose |  |
-| `Idle_UAL` | Schleife | | Stehen, Universal Animation Library (nicht benutzt) | UAL Idle_Loop | |
+| `Walk` | Schleife | 1.62 | Gehen (Tempo `speed` aus martin.json) | Quaternius (`walk.glb`) | 0.779 m/s |
+| `Walk_Relaxed` | Schleife | 1.38 |  | Mesh2Motion (`walk-relaxed.glb`) | 0.914 m/s |
+| `Walk_Formal` | Schleife | 1.62 |  | Quaternius (`walk-formal.glb`) | 0.775 m/s |
+| `Walk_Cautious` | Schleife | 1.79 |  | Mesh2Motion (`walk-cautious.glb`) | 0.417 m/s |
+| `Walk_Carry` | Schleife | 1.96 |  | Quaternius (`walk-carry.glb`) | 0.659 m/s |
+| `Walk_Backwards` | einmal | 0.96 |  | Mesh2Motion (`walk-backwards.glb`) |  |
+| `Walk_Injured` | Schleife | 1.62 |  | Mesh2Motion (`walk-injured.glb`) | 0.596 m/s |
+| `Jog` | Schleife | 1.17 |  | Quaternius (`jog.glb`) | 4.838 m/s |
+| `Crouch_Walk` | Schleife | 2.46 |  | Quaternius (`crouch-walk.glb`) | 0.613 m/s |
+| `Turn_Left_90` | einmal | 1.98 |  | Mesh2Motion (mocopi) (`turn-left-90.glb`) |  |
+| `Turn_Right_90` | einmal | 1.98 |  | Mesh2Motion (mocopi) (`turn-right-90.glb`) |  |
+| `Turn_Left_180` | einmal | 2.48 |  | Mesh2Motion (mocopi) (`turn-left-180.glb`) |  |
+| `Turn_Right_180` | einmal | 3.97 |  | Mesh2Motion (mocopi) (`turn-right-180.glb`) |  |
+| `Climb_Ladder` | einmal | 3.58 |  | Mesh2Motion (`climb-ladder.glb`) |  |
+| `Ladder_Idle` | einmal | 2.46 |  | Mesh2Motion (`ladder-idle.glb`) |  |
+| `Ledge_Climb_Up` | einmal | 3.46 |  | Mesh2Motion (`ledge-climb-up.glb`) |  |
+| `Crawl` | einmal | 1.67 |  | Mesh2Motion (`crawl.glb`) |  |
+| `Idle` | Schleife | 3.08 | Stehen | Quaternius (`idle-a.glb`) |  |
+| `Idle_Subtle` | einmal | 2.54 |  | Mesh2Motion (`idle-subtle.glb`) |  |
+| `Idle_Listening` | einmal | 1.62 |  | Mesh2Motion (`idle-listening.glb`) |  |
+| `Idle_FoldArms` | Schleife | 2.46 |  | Quaternius (`idle-foldarms.glb`) |  |
+| `Idle_Talking` | Schleife | 3.62 |  | Quaternius (`idle-talking.glb`) |  |
+| `Idle_TalkingPhone` | Schleife | 2.88 |  | Quaternius (`idle-talkingphone.glb`) |  |
+| `Idle_Lantern` | Schleife | 2.46 |  | Quaternius (`idle-lantern.glb`) |  |
+| `Idle_ShakeOff` | einmal | 2.46 | nach 30 s Stehen | Quaternius (`idle-shakeoff.glb`) |  |
+| `Crouch_Idle` | Schleife | 3.62 |  | Quaternius (`crouch-idle.glb`) |  |
+| `Kneel` | einmal | 2.92 |  | Mesh2Motion (`kneel.glb`) |  |
+| `Sitting_Enter` | einmal | 1.62 |  | Quaternius (`sitting-enter.glb`) |  |
+| `Sitting_Idle` | Schleife | 2.04 |  | Quaternius (`sitting-idle.glb`) |  |
+| `Sitting_Talking` | Schleife | 3.62 |  | Quaternius (`sitting-talking.glb`) |  |
+| `Sitting_Exit` | einmal | 1.29 |  | Quaternius (`sitting-exit.glb`) |  |
+| `Sitting_Writing` | Schleife | 3.96 |  | Mesh2Motion (`sitting-writing.glb`) |  |
+| `Sit_Ground_Idle` | Schleife | 2.96 |  | Mesh2Motion (`sit-ground-idle.glb`) |  |
+| `Sleeping` | Schleife | 1.58 |  | Mesh2Motion (`sleeping.glb`) |  |
+| `Pick_Up` | einmal | 2.33 | Geste `low`: Nehmen/Benutzen am Boden | Mesh2Motion (`pick-up.glb`) |  |
+| `PickUp_Table` | einmal | 1.00 | Geste `high`: Nehmen/Benutzen oben | Quaternius (`pickup-table.glb`) |  |
+| `Interact` | einmal | 2.46 | Geste `hip`: Benutzen auf Hüfthöhe | Quaternius (`interact.glb`) |  |
+| `Open_Door` | einmal | 4.54 |  | Mesh2Motion (`open-door.glb`) |  |
+| `Knock` | einmal | 2.88 |  | Mesh2Motion (`knock.glb`) |  |
+| `Push` | Schleife | 3.29 |  | Quaternius (`push.glb`) | 0.235 m/s |
+| `Chest_Open` | einmal | 1.33 |  | Quaternius (`chest-open.glb`) |  |
+| `Fixing_Kneeling` | Schleife | 6.46 |  | Quaternius (`fixing-kneeling.glb`) |  |
+| `Consume` | einmal | 1.29 |  | Quaternius (`consume.glb`) |  |
+| `Throw_Object` | einmal | 1.83 |  | Mesh2Motion (`throw-ball.glb`) |  |
+| `Hammering` | Schleife | 0.96 |  | Mesh2Motion (`hammering.glb`) |  |
+| `Rope_Pull` | Schleife | 1.33 |  | Mesh2Motion (`rope-pull.glb`) |  |
+| `Shovel_Dig` | Schleife | 4.08 |  | Mesh2Motion (`shovel-dig.glb`) |  |
+| `Greeting` | einmal | 4.92 |  | Mesh2Motion (`greeting.glb`) |  |
+| `Head_Nod` | einmal | 0.79 |  | Mesh2Motion (`head-nod.glb`) |  |
+| `Yes` | einmal | 2.46 |  | Quaternius (`yes.glb`) |  |
+| `Reject` | einmal | 3.71 |  | Mesh2Motion (`reject.glb`) |  |
+| `Confused` | Schleife | 2.83 |  | Mesh2Motion (`confused.glb`) |  |
+| `Shivering` | einmal | 0.17 |  | Mesh2Motion (`shiver.glb`) |  |
+| `Tired_Hunched` | einmal | 0.96 |  | Mesh2Motion (`tired-hunched.glb`) |  |
+| `Clapping` | Schleife | 1.46 |  | Mesh2Motion (`clapping.glb`) |  |
+| `Angry` | Schleife | 0.75 |  | Mesh2Motion (`angry.glb`) |  |
+| `Victory_Fist_Pump` | einmal | 2.46 |  | Mesh2Motion (`victory-fist-pump.glb`) |  |
+| `Help_One_Arm` | einmal | 2.65 |  | Mesh2Motion (mocopi) (`help-one-arm.glb`) |  |
+| `Cheer_One_Arm` | einmal | 2.15 |  | Mesh2Motion (mocopi) (`cheer-one-arms.glb`) |  |
+| `Salute` | einmal | 4.37 |  | Mesh2Motion (mocopi) (`salute.glb`) |  |
 
 ## `martin.json`
 
-Je Animation ein Eintrag: `clip`, `source_fps`, `cycle` (Quell-Frames), `seconds`, `gesture` (true = einmal),
-`speed` (m/s, Gehtempo bei Wiedergabetempo 1; nur Gehschleifen), `end_offset`, `yaw_start`, `yaw_end` (siehe oben),
-dazu Werte der Erzeugung (`K`, `toe_fix`, `dz`, …), die das Spiel nicht braucht.
+Je Animation ein Eintrag: `loop` (true = Schleife), `seconds`, `origin` (Q Quaternius, M Mesh2Motion von Hand,
+C Mesh2Motion-Motion-Capture), `file` (Quelldatei in Mesh2Motion) und bei Gehschleifen `speed` (m/s).
 
 ## Lizenzen und Herkunft
 
-- **Modell und Textur, Mundbilder:** selbst erzeugt mit den gb10-assets-Werkzeugen (Qwen-Image-Edit, Pixal3D,
-  Blender), wie die übrigen Assets des Spiels.
-- **Bewegungen (alle außer `*_UAL` und `Idle`):** CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu.
-  Laut FAQ: „The motion capture data may be copied, modified, or redistributed without permission.“
-  Erwünschte Nennung (z. B. im Abspann): „The data used in this project was obtained from mocap.cs.cmu.edu. The
-  database was created with funding from NSF EIA-0196217.“
-- **`Idle`:** selbst gebaut auf einer CMU-Standpose (143_39).
-- **`Walk_UAL`, `Idle_UAL`:** Universal Animation Library von Quaternius, CC0.
+- **Modell und Textur:** selbst erzeugt mit den gb10-assets-Werkzeugen (Qwen-Image-Edit, Pixal3D, Blender), wie die
+  übrigen Assets des Spiels.
+- **Animationen:** Mesh2Motion (https://mesh2motion.org, github.com/Mesh2Motion), alle **CC0 1.0** (keine Nennung
+  nötig). Herkunft je Animation in der Tabelle: Quaternius (Universal Animation Library, CC0), von Hand animiert
+  im Projekt Mesh2Motion oder dort selbst mit mocopi aufgenommen. Übertragen auf Martin mit dem Retargeting-Code von
+  Mesh2Motion (MIT). Einzelheiten: `sources/mesh2motion/README.md` in kyphi-3d.
 - **Rig:** mit Rigify (Blender) erzeugt; im GLB steckt nur das Skelett, kein Code.
 - **Nicht verwendet:** Mixamo (Animationen und Figuren dürfen im Projekt nicht verwendet werden).
 
 ## Offen
 
-- Kälteanzug (Antarktis), Nehmen auf Hüfthöhe, Sprech-Schleife im Stehen, Pumpen.
-- Die Gesten außer Gehen, Stehen, Strecken und Nehmen am Boden sind eine erste Fassung; welche das Spiel braucht,
-  entscheidet sich beim Spielen.
+- Mund-Aufkleber zum Sprechen, Kälteanzug (Antarktis).
+- Welche der Animationen das Spiel außer den oben benutzten braucht, entscheidet sich beim Spielen.

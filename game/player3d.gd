@@ -12,9 +12,9 @@ extends Node2D
 ## seitlich und auf Treppen; Martin selbst steht immer im Ursprung.
 ##
 ## Gehen: Schritt in Metern auf dem Boden (Tempo aus martin.json), über die örtliche Abbildung Boden -> Bild in
-## Pixel umgerechnet; vorher dreht er sich. Gesten: low/hip/high -> Pick_Floor/Use_Hip/Take_High. Sprechen: Mund-
-## Aufkleber mit zufälligen Formen. Nach 30 s Stehen: Idle_Stretch. Kälteanzug: gibt es noch nicht (suit wird nur
-## gemerkt).
+## Pixel umgerechnet; vorher dreht er sich. Gesten: low/hip/high -> Pick_Up/Interact/PickUp_Table. Sprechen: Mund-
+## Aufkleber mit zufälligen Formen (fehlt zurzeit im GLB, dann ohne). Nach 30 s Stehen: Idle_ShakeOff. Schleife oder
+## einmal: loop aus martin.json. Kälteanzug: gibt es noch nicht (suit wird nur gemerkt).
 
 const GLB := "res://assets/characters/martin3d/martin.glb"
 const INFO := "res://assets/characters/martin3d/martin.json"
@@ -22,8 +22,8 @@ const MODE_FILE := "user://player_3d"
 const FIGURE_H := 1.8            # m, Scheitel bis Sohle
 const FOV := 40.0                # vertikaler Bildwinkel des Hintergrunds, Grad
 const TURN_SPEED := 10.0         # rad/s (exponentiell)
-const GESTURES := {"low": "Pick_Floor", "hip": "Use_Hip", "high": "Take_High"}
-const STRETCH := "Idle_Stretch"
+const GESTURES := {"low": "Pick_Up", "hip": "Interact", "high": "PickUp_Table"}
+const STRETCH := "Idle_ShakeOff"
 const STRETCH_AFTER := 30.0
 const MOUTH_FRAMES := 5
 ## Ausschnitt um die Figur: Seitenlänge in Figurhöhen; Mitte über der Hüfte
@@ -130,7 +130,8 @@ func _init() -> void:
 	_hips = _skel.find_bone("DEF-spine")
 	_anim = _martin.find_child("AnimationPlayer", true, false)
 	for n in _anim.get_animation_list():
-		_anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in ["Idle", "Walk"] else Animation.LOOP_NONE
+		var looped: bool = (_info.get(n, {}) as Dictionary).get("loop", n in ["Idle", "Walk"])
+		_anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
 	_anim.play("Idle")
 
 	_sprite.centered = false

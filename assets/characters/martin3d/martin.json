@@ -1,893 +1,371 @@
 {
- "Walk_143_32": {
-  "clip": "143_32",
-  "gesture": false,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    4.4,
-    4.4
-   ],
-   "r": [
-    19.3,
-    19.3
-   ]
-  },
-  "cycle": [
-   609,
-   676
-  ],
-  "seconds": 1.117,
-  "frames": 34,
-  "deviation_deg": 1.2,
-  "speed": 1.237,
-  "K": 1.127,
-  "yaw_deg": -90.1,
-  "dz": -0.022
+ "Walk": {
+  "loop": true,
+  "seconds": 1.625,
+  "origin": "Q",
+  "file": "walk.glb",
+  "speed": 0.779
  },
- "Walk_07_04": {
-  "clip": "07_04",
-  "gesture": false,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    0.6,
-    0.6
-   ],
-   "r": [
-    4.9,
-    4.9
-   ]
-  },
-  "cycle": [
-   18,
-   198
-  ],
-  "seconds": 1.5,
-  "frames": 45,
-  "deviation_deg": 1.69,
-  "speed": 0.928,
-  "K": 1.0304,
-  "yaw_deg": 1.0,
-  "dz": -0.016
+ "Walk_Relaxed": {
+  "loop": true,
+  "seconds": 1.375,
+  "origin": "M",
+  "file": "walk-relaxed.glb",
+  "speed": 0.914
  },
- "Walk_91_29": {
-  "clip": "91_29",
-  "gesture": false,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    19.5,
-    19.5
-   ],
-   "r": [
-    -14.9,
-    -15.0
-   ]
-  },
-  "cycle": [
-   600,
-   754
-  ],
-  "seconds": 1.283,
-  "frames": 38,
-  "deviation_deg": 1.47,
-  "speed": 0.946,
-  "K": 1.108,
-  "yaw_deg": -179.6,
-  "dz": -0.011
+ "Walk_Formal": {
+  "loop": true,
+  "seconds": 1.625,
+  "origin": "Q",
+  "file": "walk-formal.glb",
+  "speed": 0.775
  },
- "Walk_07_01": {
-  "clip": "07_01",
-  "gesture": false,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    2.5,
-    2.5
-   ],
-   "r": [
-    8.8,
-    8.9
-   ]
-  },
-  "cycle": [
-   97,
-   227
-  ],
-  "seconds": 1.083,
-  "frames": 32,
-  "deviation_deg": 1.08,
-  "speed": 1.429,
-  "K": 1.0304,
-  "yaw_deg": 0.5,
-  "dz": -0.011
+ "Walk_Cautious": {
+  "loop": true,
+  "seconds": 1.792,
+  "origin": "M",
+  "file": "walk-cautious.glb",
+  "speed": 0.417
  },
- "Walk_104_19": {
-  "clip": "104_19",
-  "gesture": false,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    -4.3,
-    -4.3
-   ],
-   "r": [
-    -10.4,
-    -10.4
-   ]
-  },
-  "cycle": [
-   364,
-   512
-  ],
-  "seconds": 1.233,
-  "frames": 37,
-  "deviation_deg": 1.31,
-  "speed": 1.188,
-  "K": 1.0299,
-  "yaw_deg": 91.2,
-  "dz": -0.004
+ "Walk_Carry": {
+  "loop": true,
+  "seconds": 1.958,
+  "origin": "Q",
+  "file": "walk-carry.glb",
+  "speed": 0.659
  },
- "Idle_Stretch": {
-  "clip": "143_30",
-  "gesture": true,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    5.1,
-    5.2
-   ],
-   "r": [
-    35.1,
-    35.5
-   ]
-  },
-  "cycle": [
-   49,
-   369
-  ],
-  "seconds": 5.333,
-  "frames": 160,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.127,
-  "yaw_deg": 170.5,
-  "dz": -0.023,
-  "yaw_start": 5.9,
-  "yaw_end": 2.8
+ "Walk_Backwards": {
+  "loop": false,
+  "seconds": 0.958,
+  "origin": "M",
+  "file": "walk-backwards.glb"
  },
- "Pick_Floor": {
-  "clip": "143_10",
-  "gesture": true,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    17.1,
-    17.3
-   ],
-   "r": [
-    26.1,
-    26.1
-   ]
-  },
-  "cycle": [
-   366,
-   470
-  ],
-  "seconds": 1.733,
-  "frames": 52,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.127,
-  "yaw_deg": 114.4,
-  "dz": -0.081,
-  "yaw_start": -1.8,
-  "yaw_end": 4.2
+ "Walk_Injured": {
+  "loop": true,
+  "seconds": 1.625,
+  "origin": "M",
+  "file": "walk-injured.glb",
+  "speed": 0.596
  },
- "Stairs_Up": {
-  "clip": "143_17",
-  "gesture": true,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    -1.0,
-    -1.0
-   ],
-   "r": [
-    14.5,
-    14.6
-   ]
-  },
-  "cycle": [
-   0,
-   170
-  ],
-  "seconds": 2.833,
-  "frames": 85,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.127,
-  "yaw_deg": -92.1,
-  "dz": 0.178,
-  "end_offset": [
-   0.064,
-   0.448,
-   0.98
-  ],
-  "yaw_start": 4.0,
-  "yaw_end": -2.0
+ "Jog": {
+  "loop": true,
+  "seconds": 1.167,
+  "origin": "Q",
+  "file": "jog.glb",
+  "speed": 4.838
+ },
+ "Crouch_Walk": {
+  "loop": true,
+  "seconds": 2.458,
+  "origin": "Q",
+  "file": "crouch-walk.glb",
+  "speed": 0.613
+ },
+ "Turn_Left_90": {
+  "loop": false,
+  "seconds": 1.983,
+  "origin": "C",
+  "file": "turn-left-90.glb"
+ },
+ "Turn_Right_90": {
+  "loop": false,
+  "seconds": 1.983,
+  "origin": "C",
+  "file": "turn-right-90.glb"
+ },
+ "Turn_Left_180": {
+  "loop": false,
+  "seconds": 2.483,
+  "origin": "C",
+  "file": "turn-left-180.glb"
+ },
+ "Turn_Right_180": {
+  "loop": false,
+  "seconds": 3.967,
+  "origin": "C",
+  "file": "turn-right-180.glb"
  },
  "Climb_Ladder": {
-  "clip": "143_37",
-  "gesture": true,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    10.8,
-    10.9
-   ],
-   "r": [
-    23.5,
-    24.0
-   ]
-  },
-  "cycle": [
-   30,
-   495
-  ],
-  "seconds": 7.75,
-  "frames": 232,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.127,
-  "yaw_deg": -70.4,
-  "dz": 0.295,
-  "end_offset": [
-   0.0,
-   -0.001,
-   0.0
-  ],
-  "yaw_start": -1.3,
-  "yaw_end": -3.5
+  "loop": false,
+  "seconds": 3.583,
+  "origin": "M",
+  "file": "climb-ladder.glb"
  },
- "Stairs_Up_B": {
-  "clip": "113_19",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    18.8,
-    19.0
-   ],
-   "r": [
-    0.5,
-    0.5
-   ]
-  },
-  "cycle": [
-   60,
-   400
-  ],
-  "seconds": 2.833,
-  "frames": 85,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.0492,
-  "yaw_deg": 149.8,
-  "dz": 0.139,
-  "end_offset": [
-   0.73,
-   0.283,
-   1.276
-  ],
-  "yaw_start": 33.5,
-  "yaw_end": -127.3
+ "Ladder_Idle": {
+  "loop": false,
+  "seconds": 2.458,
+  "origin": "M",
+  "file": "ladder-idle.glb"
  },
- "Stairs_Down": {
-  "clip": "113_19",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    42.1,
-    42.3
-   ],
-   "r": [
-    8.3,
-    8.4
-   ]
-  },
-  "cycle": [
-   380,
-   660
-  ],
-  "seconds": 2.333,
-  "frames": 70,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.0492,
-  "yaw_deg": -2.0,
-  "dz": 0.124,
-  "end_offset": [
-   0.185,
-   0.003,
-   1.206
-  ],
-  "yaw_start": 42.8,
-  "yaw_end": -3.9
- },
- "Stairs_Down_B": {
-  "clip": "114_07",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    26.4,
-    26.4
-   ],
-   "r": [
-    -0.8,
-    -0.8
-   ]
-  },
-  "cycle": [
-   930,
-   1330
-  ],
-  "seconds": 3.333,
-  "frames": 100,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.0006,
-  "yaw_deg": -0.5,
-  "dz": 0.192,
-  "end_offset": [
-   0.041,
-   0.022,
-   1.879
-  ],
-  "yaw_start": -3.2,
-  "yaw_end": -4.4
- },
- "Climb_Ladder_B": {
-  "clip": "13_33",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    3.2,
-    3.2
-   ],
-   "r": [
-    -9.8,
-    -9.8
-   ]
-  },
-  "cycle": [
-   0,
-   1498
-  ],
-  "seconds": 12.483,
-  "frames": 374,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9383,
-  "yaw_deg": -168.8,
-  "dz": 0.382,
-  "end_offset": [
-   0.0,
-   0.011,
-   0.0
-  ],
-  "yaw_start": 67.9,
-  "yaw_end": 10.4
- },
- "Take_High": {
-  "clip": "79_20",
-  "gesture": true,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    59.2,
-    62.9
-   ],
-   "r": [
-    -2.8,
-    -3.0
-   ]
-  },
-  "cycle": [
-   100,
-   340
-  ],
-  "seconds": 4.0,
-  "frames": 120,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9829,
-  "yaw_deg": -3.2,
-  "dz": -0.014,
-  "yaw_start": -0.2,
-  "yaw_end": 0.2
- },
- "Take_High_B": {
-  "clip": "15_07",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    8.8,
-    8.8
-   ],
-   "r": [
-    8.1,
-    8.1
-   ]
-  },
-  "cycle": [
-   60,
-   480
-  ],
-  "seconds": 3.5,
-  "frames": 105,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9773,
-  "yaw_deg": 1.1,
-  "dz": -0.003,
-  "yaw_start": -0.6,
-  "yaw_end": -6.1
- },
- "Hammer": {
-  "clip": "62_07",
-  "gesture": true,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    29.4,
-    29.8
-   ],
-   "r": [
-    22.3,
-    22.5
-   ]
-  },
-  "cycle": [
-   220,
-   700
-  ],
-  "seconds": 8.0,
-  "frames": 240,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.998,
-  "yaw_deg": 75.7,
-  "dz": 0.001,
-  "yaw_start": 1.4,
-  "yaw_end": 2.8
- },
- "Give": {
-  "clip": "79_16",
-  "gesture": true,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    59.6,
-    62.4
-   ],
-   "r": [
-    -2.5,
-    -2.7
-   ]
-  },
-  "cycle": [
-   100,
-   660
-  ],
-  "seconds": 9.333,
-  "frames": 280,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9829,
-  "yaw_deg": 0.8,
-  "dz": -0.014,
-  "yaw_start": -1.9,
-  "yaw_end": 0.6
- },
- "Shake_Hands": {
-  "clip": "79_06",
-  "gesture": true,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    56.5,
-    57.4
-   ],
-   "r": [
-    -5.7,
-    -6.0
-   ]
-  },
-  "cycle": [
-   130,
-   500
-  ],
-  "seconds": 6.167,
-  "frames": 185,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9829,
-  "yaw_deg": 9.8,
-  "dz": -0.013,
-  "yaw_start": -15.1,
-  "yaw_end": -16.9
- },
- "Shrug": {
-  "clip": "141_21",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    76.5,
-    126.9
-   ],
-   "r": [
-    -7.4,
-    -8.1
-   ]
-  },
-  "cycle": [
-   20,
-   230
-  ],
-  "seconds": 1.75,
-  "frames": 52,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.1153,
-  "yaw_deg": -177.7,
-  "dz": 0.001,
-  "yaw_start": -2.3,
-  "yaw_end": 2.8
- },
- "Shrug_B": {
-  "clip": "111_25",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    -16.8,
-    -17.8
-   ],
-   "r": [
-    -9.3,
-    -9.3
-   ]
-  },
-  "cycle": [
-   0,
-   290
-  ],
-  "seconds": 2.417,
-  "frames": 72,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.1137,
-  "yaw_deg": -94.8,
-  "dz": -0.014,
-  "yaw_start": 1.0,
-  "yaw_end": -1.1
+ "Ledge_Climb_Up": {
+  "loop": false,
+  "seconds": 3.458,
+  "origin": "M",
+  "file": "ledge-climb-up.glb"
  },
  "Crawl": {
-  "clip": "133_01",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    4.2,
-    4.2
-   ],
-   "r": [
-    -2.7,
-    -2.7
-   ]
-  },
-  "cycle": [
-   280,
-   1120
-  ],
-  "seconds": 7.0,
-  "frames": 210,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9916,
-  "yaw_deg": 92.1,
-  "dz": -0.308,
-  "end_offset": [
-   -0.091,
-   0.032,
-   2.734
-  ],
-  "yaw_start": -0.8,
-  "yaw_end": -5.6
- },
- "Crawl_B": {
-  "clip": "133_02",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    -0.7,
-    -0.7
-   ],
-   "r": [
-    -3.9,
-    -3.9
-   ]
-  },
-  "cycle": [
-   240,
-   1150
-  ],
-  "seconds": 7.583,
-  "frames": 228,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9916,
-  "yaw_deg": 96.2,
-  "dz": -0.371,
-  "end_offset": [
-   -0.308,
-   0.061,
-   2.624
-  ],
-  "yaw_start": -15.0,
-  "yaw_end": -11.6
- },
- "Lie_Down": {
-  "clip": "113_08",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    33.2,
-    39.3
-   ],
-   "r": [
-    25.3,
-    98.2
-   ]
-  },
-  "cycle": [
-   0,
-   1844
-  ],
-  "seconds": 15.367,
-  "frames": 461,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.0492,
-  "yaw_deg": -85.0,
-  "dz": -0.504,
-  "end_offset": [
-   -0.206,
-   0.14,
-   -0.037
-  ],
-  "yaw_start": -10.7,
-  "yaw_end": -3.0
- },
- "Lie_Down_B": {
-  "clip": "111_12",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    30.4,
-    -30.6
-   ],
-   "r": [
-    5.6,
-    5.8
-   ]
-  },
-  "cycle": [
-   0,
-   1200
-  ],
-  "seconds": 10.0,
-  "frames": 300,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.1137,
-  "yaw_deg": -121.1,
-  "dz": -0.541,
-  "end_offset": [
-   -0.019,
-   0.066,
-   0.403
-  ],
-  "yaw_start": 42.3,
-  "yaw_end": -4.2
- },
- "Talk_Explain": {
-  "clip": "80_14",
-  "gesture": true,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    -2.0,
-    -2.0
-   ],
-   "r": [
-    1.1,
-    1.2
-   ]
-  },
-  "cycle": [
-   800,
-   1200
-  ],
-  "seconds": 6.667,
-  "frames": 200,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 1.0435,
-  "yaw_deg": 14.5,
-  "dz": 0.021,
-  "yaw_start": -1.5,
-  "yaw_end": -10.2
- },
- "Turn": {
-  "clip": "69_18",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    -3.5,
-    -3.5
-   ],
-   "r": [
-    -14.5,
-    -14.5
-   ]
-  },
-  "cycle": [
-   120,
-   340
-  ],
-  "seconds": 1.833,
-  "frames": 55,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9785,
-  "yaw_deg": -57.2,
-  "dz": 0.007,
-  "yaw_start": 54.3,
-  "yaw_end": -44.0
- },
- "Turn_B": {
-  "clip": "69_16",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    -6.0,
-    -6.0
-   ],
-   "r": [
-    -10.8,
-    -10.8
-   ]
-  },
-  "cycle": [
-   0,
-   440
-  ],
-  "seconds": 3.667,
-  "frames": 110,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9785,
-  "yaw_deg": 110.0,
-  "dz": 0.002,
-  "yaw_start": -97.7,
-  "yaw_end": 68.4
- },
- "Sit_Think": {
-  "clip": "13_04",
-  "gesture": true,
-  "source_fps": 120,
-  "toe_fix": {
-   "l": [
-    -1.4,
-    -1.4
-   ],
-   "r": [
-    -4.5,
-    -4.5
-   ]
-  },
-  "cycle": [
-   1230,
-   2250
-  ],
-  "seconds": 8.5,
-  "frames": 255,
-  "deviation_deg": 0.0,
-  "speed": 0.0,
-  "K": 0.9383,
-  "yaw_deg": -26.2,
-  "dz": -0.415,
-  "yaw_start": -11.2,
-  "yaw_end": 5.2
- },
- "Walk": {
-  "clip": "143_32",
-  "gesture": false,
-  "source_fps": 60,
-  "toe_fix": {
-   "l": [
-    4.4,
-    4.4
-   ],
-   "r": [
-    19.3,
-    19.3
-   ]
-  },
-  "cycle": [
-   609,
-   676
-  ],
-  "seconds": 1.117,
-  "frames": 34,
-  "deviation_deg": 1.2,
-  "speed": 1.237,
-  "K": 1.127,
-  "yaw_deg": -90.1,
-  "dz": -0.022
- },
- "Walk_UAL": {
-  "clip": "UAL Walk_Loop",
-  "speed": 0.962
- },
- "Use_Hip": {
-  "clip": "eigene Geste auf CMU 143_39 Standpose",
-  "gesture": true,
-  "seconds": 1.467,
-  "frames": 44,
-  "yaw_start": 0.0,
-  "yaw_end": 0.0,
-  "target": [
-   -0.33000001311302185,
-   -0.2800000011920929,
-   1.059999942779541
-  ],
-  "reach": 0.55,
-  "hold": 0.35,
-  "back": 0.55,
-  "lean": 4.0,
-  "head_pitch": 14.0,
-  "head_yaw": 10.0,
-  "pronate": 55.0,
-  "grip": [
-   35.0,
-   50.0,
-   35.0
-  ],
-  "thumb": 25.0
+  "loop": false,
+  "seconds": 1.667,
+  "origin": "M",
+  "file": "crawl.glb"
  },
  "Idle": {
-  "clip": "eigenes Idle auf CMU 143_39 Standpose",
-  "loop_s": 8.0,
-  "chest": 0.8,
-  "shoulder": 1.2,
-  "neck": 0.7,
-  "shift": 0.01,
-  "tilt": 1.0,
-  "head_yaw": 1.5,
-  "head_pitch": 0.6
+  "loop": true,
+  "seconds": 3.083,
+  "origin": "Q",
+  "file": "idle-a.glb"
+ },
+ "Idle_Subtle": {
+  "loop": false,
+  "seconds": 2.542,
+  "origin": "M",
+  "file": "idle-subtle.glb"
+ },
+ "Idle_Listening": {
+  "loop": false,
+  "seconds": 1.625,
+  "origin": "M",
+  "file": "idle-listening.glb"
+ },
+ "Idle_FoldArms": {
+  "loop": true,
+  "seconds": 2.458,
+  "origin": "Q",
+  "file": "idle-foldarms.glb"
+ },
+ "Idle_Talking": {
+  "loop": true,
+  "seconds": 3.625,
+  "origin": "Q",
+  "file": "idle-talking.glb"
+ },
+ "Idle_TalkingPhone": {
+  "loop": true,
+  "seconds": 2.875,
+  "origin": "Q",
+  "file": "idle-talkingphone.glb"
+ },
+ "Idle_Lantern": {
+  "loop": true,
+  "seconds": 2.458,
+  "origin": "Q",
+  "file": "idle-lantern.glb"
+ },
+ "Idle_ShakeOff": {
+  "loop": false,
+  "seconds": 2.458,
+  "origin": "Q",
+  "file": "idle-shakeoff.glb"
+ },
+ "Crouch_Idle": {
+  "loop": true,
+  "seconds": 3.625,
+  "origin": "Q",
+  "file": "crouch-idle.glb"
+ },
+ "Kneel": {
+  "loop": false,
+  "seconds": 2.917,
+  "origin": "M",
+  "file": "kneel.glb"
+ },
+ "Sitting_Enter": {
+  "loop": false,
+  "seconds": 1.625,
+  "origin": "Q",
+  "file": "sitting-enter.glb"
+ },
+ "Sitting_Idle": {
+  "loop": true,
+  "seconds": 2.042,
+  "origin": "Q",
+  "file": "sitting-idle.glb"
+ },
+ "Sitting_Talking": {
+  "loop": true,
+  "seconds": 3.625,
+  "origin": "Q",
+  "file": "sitting-talking.glb"
+ },
+ "Sitting_Exit": {
+  "loop": false,
+  "seconds": 1.292,
+  "origin": "Q",
+  "file": "sitting-exit.glb"
+ },
+ "Sitting_Writing": {
+  "loop": true,
+  "seconds": 3.958,
+  "origin": "M",
+  "file": "sitting-writing.glb"
+ },
+ "Sit_Ground_Idle": {
+  "loop": true,
+  "seconds": 2.958,
+  "origin": "M",
+  "file": "sit-ground-idle.glb"
+ },
+ "Sleeping": {
+  "loop": true,
+  "seconds": 1.583,
+  "origin": "M",
+  "file": "sleeping.glb"
+ },
+ "Pick_Up": {
+  "loop": false,
+  "seconds": 2.333,
+  "origin": "M",
+  "file": "pick-up.glb"
+ },
+ "PickUp_Table": {
+  "loop": false,
+  "seconds": 1,
+  "origin": "Q",
+  "file": "pickup-table.glb"
+ },
+ "Interact": {
+  "loop": false,
+  "seconds": 2.458,
+  "origin": "Q",
+  "file": "interact.glb"
+ },
+ "Open_Door": {
+  "loop": false,
+  "seconds": 4.542,
+  "origin": "M",
+  "file": "open-door.glb"
+ },
+ "Knock": {
+  "loop": false,
+  "seconds": 2.875,
+  "origin": "M",
+  "file": "knock.glb"
+ },
+ "Push": {
+  "loop": true,
+  "seconds": 3.292,
+  "origin": "Q",
+  "file": "push.glb",
+  "speed": 0.235
+ },
+ "Chest_Open": {
+  "loop": false,
+  "seconds": 1.333,
+  "origin": "Q",
+  "file": "chest-open.glb"
+ },
+ "Fixing_Kneeling": {
+  "loop": true,
+  "seconds": 6.458,
+  "origin": "Q",
+  "file": "fixing-kneeling.glb"
+ },
+ "Consume": {
+  "loop": false,
+  "seconds": 1.292,
+  "origin": "Q",
+  "file": "consume.glb"
+ },
+ "Throw_Object": {
+  "loop": false,
+  "seconds": 1.833,
+  "origin": "M",
+  "file": "throw-ball.glb"
+ },
+ "Hammering": {
+  "loop": true,
+  "seconds": 0.958,
+  "origin": "M",
+  "file": "hammering.glb"
+ },
+ "Rope_Pull": {
+  "loop": true,
+  "seconds": 1.333,
+  "origin": "M",
+  "file": "rope-pull.glb"
+ },
+ "Shovel_Dig": {
+  "loop": true,
+  "seconds": 4.083,
+  "origin": "M",
+  "file": "shovel-dig.glb"
+ },
+ "Greeting": {
+  "loop": false,
+  "seconds": 4.917,
+  "origin": "M",
+  "file": "greeting.glb"
+ },
+ "Head_Nod": {
+  "loop": false,
+  "seconds": 0.792,
+  "origin": "M",
+  "file": "head-nod.glb"
+ },
+ "Yes": {
+  "loop": false,
+  "seconds": 2.458,
+  "origin": "Q",
+  "file": "yes.glb"
+ },
+ "Reject": {
+  "loop": false,
+  "seconds": 3.708,
+  "origin": "M",
+  "file": "reject.glb"
+ },
+ "Confused": {
+  "loop": true,
+  "seconds": 2.833,
+  "origin": "M",
+  "file": "confused.glb"
+ },
+ "Shivering": {
+  "loop": false,
+  "seconds": 0.167,
+  "origin": "M",
+  "file": "shiver.glb"
+ },
+ "Tired_Hunched": {
+  "loop": false,
+  "seconds": 0.958,
+  "origin": "M",
+  "file": "tired-hunched.glb"
+ },
+ "Clapping": {
+  "loop": true,
+  "seconds": 1.458,
+  "origin": "M",
+  "file": "clapping.glb"
+ },
+ "Angry": {
+  "loop": true,
+  "seconds": 0.75,
+  "origin": "M",
+  "file": "angry.glb"
+ },
+ "Victory_Fist_Pump": {
+  "loop": false,
+  "seconds": 2.458,
+  "origin": "M",
+  "file": "victory-fist-pump.glb"
+ },
+ "Help_One_Arm": {
+  "loop": false,
+  "seconds": 2.65,
+  "origin": "C",
+  "file": "help-one-arm.glb"
+ },
+ "Cheer_One_Arm": {
+  "loop": false,
+  "seconds": 2.15,
+  "origin": "C",
+  "file": "cheer-one-arms.glb"
+ },
+ "Salute": {
+  "loop": false,
+  "seconds": 4.367,
+  "origin": "C",
+  "file": "salute.glb"
  }
 }

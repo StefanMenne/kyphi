@@ -41,7 +41,7 @@ dem Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) und liegen mit eine
 (`README.md`: Animationen, Lizenzen) in `assets/characters/martin3d/`; dort nicht von Hand ändern, sondern in
 kyphi-3d neu bauen und mit `./export.sh <pfad zu kyphi>` übergeben. Testbilder in sechs Räumen:
 `godot --path . res://tests/player3d_shots.tscn`. Noch offen: Kälteanzug (draußen trägt er normale Kleidung),
-Licht je Raum, Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
+Licht je Raum, Mund (die Mesh2Motion-Fassung hat noch keinen Mund-Aufkleber).
 
 Animations-Debug (nur in Debug-Builds): **F11** zeigt, welche Drehungen Martin aus dem Stand von einem Zustand
 (Seite rechts/links, schräg hinten rechts/links, hinten) in einen anderen abspielt, als bearbeitbare Matrix mit
