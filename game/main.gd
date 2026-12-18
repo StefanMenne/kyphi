@@ -366,7 +366,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			player.position = room.clamp_to_floor(hs["walk"])
 			room.set_location(player.position)
 			player.update_scale()
-			act(hs, "use")
+			act(hs, "use", true)
 		# Türen und Durchgänge ohne Menü: direkt gehen
 		elif hs and (selected != "" or hs["verb"] == "go"):
 			act(hs, "use")
@@ -383,13 +383,14 @@ func select_item(item: String) -> void:
 	ui.set_cursor_item(item)
 
 
-## Zum Hotspot laufen und ansehen, benutzen oder den gewählten Gegenstand darauf anwenden.
-func act(hs: Dictionary, mode: String) -> void:
+## Zum Hotspot laufen und ansehen, benutzen oder den gewählten Gegenstand darauf anwenden. instant: ohne Drehung
+## (Doppelklick auf Türen, Martin steht schon dort).
+func act(hs: Dictionary, mode: String, instant := false) -> void:
 	var item := selected
 	if mode == "use" and not await player.walk_to(hs["walk"]):
 		return
 	if mode == "use":
-		player.face(hs["face"], false, (hs["area"] as Rect2).get_center())
+		player.face(hs["face"], instant, (hs["area"] as Rect2).get_center())
 	busy = true
 	ui.set_hover("")
 	if mode == "use":

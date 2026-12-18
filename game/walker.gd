@@ -108,6 +108,9 @@ func play(anim: String, flip: bool, reverse := false, heading := Vector2.ZERO, k
 		var t := 0.0
 		while t < dur:
 			var dt: float = minf(await host.walk_frame(), dur - t)
+			# nach stop() sofort, ohne Restschritt (sonst rutscht er z. B. von der Tür weg, an die er gesetzt wurde)
+			if halt:
+				return false
 			t += dt
 			host.position += step * host.walk_height(host.position.y) * dt / dur
 			host.walk_moved()

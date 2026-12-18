@@ -367,7 +367,9 @@ func gesture_anim(a: String) -> void:
 	_anim.play(a, 0.3)
 	while _anim.current_animation == a and my == _token and is_inside_tree():
 		await get_tree().process_frame
-	_want_yaw = y0
+	# abgebrochen (stop): die neue Blickrichtung gilt, nicht zurückdrehen
+	if my == _token:
+		_want_yaw = y0
 	if not _walking:
 		_anim.play(IDLE, 0.4)
 	_busy = false
