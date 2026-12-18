@@ -40,7 +40,7 @@
    "scene_layer": "werkstatt/sprites/tweezers.png"
   },
   "evidence_bag": {
-   "name": "Fundtütchen",
+   "name": "Stapel Fundtütchen",
    "found": "Werkbank",
    "use": "Graues Haar sichern",
    "icon": "items/evidence_bag.png",

@@ -257,6 +257,7 @@ func take_hair() -> void:
 		# Fundtütchen sind ein ganzer Stapel: die leeren bleiben (Kohlestaub in der Innenerde)
 		Game.add_item("evidence_bag_hair")
 		await say("Pinzette, Fundtütchen. Gesichert.")
+		await say("Ein paar leere hab ich noch.")
 
 
 func retape() -> void:
