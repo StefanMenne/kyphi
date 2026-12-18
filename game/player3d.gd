@@ -8,8 +8,10 @@ extends Node2D
 ## room.height_for), damit Ebenen, Verdecken, Scrollen, mehrere Laufflächen und Strecken unverändert gelten. Die
 ## Figur rendert in einen eigenen SubViewport, den ein Sprite zeigt. Dessen Kamera ist ein Ausschnitt (Frustum)
 ## des Hintergrundbilds als waagerechte Lochkamera mit Shift: Brennweite aus FOV, Horizont aus der Tiefentabelle,
-## Abstand so, dass Martin genau room.height_for(position) Pixel hoch ist. So passt die Perspektive zum Bild, auch
-## seitlich und auf Treppen; Martin selbst steht immer im Ursprung.
+## Abstand so, dass Martin genau room.height_for(position) Pixel hoch ist. Waagerecht liegt der Bildhauptpunkt immer
+## auf Martin (er wird nie schräg von der Seite gesehen): Gemalte, vor allem breite scrollende Hintergründe haben
+## keine einheitliche Mitte, und ein Hauptpunkt in der Bildmitte verzerrt ihn am Rand stark. Martin selbst steht
+## immer im Ursprung.
 ##
 ## Gehen: Schritt in Metern auf dem Boden (Tempo aus martin.json), über die örtliche Abbildung Boden -> Bild in
 ## Pixel umgerechnet; vorher dreht er sich. Stehen: Idle_Subtle. Gesten: low/hip/high -> Pick_Up/Interact/
@@ -144,10 +146,11 @@ func _init() -> void:
 # Kamera und Ausschnitt
 
 ## Lochkamera des Hintergrunds: waagerecht (Senkrechte bleiben überall senkrecht, wie in den Bildern) mit
-## verschobenem Objektiv: der Bildhauptpunkt liegt auf dem Horizont der Fläche (aus ihrer Tiefentabelle).
+## verschobenem Objektiv: der Bildhauptpunkt liegt auf dem Horizont der Fläche (aus ihrer Tiefentabelle) und
+## waagerecht auf Martin.
 func _camera_for(h: float) -> void:
 	var size := room.bg_size if room else Vector2(1344, 768)
-	var c := size / 2.0
+	var c := Vector2(position.x, size.y / 2.0)
 	var f := size.y / 2.0 / tan(deg_to_rad(FOV) / 2.0)
 	if room:
 		var dp: Array = room.areas[room.cur_area]["depth"]
