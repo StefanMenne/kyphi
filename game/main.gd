@@ -113,6 +113,13 @@ func _ready() -> void:
 		title_menu()
 
 
+## Fenster schließen: speichern wie „Beenden“ im Pausenmenü. Mitten in einer Aktion (busy) nicht, sonst könnte ein
+## halb abgelaufenes Skript im Spielstand landen; dann gilt der letzte Stand (Raumwechsel, Menü).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and in_game and not busy:
+		Game.save_game()
+
+
 func title_menu() -> void:
 	in_game = false
 	var entries := [["Neues Spiel", new_game]]
