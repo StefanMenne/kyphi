@@ -12,9 +12,9 @@ extends Node2D
 ## seitlich und auf Treppen; Martin selbst steht immer im Ursprung.
 ##
 ## Gehen: Schritt in Metern auf dem Boden (Tempo aus martin.json), über die örtliche Abbildung Boden -> Bild in
-## Pixel umgerechnet; vorher dreht er sich. Gesten: low/hip/high -> Pick_Up/Interact/PickUp_Table. Sprechen: Mund-
-## Aufkleber mit zufälligen Formen (ohne Martin_Mouth im GLB ohne Mund). Nach 30 s Stehen: Idle_ShakeOff. Schleife oder
-## einmal: loop aus martin.json. Kälteanzug: gibt es noch nicht (suit wird nur gemerkt).
+## Pixel umgerechnet; vorher dreht er sich. Stehen: Idle_Subtle. Gesten: low/hip/high -> Pick_Up/Interact/
+## PickUp_Table. Sprechen: Mund-Aufkleber mit zufälligen Formen (ohne Martin_Mouth im GLB ohne Mund). Nach 30 s
+## Stehen: Idle_ShakeOff. Schleife oder einmal: loop aus martin.json. Kälteanzug: gibt es noch nicht (suit wird nur gemerkt).
 
 const GLB := "res://assets/characters/martin3d/martin.glb"
 const INFO := "res://assets/characters/martin3d/martin.json"
@@ -23,6 +23,7 @@ const FIGURE_H := 1.8            # m, Scheitel bis Sohle
 const FOV := 40.0                # vertikaler Bildwinkel des Hintergrunds, Grad
 const TURN_SPEED := 10.0         # rad/s (exponentiell)
 const GESTURES := {"low": "Pick_Up", "hip": "Interact", "high": "PickUp_Table"}
+const IDLE := "Idle_Subtle"
 const STRETCH := "Idle_ShakeOff"
 const STRETCH_AFTER := 30.0
 const MOUTH_FRAMES := 5
@@ -130,9 +131,9 @@ func _init() -> void:
 	_hips = _skel.find_bone("DEF-spine")
 	_anim = _martin.find_child("AnimationPlayer", true, false)
 	for n in _anim.get_animation_list():
-		var looped: bool = (_info.get(n, {}) as Dictionary).get("loop", n in ["Idle", "Walk"])
+		var looped: bool = (_info.get(n, {}) as Dictionary).get("loop", n in [IDLE, "Walk"])
 		_anim.get_animation(n).loop_mode = Animation.LOOP_LINEAR if looped else Animation.LOOP_NONE
-	_anim.play("Idle")
+	_anim.play(IDLE)
 
 	_sprite.centered = false
 	_sprite.texture = _vp.get_texture()
@@ -214,7 +215,7 @@ func _process(dt: float) -> void:
 		_walk_step(dt)
 	else:
 		yaw = rad_to_deg(lerp_angle(deg_to_rad(yaw), deg_to_rad(_want_yaw), 1.0 - exp(-TURN_SPEED * dt)))
-		if not _busy and _anim.current_animation == "Idle" and not talking:
+		if not _busy and _anim.current_animation == IDLE and not talking:
 			_idle_t += dt
 			if _idle_t >= STRETCH_AFTER and _anim.has_animation(STRETCH):
 				_idle_t = 0.0
@@ -272,7 +273,7 @@ func walk_to(target: Vector2) -> bool:
 			if not ok:
 				return false
 	if not _walking and _anim.current_animation == "Walk":
-		_anim.play("Idle", 0.3)
+		_anim.play(IDLE, 0.3)
 	return true
 
 
@@ -299,7 +300,7 @@ func _walk_leg(goal: Vector2) -> bool:
 	if my != _token:
 		return false
 	if not _routing:
-		_anim.play("Idle", 0.3)
+		_anim.play(IDLE, 0.3)
 	return true
 
 
@@ -309,7 +310,7 @@ func stop() -> void:
 	_token += 1
 	if _walking:
 		_walking = false
-		_anim.play("Idle", 0.3)
+		_anim.play(IDLE, 0.3)
 
 
 ## Blickrichtung: "left"/"right" (zur Seite, leicht zum Betrachter), "back" (in den Raum), "front"; mit at
@@ -365,7 +366,7 @@ func gesture_anim(a: String) -> void:
 		await get_tree().process_frame
 	_want_yaw = y0
 	if not _walking:
-		_anim.play("Idle", 0.4)
+		_anim.play(IDLE, 0.4)
 	_busy = false
 
 

@@ -1,6 +1,6 @@
 # Martin 3D: Übergabe an das Spiel
 
-Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `97af39e`, am 2026-12-17.
+Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `93aa1f5`, am 2026-12-18.
 Nicht von Hand ändern: neu erzeugen und mit `export.sh` übergeben. Wie alles entsteht, steht dort in
 `martin/rig/README.md` und `martin/model/README.md`.
 
@@ -46,8 +46,8 @@ Füße nicht rutschen.
 | `Ladder_Idle` | einmal | 2.46 |  | Mesh2Motion (`ladder-idle.glb`) |  |
 | `Ledge_Climb_Up` | einmal | 3.46 |  | Mesh2Motion (`ledge-climb-up.glb`) |  |
 | `Crawl` | einmal | 1.67 |  | Mesh2Motion (`crawl.glb`) |  |
-| `Idle` | Schleife | 3.08 | Stehen | Quaternius (`idle-a.glb`) |  |
-| `Idle_Subtle` | einmal | 2.54 |  | Mesh2Motion (`idle-subtle.glb`) |  |
+| `Idle` | Schleife | 3.08 |  | Quaternius (`idle-a.glb`) |  |
+| `Idle_Subtle` | Schleife | 2.54 | Stehen | Mesh2Motion (`idle-subtle.glb`) |  |
 | `Idle_Listening` | einmal | 1.62 |  | Mesh2Motion (`idle-listening.glb`) |  |
 | `Idle_FoldArms` | Schleife | 2.46 |  | Quaternius (`idle-foldarms.glb`) |  |
 | `Idle_Talking` | Schleife | 3.62 |  | Quaternius (`idle-talking.glb`) |  |

@@ -116,7 +116,7 @@
   "file": "idle-a.glb"
  },
  "Idle_Subtle": {
-  "loop": false,
+  "loop": true,
   "seconds": 2.542,
   "origin": "M",
   "file": "idle-subtle.glb"
