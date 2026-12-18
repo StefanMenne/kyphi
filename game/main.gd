@@ -78,8 +78,8 @@ const SPEAKER_COLORS := {
 
 var world := Node2D.new()
 var camera := Camera2D.new()
-## Martin: 3D (Player3D) oder Sprites (Player), umschaltbar im Cheatmenü; beide haben dieselben Aufrufe
-var player = Player3D.new() if Player3D.enabled() else Player.new()
+## Martin (3D-Figur)
+var player := Player3D.new()
 var voice := AudioStreamPlayer.new()
 var sfx := AudioStreamPlayer.new()
 var ui: GameUI
@@ -169,48 +169,9 @@ func cheat_menu() -> void:
 	var entries := [
 		["Geheimtür im Altarraum öffnen", cheat_secret_door],
 		["Gegenstände für die Antarktis geben", cheat_antarctica_items],
+		["Zurück", ui.hide_menu],
 	]
-	entries.append(["Martin: %s (umschalten auf %s)" % (["3D", "2D"] if player is Player3D else ["2D", "3D"]),
-		cheat_player_3d])
-	if Player.SETS.size() > 1 and not player is Player3D:
-		entries.append(["Figur: %s (umschalten auf %s)" % [Player.SET, _other_set()], cheat_player_set])
-	entries.append(["Zurück", ui.hide_menu])
 	ui.show_menu(entries)
-
-
-## nächster Figurensatz in Player.SETS
-func _other_set() -> String:
-	return Player.SETS[(Player.SETS.find(Player.SET) + 1) % Player.SETS.size()]
-
-
-## Figurensatz wechseln (nur bei mehreren Sätzen in Player.SETS); wird gemerkt
-func cheat_player_set() -> void:
-	ui.hide_menu()
-	Player.use_set(_other_set())
-	player.reload()
-
-
-## Martin zwischen 3D und Sprites umschalten; wird gemerkt
-func cheat_player_3d() -> void:
-	ui.hide_menu()
-	var to3d := not player is Player3D
-	Player3D.set_enabled(to3d)
-	var old = player
-	old.stop()
-	player = Player3D.new() if to3d else Player.new()
-	var parent: Node = old.get_parent()
-	if parent:
-		parent.add_child(player)
-		parent.move_child(player, old.get_index())
-		parent.remove_child(old)
-	old.queue_free()
-	player.position = old.position
-	player.visible = old.visible
-	player.room = room
-	player.set_suit(room.suit if room else false)
-	player.face(old.dir, true)
-	if room:
-		player.update_scale()
 
 
 ## Gegenstände aus den noch nicht gebauten Orten (ABC GmbH, Innenerde), zum Ausprobieren der Antarktis.

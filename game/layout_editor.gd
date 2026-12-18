@@ -18,8 +18,6 @@ var _drag := {}
 var _dirty := false
 var _info: Label
 var _layer := CanvasLayer.new()
-## Martin als Vorschau: Blickrichtung -> [Standbild, Fußpunkt darin, gespiegelt]
-var _ghosts := {}
 ## Blickrichtung der Vorschau an der Maus, solange kein Hotspot gewählt ist
 var _ghost_face := "right"
 const FACES := ["left", "back", "right"]
@@ -46,10 +44,6 @@ func _ready() -> void:
 	_info.add_theme_font_size_override("font_size", 15)
 	_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_info)
-	var side: Texture2D = load(Player.DIR + "stand_fr_00.png")
-	var back: Texture2D = load(Player.DIR + "stand_b_00.png")
-	_ghosts = {"right": [side, Player.ANCHOR, false], "left": [side, Player.ANCHOR, true],
-		"back": [back, Player.ANCHOR, false]}
 
 
 func toggle() -> void:
@@ -169,11 +163,13 @@ func _draw_ghost(p: Vector2, face: String, alpha: float) -> void:
 	var h := room.area_height(room.area_of(p), p.y)
 	if h < 20.0:
 		return
-	var g: Array = _ghosts.get(face, _ghosts["right"])
-	var sc := h / Player.BODY_PX
-	draw_set_transform(p, 0, Vector2(-sc if g[2] else sc, sc))
-	draw_texture(g[0], -g[1], Color(1, 1, 1, alpha))
-	draw_set_transform(Vector2.ZERO)
+	# Silhouette in Figurhöhe h (Fußpunkt p): Körper, Kopf, Pfeil in Blickrichtung auf Brusthöhe
+	var c := Color(1, 1, 1, alpha)
+	var w := 0.13 * h
+	draw_colored_polygon(PackedVector2Array([p + Vector2(-0.6 * w, 0), p + Vector2(0.6 * w, 0),
+		p + Vector2(w, -0.8 * h), p + Vector2(-w, -0.8 * h)]), c)
+	draw_circle(p + Vector2(0, -0.91 * h), 0.07 * h, c)
+	_arrow(p + Vector2(0, -0.6 * h), face, h / 150.0)
 
 
 ## Pfeil vom Laufpunkt in die Blickrichtung ("back": nach oben)

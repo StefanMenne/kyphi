@@ -14,7 +14,7 @@ func shot(n: String) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	get_viewport().get_texture().get_image().save_png(OUT + n + ".png")
-	print("[shot] ", n, " pos=", main.player.position, " facing=", main.player.facing, " cls=", main.player.get_class(), " 3d=", main.player is Player3D)
+	print("[shot] ", n, " pos=", main.player.position, " facing=", main.player.facing)
 
 func _run() -> void:
 	await get_tree().process_frame

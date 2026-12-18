@@ -1,10 +1,10 @@
 class_name Player3D
 extends Node2D
-## Martin als 3D-Figur (assets/characters/martin3d/, erzeugt im Repo kyphi-3d, siehe README.md dort), mit
-## denselben Aufrufen wie Player: walk_to, stop, face, gesture, set_suit, update_scale, head_screen_pos, talking,
-## room, suit, facing, dir. Umschalten 2D/3D: Cheatmenü (F10), gemerkt in user://player_3d.
+## Martin als 3D-Figur (assets/characters/martin3d/, erzeugt im Repo kyphi-3d, siehe README.md dort). Aufrufe:
+## walk_to, stop, face, gesture, set_suit, update_scale, head_screen_pos, talking, room, suit, facing, dir.
+## Die frühere 2D-Figur (Sprites, player.gd, walker.gd) liegt im Git-Tag martin2d.
 ##
-## Wie Player ist er ein Node2D im Raum (Position = Fußpunkt in Pixeln des Hintergrunds, Skalierung nach
+## Er ist ein Node2D im Raum (Position = Fußpunkt in Pixeln des Hintergrunds, Skalierung nach
 ## room.height_for), damit Ebenen, Verdecken, Scrollen, mehrere Laufflächen und Strecken unverändert gelten. Die
 ## Figur rendert in einen eigenen SubViewport, den ein Sprite zeigt. Dessen Kamera ist ein Ausschnitt (Frustum)
 ## des Hintergrundbilds als waagerechte Lochkamera mit Shift: Brennweite aus FOV, Horizont aus der Tiefentabelle,
@@ -20,8 +20,9 @@ extends Node2D
 
 const GLB := "res://assets/characters/martin3d/martin.glb"
 const INFO := "res://assets/characters/martin3d/martin.json"
-const MODE_FILE := "user://player_3d"
 const FIGURE_H := 1.8            # m, Scheitel bis Sohle
+## Bezugsgröße der Knotenskalierung (scale = Figurhöhe in Pixeln / BODY_PX); Kinder gleichen sie aus
+const BODY_PX := 323.5
 const FOV := 40.0                # vertikaler Bildwinkel des Hintergrunds, Grad
 const TURN_SPEED := 10.0         # rad/s (exponentiell)
 const GESTURES := {"low": "Pick_Up", "hip": "Interact", "high": "PickUp_Table"}
@@ -39,7 +40,7 @@ var talking := false
 var show_shadow := true
 ## Blickrichtung (Grad um die Hochachse, 0 = zum Betrachter, 90 = nach rechts)
 var yaw := 60.0
-## wie Player: "fr", "fl", "br", "bl", "b"
+## "fr", "fl", "br", "bl", "b" (vorn/hinten dreiviertel rechts/links, hinten)
 var facing: String:
 	get:
 		var a := wrapf(yaw, -180.0, 180.0)
@@ -78,18 +79,6 @@ var _busy := false
 var _want_yaw := 60.0
 var _idle_t := 0.0
 var _mouth_next := 0.0
-
-
-static func enabled() -> bool:
-	if not FileAccess.file_exists(MODE_FILE):
-		return ResourceLoader.exists(GLB)
-	return FileAccess.get_file_as_string(MODE_FILE).strip_edges() == "1" and ResourceLoader.exists(GLB)
-
-
-static func set_enabled(on: bool) -> void:
-	var f := FileAccess.open(MODE_FILE, FileAccess.WRITE)
-	if f:
-		f.store_string("1" if on else "0")
 
 
 func _init() -> void:
@@ -251,7 +240,7 @@ func _walk_step(dt: float) -> void:
 	position = np if _routing else room.clamp_to_floor(np)
 
 
-# Gehen (Wegplanung wie Player)
+# Gehen (Wegplanung über Room.route)
 
 func walk_to(target: Vector2) -> bool:
 	if room.links.is_empty():
@@ -386,7 +375,7 @@ func reload() -> void:
 func update_scale() -> void:
 	if room == null:
 		return
-	var k := room.height_for(position) / Player.BODY_PX
+	var k := room.height_for(position) / BODY_PX
 	scale = Vector2(k, k)
 	_sprite.modulate = room.tint
 	_shadow.visible = show_shadow
@@ -394,7 +383,7 @@ func update_scale() -> void:
 
 
 func head_screen_pos() -> Vector2:
-	return get_global_transform_with_canvas() * Vector2(0, -Player.BODY_PX - 20)
+	return get_global_transform_with_canvas() * Vector2(0, -BODY_PX - 20)
 
 
 # Mund

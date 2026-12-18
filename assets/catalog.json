@@ -1874,17 +1874,8 @@
   },
   "martin": {
    "name": "Martin Kessler",
-   "note": "Fünf Richtungen FR, FL, BR, BL, B (links gespiegelt). Je Richtung (FR, BR, B) Stand, Anlaufen, Laufzyklus (10 fps) und Anhalten; Drehen im Stand zwischen allen Richtungen (6 Videos, vorwärts/rückwärts/gespiegelt); Atmen und Sprechen FR (15 fps); Nehmen/Benutzen oben, Hüfte, unten in FR und B. Videos mit WAN 3.0 aus den martin3-Standbildern. Bewegung nach gemessener Root Motion (rootmotion.json). Alle Bilder 322x428, Anker = Mitte zwischen den Füßen. Kälteanzug: characters/martin_suit/ (nur Laufen). Frühere Sätze: Git-Tags martin1, martin2-3.",
-   "dir": "characters/martin/",
-   "anims": "characters/martin/anims.json",
-   "rootmotion": "characters/martin/rootmotion.json",
-   "anchor": [
-    160.9,
-    387.9
-   ],
-   "height_px": 323.5,
-   "shadow": "characters/shadow.png",
-   "tint": "Tönung pro Raum: Room.tint"
+   "note": "3D-Figur: characters/martin3d/ (Repo kyphi-3d, Übergabe-Info README.md dort). Die 2D-Sprites (martin, martin_suit) liegen im Git-Tag martin2d.",
+   "dir": "characters/martin3d/"
   },
   "pjotr": {
    "name": "Pjotr",
