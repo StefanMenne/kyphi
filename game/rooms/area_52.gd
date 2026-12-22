@@ -42,6 +42,10 @@ static func voss_here() -> bool:
 static func missing_for_night() -> String:
 	if not Game.has("guarantee"):
 		return "Morgen darf ich dort nicht einmal den Mund aufmachen."
+	if not Game.has("accident_report"):
+		return "Morgen wird man fragen, was ich in Stollen 7 wollte. Mir fehlt Sieberts Unfallanzeige."
+	if not Game.has("detonator_wire"):
+		return "Ohne den Zünderdraht aus Stollen 7 glaubt mir morgen keiner die Sprengung."
 	if not (Game.flag("tin_marked") and Game.flag("bait_set")):
 		return "Ich habe nichts gegen V. in der Hand. Wenn ich mich jetzt hinlege, wache ich als Saboteur auf."
 	if not Game.flag("beacon_placed"):

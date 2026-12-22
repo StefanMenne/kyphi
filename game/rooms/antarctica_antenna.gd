@@ -16,9 +16,10 @@ func build() -> void:
 	tint = Color(0.82, 0.9, 0.92)
 	shadow_alpha = 0.35
 	hotspot("tower", "Antenne")
+	hotspot("ladder", "Malerleiter")
 	hotspot("runner", "Etwas im Schnee")
 	hotspot("station", "Zurück zur Station", "none")
-	set_verbs({"station": "go"})
+	set_verbs({"station": "go", "ladder": "take"})
 
 
 func refresh() -> void:
@@ -27,8 +28,11 @@ func refresh() -> void:
 
 
 func is_active(hid: String) -> bool:
-	if hid == "runner":
-		return not Game.flag("took_runner_broken")
+	match hid:
+		"runner":
+			return not Game.flag("took_runner_broken")
+		"ladder":
+			return Game.flag("antenna_ladder")
 	return true
 
 
@@ -52,6 +56,8 @@ func look(hid: String) -> void:
 				await say("Die Malerleiter reicht genau bis zur ersten Sprosse der Turmleiter.")
 			else:
 				await say("Die Turmleiter fängt erst drei Meter über dem Schnee an. Abgebaut, damit keiner raufklettert.")
+		"ladder":
+			await say("Die Malerleiter reicht genau bis zur ersten Sprosse der Turmleiter.")
 		"runner":
 			await say("Da liegt etwas Metallisches im Schnee.")
 		"station":
@@ -67,6 +73,13 @@ func use(hid: String) -> void:
 		"runner":
 			await take("runner_broken")
 			await say("Ein Steigschutzläufer. Er muss von oben heruntergefallen sein. Die Feder ist gebrochen.")
+		"ladder":
+			# wird auch in der Innenerde gebraucht (Wetterschleuse)
+			await Game.main.flush_gesture()
+			Game.set_flag("antenna_ladder", false)
+			Game.add_item("ladder")
+			refresh()
+			await say("Die nehme ich wieder mit.")
 		"tower":
 			if not Game.flag("antenna_ladder"):
 				await refuse("Ohne Leiter komme ich an die erste Sprosse nicht heran.")
@@ -84,7 +97,7 @@ func use_item(hid: String, item: String) -> void:
 			Game.set_flag("antenna_ladder")
 			refresh()
 			await say("Die gute alte Malerleiter. Passt genau.")
-		["tower", "runner"], ["tower", "runner_broken"]:
+		["tower", "runner"], ["tower", "runner_broken"], ["ladder", "runner"], ["ladder", "runner_broken"]:
 			await climb()
 		_:
 			await super(hid, item)

@@ -472,6 +472,8 @@ Bett in Zimmer 6 benutzen. Martin legt sich erst hin, wenn alles steht, und nenn
 | Fehlt | Martin |
 |---|---|
 | Bürgschaft von Brenner | „Morgen darf ich dort nicht einmal den Mund aufmachen.“ |
+| Unfallanzeige | „Morgen wird man fragen, was ich in Stollen 7 wollte. Mir fehlt Sieberts Unfallanzeige.“ |
+| Zünderdraht | „Ohne den Zünderdraht aus Stollen 7 glaubt mir morgen keiner die Sprengung.“ |
 | Falle und Köder | „Ich habe nichts gegen V. in der Hand. Wenn ich mich jetzt hinlege, wache ich als Saboteur auf.“ |
 | Bake an der Lichtöffnung | „Bei erstem Licht ist es im Saal kaum heller als jetzt hier.“ |
 

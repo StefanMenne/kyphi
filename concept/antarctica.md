@@ -57,7 +57,8 @@ Martin („Klar bürge ich!“), hat aber nur eine schwarze Karte; in Area 52 z�
 
 ### Antenne: Aufstieg
 
-- Die unteren drei Meter der Turmleiter fehlen: Martin stellt die **Malerleiter** (Teil 1) an.
+- Die unteren drei Meter der Turmleiter fehlen: Martin stellt die **Malerleiter** (Teil 1) an. Er kann sie
+  jederzeit wieder mitnehmen (die Wetterschleuse der Innenerde braucht sie auch).
 - Im Schnee liegt **412s Steigschutzläufer** mit gebrochener Feder.
 - Aufstieg im Dunkeln, danach berichtet Martin die erste nicht erfüllte Bedingung:
   1. kein Läufer: Martin steigt gar nicht erst hinauf;

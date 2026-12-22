@@ -337,4 +337,4 @@ Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der 
   nur mit Schlauch und Glykol einfahren.
 - In der Kammer sind Bohrarm und Stahlträger eigene Ebenen (`boom`, `beam` über der Platte `plate`, Ausschnitte
   aus kyphi-assets scripts/chamber_parts.py); jeder Hub dreht sie eine Stufe weiter. Kanthölzer nimmt Martin einzeln.
-  Ohne Zünderdraht erinnert er sich beim ersten Versuch auszufahren an die Drähte.
+  Ohne Zünderdraht fährt er nicht aus, sondern erinnert sich an die Drähte (er braucht ihn in der Anhörung).

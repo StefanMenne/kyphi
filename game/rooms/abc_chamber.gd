@@ -308,9 +308,9 @@ func ride_up() -> void:
 	if Abc.rescued():
 		await go("abc_machine_hall")
 		return
-	if not Game.flag("took_detonator_wire") and not Game.flag("wire_reminder"):
-		Game.set_flag("wire_reminder")
-		await say("Moment. Die Drähte in der Firste. Einen nehme ich mit, bevor hier wieder jemand aufräumt.")
+	# Zurück kommt er nicht mehr, und in der Anhörung (Area 52) braucht er den Draht.
+	if not Game.flag("took_detonator_wire"):
+		await refuse("Moment. Die Drähte in der Firste. Einen nehme ich mit, bevor hier wieder jemand aufräumt.")
 		return
 	await Game.main.flush_gesture()
 	await narrate("[Erst fährt Mirko aus, dann Martin. Brenner kommt zuletzt, wie es sich für den Betriebsleiter gehört.]")

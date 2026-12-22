@@ -130,7 +130,7 @@
    "icon_small": "items/depot_key_128.png"
   },
   "id_card": {
-   "name": "Schwarze Karte",
+   "name": "Graue Karte",
    "found": "Hollmanns Kiste",
    "use": "Stahltür öffnen",
    "icon": "items/id_card.png",
