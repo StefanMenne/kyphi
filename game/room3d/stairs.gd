@@ -1,0 +1,49 @@
+class_name Stairs
+extends RefCounted
+## Gerade Treppe, die in Richtung -z ansteigt: Höhen für Boden, Füße und Gang (Room3D.ground, ground_step, steps).
+
+const TREAD := 0.34
+const RISE := 0.17
+
+## z der untersten Stufenkante, Zahl der Stufen, Bereich in x
+var foot: float
+var count: int
+var x0: float
+var x1: float
+
+
+func _init(foot_z: float, steps_count: int, from_x: float, to_x: float) -> void:
+	foot = foot_z
+	count = steps_count
+	x0 = from_x
+	x1 = to_x
+
+
+func height() -> float:
+	return count * RISE
+
+
+func top() -> float:
+	return foot - count * TREAD
+
+
+func covers(p: Vector2) -> bool:
+	return p.x >= x0 and p.x <= x1
+
+
+func _at(p: Vector2) -> float:
+	return (foot - p.y) / TREAD
+
+
+## Rampe durch die Mitten der Stufen, etwas tiefer: gebeugte Knie, sonst reicht das hintere Bein nicht hinunter
+func ground(p: Vector2) -> float:
+	return clampf((_at(p) + 0.5) * RISE - 0.06, 0.0, height())
+
+
+func ground_step(p: Vector2) -> float:
+	return ceilf(_at(p)) * RISE if p.y < foot and p.y > top() else ground(p)
+
+
+## Zahl der Stufen ab dem Fuß (Kommazahl), NAN davor und dahinter
+func steps(p: Vector2) -> float:
+	return _at(p) if p.y < foot + TREAD and p.y > top() else NAN

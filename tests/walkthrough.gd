@@ -301,7 +301,7 @@ func run() -> void:
 	await act("station")
 	await act("platform_door")
 	in_room("antarctica_platform")
-	await act("train_airlock")
+	await act("train_door")
 	in_room("train_cabin")
 	await act("st_museum")
 	in_room("museum_station")

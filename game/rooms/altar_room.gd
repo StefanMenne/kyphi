@@ -5,15 +5,14 @@ extends Room3D
 const UV := Color(0.30, 0.22, 0.62)
 const UV_SHELLAC := Color(0.35, 1.0, 0.45, 0.3)
 const PODIUM_H := 2.38
-## Freitreppe: z oben, z unten; Stufentiefe
+## Freitreppe: z oben, z unten
 const STAIRS_TOP := 7.4
 const STAIRS_FOOT := 12.16
-const TREAD := 0.34
-const RISE := 0.17
 ## halbe Breite von Treppe und Podest
 const STAIRS_X := 4.2
 const PODIUM_X := 8.0
 
+var _stairs := Stairs.new(STAIRS_FOOT, 14, -STAIRS_X, STAIRS_X)
 var smoke := CPUParticles3D.new()
 
 
@@ -72,8 +71,8 @@ func _camera_solids() -> void:
 		var x: float = minf(s * STAIRS_X, s * PODIUM_X)
 		solid.call(Vector3(x, 0, STAIRS_TOP), Vector3(x + PODIUM_X - STAIRS_X, PODIUM_H, STAIRS_FOOT + 0.1))
 	for i in 13:
-		var z := STAIRS_FOOT - i * TREAD
-		solid.call(Vector3(-STAIRS_X, 0, z - TREAD), Vector3(STAIRS_X, (i + 1) * 0.17, z))
+		var z := STAIRS_FOOT - i * Stairs.TREAD
+		solid.call(Vector3(-STAIRS_X, 0, z - Stairs.TREAD), Vector3(STAIRS_X, (i + 1) * Stairs.RISE, z))
 	solid.call(Vector3(-3.2, PODIUM_H, 0.5), Vector3(3.2, PODIUM_H + 1.55, 3.8))
 	solid.call(Vector3(-2.6, PODIUM_H + 3.0, 3.5), Vector3(2.6, PODIUM_H + 3.75, 6.5))
 	solid.call(Vector3(-7.7, PODIUM_H + 4.9, 0), Vector3(7.7, PODIUM_H + 6.3, 7.5))
@@ -84,23 +83,15 @@ func ground(p: Vector2) -> float:
 		return 0.0
 	if absf(p.x) > STAIRS_X:
 		return PODIUM_H
-	# Rampe durch die Mitten der Stufen, etwas tiefer: gebeugte Knie, sonst reicht das hintere Bein nicht hinunter
-	return clampf((_steps(p) + 0.5) * RISE - 0.06, 0.0, PODIUM_H)
+	return _stairs.ground(p)
 
 
 func ground_step(p: Vector2) -> float:
-	if absf(p.x) > STAIRS_X or p.y >= STAIRS_FOOT or p.y <= STAIRS_TOP:
-		return ground(p)
-	return ceilf(_steps(p)) * RISE
+	return _stairs.ground_step(p) if _stairs.covers(p) else ground(p)
 
 
 func steps(p: Vector2) -> float:
-	var on := absf(p.x) <= STAIRS_X and p.y < STAIRS_FOOT + TREAD and p.y > STAIRS_TOP
-	return _steps(p) if on else NAN
-
-
-func _steps(p: Vector2) -> float:
-	return (STAIRS_FOOT - p.y) / TREAD
+	return _stairs.steps(p) if _stairs.covers(p) else NAN
 
 
 func _setup_smoke() -> void:

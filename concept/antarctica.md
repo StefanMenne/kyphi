@@ -11,7 +11,7 @@ Sabotage.
 
 | Raum | Code | Inhalt |
 |---|---|---|
-| Bahnsteig | `antarctica_platform` | Großer Raum über mehrere Bildschirmbreiten. Links der Zug in der Schleuse, Türen zu Kontrollraum und Schleuse, rechts die Treppe zur Außenbeobachtung. |
+| Bahnsteig | `antarctica_platform` | 3D-Raum: eingefrorene ägyptische Säulenhalle im Gletscher. Links der Zug in der Schleuse, hinten die Türen zu Kontrollraum und Schleuse, darüber ein Pharao im Eis (Kulisse), rechts die Treppe zur Außenbeobachtung. |
 | Kontrollraum | `antarctica_control_room` | Pjotr, sein Kaffeeautomat mit Sicherung F7, Sicherungskasten, Schalttafel der Leiterheizung |
 | Schleuse | `antarctica_airlock` | Spind mit XXL-Kälteanzug, Außentor, Wartungsschrank mit Glykol-Kanister |
 | Außenbeobachtung | `antarctica_observation` | Glaskuppel, eingefrorenes Fernrohr, Windschreiber (Kulisse) |

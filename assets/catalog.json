@@ -2586,6 +2586,10 @@
      "file": "voices/martin/p2_station_10.wav",
      "text": "Na dann. Einsteigen, bitte."
     },
+    "p2_platform_pharaoh": {
+     "file": "voices/martin/p2_platform_pharaoh.wav",
+     "text": "Ein Pharao im Eis. Zwölftausend Kilometer vom Nil. Den hat jemand hergebracht."
+    },
     "p2_cabin_01": {
      "file": "voices/martin/p2_cabin_01.wav",
      "text": "Eine Streckenkarte. Fünf Ziele."
