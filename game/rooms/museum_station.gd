@@ -13,10 +13,9 @@ const SHUTTER := 3.2
 const SHUTTER_FROM := 1.25
 const SHUTTER_TO := 4.0
 const DEPARTURE_END := 7.2
-## Spiegelt sich nicht im polierten Boden: er selbst und was unter ihn reicht
-const NOT_MIRRORED: Array[String] = ["floor_1", "floor_2", "floor_3", "floor_4", "chamber", "chassis"]
+## Spiegelt sich nicht im polierten Boden, weil es unter ihn reicht
+const NOT_MIRRORED: Array[String] = ["chamber", "chassis"]
 
-var _mirror: Node3D
 var _steam := CPUParticles3D.new()
 var _sound := AudioStreamPlayer.new()
 
@@ -44,8 +43,8 @@ func build() -> void:
 	for x in [-5.8, 5.8]:
 		martin_lamp(Vector3(x, 0.8, 6.1), 1.6, 7.0, Color(1.0, 0.7, 0.4))
 	martin_lamp(Vector3(DOOR_X, 1.7, -2.0), 1.2, 4.0, Color(1.0, 0.8, 0.5))
-	_setup_mirror()
-	_slide(["tool_shutter"], Vector3(0, SHUTTER, 0), 0.0)
+	mirror_in_floor(["floor_1", "floor_2", "floor_3", "floor_4"], 0.8, NOT_MIRRORED)
+	slide(["tool_shutter"], Vector3(0, SHUTTER, 0), 0.0)
 	_setup_steam()
 	_sound.stream = preload("res://assets/sounds/train_departure.ogg")
 	add_child(_sound)
@@ -64,36 +63,10 @@ func ground(p: Vector2) -> float:
 	return TRAIN_FLOOR if p.y < -1.2 else 0.0
 
 
-## Zweites Modell, am Boden gespiegelt; der Boden darüber ist etwas durchsichtig
-func _setup_mirror() -> void:
-	_mirror = _model.duplicate()
-	_mirror.scale.y = -1.0
-	add_child(_mirror)
-	for mi: MeshInstance3D in _mirror.find_children("*", "MeshInstance3D", true, false):
-		if mi.name in NOT_MIRRORED:
-			mi.free()
-	for i in 4:
-		var m := _node("floor_%d" % (i + 1)).material_override as StandardMaterial3D
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		m.albedo_color.a = 0.8
-		m.render_priority = -1      # vor Martins Schatten
-
-
-## Verschiebt Teile samt Spiegelbild um by
-func _slide(names: Array, by: Vector3, time: float) -> void:
-	for n: String in names:
-		for model: Node3D in [_model, _mirror]:
-			var node := model.find_child(n, true, false) as Node3D
-			if time == 0.0:
-				node.position += by
-			else:
-				create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "position", node.position + by, time)
-
-
 func _slide_lift(open: bool, time: float) -> void:
 	var by := LIFT_LEAF if open else -LIFT_LEAF
-	_slide(["lift_1"], Vector3(0, 0, -by), time)
-	_slide(["lift_2"], Vector3(0, 0, by), time)
+	slide(["lift_1"], Vector3(0, 0, -by), time)
+	slide(["lift_2"], Vector3(0, 0, by), time)
 
 
 ## Dampf, der nach dem Schließen unter dem Schott austritt
@@ -208,12 +181,12 @@ func _departure() -> void:
 	camera.view(0.0, 1.0, 6.5)
 	await Game.wait(0.6)
 	_sound.play()
-	_slide(["leaf_left"], Vector3(LEAF, 0, 0), 0.7)
-	_slide(["leaf_right"], Vector3(-LEAF, 0, 0), 0.7)
+	slide(["leaf_left"], Vector3(LEAF, 0, 0), 0.7)
+	slide(["leaf_right"], Vector3(-LEAF, 0, 0), 0.7)
 	_blink()
 	await Game.wait(SHUTTER_FROM)
 	player.hide()
-	_slide(["tool_shutter"], Vector3(0, -SHUTTER, 0), SHUTTER_TO - SHUTTER_FROM)
+	slide(["tool_shutter"], Vector3(0, -SHUTTER, 0), SHUTTER_TO - SHUTTER_FROM)
 	await Game.wait(SHUTTER_TO - SHUTTER_FROM)
 	_steam.emitting = true
 	await Game.wait(1.6)

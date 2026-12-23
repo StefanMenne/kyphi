@@ -363,5 +363,6 @@ Inzwischen geht es im Spiel hinter der Stahltür weiter:
   alt), Aufzug zurück in den Altarraum, verschlossenes Panzertor, der Zug in einer Schleuse mit offener Tür. In 3D
   als Felsentempel mit vier Säulen; beim Einsteigen schließen Zugtür und Schott im Raum, ohne Video.
 - **Zug** (`train_cabin`): Kabine mit Streckenkarte und fünf Zielen (Museum, ABC GmbH, Area 52, Innenerde,
-  Antarktis). Anfahren lassen sich nur Ziele mit gebautem Bahnhof, derzeit Museum und Antarktis.
+  Antarktis). Anfahren lassen sich nur Ziele mit gebautem Bahnhof, inzwischen alle fünf. In 3D: schwarze
+  Kabine mit Goldlinien und Hieroglyphenband, Martin ist nicht zu sehen; die Fahrt läuft im Raum (Klick überspringt).
 - Das Museum bleibt jederzeit über die Bahn erreichbar.

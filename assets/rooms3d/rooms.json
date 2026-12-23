@@ -7,6 +7,10 @@
   "file": "museum_station-v1.glb",
   "sha256": "6923d18cbaa258b166fe6a356001da6fbf2bd4432c32b45a0f351ee896e03896"
  },
+ "train_cabin": {
+  "file": "train_cabin-v1.glb",
+  "sha256": "5e62af328ae69a56231061114767f286591edc565ecfc18a65aa3c435b7e2afa"
+ },
  "workshop": {
   "file": "workshop-v1.glb",
   "sha256": "02f7f9502aa48ac88cecddf5f03528cdf9aa1fae290ef3ed223c1798daa98c70"

@@ -25,6 +25,8 @@ var camera := Room3DCamera.new()
 var walks := {}
 
 var _model: Node3D
+## Am Boden gespiegeltes zweites Modell (mirror_in_floor) oder null
+var _mirror: Node3D
 ## hid -> {node, shadow (oder null), body, center (Mitte in Weltkoordinaten)}
 var _things := {}
 var _hover := ""
@@ -121,6 +123,35 @@ func _link_hotspot(hs: Dictionary) -> void:
 
 func _node(n: String) -> MeshInstance3D:
 	return _model.find_child(n, true, false) as MeshInstance3D
+
+
+## Polierter Boden: zweites Modell, an y = 0 gespiegelt, darüber der etwas durchsichtige Boden. Aufruf in build();
+## except: Teile, die unter den Boden reichen
+func mirror_in_floor(floors: Array[String], alpha: float, except: Array[String] = []) -> void:
+	_mirror = _model.duplicate()
+	_mirror.scale.y = -1.0
+	add_child(_mirror)
+	for mi: MeshInstance3D in _mirror.find_children("*", "MeshInstance3D", true, false):
+		if mi.name in floors or mi.name in except:
+			mi.free()
+	for n in floors:
+		var m := _node(n).material_override as StandardMaterial3D
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color.a = alpha
+		m.render_priority = -1      # vor Martins Schatten
+
+
+## Verschiebt Teile samt Spiegelbild um by
+func slide(names: Array[String], by: Vector3, time: float) -> void:
+	for n in names:
+		for model: Node3D in [_model, _mirror]:
+			if model == null:
+				continue
+			var node := model.find_child(n, true, false) as Node3D
+			if time == 0.0:
+				node.position += by
+			else:
+				create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "position", node.position + by, time)
 
 
 ## Gegenstand samt Schatten und Klickfläche zeigen oder verbergen

@@ -562,15 +562,6 @@
     }
    }
   },
-  "train_cabin": {
-   "name": "Im Zug: Streckenkarte",
-   "background": "scenes/train_cabin/background.png",
-   "size": [
-    2048,
-    576
-   ],
-   "layers": {}
-  },
   "antarctica_platform": {
    "name": "Antarktis: Bahnsteig",
    "background": "scenes/antarctica_platform/background.png",
@@ -2597,7 +2588,7 @@
     },
     "p2_cabin_01": {
      "file": "voices/martin/p2_cabin_01.wav",
-     "text": "Eine Streckenkarte. Fünf Ziele, aber nur eins leuchtet."
+     "text": "Eine Streckenkarte. Fünf Ziele."
     },
     "p2_cabin_02": {
      "file": "voices/martin/p2_cabin_02.wav",
