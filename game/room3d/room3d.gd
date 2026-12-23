@@ -13,6 +13,7 @@ extends Room
 ## Klickflächen sind mindestens so groß (m)
 const MIN_CLICK := 0.09
 const DOOR_TIME := 0.9
+const COLUMN_RADIUS := 0.68              # m, Schaft und etwas Abstand für die Kamera
 const HIGHLIGHT := Color(1.0, 0.9, 0.5, 0.22)
 
 ## Bereich der Kamera (m), vom Raum in build() gesetzt
@@ -28,6 +29,7 @@ var _model: Node3D
 var _things := {}
 var _hover := ""
 var _highlight := StandardMaterial3D.new()
+var _columns: Array[MeshInstance3D] = []
 
 
 static func model_path(room_id: String) -> String:
@@ -185,6 +187,17 @@ func place_player(from: String, pos = null) -> void:
 		_door_leaf(e[2]).rotation.y = deg_to_rad(doors[e[2]])
 
 
+## Säule, durch die die Kamera hindurchfahren darf: ausgeblendet, solange die Kamera in ihr steckt
+func clear_from_inside(part: String) -> void:
+	_columns.append(_node(part))
+
+
+func _update_columns() -> void:
+	for node in _columns:
+		var d := camera.global_position - node.global_transform * node.get_aabb().get_center()
+		node.visible = Vector2(d.x, d.z).length() > COLUMN_RADIUS
+
+
 func saved_position() -> Vector2:
 	var p: Vector3 = Game.main.player.position
 	return Vector2(p.x, p.z)
@@ -301,6 +314,7 @@ func _swing(door: String, deg: float) -> void:
 # Maus: Hervorheben, Kamera
 
 func _process(_dt: float) -> void:
+	_update_columns()
 	var main: Node = Game.main
 	var blocked: bool = main.room != self or main.busy or main.ui.menu_open() or main.ui.actions_open()
 	camera.keys = main.room == self and not main.ui.menu_open()

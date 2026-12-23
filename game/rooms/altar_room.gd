@@ -30,6 +30,8 @@ func build() -> void:
 	# vor dem Baldachin: Rauchmelder und Ruß über Martins Kopf sichtbar
 	camera.lifts = [[Rect2(-3.0, 4.0, 6.0, 4.0), 2.3, -3.0]]
 	_camera_solids()
+	for i in 12:
+		clear_from_inside("pillar_%d" % (i + 1))
 	doors = {"workshop_door": -80.0, "steel_door": -80.0}
 	entries = {
 		"": [Vector3(0, 0, 14.5), 180.0, ""],
@@ -62,7 +64,7 @@ func build() -> void:
 	set_verbs({"workshop_door": "go"})
 
 
-## Podest, Treppe, Altäre, Baldachin und Säulen
+## Podest, Treppe, Altäre und Baldachin
 func _camera_solids() -> void:
 	var solid := func(a: Vector3, b: Vector3): camera.solids.append(AABB(a, b - a))
 	solid.call(Vector3(-PODIUM_X, 0, 0), Vector3(PODIUM_X, PODIUM_H, STAIRS_TOP))
@@ -75,9 +77,6 @@ func _camera_solids() -> void:
 	solid.call(Vector3(-3.2, PODIUM_H, 0.5), Vector3(3.2, PODIUM_H + 1.55, 3.8))
 	solid.call(Vector3(-2.6, PODIUM_H + 3.0, 3.5), Vector3(2.6, PODIUM_H + 3.75, 6.5))
 	solid.call(Vector3(-7.7, PODIUM_H + 4.9, 0), Vector3(7.7, PODIUM_H + 6.3, 7.5))
-	for z in [6.6, 3.75, 0.9]:
-		for x in [-7.1, -4.7, 4.7, 7.1]:
-			solid.call(Vector3(x - 0.5, PODIUM_H, z - 0.5), Vector3(x + 0.5, PODIUM_H + 4.9, z + 0.5))
 
 
 func ground(p: Vector2) -> float:

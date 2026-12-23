@@ -34,6 +34,8 @@ func _init(skel: Skeleton3D, ground: Callable) -> void:
 
 ## nach der Animation und FootIK
 func _update() -> void:
+	if not is_inside_tree():     # beim Raumwechsel
+		return
 	var hip := _bone(_hip)
 	_body.global_position = _on_ground(hip, Y)
 	_fade(_body, BODY_ALPHA)

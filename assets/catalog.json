@@ -562,15 +562,6 @@
     }
    }
   },
-  "museum_station": {
-   "name": "Bahnhof unter dem Museum",
-   "background": "scenes/museum_station/background.png",
-   "size": [
-    2048,
-    576
-   ],
-   "layers": {}
-  },
   "train_cabin": {
    "name": "Im Zug: Streckenkarte",
    "background": "scenes/train_cabin/background.png",

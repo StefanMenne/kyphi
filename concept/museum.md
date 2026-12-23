@@ -360,7 +360,8 @@ Inzwischen geht es im Spiel hinter der Stahltür weiter:
 - **Lift:** Ein Video zeigt die Fahrt mit dem Aufzug in 2 km Tiefe. Teller und Räucherkegel sollten dabei aus
   dem Inventar verschwinden (offen).
 - **Museum Bahn** (`museum_station`): Bahnhof unter dem Museum mit ägyptischen Reliefs (höchstens zwanzig Jahre
-  alt), Aufzug zurück in den Altarraum, verschlossenes Panzertor, der Zug in einer Schleuse mit offener Tür.
+  alt), Aufzug zurück in den Altarraum, verschlossenes Panzertor, der Zug in einer Schleuse mit offener Tür. In 3D
+  als Felsentempel mit vier Säulen; beim Einsteigen schließen Zugtür und Schott im Raum, ohne Video.
 - **Zug** (`train_cabin`): Kabine mit Streckenkarte und fünf Zielen (Museum, ABC GmbH, Area 52, Innenerde,
   Antarktis). Anfahren lassen sich nur Ziele mit gebautem Bahnhof, derzeit Museum und Antarktis.
 - Das Museum bleibt jederzeit über die Bahn erreichbar.

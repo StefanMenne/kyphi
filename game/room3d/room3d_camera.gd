@@ -13,7 +13,8 @@ const LIFT_TIME := 0.8                   # s bis der Blickpunkt in einer lifts-Z
 
 var target: Node3D
 var box := AABB()
-## Körper, die nicht zwischen Kamera und Martin geraten sollen (Säulen, Podest): die Kamera rückt davor
+## Körper, die nicht zwischen Kamera und Martin geraten sollen (Podest, Treppe): die Kamera rückt davor. Säulen nicht:
+## Martin darf kurz verdeckt sein, das stört weniger als ein Sprung der Kamera
 var solids: Array[AABB] = []
 ## Bereiche am Boden, in denen die Kamera über Martins Kopf hinweg nach oben blickt: [Rect2 (x, z), Höhe des
 ## Blickpunkts, höchste Neigung beim Betreten]

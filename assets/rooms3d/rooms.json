@@ -3,6 +3,10 @@
   "file": "altar_room-v1.glb",
   "sha256": "9680a4dfb2db3994131e000ce2de959f351f65f366aa26ec2e38f8f49772204c"
  },
+ "museum_station": {
+  "file": "museum_station-v1.glb",
+  "sha256": "6923d18cbaa258b166fe6a356001da6fbf2bd4432c32b45a0f351ee896e03896"
+ },
  "workshop": {
   "file": "workshop-v1.glb",
   "sha256": "02f7f9502aa48ac88cecddf5f03528cdf9aa1fae290ef3ed223c1798daa98c70"
