@@ -3,6 +3,10 @@
   "file": "altar_room-v1.glb",
   "sha256": "9680a4dfb2db3994131e000ce2de959f351f65f366aa26ec2e38f8f49772204c"
  },
+ "antarctica_airlock": {
+  "file": "antarctica_airlock-v1.glb",
+  "sha256": "c6db4ef8e3d4b04558405cc4f88de1f60c324787d48f6d0208398e04777739f4"
+ },
  "antarctica_platform": {
   "file": "antarctica_platform-v1.glb",
   "sha256": "750fb0b1f49d655ed05ee5120c0074ace5fd382ff71ad11e911fe07f9f72c32a"

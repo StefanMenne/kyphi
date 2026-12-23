@@ -260,7 +260,7 @@ func run() -> void:
 	in_room("antarctica_airlock")
 	Game.add_item("salt")
 	await act("gate", "salt")
-	await act("glycol")
+	await act("glycol_canister")
 	check(Game.has("glycol_canister"), "Glykol-Kanister")
 	await act("suit", "drill" if Game.has("drill") else "drill_bit")
 	check(Game.has("drill_battery"), "leerer Akku aus dem Akkuschrauber")

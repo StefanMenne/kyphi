@@ -1,20 +1,40 @@
-extends Room
+extends Room3D
 ## Antarktis: Schleuse (Teil 2). Im Spind hängt der XXL-Kälteanzug (er bleibt immer hier: Martin zieht ihn
 ## nur draußen an). Die Anzugheizung braucht einen geladenen Akku (der aus dem Akkuschrauber ist leer).
 ## Das Außentor ist festgefroren; Salz hilft bei -68 °C nicht, nur die Torheizung, und der fehlt Sicherung F7.
+## Läuft sie, taut das Eis (Knoten tool_gate_ice) sichtbar ab, sobald Martin hereinkommt.
 ## Im Wartungsschrank steht der Glykol-Kanister (gebraucht erst in Prüfung 3).
+## Maße wie in kyphi-assets/rooms3d/antarctica_airlock/scene.py.
 
-
-func _init() -> void:
-	asset_dir = "antarctica_airlock"
+const GATE_X := -0.55
+const DOOR_Z := 2.7
+const MELT_TIME := 4.0
 
 
 func build() -> void:
-	tint = Color(0.82, 0.87, 0.93)
-	hotspot("platform_door", "Tür zum Bahnsteig", "none")
-	hotspot("gate", "Außentor")
+	camera_box = AABB(Vector3(-2.75, 0.25, 0.9), Vector3(5.0, 3.0, 6.8))
+	camera.max_dist = 5.5
+	camera.view(4.0, 3.0, 4.0)
+	mirror_in_floor(["floor"], 0.72, ["outside"])
+	# vor Portal und Spinden, neben den Schneewehen
+	floor_poly = PackedVector2Array([Vector2(-2.3, 1.35), Vector2(1.95, 1.35), Vector2(1.95, 6.6), Vector2(-2.3, 6.6)])
+	doors = {"platform_door": 75.0, "gate": 78.0}
+	entries = {
+		"": [Vector3(0, 0, 3.2), 180.0, ""],
+		"antarctica_platform": [Vector3(-2.1, 0, DOOR_Z), 75.0, "platform_door"],
+		"antarctica_antenna": [Vector3(GATE_X, 0, 1.6), 0.0, "gate"],
+	}
+	walks = {"gate": Vector2(GATE_X, 1.35), "suit": Vector2(1.75, 1.5), "locker": Vector2(1.7, 3.7)}
+	# kaltes Licht von oben, warmer Schein aus dem Spind des Anzugs, rote Warnlampe
+	martin_light(Vector3(-55, 20, 0), 0.45, Color(0.72, 0.87, 1.0))
+	martin_light(Vector3(-35, -140, 0), 0.25, Color(0.6, 0.8, 1.0))
+	martin_lamp(Vector3(1.93, 1.9, 0.8), 1.1, 2.4, Color(1.0, 0.75, 0.42))
+	martin_lamp(Vector3(-2.6, 1.6, 1.0), 0.8, 1.6, Color(1.0, 0.15, 0.1))
+
+	hotspot("platform_door", "Tür zum Bahnsteig", "hip")
+	hotspot("gate", "Außentor", "hip")
 	hotspot("cabinet", "Wartungsschrank")
-	hotspot("glycol", "Kanister")
+	hotspot("glycol_canister", "Kanister")
 	hotspot("raincoat", "Spind mit Regenjacke")
 	hotspot("suit", "Kälteanzug im Spind")
 	hotspot("locker", "Großer Schrank")
@@ -22,21 +42,32 @@ func build() -> void:
 
 
 func refresh() -> void:
-	layers["gate_open"].visible = false
-	layers["glycol_canister"].visible = not Game.flag("took_glycol_canister")
-	layers["suit_taped"].visible = Game.flag("suit_taped")
+	show_thing("glycol_canister", not Game.flag("took_glycol_canister"))
+	show_part("tool_suit_tape", Game.flag("suit_taped"))
+	show_part("tool_gate_ice", not Game.flag("gate_thawed"))
 
 
 func is_active(hid: String) -> bool:
-	if hid == "glycol":
-		return not Game.flag("took_glycol_canister")
-	return true
+	return hid != "glycol_canister" or not Game.flag("took_glycol_canister")
 
 
 func on_enter(_from: String) -> void:
 	if not Game.flag("airlock_seen"):
 		Game.set_flag("airlock_seen")
 		await say("Die Schleuse nach draußen. Hier ist es schon so kalt, dass mir die Nase zufriert.")
+	if Game.flag("gate_fuse_in"):
+		await thaw()
+
+
+## Die Torheizung läuft: Das Eis am Tor verschwindet
+func thaw() -> void:
+	if Game.flag("gate_thawed"):
+		return
+	Game.set_flag("gate_thawed")
+	if not Game.fast:
+		await fade_out("tool_gate_ice", MELT_TIME)
+	refresh()
+	await say("Das Außentor. Die Torheizung hat das Eis gelöst.")
 
 
 func look(hid: String) -> void:
@@ -50,7 +81,7 @@ func look(hid: String) -> void:
 				await say("Das Außentor, dick mit Eis überzogen. Das Handrad ist festgefroren.")
 		"cabinet":
 			await say("Ein Wartungsschrank: Haken, Seile, Werkzeug.")
-		"glycol":
+		"glycol_canister":
 			await say("Ein Kanister: „Frostschutz (Glykol) – Pistenraupe“.")
 		"raincoat":
 			await say("Eine Regenjacke. In der Antarktis. Jemand hat Humor.")
@@ -68,10 +99,10 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"platform_door":
-			await go("antarctica_platform")
+			await go("antarctica_platform", "platform_door")
 		"gate":
 			await gate()
-		"glycol":
+		"glycol_canister":
 			await take("glycol_canister", "Den nehme ich mal mit. Frostschutz kann man immer brauchen.")
 		"suit":
 			if Game.flag("suit_heated"):
@@ -129,11 +160,8 @@ func gate() -> void:
 	if not Game.flag("gate_fuse_in"):
 		await refuse("Festgefroren. Das Tor hat eine Heizung, aber die ist aus.")
 		return
+	await thaw()
 	if not Game.flag("suit_heated"):
 		await refuse("Das Eis ist weg. Aber ohne Heizung im Anzug halte ich da draußen keine fünf Minuten.")
 		return
-	await Game.main.flush_gesture()
-	if not Game.flag("gate_thawed"):
-		Game.set_flag("gate_thawed")
-		await say("Die Torheizung hat das Eis gelöst. Anzug an …")
-	await go("antarctica_antenna", "gate_open")
+	await go("antarctica_antenna", "gate")

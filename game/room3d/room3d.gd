@@ -141,13 +141,20 @@ func mirror_in_floor(floors: Array[String], alpha: float, except: Array[String] 
 		m.render_priority = -1      # vor Martins Schatten
 
 
+## Teil und sein Spiegelbild, soweit vorhanden
+func _with_mirror(n: String) -> Array[MeshInstance3D]:
+	var found: Array[MeshInstance3D] = []
+	for model: Node3D in [_model, _mirror]:
+		var node := model.find_child(n, true, false) as MeshInstance3D if model else null
+		if node:
+			found.append(node)
+	return found
+
+
 ## Verschiebt Teile samt Spiegelbild um by
 func slide(names: Array[String], by: Vector3, time: float) -> void:
 	for n in names:
-		for model: Node3D in [_model, _mirror]:
-			if model == null:
-				continue
-			var node := model.find_child(n, true, false) as Node3D
+		for node in _with_mirror(n):
 			if time == 0.0:
 				node.position += by
 			else:
@@ -157,10 +164,27 @@ func slide(names: Array[String], by: Vector3, time: float) -> void:
 ## Gegenstand samt Schatten und Klickfläche zeigen oder verbergen
 func show_thing(hid: String, on: bool) -> void:
 	var t: Dictionary = _things[hid]
-	(t["node"] as Node3D).visible = on
+	show_part(t["node"].name, on)
 	(t["body"] as StaticBody3D).collision_layer = 1 if on else 0
 	if t["shadow"]:
 		(t["shadow"] as Node3D).visible = on
+
+
+## Teil samt Spiegelbild zeigen oder verbergen
+func show_part(n: String, on: bool) -> void:
+	for node in _with_mirror(n):
+		node.visible = on
+
+
+## Teil samt Spiegelbild langsam verschwinden lassen
+func fade_out(n: String, time: float) -> void:
+	var t := create_tween().set_parallel()
+	for node in _with_mirror(n):
+		var m := node.material_override as StandardMaterial3D
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+		t.tween_property(m, "albedo_color:a", 0.0, time)
+	await t.finished
+	show_part(n, false)
 
 
 ## Nächster begehbarer Punkt
@@ -215,7 +239,8 @@ func place_player(from: String, pos = null) -> void:
 	camera.snap()
 	camera.make_current()
 	if e[2] != "":
-		_door_leaf(e[2]).rotation.y = deg_to_rad(doors[e[2]])
+		for leaf in _with_mirror(_door_leaf(e[2]).name):
+			leaf.rotation.y = deg_to_rad(doors[e[2]])
 
 
 ## Säule, durch die die Kamera hindurchfahren darf: ausgeblendet, solange die Kamera in ihr steckt
@@ -339,7 +364,8 @@ func _door_leaf(door: String) -> Node3D:
 
 
 func _swing(door: String, deg: float) -> void:
-	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_door_leaf(door), "rotation:y", deg_to_rad(deg), DOOR_TIME)
+	for leaf in _with_mirror(_door_leaf(door).name):
+		create_tween().set_trans(Tween.TRANS_SINE).tween_property(leaf, "rotation:y", deg_to_rad(deg), DOOR_TIME)
 
 
 # Maus: Hervorheben, Kamera

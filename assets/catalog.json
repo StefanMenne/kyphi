@@ -654,43 +654,6 @@
     }
    }
   },
-  "antarctica_airlock": {
-   "name": "Antarktis: Schleuse",
-   "background": "scenes/antarctica_airlock/background.png",
-   "size": [
-    2048,
-    576
-   ],
-   "layers": {
-    "gate_open": {
-     "name": "Außentor offen (Nacht, Schnee)",
-     "type": "door",
-     "file": "scenes/antarctica_airlock/sprites/gate_open.png",
-     "x": 760,
-     "y": 111,
-     "w": 294,
-     "h": 369
-    },
-    "glycol_canister": {
-     "name": "Glykol-Kanister im Wartungsschrank",
-     "type": "item",
-     "file": "scenes/antarctica_airlock/sprites/glycol_canister.png",
-     "x": 1209,
-     "y": 355,
-     "w": 57,
-     "h": 66
-    },
-    "suit_taped": {
-     "name": "Anzug im Spind mit Gewebeband abgebunden",
-     "type": "state",
-     "file": "scenes/antarctica_airlock/sprites/suit_taped.png",
-     "x": 1467,
-     "y": 230,
-     "w": 190,
-     "h": 232
-    }
-   }
-  },
   "antarctica_antenna": {
    "name": "Antarktis: Fuß der Antenne",
    "background": "scenes/antarctica_antenna/background.png",
