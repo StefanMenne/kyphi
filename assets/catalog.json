@@ -543,15 +543,6 @@
     }
    }
   },
-  "altarraum": {
-   "name": "Altarraum, gemalt (nur noch Titelbild; der Raum ist in 3D)",
-   "background": "scenes/altarraum/background.png",
-   "size": [
-    2048,
-    576
-   ],
-   "layers": {}
-  },
   "depot": {
    "name": "Keller mit Depot",
    "background": "scenes/depot/background.png",

@@ -89,8 +89,7 @@ Bauen prüfen: `godot --headless --path . --script res://tools/fetch_rooms.gd --
 **Noch zu entscheiden oder offen:**
 
 - Personen (bisher 2D-Bilder) in 3D-Räumen; zuerst nötig für Frau Ackermann in der Lobby.
-- Videos, die nahtlos an einen gemalten Raum anschließen: Die Liftfahrt nach dem Altarraum zeigt am Anfang noch den
-  gemalten Raum. Das Titelbild ist ebenfalls noch der gemalte Altarraum (`game/ui.gd`).
+- Videos, die nahtlos an einen gemalten Raum anschließen, neu erzeugen, sobald der Raum in 3D ist.
 - `Room3D` kann noch keine Nahansichten und nur eine Bodenhöhe je Punkt (`ground()`), also keine Brücken.
 - `run.bat` ist mit den 3D-Räumen noch nicht unter Windows getestet.
 - Ganz am Ende, wenn alle gemalten Räume weg sind: Git-Historie einmal neu schreiben, damit das Repo klein wird.

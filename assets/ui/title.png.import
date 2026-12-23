@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy46a20von0rj"
-path="res://.godot/imported/background.png-a4ccc1473e82abc718705121e377dc81.ctex"
+uid="uid://qxc6dbltp5fo"
+path="res://.godot/imported/title.png-534804d7bf6a63fbbb0c46e68d8e4660.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/scenes/altarraum/background.png"
-dest_files=["res://.godot/imported/background.png-a4ccc1473e82abc718705121e377dc81.ctex"]
+source_file="res://assets/ui/title.png"
+dest_files=["res://.godot/imported/title.png-534804d7bf6a63fbbb0c46e68d8e4660.ctex"]
 
 [params]
 

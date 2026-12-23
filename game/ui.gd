@@ -6,6 +6,7 @@ signal advanced(seq: int)
 signal chosen(index: int)
 
 const W := 1344.0
+const TITLE_W := 560.0     # Schriftzug und Menü links, Altar und Martin im Titelbild bleiben frei
 const H := 864.0
 const VIEW_H := 768.0
 const PER_PAGE := 12
@@ -134,22 +135,21 @@ func _ready() -> void:
 	title_layer.visible = false
 	root.add_child(title_layer)
 	var bg := TextureRect.new()
-	bg.texture = load("res://assets/scenes/altarraum/background.png")
+	bg.texture = load("res://assets/ui/title.png")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.modulate = Color(0.45, 0.42, 0.4)
 	title_layer.add_child(bg)
 	var t := _label(96, Color(0.96, 0.88, 0.7), 10)
 	t.text = "Kyphi"
-	t.position = Vector2(0, 150)
-	t.size = Vector2(W, 120)
+	t.position = Vector2(0, 190)
+	t.size = Vector2(TITLE_W, 120)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_layer.add_child(t)
 	var st := _label(34, Color(0.9, 0.85, 0.75), 6)
 	st.text = "Teil 1: Der Zugang"
-	st.position = Vector2(0, 270)
-	st.size = Vector2(W, 50)
+	st.position = Vector2(0, 310)
+	st.size = Vector2(TITLE_W, 50)
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_layer.add_child(st)
 
@@ -493,7 +493,7 @@ func show_menu(entries: Array, title := false) -> void:
 	bar.visible = not title
 	menu_panel.visible = true
 	menu_panel.reset_size()
-	menu_panel.position = Vector2(W / 2 - 180, 400 if title else 260)
+	menu_panel.position = Vector2(TITLE_W / 2 - 180, 420) if title else Vector2(W / 2 - 180, 260)
 
 
 func hide_menu() -> void:
