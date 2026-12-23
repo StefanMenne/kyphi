@@ -87,6 +87,7 @@ var sfx := AudioStreamPlayer.new()
 var ui: GameUI
 var editor: LayoutEditor
 var items := ItemLogic.new()
+var preloader := RoomPreloader.new()
 var room: Room
 ## Verlassene Räume; erst nach der laufenden Aktion freigeben, deren Skript noch auf den Raumwechsel wartet.
 var _old_rooms: Array = []
@@ -104,6 +105,7 @@ func _ready() -> void:
 	world.add_child(camera)
 	camera.anchor_mode = Camera2D.ANCHOR_MODE_FIXED_TOP_LEFT
 	camera.make_current()
+	add_child(preloader)
 	add_child(voice)
 	add_child(sfx)
 	ui = GameUI.new(self)
@@ -160,6 +162,7 @@ func enter_game(room_id: String, from: String, pos = null) -> void:
 	in_game = true
 	select_item("")
 	ui.fade.color.a = 1.0
+	await _wait_for_model(room_id)
 	_load_room(room_id, from, pos)
 	await ui.fade_in(0.8)
 	await room.on_enter(from)
@@ -224,6 +227,7 @@ func change_room(room_id: String, from: String) -> void:
 	# Zähler der Raumwechsel: Dinge, die Zeit brauchen (Farbe trocknen), sind fertig, wenn Martin weg war
 	Game.set_flag("rooms_entered", int(Game.value("rooms_entered", 0)) + 1)
 	await ui.fade_out()
+	await _wait_for_model(room_id)
 	_load_room(room_id, from)
 	await ui.fade_in()
 	await room.close_entry_door(from)
@@ -259,6 +263,25 @@ func _load_room(room_id: String, from: String, pos = null) -> void:
 	camera.limit_bottom = int(VIEW_H + 96)
 	Game.room_id = room_id
 	_follow(true)
+	_preload_neighbours()
+
+
+static func _is_3d(room_id: String) -> bool:
+	return ROOMS.has(room_id) and (ROOMS[room_id] as GDScript).get_base_script() == Room3D
+
+
+func _wait_for_model(room_id: String) -> void:
+	if _is_3d(room_id):
+		await preloader.wait_for(Room3D.model_path(room_id))
+
+
+## Modelle dieses Raums und der Nachbarn bereithalten. Nachbarn sind die Räume, aus denen man hierher kommt (entries).
+func _preload_neighbours() -> void:
+	var paths: Array[String] = []
+	for rid: String in [room.id] + room.entries.keys():
+		if _is_3d(rid):
+			paths.append(Room3D.model_path(rid))
+	preloader.keep(paths)
 
 
 func _follow(instant := false) -> void:

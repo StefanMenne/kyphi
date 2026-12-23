@@ -71,6 +71,8 @@ Grafik viel schneller sind.
 - **Ablage:** Die GLBs sind Bauergebnisse und liegen nicht in Git, sondern im Release
   [`room-data`](https://github.com/StefanMenne/kyphi/releases/tag/room-data). `assets/rooms3d/rooms.json` nennt je Raum
   Datei und Prüfsumme; `run.sh`/`run.bat` laden, was fehlt. Die `.import`-Dateien (Importeinstellungen) sind in Git.
+- **Laden:** Ein Raum braucht rund 2 s, weil Godot seine Texturen umwandelt. Deshalb lädt `RoomPreloader` die 3D-Räume
+  unter den Nachbarn (`entries`) im Hintergrund, sobald Martin einen Raum betritt, und gibt entfernte wieder frei.
 
 **Versionen:** Jeder Raum zählt für sich (`workshop-v1.glb`, `workshop-v2.glb`, …). Dateien im Release werden nie
 ersetzt oder gelöscht, deshalb passt zu jedem Commit seine Raumliste. Erst das GLB hochladen, dann die Liste committen.

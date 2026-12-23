@@ -47,7 +47,7 @@ func _run() -> void:
 func _check_room(rid: String) -> void:
 	var t0 := Time.get_ticks_msec()
 	main._load_room(rid, "")
-	print("%s geladen in %d ms" % [rid, Time.get_ticks_msec() - t0])
+	print("%s ohne Vorladen geladen in %d ms" % [rid, Time.get_ticks_msec() - t0])
 	await get_tree().create_timer(1.0).timeout
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var f0 := Engine.get_frames_drawn()
@@ -109,3 +109,30 @@ func _check_workshop() -> void:
 		expect(Game.room_id == door[1], "%s führt nach %s" % [door[0], door[1]])
 		await shot("after_" + door[0])
 	Engine.time_scale = 1.0
+	await _check_preload()
+
+
+## Aus einem Nachbarraum: Das Modell ist bereit, bis Martin an der Tür ist, und das Bild stockt nicht. Weit weg wird
+## es wieder freigegeben.
+func _check_preload() -> void:
+	var path := Room3D.model_path("workshop")
+	main._load_room("apartment", "")
+	main._free_old_rooms()
+	await get_tree().create_timer(0.3).timeout
+	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Wohnung freigegeben")
+	main._load_room("lobby", "")
+	var t0 := Time.get_ticks_msec()
+	var last := t0
+	var worst := 0
+	while not ResourceLoader.has_cached(path) or not main.preloader._ready_models.has(path):
+		await get_tree().process_frame
+		worst = maxi(worst, Time.get_ticks_msec() - last)
+		last = Time.get_ticks_msec()
+		if last - t0 > 15000:
+			expect(false, "Werkstatt wird in der Lobby nicht vorgeladen")
+			return
+	print("vorgeladen in %d ms, längstes Bild %d ms" % [last - t0, worst])
+	t0 = Time.get_ticks_msec()
+	main._load_room("workshop", "lobby")
+	print("Betreten nach dem Vorladen: %d ms" % (Time.get_ticks_msec() - t0))
+	expect(Time.get_ticks_msec() - t0 < 500, "Betreten nach dem Vorladen dauert zu lange")

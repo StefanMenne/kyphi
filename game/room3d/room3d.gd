@@ -28,9 +28,13 @@ var _hover := ""
 var _highlight := StandardMaterial3D.new()
 
 
+static func model_path(room_id: String) -> String:
+	return "res://assets/rooms3d/%s.glb" % room_id
+
+
 func setup() -> void:
 	bg_size = Vector2(1344, 768)
-	_model = (load("res://assets/rooms3d/%s.glb" % id) as PackedScene).instantiate()
+	_model = (load(model_path(id)) as PackedScene).instantiate()
 	add_child(_model)
 	for mi: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
 		mi.material_override = _baked_material(mi)
