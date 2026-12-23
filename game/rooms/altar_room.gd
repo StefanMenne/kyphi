@@ -1,71 +1,157 @@
-extends Room
+extends Room3D
 ## Altarraum: Rauchmelder, Asche, Ruß, Altarschrank, Westwand mit Paneel 4 und Stahltür.
+## Maße wie in kyphi-assets/rooms3d/altar_room/scene.py.
 
-const UV := Color(0.55, 0.42, 0.95)
+const UV := Color(0.30, 0.22, 0.62)
+const UV_SHELLAC := Color(0.35, 1.0, 0.45, 0.3)
+const PODIUM_H := 2.38
+## Freitreppe: z oben, z unten; Stufentiefe
+const STAIRS_TOP := 7.4
+const STAIRS_FOOT := 12.16
+const TREAD := 0.34
+const RISE := 0.17
+## halbe Breite von Treppe und Podest
+const STAIRS_X := 4.2
+const PODIUM_X := 8.0
 
-## steht, solange das Flag ladder_up gesetzt ist (auf dem Podest unter dem Rauchmelder)
-var ladder: Sprite2D
-var smoke: CPUParticles2D
-
-
-func _init() -> void:
-	asset_dir = "altarraum"
+var smoke := CPUParticles3D.new()
 
 
 func build() -> void:
-	tint = Color(0.68, 0.63, 0.6)
-	ladder = add_sprite(load("res://assets/scenes/altarraum/sprites/ladder.png"), Vector2.ZERO)
-	movable("ladder", ladder)
-	# wie Martin im Licht des Raums
-	ladder.modulate = tint
-	move_child(ladder, 1)
-	smoke = CPUParticles2D.new()
-	smoke.amount = 40
-	smoke.lifetime = 2.5
-	smoke.direction = Vector2(0, -1)
-	smoke.spread = 12
-	smoke.gravity = Vector2(0, -12)
-	smoke.initial_velocity_min = 12
-	smoke.initial_velocity_max = 22
-	smoke.scale_amount_min = 3
-	smoke.scale_amount_max = 6
-	smoke.color = Color(0.85, 0.85, 0.85, 0.35)
-	smoke.emitting = false
-	add_child(smoke)
+	# Halle vorn, Treppe, oben um den Baldachin herum (vor ihm und an den Seiten)
+	floor_poly = PackedVector2Array([
+		Vector2(-9.4, 12.7), Vector2(-3.75, 12.7), Vector2(-3.75, 4.3), Vector2(-2.75, 4.3), Vector2(-2.75, 6.55),
+		Vector2(2.75, 6.55), Vector2(2.75, 4.3), Vector2(3.75, 4.3), Vector2(3.75, 12.7), Vector2(9.4, 12.7),
+		Vector2(9.4, 16.0), Vector2(-9.4, 16.0)])
+	camera_box = AABB(Vector3(-9.7, 0.25, 0.4), Vector3(19.4, 9.0, 17.9))
+	camera.max_dist = 11.0
+	camera.min_pitch = -14.0
+	camera.view(0.0, 1.0, 7.5)
+	# vor dem Baldachin: Rauchmelder und Ruß über Martins Kopf sichtbar
+	camera.lifts = [[Rect2(-3.0, 4.0, 6.0, 4.0), 2.3, -3.0]]
+	_camera_solids()
+	doors = {"workshop_door": -80.0, "steel_door": -80.0}
+	entries = {
+		"": [Vector3(0, 0, 14.5), 180.0, ""],
+		"workshop": [Vector3(-9.0, 0, 14.33), 90.0, "workshop_door"],
+		"museum_station": [Vector3(9.0, 0, 16.0), -90.0, "steel_door"],
+	}
+	walks = {"altar": Vector2(-2.75, 4.5), "podium": Vector2(-6.1, 12.7), "podium2": Vector2(4.6, 12.7),
+		"cabinet": Vector2(6.1, 12.7), "pillar_1": Vector2(-7.1, 12.7), "pillar_4": Vector2(7.1, 12.7),
+		"ladder": Vector2(1.3, 6.55), "detector": Vector2(1.3, 6.55)}
+	# kühles Oberlicht, warme Strahler von vorn
+	martin_light(Vector3(-55, -20, 0), 0.35, Color(0.8, 0.88, 1.0))
+	martin_light(Vector3(-20, 25, 0), 0.4, Color(1.0, 0.86, 0.68))
+	_setup_smoke()
 
 	hotspot("podium", "Podest")
-	hotspot("pillars", "Säulen")
-	hotspot("pillars2", "Säulen")
-	hotspot("cabinet", "Altarschrank")
+	hotspot("podium2", "Podest")
+	for i in 12:
+		hotspot("pillar_%d" % (i + 1), "Säulen")
+	hotspot("cabinet", "Altarschrank", "hip")
 	hotspot("altar", "Opferaltar")
 	hotspot("ash", "Räucheraltar mit Asche")
-	hotspot("soot", "Ruß an der Decke")
-	hotspot("detector", "Rauchmelder")
-	hotspot("ladder", "Leiter")
+	hotspot("soot", "Ruß an der Decke", "high")
+	hotspot("detector", "Rauchmelder", "high")
+	hotspot("ladder", "Leiter", "hip")
 	for i in 5:
-		# von hinten (links im Bild) nach vorn nummeriert, wie im Notizbuch
-		hotspot("panel_%d" % (i + 1), "Paneel %d" % (i + 1))
-	hotspot("steel_door", "Stahltür mit Kartenleser")
-	hotspot("workshop_door", "Tür zur Werkstatt")
+		# von hinten nach vorn nummeriert, wie im Notizbuch
+		hotspot("panel_%d" % (i + 1), "Paneel %d" % (i + 1), "high")
+	hotspot("steel_door", "Stahltür mit Kartenleser", "hip")
+	hotspot("workshop_door", "Tür zur Werkstatt", "hip")
 	set_verbs({"workshop_door": "go"})
 
 
+## Podest, Treppe, Altäre, Baldachin und Säulen
+func _camera_solids() -> void:
+	var solid := func(a: Vector3, b: Vector3): camera.solids.append(AABB(a, b - a))
+	solid.call(Vector3(-PODIUM_X, 0, 0), Vector3(PODIUM_X, PODIUM_H, STAIRS_TOP))
+	for s in [-1.0, 1.0]:
+		var x: float = minf(s * STAIRS_X, s * PODIUM_X)
+		solid.call(Vector3(x, 0, STAIRS_TOP), Vector3(x + PODIUM_X - STAIRS_X, PODIUM_H, STAIRS_FOOT + 0.1))
+	for i in 13:
+		var z := STAIRS_FOOT - i * TREAD
+		solid.call(Vector3(-STAIRS_X, 0, z - TREAD), Vector3(STAIRS_X, (i + 1) * 0.17, z))
+	solid.call(Vector3(-3.2, PODIUM_H, 0.5), Vector3(3.2, PODIUM_H + 1.55, 3.8))
+	solid.call(Vector3(-2.6, PODIUM_H + 3.0, 3.5), Vector3(2.6, PODIUM_H + 3.75, 6.5))
+	solid.call(Vector3(-7.7, PODIUM_H + 4.9, 0), Vector3(7.7, PODIUM_H + 6.3, 7.5))
+	for z in [6.6, 3.75, 0.9]:
+		for x in [-7.1, -4.7, 4.7, 7.1]:
+			solid.call(Vector3(x - 0.5, PODIUM_H, z - 0.5), Vector3(x + 0.5, PODIUM_H + 4.9, z + 0.5))
+
+
+func ground(p: Vector2) -> float:
+	if absf(p.x) > PODIUM_X or (absf(p.x) > STAIRS_X and p.y > STAIRS_FOOT):
+		return 0.0
+	if absf(p.x) > STAIRS_X:
+		return PODIUM_H
+	# Rampe durch die Mitten der Stufen, etwas tiefer: gebeugte Knie, sonst reicht das hintere Bein nicht hinunter
+	return clampf((_steps(p) + 0.5) * RISE - 0.06, 0.0, PODIUM_H)
+
+
+func ground_step(p: Vector2) -> float:
+	if absf(p.x) > STAIRS_X or p.y >= STAIRS_FOOT or p.y <= STAIRS_TOP:
+		return ground(p)
+	return ceilf(_steps(p)) * RISE
+
+
+func steps(p: Vector2) -> float:
+	var on := absf(p.x) <= STAIRS_X and p.y < STAIRS_FOOT + TREAD and p.y > STAIRS_TOP
+	return _steps(p) if on else NAN
+
+
+func _steps(p: Vector2) -> float:
+	return (STAIRS_FOOT - p.y) / TREAD
+
+
+func _setup_smoke() -> void:
+	smoke.amount = 40
+	smoke.lifetime = 2.5
+	smoke.direction = Vector3.UP
+	smoke.spread = 8.0
+	smoke.gravity = Vector3(0, 0.06, 0)
+	smoke.initial_velocity_min = 0.12
+	smoke.initial_velocity_max = 0.22
+	smoke.local_coords = false
+	smoke.scale_amount_min = 0.5
+	smoke.scale_amount_max = 1.3
+	smoke.emitting = false
+	var g := Gradient.new()
+	g.offsets = [0.0, 0.2, 1.0]
+	g.colors = [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+	smoke.color_ramp = g
+	var puff := QuadMesh.new()
+	puff.size = Vector2(0.13, 0.13)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.billboard_keep_scale = true
+	m.vertex_color_use_as_albedo = true
+	m.albedo_color = Color(0.9, 0.9, 0.92, 0.5)
+	m.albedo_texture = SoftShadow._blob_texture()
+	puff.material = m
+	smoke.mesh = puff
+	add_child(smoke)
+
+
 func refresh() -> void:
-	layers["detector_taped"].visible = not Game.flag("tape_removed") or Game.flag("detector_retaped")
-	layers["steel_door_closed"].visible = Game.flag("panel_removed")
-	layers["steel_door_open"].visible = Game.flag("steel_door_open")
-	ladder.visible = Game.flag("ladder_up")
 	# alte Spielstände: ladder_placed hieß früher ladder_up
 	if Game.flag("ladder_placed"):
 		Game.set_flag("ladder_placed", false)
 		Game.set_flag("ladder_up")
-		ladder.visible = true
+	show_thing("ladder", Game.flag("ladder_up"))
+	show_thing("panel_4", not Game.flag("panel_removed"))
+	_node("tool_plugs_4").visible = not Game.flag("plugs_removed") and not Game.flag("panel_removed")
+	_node("tool_tape").visible = not Game.flag("tape_removed") or Game.flag("detector_retaped")
 
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	super(dt)
 	smoke.emitting = Game.has("cone_saucer")
-	var p: Node2D = Game.main.player
-	smoke.position = p.position + Vector2(28, -127) * p.scale
+	# die Untertasse vor der Brust
+	var p: Node3D = Game.main.player
+	smoke.position = p.position + p.basis.z * 0.42 + Vector3(0, 1.15, 0)
 
 
 func is_active(hid: String) -> bool:
@@ -87,10 +173,8 @@ func on_enter(_from: String) -> void:
 
 func look(hid: String) -> void:
 	match hid:
-		"podium":
+		"podium", "podium2":
 			await say("Das Podest. Nachgebaut nach den Grabungsfotos, Stufe für Stufe.")
-		"pillars", "pillars2":
-			await say("Die Säulen. Bemalt, nicht original, aber gut gemacht.")
 		"cabinet":
 			await say("Der Altarschrank. Eine Nachbildung, ins Podest eingebaut. Ich lagere darin Material.")
 		"altar":
@@ -123,6 +207,8 @@ func look(hid: String) -> void:
 					await say("Dreikant-Sicherheitsschrauben. Hinter einer Wandverkleidung aus den Zwanzigern.")
 				else:
 					await say("Eichenpaneele, angeblich aus den 1920er-Jahren. Holzzapfen verdecken die Schraubenköpfe.")
+			elif hid.begins_with("pillar_"):
+				await say("Die Säulen. Bemalt, nicht original, aber gut gemacht.")
 			else:
 				await super(hid)
 
@@ -136,7 +222,7 @@ func use(hid: String) -> void:
 			if Game.flag("ladder_up") and Game.flag("dictaphone_hidden") and not Game.flag("night_done"):
 				await refuse("Und die Leiter bleibt unter dem Melder stehen? Die würde mich verraten. Die muss weg.")
 				return
-			await go("workshop", "workshop_door_open")
+			await go("workshop", "workshop_door")
 		"cabinet":
 			await cabinet()
 		"detector":
@@ -152,7 +238,7 @@ func use(hid: String) -> void:
 			await refuse("Nicht anfassen. Das ist ein Befund.")
 		"steel_door":
 			if Game.flag("steel_door_open"):
-				await go("museum_station")
+				await go("museum_station", "steel_door")
 			else:
 				await say("Verschlossen. Daneben ein Kartenleser.")
 		_:
@@ -164,7 +250,7 @@ func use(hid: String) -> void:
 
 func use_item(hid: String, item: String) -> void:
 	match [hid, item]:
-		["detector", "ladder"], ["soot", "ladder"], ["podium", "ladder"], ["altar", "ladder"], ["ash", "ladder"]:
+		["detector", "ladder"], ["soot", "ladder"], ["podium", "ladder"], ["podium2", "ladder"], ["altar", "ladder"], ["ash", "ladder"]:
 			await set_up_ladder()
 		["detector", "tweezers"]:
 			await on_ladder(take_hair)
@@ -391,13 +477,28 @@ func panel(n: int, item: String) -> void:
 			await super.use_item("panel_%d" % n, item)
 
 
+## UV-Lampe: Der Raum wird dunkel, alter Schellack leuchtet grünlich; die neuen Zapfen an Paneel 4 bleiben dunkel.
 func _uv_glow() -> void:
 	if Game.fast:
 		return
+	var shellac := _highlight.duplicate() as StandardMaterial3D
+	shellac.albedo_color = Color(UV_SHELLAC, 0.0)
+	for i in 5:
+		(_things["panel_%d" % (i + 1)]["node"] as MeshInstance3D).material_overlay = shellac
+	var all: Array = _model.find_children("*", "MeshInstance3D", true, false)
+	var tint := func(c: Color):
+		for mi: MeshInstance3D in all:
+			if not mi.name.begins_with("shadow_"):
+				(mi.material_override as StandardMaterial3D).albedo_color = c
 	var tw := create_tween()
-	tw.tween_property(self, "modulate", UV, 0.3)
-	tw.tween_interval(1.2)
-	tw.tween_property(self, "modulate", Color.WHITE, 0.4)
+	tw.tween_method(tint, Color.WHITE, UV, 0.3)
+	tw.parallel().tween_property(shellac, "albedo_color:a", UV_SHELLAC.a, 0.3)
+	tw.tween_interval(1.6)
+	tw.tween_method(tint, UV, Color.WHITE, 0.4)
+	tw.parallel().tween_property(shellac, "albedo_color:a", 0.0, 0.4)
+	tw.tween_callback(func():
+		for i in 5:
+			(_things["panel_%d" % (i + 1)]["node"] as MeshInstance3D).material_overlay = null)
 	await Game.wait(0.4)
 
 
@@ -409,7 +510,7 @@ func open_steel_door() -> void:
 	await say("… Grün.")
 	await say("Hollmann hat ihnen die Karte abgenommen. Und dafür bezahlt.", "martin/black_card")
 	Game.set_flag("steel_door_open")
-	refresh()
+	_swing("steel_door", doors["steel_door"])
 	await Game.wait(0.8)
 	await narrate("[Dahinter eine enge Aufzugskabine. Kühle Luft und der Geruch von Kyphi steigen herauf.]")
 	await narrate("[Aus der Tiefe dringt ein an- und abschwellendes Rauschen, wie von einem Zug, der sehr schnell vorbeifährt.]")

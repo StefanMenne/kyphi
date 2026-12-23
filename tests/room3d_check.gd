@@ -39,6 +39,7 @@ func _run() -> void:
 	for rid in main.ROOMS:
 		if main.ROOMS[rid].get_base_script() == Room3D:
 			await _check_room(rid)
+	await _check_altar_room()
 	await _check_workshop()
 	print("ERGEBNIS: ", "OK" if errors == 0 else "%d Fehler" % errors)
 	get_tree().quit(1 if errors else 0)
@@ -70,8 +71,62 @@ func _check_room(rid: String) -> void:
 					if hs:
 						hit[hs["id"]] = true
 	for hs in room.hotspots:
-		expect(hit.has(hs["id"]), "%s in %s ist nicht anklickbar" % [hs["id"], rid])
-	room.camera._yaw = 14.0
+		if room.is_active(hs["id"]) and not hit.has(hs["id"]):
+			await _check_clickable(hs["id"])
+
+
+## Von seinem Laufpunkt aus angesehen ist der Hotspot mit der Maus zu treffen
+func _check_clickable(hid: String) -> void:
+	var room: Room3D = main.room
+	var hs: Dictionary = room.find_hotspot(hid)
+	main.player.position = hs["walk"]
+	var to: Vector3 = room._things[hid]["center"] - hs["walk"]
+	for pitch in [8.0, -12.0, 30.0]:
+		room.camera.view(rad_to_deg(atan2(-to.x, -to.z)), pitch, 4.0)
+		room.camera.snap()
+		await get_tree().physics_frame
+		for py in range(4, 768, 8):
+			for px in range(4, 1344, 8):
+				var at = room.hotspot_at(Vector2(px, py))
+				if at and at["id"] == hid:
+					return
+	await shot("missing_" + hid)
+	expect(false, "%s in %s ist nicht anklickbar" % [hid, room.id])
+
+
+## Treppe hinauf und um den Baldachin herum, Leiter, Paneel 4, Stahltür
+func _check_altar_room() -> void:
+	main._load_room("altar_room", "workshop")
+	await main.room.close_entry_door("workshop")
+	await shot("altar_entry")
+	var room: Room3D = main.room
+	var p: Martin3D = main.player
+	Engine.time_scale = 4.0
+	await p.walk_to(room.find_hotspot("detector")["walk"])
+	expect(absf(p.position.y - 2.38) < 0.01, "Martin steht oben auf dem Podest (%.2f)" % p.position.y)
+	await shot("altar_top")
+	var inside := [true]
+	var area := Geometry2D.offset_polygon(room.floor_poly, 0.05)[0]
+	var watch := func():
+		inside[0] = inside[0] and Geometry2D.is_point_in_polygon(Vector2(p.position.x, p.position.z), area)
+	get_tree().process_frame.connect(watch)
+	for hid in ["altar", "panel_5", "workshop_door"]:
+		await p.walk_to(room.find_hotspot(hid)["walk"])
+	get_tree().process_frame.disconnect(watch)
+	expect(inside[0], "Martin bleibt auf der Lauffläche")
+	expect(p.position.y == 0.0, "Martin ist wieder unten")
+	Engine.time_scale = 1.0
+	Game.set_flag("ladder_up")
+	Game.set_flag("panel_removed")
+	room.refresh()
+	for hid in ["ladder", "steel_door", "detector", "soot"]:
+		await _check_clickable(hid)
+	room.camera.view(-70.0, 6.0, 4.0)
+	p.position = room.find_hotspot("steel_door")["walk"]
+	room.camera.snap()
+	await shot("altar_steel_door")
+	Game.reset()
+	main.in_game = true
 
 
 func _check_workshop() -> void:

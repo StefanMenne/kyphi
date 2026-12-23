@@ -9,6 +9,7 @@ const FOOT_ALPHA := 0.85
 const FOOT_LIFT := 0.22     # m über dem Boden: ab hier ist der Fußschatten weg
 
 var _skel: Skeleton3D
+var _ground: Callable       # Höhe des Bodens an (x, z)
 var _hip := -1
 var _feet: Array[int] = []
 var _toes: Array[int] = []
@@ -17,8 +18,10 @@ var _body: MeshInstance3D
 var _foot: Array[MeshInstance3D] = []
 
 
-func _init(skel: Skeleton3D) -> void:
+func _init(skel: Skeleton3D, ground: Callable) -> void:
 	_skel = skel
+	_ground = ground
+	_skel.skeleton_updated.connect(_update)
 	_hip = _skel.find_bone("DEF-spine")
 	var tex := _blob_texture()
 	_body = _blob(tex, Vector2(1.25, 1.0))
@@ -29,17 +32,22 @@ func _init(skel: Skeleton3D) -> void:
 	_rest = _skel.get_bone_global_rest(_feet[0]).origin.y
 
 
-func _process(_dt: float) -> void:
+## nach der Animation und FootIK
+func _update() -> void:
 	var hip := _bone(_hip)
-	_body.global_position = Vector3(hip.x, Y, hip.z)
+	_body.global_position = _on_ground(hip, Y)
 	_fade(_body, BODY_ALPHA)
 	for i in 2:
 		var heel := _bone(_feet[i])
 		var toe := _bone(_toes[i])
 		var mid := (heel + toe) / 2.0
-		_foot[i].global_position = Vector3(mid.x, Y + 0.001, mid.z)
+		_foot[i].global_position = _on_ground(mid, Y + 0.001)
 		_foot[i].global_rotation = Vector3(0, atan2(toe.x - heel.x, toe.z - heel.z), 0)
-		_fade(_foot[i], FOOT_ALPHA * clampf(1.0 - (heel.y - _rest) / FOOT_LIFT, 0.0, 1.0))
+		_fade(_foot[i], FOOT_ALPHA * clampf(1.0 - (heel.y - _ground.call(Vector2(heel.x, heel.z)) - _rest) / FOOT_LIFT, 0.0, 1.0))
+
+
+func _on_ground(p: Vector3, over: float) -> Vector3:
+	return Vector3(p.x, _ground.call(Vector2(p.x, p.z)) + over, p.z)
 
 
 func _bone(i: int) -> Vector3:

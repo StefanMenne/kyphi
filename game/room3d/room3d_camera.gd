@@ -9,14 +9,24 @@ const CENTER := Vector2(672, 297)
 const FOCAL := 900.0                     # Brennweite in Pixeln
 const KEY_SPEED := 250.0                 # Pfeiltasten, entspricht Mausweg in Pixeln je Sekunde
 const LOOK_AT_Y := 1.15                  # Höhe des Blickpunkts an Martin
+const LIFT_TIME := 0.8                   # s bis der Blickpunkt in einer lifts-Zone oben ist
 
 var target: Node3D
 var box := AABB()
+## Körper, die nicht zwischen Kamera und Martin geraten sollen (Säulen, Podest): die Kamera rückt davor
+var solids: Array[AABB] = []
+## Bereiche am Boden, in denen die Kamera über Martins Kopf hinweg nach oben blickt: [Rect2 (x, z), Höhe des
+## Blickpunkts, höchste Neigung beim Betreten]
+var lifts: Array = []
+var max_dist := 5.0
+var min_pitch := -5.0
 ## Pfeiltasten wirken (nicht im Menü)
 var keys := false
 var _yaw := 14.0
 var _pitch := 12.0
 var _dist := 3.0
+var _look_y := LOOK_AT_Y
+var _lifted := false
 
 
 func _init() -> void:
@@ -29,21 +39,48 @@ func _init() -> void:
 
 func orbit(rel: Vector2) -> void:
 	_yaw -= rel.x * 0.3
-	_pitch = clampf(_pitch + rel.y * 0.2, -5.0, 60.0)
+	_pitch = clampf(_pitch + rel.y * 0.2, min_pitch, 60.0)
 
 
 func zoom(k: float) -> void:
-	_dist = clampf(_dist * k, 1.2, 5.0)
+	_dist = clampf(_dist * k, 1.2, max_dist)
+
+
+## Anfangsansicht des Raums (Grad, Meter)
+func view(yaw: float, pitch: float, dist: float) -> void:
+	_yaw = yaw
+	_pitch = pitch
+	_dist = dist
+
+
+## Zone, in der Martin steht: Blickpunkt heben; die Neigung nur beim Betreten, danach darf der Spieler sie ändern
+func _update_lift(dt: float) -> void:
+	var want := LOOK_AT_Y
+	var inside := false
+	for l in lifts:
+		if (l[0] as Rect2).has_point(Vector2(target.position.x, target.position.z)):
+			inside = true
+			want = l[1]
+			if not _lifted:
+				_pitch = minf(_pitch, l[2])
+	_lifted = inside
+	_look_y = move_toward(_look_y, want, absf(want - _look_y) * minf(dt / LIFT_TIME * 3.0, 1.0))
 
 
 func snap() -> void:
+	_update_lift(INF)
 	transform = _goal()
 
 
 func _goal() -> Transform3D:
 	var b := Basis.from_euler(Vector3(deg_to_rad(-_pitch), deg_to_rad(_yaw), 0))
-	var p := target.position + Vector3(0, LOOK_AT_Y, 0) + b.z * _dist
-	return Transform3D(b, p.clamp(box.position, box.end))
+	var look := target.position + Vector3(0, _look_y, 0)
+	var p := (look + b.z * _dist).clamp(box.position, box.end)
+	for s in solids:
+		var hit = s.intersects_segment(look, p)
+		if hit != null:
+			p = look + (p - look).limit_length(maxf(look.distance_to(hit) - 0.15, 0.6))
+	return Transform3D(b, p)
 
 
 func _process(dt: float) -> void:
@@ -51,6 +88,7 @@ func _process(dt: float) -> void:
 		return
 	if keys:
 		orbit(Input.get_vector("ui_right", "ui_left", "ui_down", "ui_up") * KEY_SPEED * dt)
+	_update_lift(dt)
 	transform = transform.interpolate_with(_goal(), 1.0 - exp(-6.0 * dt))
 
 

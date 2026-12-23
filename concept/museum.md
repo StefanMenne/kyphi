@@ -63,10 +63,11 @@ Der Altarraum ist Martins aktuelles Restaurierungsprojekt und das Herz von Teil 
 
 Eigentlich ist der Altarraum ein Ausstellungsraum des öffentlichen Bereichs. Während der Restaurierung ist er für Besucher gesperrt: Der Besucherzugang ist von der Ausstellungsseite her mit einer Bauwand verschlossen. Er liegt außerhalb des Bildausschnitts und spielt im Spiel keine Rolle. Deshalb kann nachts niemand unbemerkt durch den Besuchereingang kommen, und die Spur führt zur Westwand.
 
-- **Altägyptischer Opferaltar** (6 × 3 m) und **Räucheraltar** (4 × 4 m) auf einem gemeinsamen Podest, das über zehn Stufen erreichbar und von großen Säulen umgeben ist; auf dem Räucheraltar liegt feine Asche, die süßlich nach Harz und Honig riecht
-- **Ruß** an der Decke direkt über dem Altar
-- **Rauchmelder** an der Decke, mit Klebeband abgedeckt
-- **Altarschrank**: eine Nachbildung, in der Martin Material lagert; ein gutes Versteck für das Diktiergerät
+- **Altägyptischer Opferaltar** (6 × 3 m) und davor ein kleiner **Räucheraltar** (1 × 1 m) auf einem gemeinsamen Podest in der Anlage des Pergamonaltars: Freitreppe mit 14 Stufen zwischen zwei Flügeln, umlaufender Relieffries, oben große bemalte Säulen; auf dem Räucheraltar liegt feine Asche, die süßlich nach Harz und Honig riecht
+- **Baldachin** aus Stein über dem Räucheraltar, so niedrig, dass Martin seine Decke von der Malerleiter aus erreicht (die Hallendecke ist 10 m hoch)
+- **Ruß** an der Decke des Baldachins, direkt über dem Altar
+- **Rauchmelder** an derselben Decke, seitlich versetzt, mit Klebeband abgedeckt
+- **Altarschrank**: Nische mit zwei Türen vorn im rechten Flügel des Podests, eine Nachbildung, in der Martin Material lagert; ein gutes Versteck für das Diktiergerät
 - **Holzverkleidung an der Westwand**: Eichenpaneele, angeblich aus den 1920er-Jahren
 - **Türen** (sichtbar und benutzbar):
   - Tür zur Werkstatt, links; von Anfang an benutzbar

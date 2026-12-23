@@ -57,11 +57,13 @@ Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geo
 ## 3D-Räume
 
 Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
-(bisher in 3D: Werkstatt). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+(bisher in 3D: Werkstatt, Altarraum). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
 Grafik viel schneller sind.
 
 - **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.
-  Lauffläche, Eingänge und Licht für Martin stehen im Raumskript in Metern, eine `.json` gibt es nicht.
+  Lauffläche, Eingänge und Licht für Martin stehen im Raumskript in Metern, eine `.json` gibt es nicht. Martin geht um
+  die Ecken der Lauffläche herum; Treppen beschreiben `ground()`, `ground_step()` und `steps()`
+  (`FootIK` setzt die Füße auf die Stufen), Bereiche mit Blick nach oben `camera.lifts`, große Körper für die Kamera `camera.solids`.
 - **Modell:** `assets/rooms3d/<raum>.glb`, Licht und Material sind in die Texturen eingebrannt. Gebaut wird es im Repo
   kyphi-assets (`rooms3d/`).
 - **Ablage:** Die GLBs sind Bauergebnisse und liegen nicht in Git, sondern im Release
@@ -87,8 +89,9 @@ Bauen prüfen: `godot --headless --path . --script res://tools/fetch_rooms.gd --
 **Noch zu entscheiden oder offen:**
 
 - Personen (bisher 2D-Bilder) in 3D-Räumen; zuerst nötig für Frau Ackermann in der Lobby.
-- Videos, die nahtlos an einen gemalten Raum anschließen, z. B. die Liftfahrt nach dem Altarraum.
-- `Room3D` kann noch keine Treppen, Hindernisse (nur gerade Wege) und keine Nahansichten.
+- Videos, die nahtlos an einen gemalten Raum anschließen: Die Liftfahrt nach dem Altarraum zeigt am Anfang noch den
+  gemalten Raum. Das Titelbild ist ebenfalls noch der gemalte Altarraum (`game/ui.gd`).
+- `Room3D` kann noch keine Nahansichten und nur eine Bodenhöhe je Punkt (`ground()`), also keine Brücken.
 - `run.bat` ist mit den 3D-Räumen noch nicht unter Windows getestet.
 - Ganz am Ende, wenn alle gemalten Räume weg sind: Git-Historie einmal neu schreiben, damit das Repo klein wird.
 

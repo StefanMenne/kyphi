@@ -20,6 +20,8 @@ var camera_box := AABB(Vector3(-2, 0.2, 0.2), Vector3(4, 2, 6))
 ## Türen: hid -> Winkel des offenen Türblatts in Grad
 var doors := {}
 var camera := Room3DCamera.new()
+## Laufpunkte (x, z), wo der nächste Punkt der Lauffläche nicht passt: hid -> Vector2
+var walks := {}
 
 var _model: Node3D
 ## hid -> {node, shadow (oder null), body, center (Mitte in Weltkoordinaten)}
@@ -112,7 +114,7 @@ func _link_hotspot(hs: Dictionary) -> void:
 	node.add_child(body)
 	var center := node.transform * aabb.get_center()
 	_things[hid] = {"node": node, "shadow": _node("shadow_" + hid), "body": body, "center": center}
-	hs["walk"] = floor_point(center)
+	hs["walk"] = floor_point(center) if not walks.has(hid) else floor_point(Vector3(walks[hid].x, 0, walks[hid].y))
 
 
 func _node(n: String) -> MeshInstance3D:
@@ -131,7 +133,38 @@ func show_thing(hid: String, on: bool) -> void:
 ## Nächster begehbarer Punkt
 func floor_point(p: Vector3) -> Vector3:
 	var q := clamp_to_floor(Vector2(p.x, p.z))
-	return Vector3(q.x, 0, q.y)
+	return Vector3(q.x, ground(q), q.y)
+
+
+## Höhe des Bodens an (x, z), auf Treppen als Rampe; gilt auch neben der Lauffläche (Klicks auf den Boden)
+func ground(_p: Vector2) -> float:
+	return 0.0
+
+
+## Zahl der Stufen ab dem Fuß der Treppe (Kommazahl), NAN neben der Treppe
+func steps(_p: Vector2) -> float:
+	return NAN
+
+
+## Höhe für Martins Füße und Schatten: auf Treppen die Stufe
+func ground_step(p: Vector2) -> float:
+	return ground(p)
+
+
+## Weg auf der Lauffläche von a nach b (beide darauf) um ihre Ecken herum: Sichtbarkeitsgraph und A*
+func way(a: Vector2, b: Vector2) -> PackedVector2Array:
+	# etwas größer, damit Punkte und Kanten auf dem Rand als innen gelten
+	var area := Geometry2D.offset_polygon(floor_poly, 0.02)[0]
+	var points := PackedVector2Array([a, b])
+	points.append_array(floor_poly)
+	var star := AStar2D.new()
+	for i in points.size():
+		star.add_point(i, points[i])
+		for j in i:
+			if Geometry2D.clip_polyline_with_polygon(PackedVector2Array([points[j], points[i]]), area).is_empty():
+				star.connect_points(j, i)
+	var path := star.get_point_path(0, 1)
+	return path.slice(1) if not path.is_empty() else PackedVector2Array([b])
 
 
 # Schnittstelle zu main.gd
@@ -171,12 +204,27 @@ func face_for_look(hs: Dictionary) -> void:
 	face_hotspot(hs)
 
 
-## Boden unter dem Mauszeiger, null über dem Horizont
+## Boden unter dem Mauszeiger, null wenn der Sehstrahl keinen trifft
 func walk_target(mouse: Vector2) -> Variant:
 	var dir := camera.ray(mouse)
-	if dir.y > -0.001:
-		return null
-	return camera.global_position + dir * (camera.global_position.y / -dir.y)
+	var from := camera.global_position
+	var above := 0.0
+	while above < camera.far:
+		var t := above + 0.1
+		if not _over_ground(from + dir * t):
+			for i in 6:
+				var mid := (above + t) / 2.0
+				if _over_ground(from + dir * mid):
+					above = mid
+				else:
+					t = mid
+			return from + dir * t
+		above = t
+	return null
+
+
+func _over_ground(p: Vector3) -> bool:
+	return p.y > ground(Vector2(p.x, p.z))
 
 
 func hotspot_at(mouse: Vector2) -> Variant:

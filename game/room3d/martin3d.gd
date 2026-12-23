@@ -10,6 +10,9 @@ const HEIGHT := 1.8
 const IDLE := "Idle_Subtle"
 const WALK := "Walk"
 const TURN_SPEED := 10.0
+## Anteil des Laufzyklus, bei dem der Körper auf der Treppe über der Stufenmitte ist, wenn der linke Fuß mitten auf
+## ihr steht (gemessen: die Fußmitte liegt bei 0.22 rund 5 cm vor dem Körper)
+const LEFT_STANCE := 0.29
 const MOUTH_FRAMES := 5
 ## Zeitpunkt des Zugreifens, Anteil der Geste
 const CONTACT := 0.45
@@ -21,10 +24,12 @@ var hand := BoneAttachment3D.new()
 
 var _speed: float
 var _anim: AnimationPlayer
+var _legs: FootIK
 var _mouth: StandardMaterial3D
 var _mouth_next := 0.0
 var _want_yaw := 0.0
-var _goal := Vector3.ZERO
+## restliche Wegpunkte (x, z)
+var _path := PackedVector2Array()
 var _walking := false
 var _token := 0
 
@@ -42,7 +47,10 @@ func _init() -> void:
 	for a in [IDLE, WALK]:
 		_anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	_anim.play(IDLE)
-	add_child(SoftShadow.new(skel))
+	var step := func(p: Vector2) -> float: return room.ground_step(p) if room else 0.0
+	_legs = FootIK.new(step)
+	skel.add_child(_legs)
+	add_child(SoftShadow.new(skel, step))
 
 
 ## Das GLB leuchtet selbst (für Betrachter ohne Licht); hier soll das Licht des Raums gelten.
@@ -63,12 +71,18 @@ func _setup_material(mi: MeshInstance3D) -> void:
 
 func _process(dt: float) -> void:
 	if _walking:
-		var way := _goal - position
-		_want_yaw = atan2(way.x, way.z)
+		var way := _path[0] - Vector2(position.x, position.z)
+		_want_yaw = atan2(way.x, way.y)
 		# erst drehen, dann gehen
 		var k := clampf(cos(angle_difference(rotation.y, _want_yaw)), 0.0, 1.0)
-		position = position.move_toward(_goal, _speed * k * dt)
-		_walking = position.distance_to(_goal) > 0.01
+		_climb(way.normalized(), dt)
+		_place(Vector2(position.x, position.z).move_toward(_path[0], _speed * _legs.stride * _anim.speed_scale * k * dt))
+		if Vector2(position.x, position.z).distance_to(_path[0]) <= 0.01:
+			_path.remove_at(0)
+			_walking = not _path.is_empty()
+	else:
+		_anim.speed_scale = 1.0
+		_legs.stride = move_toward(_legs.stride, 1.0, dt)
 	rotation.y = lerp_angle(rotation.y, _want_yaw, 1.0 - exp(-TURN_SPEED * dt))
 	_update_mouth(dt)
 
@@ -77,12 +91,13 @@ func _process(dt: float) -> void:
 func walk_to(p: Vector3) -> bool:
 	_token += 1
 	var my := _token
-	_goal = room.floor_point(p)
+	var goal := room.floor_point(p)
 	if Game.fast:
-		position = _goal
+		position = goal
 		await get_tree().process_frame
 		return my == _token
-	if position.distance_to(_goal) > 0.01:
+	if position.distance_to(goal) > 0.01:
+		_path = room.way(Vector2(position.x, position.z), Vector2(goal.x, goal.z))
 		if not _walking:
 			_anim.play(WALK, 0.2)
 		_walking = true
@@ -92,6 +107,31 @@ func walk_to(p: Vector3) -> bool:
 		return false
 	_anim.play(IDLE, 0.3)
 	return true
+
+
+## Auf der Treppe: ein Schritt je Stufe, und das Tempo so nachregeln, dass die Füße mitten auf den Stufen landen
+func _climb(dir: Vector2, dt: float) -> void:
+	var here := Vector2(position.x, position.z)
+	var s := room.steps(here)
+	var rate := (room.steps(here + dir * 0.02) - s) / 0.02    # Stufen je Meter Weg, abwärts negativ
+	var stride := 1.0
+	var tempo := 1.0
+	if not is_nan(rate) and absf(rate) > 0.5:
+		var cycle := _speed * _anim.get_animation(WALK).length
+		stride = minf(1.0, 2.0 / (absf(rate) * cycle))
+		if stride < 1.0 and _anim.current_animation == WALK:
+			var phase := _anim.current_animation_position / _anim.current_animation_length
+			var off := (s - 0.5) * signf(rate) - 2.0 * (phase - LEFT_STANCE)
+			off -= roundf(off)
+			# zu weit gegenüber der Animation: Schritte etwas kürzer, sonst länger
+			stride *= 1.0 - clampf(off * 1.2, -0.25, 0.25)
+			tempo = 1.1
+	_legs.stride = lerpf(_legs.stride, stride, 1.0 - exp(-10.0 * dt))
+	_anim.speed_scale = lerpf(_anim.speed_scale, tempo, 1.0 - exp(-10.0 * dt))
+
+
+func _place(p: Vector2) -> void:
+	position = Vector3(p.x, room.ground(p), p.y)
 
 
 func stop() -> void:

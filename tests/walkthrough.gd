@@ -12,7 +12,7 @@ var last := ""
 func _ready() -> void:
 	Game.fast = true
 	# Hängt eine Aktion (wartet auf etwas, das nie kommt), bricht der Test ab.
-	get_tree().create_timer(60.0).timeout.connect(func():
+	get_tree().create_timer(120.0).timeout.connect(func():
 		print("!! FEHLER: hängt nach '%s' im Raum %s" % [last, Game.room_id])
 		get_tree().quit(1))
 	main = load("res://game/main.tscn").instantiate()

@@ -544,51 +544,13 @@
    }
   },
   "altarraum": {
-   "name": "Altarraum",
+   "name": "Altarraum, gemalt (nur noch Titelbild; der Raum ist in 3D)",
    "background": "scenes/altarraum/background.png",
    "size": [
     2048,
     576
    ],
-   "layers": {
-    "detector_taped": {
-     "name": "Rauchmelder abgeklebt (Hintergrund: Melder frei)",
-     "type": "state",
-     "file": "scenes/altarraum/sprites/detector_taped.png",
-     "x": 984,
-     "y": 0,
-     "w": 67,
-     "h": 43
-    },
-    "workshop_door_open": {
-     "name": "Tür zur Werkstatt offen",
-     "type": "door",
-     "file": "scenes/altarraum/sprites/workshop_door_open.png",
-     "x": 43,
-     "y": 165,
-     "w": 101,
-     "h": 315
-    },
-    "steel_door_closed": {
-     "name": "Paneel 4 abgenommen: Stahltür mit Kartenleser",
-     "type": "state",
-     "file": "scenes/altarraum/sprites/steel_door_closed.png",
-     "x": 1776,
-     "y": 48,
-     "w": 176,
-     "h": 428
-    },
-    "steel_door_open": {
-     "name": "Stahltür offen, Treppe nach unten (über „Paneel 4 abgenommen“)",
-     "type": "door",
-     "file": "scenes/altarraum/sprites/steel_door_open.png",
-     "x": 1760,
-     "y": 124,
-     "w": 205,
-     "h": 391,
-     "requires": "steel_door_closed"
-    }
-   }
+   "layers": {}
   },
   "depot": {
    "name": "Keller mit Depot",
