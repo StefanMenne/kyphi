@@ -115,6 +115,17 @@ func _ready() -> void:
 		title_menu()
 
 
+## Beim Beenden freigeben, was gerade in keinem Raum hängt: die andere Martin-Figur (im Titelmenü beide) und
+## verlassene Räume. Sonst meldet Godot Speicherlecks.
+func _exit_tree() -> void:
+	for p: Node in _players.values():
+		if p.get_parent() == null:
+			p.free()
+	for r: Node in _old_rooms:
+		r.free()
+	_old_rooms.clear()
+
+
 ## Fenster schließen: speichern wie „Beenden“ im Pausenmenü. Mitten in einer Aktion (busy) nicht, sonst könnte ein
 ## halb abgelaufenes Skript im Spielstand landen; dann gilt der letzte Stand (Raumwechsel, Menü).
 func _notification(what: int) -> void:
