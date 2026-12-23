@@ -1,1 +1,6 @@
-{}
+{
+ "workshop": {
+  "file": "workshop-v1.glb",
+  "sha256": "02f7f9502aa48ac88cecddf5f03528cdf9aa1fae290ef3ed223c1798daa98c70"
+ }
+}
