@@ -9,8 +9,9 @@ gebaut hat. Das Spiel erscheint in Teilen; in Arbeit ist **Teil 1: Der Zugang**.
 | Pfad | Inhalt | Im Repo |
 |---|---|---|
 | `concept/` | Story und Rätsel der gebauten Orte (`museum.md`, `antarctica.md`); Überblick und Ideen für die übrigen im Repo kyphi-assets (`concept/`) | ja |
-| `assets/` | Fertige Assets: Szenen-Hintergründe mit Ebenen (`scenes/`), Videos (`videos/`, Ogg Theora), Inventar-Icons (`items/`), Verb-Icons (`ui/`), Katalog, Übersicht (`overview.html`); `characters/martin3d/` aus kyphi-3d | ja |
-| `game/` | Spielcode (Godot 4.7, GDScript): `main.gd`, Oberfläche, Martin, Räume in `rooms/` | ja |
+| `assets/` | Fertige Assets: Szenen-Hintergründe mit Ebenen (`scenes/`), Videos (`videos/`, Ogg Theora), Inventar-Icons (`items/`), Verb-Icons (`ui/`), Katalog, Übersicht (`overview.html`); `characters/martin3d/` aus kyphi-3d; `rooms3d/`: Liste der 3D-Räume, ihre GLBs lädt `run.sh` | ja (GLBs der Räume: Release `room-data`) |
+| `game/` | Spielcode (Godot 4.7, GDScript): `main.gd`, Oberfläche, Martin, Räume in `rooms/`, Basis der 3D-Räume in `room3d/` | ja |
+| `tools/` | `fetch_rooms.gd` lädt und prüft die GLBs der 3D-Räume | ja |
 | `tests/` | Automatischer Durchlauf von Teil 1 | ja |
 | `../kyphi-assets` | Neben diesem Repo: Ideen für noch nicht gebaute Orte (`concept/`), Herkunft, Fixpunkte, Konzeptbilder, Skripte und Werkzeuge der Assets (Regeln in `assets.md`): eigenes privates Repo [kyphi-assets](https://github.com/StefanMenne/kyphi-assets) | nein, eigenes Repo |
 | `../kyphi-3d` | Neben diesem Repo: Martin in 3D (Modell, Rig, Animationen): eigenes privates Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) | nein, eigenes Repo |
@@ -20,10 +21,12 @@ gebaut hat. Das Spiel erscheint in Teilen; in Arbeit ist **Teil 1: Der Zugang**.
 Das Spiel läuft mit [Godot 4.7](https://godotengine.org/download):
 
 ```
-./run.sh                            # Spiel starten (importiert vorher neue Assets)
+./run.sh                            # Spiel starten (lädt vorher fehlende 3D-Räume, importiert neue Assets)
 godot --path .                      # Spiel starten, ohne Import
 godot --path . -e                   # im Editor öffnen
 godot --headless --path . res://tests/walkthrough.tscn   # Teil 1 automatisch durchspielen
+godot --path . res://tests/room3d_check.tscn             # 3D-Räume prüfen (Klickflächen, Gesten, Türen)
+godot --headless --fixed-fps 30 --path . res://tests/room3d_mouse.tscn   # Mausbedienung der 3D-Räume
 ```
 
 Steuerung: Linksklick auf den Boden geht dorthin. Linksklick auf ein Objekt, eine Person oder einen Gegenstand im
@@ -31,6 +34,9 @@ Inventar öffnet ein kleines Aktionsmenü (Ansehen, Benutzen, Nehmen, Sprechen),
 an. „Benutzen“ im Inventar nimmt den Gegenstand in die Hand, ein Klick auf etwas anderes wendet ihn darauf an
 oder kombiniert; Rechtsklick legt ihn zurück. Esc öffnet das Menü; der
 Spielstand wird bei jedem Raumwechsel gespeichert.
+
+In 3D-Räumen folgt die Kamera Martin; Pfeiltasten oder Ziehen mit der mittleren Maustaste drehen sie um ihn, das
+Mausrad ändert den Abstand.
 
 Cheatmenü (nur in Debug-Builds): **F10** öffnet ein Menü, das an bestimmte Stellen der Handlung springt, z. B. die
 Geheimtür im Altarraum öffnen (weiter mit Liftfahrt und Bahnhof).
@@ -47,10 +53,29 @@ Animations-Debug (nur in Debug-Builds): **F11** zeigt, welche Drehungen Martin a
 (Seite rechts/links, schräg hinten rechts/links, hinten) in einen anderen abspielt, als bearbeitbare Matrix mit
 Vorschau. Die Abläufe stehen in `game/turns.json` und gelten sofort im Spiel; „Speichern“ schreibt die Datei.
 
-Entwicklermodus (nur in Debug-Builds, also beim Start aus dem Projekt): **F9** blendet Lauffläche, Tiefe,
+Entwicklermodus (nur in Debug-Builds, also beim Start aus dem Projekt; nur gemalte Räume): **F9** blendet Lauffläche, Tiefe,
 Eingänge, Hotspot-Bereiche, Laufpunkte und verschiebbare Sprites (Leiter, Frau Ackermann) des Raums ein und eine Martin-Silhouette in der Größe an der
 Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geometrie nach
 `game/rooms/<raum>.json`, **Strg+R** lädt sie neu. Die Hilfe steht oben im Bild.
+
+## 3D-Räume
+
+Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
+(bisher in 3D: Werkstatt). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+Grafik viel schneller sind.
+
+- **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.
+  Lauffläche, Eingänge und Licht für Martin stehen im Raumskript in Metern, eine `.json` gibt es nicht.
+- **Modell:** `assets/rooms3d/<raum>.glb`, Licht und Material sind in die Texturen eingebrannt. Gebaut wird es im Repo
+  kyphi-assets (`rooms3d/`).
+- **Ablage:** Die GLBs sind Bauergebnisse und liegen nicht in Git, sondern im Release
+  [`room-data`](https://github.com/StefanMenne/kyphi/releases/tag/room-data). `assets/rooms3d/rooms.json` nennt je Raum
+  Datei und Prüfsumme; `run.sh`/`run.bat` laden, was fehlt. Die `.import`-Dateien (Importeinstellungen) sind in Git.
+
+**Versionen:** Jeder Raum zählt für sich (`workshop-v1.glb`, `workshop-v2.glb`, …). Dateien im Release werden nie
+ersetzt oder gelöscht, deshalb passt zu jedem Commit seine Raumliste. Erst das GLB hochladen, dann die Liste committen.
+Der Tag `room-data` sagt nichts über den Code aus. Versionen des Spiels bekommen Tags `v0.1.0`, `v0.2.0`, …; vor dem
+Bauen prüfen: `godot --headless --path . --script res://tools/fetch_rooms.gd -- --check`.
 
 ## Sprache
 

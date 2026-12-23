@@ -1,6 +1,10 @@
 # Godot
 .godot/
 
+# 3D-Räume: liegen im Release room-data, tools/fetch_rooms.gd lädt sie nach assets/rooms3d/rooms.json
+assets/rooms3d/*.glb
+assets/rooms3d/*.part
+
 # API-Schlüssel
 .env
 

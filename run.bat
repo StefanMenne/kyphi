@@ -1,5 +1,5 @@
 @echo off
-rem Startet Kyphi. Neue oder geaenderte Assets werden vorher importiert.
+rem Startet Kyphi. Fehlende 3D-Raeume werden vorher geladen, neue oder geaenderte Assets importiert.
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 
@@ -17,6 +17,23 @@ if not defined GODOT (
 	echo   winget install --id GodotEngine.GodotEngine
 	echo oder Pfad zur exe in der Umgebungsvariable GODOT setzen.
 	exit /b 1
+)
+
+rem 3D-Raeume laden, wenn die Liste neuer ist als beim letzten Mal
+set "rooms=.godot\last_rooms"
+set "need_rooms="
+if not exist "%rooms%" (
+	set "need_rooms=1"
+) else (
+	for /f %%N in ('powershell -NoProfile -Command "[int]((Get-Item 'assets\rooms3d\rooms.json').LastWriteTime -gt (Get-Item '%rooms%').LastWriteTime)"') do (
+		if not "%%N"=="0" set "need_rooms=1"
+	)
+)
+if defined need_rooms (
+	"%GODOT%" --headless --path . --script res://tools/fetch_rooms.gd
+	if errorlevel 1 exit /b 1
+	if not exist .godot mkdir .godot
+	type nul > "%rooms%"
 )
 
 rem Import, wenn noch nie importiert oder Dateien in assets/game neuer als der Marker sind

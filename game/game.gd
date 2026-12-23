@@ -12,6 +12,8 @@ var room_id := ""
 var main: Node = null
 ## Testmodus: statt Wartezeiten nur ein Frame, kein Ton, Texte nur in die Konsole.
 var fast := false
+## false: Spielstand nicht schreiben (Tests, die in Echtzeit laufen)
+var saving := true
 ## Testmodus: Teiltexte der Antworten, die choose() der Reihe nach wählt.
 var choice_script: Array = []
 ## Sprecher -> {Text: Stimmen-ID} aus dem Katalog; Zeilen ohne eigene ID finden ihre Aufnahme über den Text.
@@ -116,12 +118,13 @@ func wait(seconds: float) -> void:
 
 
 func save_game() -> void:
-	if fast:
+	if fast or not saving:
 		return
+	var pos: Vector2 = main.room.saved_position()
 	var data := {
 		"room": room_id,
-		"x": main.player.position.x,
-		"y": main.player.position.y,
+		"x": pos.x,
+		"y": pos.y,
 		"flags": flags,
 		"inventory": inventory,
 	}

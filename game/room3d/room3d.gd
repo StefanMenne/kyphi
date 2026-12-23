@@ -1,0 +1,276 @@
+class_name Room3D
+extends Room
+## Schauplatz als 3D-Raum. Die Spiellogik (Hotspots, look/use/use_item, take, go) ist dieselbe wie bei Room; Geometrie
+## kommt aus assets/rooms3d/<id>.glb (gebaut in kyphi-assets/rooms3d, geladen mit tools/fetch_rooms.gd). Licht und
+## Material sind in dessen Texturen eingebrannt, deshalb wird der Raum ohne Lichtberechnung gezeichnet.
+##
+## Einheiten: Meter; x nach rechts, y nach oben, z zum Betrachter, Rückwand bei z = 0. Laufflächen (areas), Eingänge
+## und Laufpunkte sind hier (x, z) bzw. Vector3 in Metern statt Pixeln; es gibt keine game/rooms/<id>.json.
+##
+## Knoten im GLB: ein Hotspot heißt wie der Knoten <hid> oder tool_<hid>, der Schatten eines Gegenstands
+## shadow_<hid>. Der Ursprung eines Türblatts liegt an der Angel.
+
+## Klickflächen sind mindestens so groß (m)
+const MIN_CLICK := 0.09
+const DOOR_TIME := 0.9
+const HIGHLIGHT := Color(1.0, 0.9, 0.5, 0.22)
+
+## Bereich der Kamera (m), vom Raum in build() gesetzt
+var camera_box := AABB(Vector3(-2, 0.2, 0.2), Vector3(4, 2, 6))
+## Türen: hid -> Winkel des offenen Türblatts in Grad
+var doors := {}
+var camera := Room3DCamera.new()
+
+var _model: Node3D
+## hid -> {node, shadow (oder null), body, center (Mitte in Weltkoordinaten)}
+var _things := {}
+var _hover := ""
+var _highlight := StandardMaterial3D.new()
+
+
+func setup() -> void:
+	bg_size = Vector2(1344, 768)
+	_model = (load("res://assets/rooms3d/%s.glb" % id) as PackedScene).instantiate()
+	add_child(_model)
+	for mi: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+		mi.material_override = _baked_material(mi)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_highlight.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_highlight.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_highlight.albedo_color = HIGHLIGHT
+	_setup_environment()
+	build()
+	for hs in hotspots:
+		_link_hotspot(hs)
+	camera.box = camera_box
+	add_child(camera)
+	refresh()
+
+
+func _baked_material(mi: MeshInstance3D) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_texture = (mi.mesh.surface_get_material(0) as StandardMaterial3D).albedo_texture
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if mi.name.begins_with("shadow_"):
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return m
+
+
+## Umgebungslicht; wirkt nur auf Martin, der Raum ist unbeleuchtet
+func _setup_environment() -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color.BLACK
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1.0, 0.95, 0.88)
+	env.ambient_light_energy = 0.55
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+
+
+## Gerichtetes Licht für Martin (Grad)
+func martin_light(rot_deg: Vector3, energy: float, color := Color(1.0, 0.95, 0.87)) -> void:
+	var l := DirectionalLight3D.new()
+	l.rotation_degrees = rot_deg
+	l.light_color = color
+	l.light_energy = energy
+	add_child(l)
+
+
+## Lampe im Raum, deren Schein nur Martin trifft
+func martin_lamp(pos: Vector3, energy: float, reach: float, color: Color) -> void:
+	var l := OmniLight3D.new()
+	l.position = pos
+	l.light_color = color
+	l.light_energy = energy
+	l.omni_range = reach
+	add_child(l)
+
+
+## Verbindet einen Hotspot mit seinem Knoten: Klickfläche aus den Maßen des Netzes, Laufpunkt davor
+func _link_hotspot(hs: Dictionary) -> void:
+	var hid: String = hs["id"]
+	var node := _node(hid) if _node(hid) else _node("tool_" + hid)
+	if node == null:
+		push_error("Hotspot %s hat keinen Knoten in %s.glb" % [hid, id])
+		return
+	var aabb := node.mesh.get_aabb()
+	var box := BoxShape3D.new()
+	box.size = (aabb.size + Vector3.ONE * 0.02).max(Vector3.ONE * MIN_CLICK)
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	shape.position = aabb.get_center()
+	var body := StaticBody3D.new()
+	body.add_child(shape)
+	body.set_meta("id", hid)
+	node.add_child(body)
+	var center := node.transform * aabb.get_center()
+	_things[hid] = {"node": node, "shadow": _node("shadow_" + hid), "body": body, "center": center}
+	hs["walk"] = floor_point(center)
+
+
+func _node(n: String) -> MeshInstance3D:
+	return _model.find_child(n, true, false) as MeshInstance3D
+
+
+## Gegenstand samt Schatten und Klickfläche zeigen oder verbergen
+func show_thing(hid: String, on: bool) -> void:
+	var t: Dictionary = _things[hid]
+	(t["node"] as Node3D).visible = on
+	(t["body"] as StaticBody3D).collision_layer = 1 if on else 0
+	if t["shadow"]:
+		(t["shadow"] as Node3D).visible = on
+
+
+## Nächster begehbarer Punkt
+func floor_point(p: Vector3) -> Vector3:
+	var q := clamp_to_floor(Vector2(p.x, p.z))
+	return Vector3(q.x, 0, q.y)
+
+
+# Schnittstelle zu main.gd
+
+func create_player() -> Node:
+	return Martin3D.new()
+
+
+func place_player(from: String, pos = null) -> void:
+	var p: Martin3D = Game.main.player
+	var e: Array = entries.get(from, entries[""])
+	p.position = floor_point(Vector3(pos.x, 0, pos.y)) if pos != null else e[0]
+	p.set_yaw(e[1])
+	camera.target = p
+	camera.snap()
+	camera.make_current()
+	if e[2] != "":
+		_door_leaf(e[2]).rotation.y = deg_to_rad(doors[e[2]])
+
+
+func saved_position() -> Vector2:
+	var p: Vector3 = Game.main.player.position
+	return Vector2(p.x, p.z)
+
+
+func jump_player(hs: Dictionary) -> void:
+	Game.main.player.stop()
+	Game.main.player.position = hs["walk"]
+
+
+func face_hotspot(hs: Dictionary, instant := false) -> void:
+	Game.main.player.face(_things[hs["id"]]["center"], instant)
+
+
+func face_for_look(hs: Dictionary) -> void:
+	Game.main.player.stop()
+	face_hotspot(hs)
+
+
+## Boden unter dem Mauszeiger, null über dem Horizont
+func walk_target(mouse: Vector2) -> Variant:
+	var dir := camera.ray(mouse)
+	if dir.y > -0.001:
+		return null
+	return camera.global_position + dir * (camera.global_position.y / -dir.y)
+
+
+func hotspot_at(mouse: Vector2) -> Variant:
+	var from := camera.global_position
+	var q := PhysicsRayQueryParameters3D.create(from, from + camera.ray(mouse) * 30.0)
+	var hit := camera.get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty():
+		return null
+	var hid: String = hit["collider"].get_meta("id")
+	return find_hotspot(hid) if is_active(hid) else null
+
+
+func gesture_for(hs: Dictionary, with_item: bool, _feet = null) -> String:
+	if hs["gesture"] == "none" and not with_item:
+		return ""
+	if hs["gesture"] in ["low", "hip", "high"]:
+		return hs["gesture"]
+	var up: float = (_things[hs["id"]]["center"] as Vector3).y / Martin3D.HEIGHT
+	return "low" if up < GESTURE_LOW else ("hip" if up < GESTURE_HIGH else "high")
+
+
+func close_entry_door(from: String) -> void:
+	var door: String = entries.get(from, ["", "", ""])[2]
+	if door != "":
+		_swing(door, 0.0)
+
+
+# Aktionen: wie in Room, aber der Gegenstand wandert in die Hand und die Tür schwingt auf
+
+func take(item: String, line := "") -> void:
+	var g := _pop_gesture()
+	if g != "" and not Game.fast:
+		var node: Node3D = _things[item]["node"]
+		var home := node.transform
+		var parent := node.get_parent()
+		await Game.main.player.gesture(g, func():
+			if _things[item]["shadow"]:
+				_things[item]["shadow"].hide()
+			node.reparent(Game.main.player.hand)
+			var t := create_tween().set_parallel()
+			t.tween_property(node, "position", Vector3(0, 0.08, 0), 0.15)
+			t.tween_property(node, "scale", Vector3.ONE * 0.5, 0.15))
+		node.hide()
+		node.reparent(parent)
+		node.transform = home
+	Game.add_item(item)
+	Game.set_flag("took_" + item)
+	refresh()
+	if line != "":
+		await say(line)
+
+
+func go(room_id: String, door := "") -> void:
+	var g := _pop_gesture()
+	if door != "" and not Game.fast:
+		await Game.main.player.gesture(g if g != "" else "hip", _swing.bind(door, doors[door]))
+	await Game.main.change_room(room_id, id)
+
+
+func _pop_gesture() -> String:
+	var g: String = Game.main.pending_gesture
+	Game.main.pending_gesture = ""
+	return g
+
+
+func _door_leaf(door: String) -> Node3D:
+	return _things[door]["node"]
+
+
+func _swing(door: String, deg: float) -> void:
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_door_leaf(door), "rotation:y", deg_to_rad(deg), DOOR_TIME)
+
+
+# Maus: Hervorheben, Kamera
+
+func _process(_dt: float) -> void:
+	var main: Node = Game.main
+	var blocked: bool = main.room != self or main.busy or main.ui.menu_open() or main.ui.actions_open()
+	camera.keys = main.room == self and not main.ui.menu_open()
+	var mouse := get_local_mouse_position()
+	var hs = null if blocked or mouse.y >= bg_size.y or main.ui.hover_item != "" else hotspot_at(mouse)
+	var hid: String = hs["id"] if hs else ""
+	if hid == _hover:
+		return
+	if _hover != "":
+		_things[_hover]["node"].material_overlay = null
+	_hover = hid
+	if hid != "":
+		_things[hid]["node"].material_overlay = _highlight
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if Game.main.ui.menu_open():
+		return
+	if e is InputEventMouseMotion and e.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
+		camera.orbit(e.relative)
+	elif e is InputEventMouseButton and e.pressed and e.position.y < bg_size.y:
+		if e.button_index == MOUSE_BUTTON_WHEEL_UP:
+			camera.zoom(0.9)
+		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			camera.zoom(1.1)

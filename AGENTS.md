@@ -46,6 +46,12 @@ Martin ist Restaurator, Mitte 30, gründlich und trocken-ironisch. Seit drei Woc
 - Abweichende Größen nur für Teilbilder, die in eine Szene eingesetzt werden (Sprites, Edit-Ausschnitte), und für
   Icons (Gegenstände 512×512, im Inventar 128×128; Verben 96×96).
 
+### 3D-Räume
+
+- Die gemalten Räume werden nach und nach durch 3D-Räume ersetzt (`Room3D`, siehe `README.md`). Zielstil ist die
+  Werkstatt: realistisch, passend zu Martin, detailliert, aber nicht überfrachtet; Licht auf Martin weich von vorn.
+- Neue Räume auf einfacher Intel-Grafik messen (`tests/room3d_check.tscn` gibt Bilder/s aus).
+
 ### Sonstiges
 
 - Das Spiel ist deutsch (Texte, Dialoge, Sprachausgabe); Verzeichnisse, Dateinamen und Code sind englisch.
@@ -67,5 +73,7 @@ Martin ist Restaurator, Mitte 30, gründlich und trocken-ironisch. Seit drei Woc
     `AGENTS.md` und `assets.md`.
   - `kyphi-3d` (`git@github.com:StefanMenne/kyphi-3d.git`, privat): Martin in 3D. Übergabe nach
     `assets/characters/martin3d/` mit `export.sh`, dort mit einer Übergabe-Info `README.md` (Animationen, Lizenzen).
+- 3D-Räume (`assets/rooms3d/`) entstehen in kyphi-assets unter `rooms3d/`. Ihre GLBs werden **nicht** committet, sondern
+  liegen im Release `room-data`; hier steht nur `rooms.json`. Ablauf und Regeln für Versionen: `README.md`, „3D-Räume“.
 - Ein neues Asset braucht deshalb meist zwei Commits: das Asset hier, Herkunft und Quellen im Asset-Repo.
 - Dateien in `assets/` nicht von Hand ändern, sondern im Asset-Repo neu erzeugen.

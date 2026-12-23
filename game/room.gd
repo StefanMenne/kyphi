@@ -1,6 +1,6 @@
 class_name Room
 extends Node2D
-## Basis aller Schauplätze: Hintergrund und Ebenen aus dem Katalog, Hotspots, Laufbereich.
+## Basis aller Schauplätze, zugleich der gemalte 2D-Raum (3D-Räume: Room3D): Hintergrund und Ebenen aus dem Katalog, Hotspots, Laufbereich.
 ## Alle Koordinaten sind Pixel des Hintergrundbilds. Die Geometrie (Laufflächen, Tiefe, Verbindungsstrecken,
 ## Eingänge, Bereiche und Laufpunkte der Hotspots, Position verschiebbarer Sprites) steht in game/rooms/<id>.json und
 ## lässt sich im Entwicklermodus (F9) bearbeiten.
@@ -134,13 +134,13 @@ const GESTURE_LOW := 0.25
 const GESTURE_HIGH := 0.7
 
 
-func gesture_for(hs: Dictionary, with_item: bool, feet: Vector2) -> String:
+func gesture_for(hs: Dictionary, with_item: bool, feet = null) -> String:
 	if hs["gesture"] == "none" and not with_item:
 		return ""
 	if hs["gesture"] in ["low", "hip", "high"]:
 		return hs["gesture"]
 	# Höhe der Hotspot-Mitte über den Füßen in Körperhöhen
-	var up := (feet.y - (hs["area"] as Rect2).get_center().y) / height_at(feet.y)
+	var up: float = (feet.y - (hs["area"] as Rect2).get_center().y) / height_at(feet.y)
 	return "low" if up < GESTURE_LOW else ("hip" if up < GESTURE_HIGH else "high")
 
 
@@ -464,6 +464,60 @@ func speaker_anchor(speaker: String):
 func set_talking(speaker: String, on: bool) -> void:
 	if npcs.has(speaker):
 		npcs[speaker].talking = on
+
+
+# Schnittstelle zu main.gd, soweit sie in 3D-Räumen (Room3D) anders ist
+
+## Passende Martin-Figur; main.gd legt je Art eine an und behält sie.
+func create_player() -> Node:
+	return Player3D.new()
+
+
+## Martin an den Eingang für den Herkunftsraum stellen, oder an eine gespeicherte Position (saved_position)
+func place_player(from: String, pos = null) -> void:
+	var p: Player3D = Game.main.player
+	var e: Array = entries.get(from, entries[""])
+	p.position = pos if pos != null else e[0]
+	set_location(p.position)
+	p.face(e[1], true)
+	p.update_scale()
+	if e.size() > 2 and e[2] != "":
+		layers[e[2]].visible = true
+
+
+func saved_position() -> Vector2:
+	return Game.main.player.position
+
+
+## Ohne Laufen an den Laufpunkt des Hotspots
+func jump_player(hs: Dictionary) -> void:
+	var p: Player3D = Game.main.player
+	p.stop()
+	p.position = clamp_to_floor(hs["walk"])
+	set_location(p.position)
+	p.update_scale()
+
+
+func face_hotspot(hs: Dictionary, instant := false) -> void:
+	Game.main.player.face(hs["face"], instant, (hs["area"] as Rect2).get_center())
+
+
+## Beim Ansehen dreht sich Martin nur in 3D-Räumen um.
+func face_for_look(_hs: Dictionary) -> void:
+	pass
+
+
+## Ziel eines Klicks auf den Boden, null wenn dort keiner ist
+func walk_target(mouse: Vector2) -> Variant:
+	return mouse
+
+
+## Tür, durch die Martin hereinkam, wieder schließen
+func close_entry_door(from: String) -> void:
+	var door: String = entries.get(from, ["", "", ""])[2]
+	if door != "":
+		await Game.wait(0.3)
+		layers[door].visible = false
 
 
 # Interaktionen; die Räume überschreiben sie mit match und rufen für den Rest super() auf.

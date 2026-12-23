@@ -78,8 +78,10 @@ const SPEAKER_COLORS := {
 
 var world := Node2D.new()
 var camera := Camera2D.new()
-## Martin (3D-Figur)
-var player := Player3D.new()
+## Martin: Player3D in gemalten Räumen, Martin3D in 3D-Räumen (Room.create_player)
+var player: Node = Player3D.new()
+## Klasse des Raums (3D oder nicht) -> Figur
+var _players := {false: player}
 var voice := AudioStreamPlayer.new()
 var sfx := AudioStreamPlayer.new()
 var ui: GameUI
@@ -213,10 +215,7 @@ func change_room(room_id: String, from: String) -> void:
 	await ui.fade_out()
 	_load_room(room_id, from)
 	await ui.fade_in()
-	var door: String = room.entries.get(from, ["", "", ""])[2]
-	if door != "":
-		await Game.wait(0.3)
-		room.layers[door].visible = false
+	await room.close_entry_door(from)
 	await room.on_enter(from)
 	room.refresh()
 	Game.save_game()
@@ -224,7 +223,8 @@ func change_room(room_id: String, from: String) -> void:
 
 func _load_room(room_id: String, from: String, pos = null) -> void:
 	if room:
-		room.remove_child(player)
+		player.stop()
+		player.get_parent().remove_child(player)
 		world.remove_child(room)
 		_old_rooms.append(room)
 	room = ROOMS[room_id].new()
@@ -233,17 +233,15 @@ func _load_room(room_id: String, from: String, pos = null) -> void:
 	room.setup()
 	var s := VIEW_H / room.bg_size.y
 	room.scale = Vector2(s, s)
+	var is_3d := room is Room3D
+	if not _players.has(is_3d):
+		_players[is_3d] = room.create_player()
+	player = _players[is_3d]
 	room.add_child(player)
 	player.visible = room.show_player
 	player.set_suit(room.suit)
 	player.room = room
-	var e: Array = room.entries.get(from, room.entries[""])
-	player.position = pos if pos != null else e[0]
-	room.set_location(player.position)
-	player.face(e[1], true)
-	player.update_scale()
-	if e.size() > 2 and e[2] != "":
-		room.layers[e[2]].visible = true
+	room.place_player(from, pos)
 	camera.limit_left = 0
 	camera.limit_top = 0
 	camera.limit_right = int(room.bg_size.x * s)
@@ -289,7 +287,8 @@ func _process(_dt: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not in_game:
 		return
-	if editor and event is InputEventKey and event.pressed and event.keycode == KEY_F9 and not busy:
+	if editor and event is InputEventKey and event.pressed and event.keycode == KEY_F9 and not busy \
+			and not room is Room3D:
 		editor.toggle()
 		return
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and event.keycode == KEY_F10 \
@@ -323,10 +322,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.button_index == MOUSE_BUTTON_LEFT:
 		# Doppelklick auf eine Tür: ohne Laufen direkt hindurch
 		if event.double_click and hs and hs["verb"] == "go" and selected == "":
-			player.stop()
-			player.position = room.clamp_to_floor(hs["walk"])
-			room.set_location(player.position)
-			player.update_scale()
+			room.jump_player(hs)
 			act(hs, "use", true)
 		# Türen und Durchgänge ohne Menü: direkt gehen
 		elif hs and (selected != "" or hs["verb"] == "go"):
@@ -336,7 +332,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				func(v): act(hs, "look" if v == "look" else "use"))
 		else:
 			select_item("")
-			player.walk_to(p)
+			var goal = room.walk_target(p)
+			if goal != null:
+				player.walk_to(goal)
 
 
 func select_item(item: String) -> void:
@@ -351,7 +349,9 @@ func act(hs: Dictionary, mode: String, instant := false) -> void:
 	if mode == "use" and not await player.walk_to(hs["walk"]):
 		return
 	if mode == "use":
-		player.face(hs["face"], instant, (hs["area"] as Rect2).get_center())
+		room.face_hotspot(hs, instant)
+	else:
+		room.face_for_look(hs)
 	busy = true
 	ui.set_hover("")
 	if mode == "use":

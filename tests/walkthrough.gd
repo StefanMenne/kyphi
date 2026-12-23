@@ -43,7 +43,7 @@ func check_facing() -> void:
 		room.process_mode = Node.PROCESS_MODE_DISABLED
 		add_child(room)
 		room.setup()
-		if room.show_player:
+		if room.show_player and not room is Room3D:  # dort dreht er sich zum Gegenstand selbst
 			for hs in room.hotspots:
 				var r: Rect2 = hs["area"]
 				var w: Vector2 = hs["walk"]

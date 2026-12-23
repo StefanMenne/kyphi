@@ -1,44 +1,52 @@
-extends Room
+extends Room3D
 ## Werkstatt: die meisten Werkzeuge liegen hier.
 
-## Gegenstand -> [Ebene, Name, Laufpunkt-x]
+## Gegenstand -> [Name, Geste]
 const TOOLS := {
-	"ladder": ["ladder", "Malerleiter"],
-	"brush": ["brush", "Pinsel"],
-	"spatula": ["spatula", "Spatel"],
-	"drill": ["drill", "Akkuschrauber"],
-	"uv_lamp": ["uv_lamp", "UV-Lampe"],
-	"tweezers": ["tweezers", "Pinzette"],
-	"evidence_bag": ["evidence_bags", "Fundtütchen"],
-	"caliper": ["caliper", "Messschieber"],
-	"saucer": ["saucer", "Untertasse"],
-	"masking_tape": ["masking_tape", "Kreppband"],
+	"ladder": ["Malerleiter", "hip"],
+	"brush": ["Pinsel", "high"],
+	"spatula": ["Spatel", "high"],
+	"drill": ["Akkuschrauber", "high"],
+	"uv_lamp": ["UV-Lampe", "high"],
+	"tweezers": ["Pinzette", "high"],
+	"evidence_bag": ["Fundtütchen", "high"],
+	"caliper": ["Messschieber", "high"],
+	"saucer": ["Untertasse", "high"],
+	"masking_tape": ["Kreppband", "high"],
 }
 
 
-func _init() -> void:
-	asset_dir = "werkstatt"
-
-
 func build() -> void:
-	tint = Color(1.0, 0.97, 0.92)
+	# vor den Möbeln steht nichts: ein Rechteck reicht
+	floor_poly = PackedVector2Array([Vector2(-2.0, 1.3), Vector2(2.35, 1.3), Vector2(2.35, 3.05), Vector2(-2.0, 3.05)])
+	camera_box = AABB(Vector3(-2.33, 0.2, 0.2), Vector3(4.89, 2.27, 6.1))
+	doors = {"lobby_door": -80.0, "altar_door": 80.0}
+	entries = {
+		"": [Vector3(0, 0, 1.9), 0.0, ""],
+		"lobby": [Vector3(-1.8, 0, 1.45), 60.0, "lobby_door"],
+		"altar_room": [Vector3(2.05, 0, 1.45), -60.0, "altar_door"],
+	}
+	# Deckenlicht weich von vorn, dazu der Schein der beiden Tischlampen
+	martin_light(Vector3(-24, -28, 0), 0.5)
+	martin_light(Vector3(-12, 38, 0), 0.34)
+	for p in [Vector3(-0.7, 1.1, 0.6), Vector3(1.1, 1.2, 0.6)]:
+		martin_lamp(p, 0.7, 1.7, Color(1.0, 0.74, 0.45))
 	hotspot("boxes", "Kisten")
 	hotspot("boxes2", "Kisten")
 	hotspot("shelf", "Regal")
 	hotspot("pegboard", "Lochwand")
 	hotspot("bench", "Werkbank")
 	for item in TOOLS:
-		var t: Array = TOOLS[item]
-		hotspot(item, t[1])
+		hotspot(item, TOOLS[item][0], TOOLS[item][1])
 		set_verbs({item: "take"})
-	hotspot("lobby_door", "Tür zur Lobby")
-	hotspot("altar_door", "Tür zum Altarraum")
+	hotspot("lobby_door", "Tür zur Lobby", "hip")
+	hotspot("altar_door", "Tür zum Altarraum", "hip")
 	set_verbs({"lobby_door": "go", "altar_door": "go"})
 
 
 func refresh() -> void:
 	for item in TOOLS:
-		layers[TOOLS[item][0]].visible = not Game.flag("took_" + item)
+		show_thing(item, not Game.flag("took_" + item))
 
 
 func is_active(hid: String) -> bool:
@@ -79,9 +87,9 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"lobby_door":
-			await go("lobby", "lobby_door_open")
+			await go("lobby", "lobby_door")
 		"altar_door":
-			await go("altar_room", "altar_door_open")
+			await go("altar_room", "altar_door")
 		"boxes", "boxes2", "shelf", "pegboard", "bench":
 			await refuse("Was ich brauche, liegt offen herum.")
 		_:
