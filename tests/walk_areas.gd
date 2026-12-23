@@ -1,8 +1,9 @@
 extends Node
 ## Mehrere Laufflächen mit Verbindungsstrecken (Room.areas, Room.links, Room.route): Bahnsteig, Balkon und Galerie
 ## wie im Bahnhof der Innenerde, verbunden durch zwei Treppen mit Podest. Prüft die Wegsuche, die Figurhöhe auf
-## Flächen und Strecken, Laufen in Echtzeit über beide Treppen und einen Zielwechsel mitten auf der Treppe.
-## godot --headless --path . res://tests/walk_areas.tscn
+## Flächen und Strecken, Laufen über beide Treppen und einen Zielwechsel mitten auf der Treppe, danach in allen
+## Räumen mit Strecken im Spiel: von jeder Fläche auf jede andere.
+## godot --headless --fixed-fps 30 --path . res://tests/walk_areas.tscn
 
 const LAYOUT := {
 	"areas": {
@@ -107,7 +108,7 @@ func _ready() -> void:
 	check(ok and p.position.distance_to(Vector2(1600, 210)) < 1.0, "auf der Galerie angekommen (%s)" % p.position)
 	check(room.cur_area == "gallery" and room.cur_link == -1, "Fläche Galerie")
 	check(hs["links"].has(0) and hs["links"].has(1), "über beide Treppen")
-	check(absf(p.scale.y * 1.0 - room.height_for(p.position) / p._body) < 0.01, "Größe passt zur Galerie")
+	check(absf(p.scale.y * 1.0 - room.height_for(p.position) / Player3D.BODY_PX) < 0.01, "Größe passt zur Galerie")
 
 	# Zielwechsel auf der Treppe: hinunter laufen, unterwegs (auf einer Strecke) zurück zum Balkon
 	var res := {}
@@ -137,5 +138,50 @@ func _ready() -> void:
 	ok = await p.walk_to(Vector2(400, 740))
 	check(ok and room.cur_area == "platform" and p.position.distance_to(Vector2(400, 740)) < 1.0, "vom Halt auf der Treppe zum Bahnsteig")
 
+	room.remove_child(p)
+	room.queue_free()
+	await check_rooms(main)
+
 	print("\nERGEBNIS: ", "FEHLER" if failed else "OK")
 	get_tree().quit(1 if failed else 0)
+
+
+## Räume des Spiels mit Strecken: von jeder Fläche zu Fuß auf jede andere, ohne hängen zu bleiben
+func check_rooms(main: Node) -> void:
+	Game.saving = false
+	for rid in main.ROOMS:
+		var probe: Room = main.ROOMS[rid].new()
+		var painted := not probe is Room3D
+		probe.free()
+		if not painted or JSON.parse_string(FileAccess.get_file_as_string("res://game/rooms/%s.json" % rid)).get("links", []).is_empty():
+			continue
+		main._load_room(rid, "")
+		var room: Room = main.room
+		var p: Player3D = main.player
+		for a in room.areas:
+			for b in room.areas:
+				if a == b:
+					continue
+				p.position = middle(room, a)
+				room.set_location(p.position)
+				var goal := middle(room, b)
+				var res := {}
+				var go := func() -> void: res["ok"] = await p.walk_to(goal)
+				go.call()
+				var t := 0.0
+				while not res.has("ok") and t < 60.0:
+					await get_tree().process_frame
+					t += get_process_delta_time()
+				print("%s: %s -> %s in %.1f s" % [rid, a, b, t])
+				check(res.get("ok", false) and p.position.distance_to(goal) < 1.0,
+					"%s: von %s nach %s, bleibt bei %s" % [rid, a, b, p.position])
+				p.stop()
+				await get_tree().process_frame
+
+
+func middle(room: Room, area: String) -> Vector2:
+	var poly: PackedVector2Array = room.areas[area]["poly"]
+	var c := Vector2.ZERO
+	for q in poly:
+		c += q
+	return room.clamp_to_floor(c / poly.size())

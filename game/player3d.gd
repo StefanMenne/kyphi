@@ -222,6 +222,9 @@ func _walk_step(dt: float) -> void:
 	if v.length() < 1.0:
 		_walking = false
 		return
+	if room.cur_link >= 0:
+		_link_step(v, dt)
+		return
 	# Bildrichtung -> Bodenrichtung (Meter): v = jx * gx + jz * gz
 	var det := _jx.x * _jz.y - _jx.y * _jz.x
 	if absf(det) < 1e-6:
@@ -238,6 +241,16 @@ func _walk_step(dt: float) -> void:
 	var d := g.normalized() * step_m
 	var np := position + _jx * d.x + _jz * d.y
 	position = np if _routing else room.clamp_to_floor(np)
+
+
+## Schritt auf einer Verbindungsstrecke (Treppe, Schacht): im Bild entlang der Linie, Tempo nach der Figurhöhe. Die
+## Abbildung auf den Boden gilt hier nicht: Am Horizont der Fläche wird sie null, und Martin bliebe stehen.
+func _link_step(v: Vector2, dt: float) -> void:
+	var want := atan2(v.x, v.y)
+	yaw = rad_to_deg(lerp_angle(deg_to_rad(yaw), want, 1.0 - exp(-TURN_SPEED * dt)))
+	_want_yaw = yaw
+	var facing_k := clampf(cos(angle_difference(deg_to_rad(yaw), want)), 0.2, 1.0)
+	position = position.move_toward(_target, _speed * facing_k * dt * _h / FIGURE_H)
 
 
 # Gehen (Wegplanung über Room.route)
