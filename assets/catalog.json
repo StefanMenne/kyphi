@@ -562,15 +562,6 @@
     }
    }
   },
-  "antarctica_platform": {
-   "name": "Antarktis: Bahnsteig",
-   "background": "scenes/antarctica_platform/background.png",
-   "size": [
-    4096,
-    576
-   ],
-   "layers": {}
-  },
   "antarctica_control_room": {
    "name": "Antarktis: Kontrollraum",
    "background": "scenes/antarctica_control_room/background.png",
