@@ -5,8 +5,7 @@
    "found": "Sofa (Wohnung)",
    "use": "Batterien herausnehmen",
    "icon": "items/remote.png",
-   "icon_small": "items/remote_128.png",
-   "scene_layer": "wohnung/sprites/remote.png"
+   "icon_small": "items/remote_128.png"
   },
   "batteries": {
    "name": "Batterien",
@@ -20,8 +19,7 @@
    "found": "Schreibtisch (Wohnung)",
    "use": "Aufnahme im Altarraum (VOX)",
    "icon": "items/dictaphone.png",
-   "icon_small": "items/dictaphone_128.png",
-   "scene_layer": "wohnung/sprites/dictaphone.png"
+   "icon_small": "items/dictaphone_128.png"
   },
   "ladder": {
    "name": "Malerleiter",
@@ -478,43 +476,6 @@
   }
  },
  "scenes": {
-  "wohnung": {
-   "name": "Martins Wohnung",
-   "background": "scenes/wohnung/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "remote": {
-     "name": "Fernbedienung",
-     "type": "item",
-     "file": "scenes/wohnung/sprites/remote.png",
-     "x": 183,
-     "y": 475,
-     "w": 88,
-     "h": 35
-    },
-    "dictaphone": {
-     "name": "Diktiergerät",
-     "type": "item",
-     "file": "scenes/wohnung/sprites/dictaphone.png",
-     "x": 747,
-     "y": 353,
-     "w": 91,
-     "h": 33
-    },
-    "door_open": {
-     "name": "Wohnungstür offen (zur Lobby)",
-     "type": "door",
-     "file": "scenes/wohnung/sprites/door_open.png",
-     "x": 1057,
-     "y": 35,
-     "w": 115,
-     "h": 571
-    }
-   }
-  },
   "inner_earth_station": {
    "name": "Innenerde: Bahnhof",
    "background": "scenes/inner_earth_station/background.png",

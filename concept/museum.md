@@ -30,7 +30,7 @@ Teil 1 spielt an **fünf Schauplätzen**, jeder davon ist genau ein Bildschirm. 
 
 ### Martins Wohnung
 
-Die Wohnung besteht aus **einem einzigen Raum**, einem Wohnzimmer mit Arbeitsecke. Küche, Bad und Schlafzimmer sind nicht begehbar. Die Wohnungstür führt direkt in die Lobby des Museums, durch deren großes Eingangsportal.
+Die Wohnung besteht aus **einem einzigen Raum**, einem Wohnzimmer mit Arbeitsecke. Küche, Bad und Schlafzimmer sind nicht begehbar. Die Wohnungstür führt direkt in die Lobby des Museums, durch deren großes Eingangsportal. Sie liegt unter dem Dach eines alten Stadthauses: Schrägen mit dunklen Balken, Dachfenster mit Blick über nasse Schieferdächer an einem grauen Morgen, warmes Lampenlicht, Bücher, Gipsabgüsse und zwei alte Abenteuerfilmplakate („Das Grab des Pharao“, „Die Schlange von Theben“).
 
 - **Schreibtisch** mit **Laptop** (zum Abhören der Aufnahme) und **Anrufbeantworter**
 - **Diktiergerät** auf dem Schreibtisch, das Martin sonst für Restaurierungsnotizen nutzt; anfangs sind die Batterien leer

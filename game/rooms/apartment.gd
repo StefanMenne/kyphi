@@ -1,43 +1,96 @@
-extends Room
-## Martins Wohnung: Prolog, Diktiergerät, Batterien, Nacht und Abhören der Aufnahme.
+extends Room3D
+## Martins Wohnung unter dem Dach: Prolog, Diktiergerät, Batterien, Nacht und Abhören der Aufnahme.
+## Maße wie in kyphi-assets/rooms3d/apartment/scene.py.
 
+## Leuchtdiode des Anrufbeantworters: Lage auf dem Gerät (m), Blinken bis zum Abhören der Nachricht (s je Wechsel)
+const LED := Vector3(0.078, 0.050, -0.030)
+const BLINK := 0.5
 
-func _init() -> void:
-	asset_dir = "wohnung"
+var _led := MeshInstance3D.new()
+## Nachricht im Prolog noch nicht abgehört
+var _new_message := false
 
 
 func build() -> void:
-	tint = Color(1.0, 0.94, 0.86)
+	# frei zwischen Schreibtisch, Regal, Sofa, Schrank und Arbeitstisch; links nur, soweit Martin unter die Schräge passt
+	floor_poly = PackedVector2Array([
+		Vector2(-1.2, 1.05), Vector2(0.4, 1.05), Vector2(0.4, 0.4), Vector2(2.85, 0.4), Vector2(2.85, 1.3), Vector2(2.3, 1.3),
+		Vector2(2.3, 3.2), Vector2(2.45, 3.6), Vector2(2.45, 5.25), Vector2(-1.5, 5.25), Vector2(-1.5, 3.15), Vector2(-2.3, 3.15),
+		Vector2(-2.3, 1.85), Vector2(-1.2, 1.85)])
+	camera_box = AABB(Vector3(-3.1, 0.25, 0.3), Vector3(6.1, 2.6, 5.15))
+	# Dachschrägen, 15 cm Abstand für die Balken
+	camera.slopes = [Plane(Vector3(-1, 1, 0).normalized(), Vector3(-1.1, 2.9, 0)), Plane(Vector3(1.1, 1.3, 0).normalized(), Vector3(1.9, 2.9, 0))]
+	camera.min_pitch = -20.0
+	camera.view(20.0, 10.0, 3.0)
+	doors = {"door": -80.0}
+	entries = {
+		"": [Vector3(0.75, 0, 2.2), -125.0, ""],
+		# mit Abstand zur Tür, damit der nächste Klick nicht gleich wieder hinausführt
+		"lobby": [Vector3(1.2, 0, 1.9), -30.0, "door"],
+	}
+	walks = {"door": Vector2(1.6, 0.5), "bookshelf": Vector2(-2.3, 2.4), "poster": Vector2(-1.7, 3.15),
+		"remote": Vector2(-1.45, 4.35)}
+	# graues Tageslicht aus dem Dachfenster, dazu Streulicht; Schein der Schreibtisch- und der Stehlampe
+	martin_light(Vector3(-35, -75, 0), 0.55, Color(0.88, 0.94, 1.0))
+	martin_light(Vector3(-50, 25, 0), 0.3, Color(1.0, 0.96, 0.9))
+	martin_lamp(Vector3(-1.75, 1.2, 0.4), 0.8, 1.8, Color(1.0, 0.78, 0.5))
+	martin_lamp(Vector3(-1.72, 1.4, 6.0), 0.6, 2.2, Color(1.0, 0.78, 0.5))
+	_add_led()
+
 	hotspot("window", "Fenster")
 	hotspot("bookshelf", "Bücherregal")
+	hotspot("bookshelf2", "Bücherregal")
 	hotspot("poster", "Filmplakat")
-	hotspot("poster2", "Bild")
+	hotspot("poster2", "Filmplakat")
 	hotspot("plant", "Zimmerpflanze")
 	hotspot("sofa", "Sofa")
+	hotspot("tv", "Fernseher")
 	hotspot("desk", "Schreibtisch")
 	hotspot("answering_machine", "Anrufbeantworter")
 	hotspot("laptop", "Laptop")
 	hotspot("dictaphone", "Diktiergerät")
 	hotspot("remote", "Fernbedienung")
-	hotspot("door", "Wohnungstür")
+	hotspot("door", "Wohnungstür", "hip")
 	set_verbs({"door": "go", "dictaphone": "take"})
 
 
 func refresh() -> void:
-	layers["dictaphone"].visible = not Game.flag("took_dictaphone")
-	layers["remote"].visible = true
+	show_thing("dictaphone", not Game.flag("took_dictaphone"))
 
 
-func is_active(hid: String) -> bool:
-	if hid == "dictaphone":
-		return not Game.flag("took_dictaphone")
-	return true
+## Die Fernbedienung liegt in der Klickfläche des Sofas
+func hotspot_at(mouse: Vector2, through: Array[RID] = []) -> Variant:
+	var hs = super(mouse, through)
+	if hs and hs["id"] == "sofa":
+		var behind = super(mouse, [(_things["sofa"]["body"] as StaticBody3D).get_rid()])
+		if behind and behind["id"] == "remote":
+			return behind
+	return hs
+
+
+func _add_led() -> void:
+	var ball := SphereMesh.new()
+	ball.radius = 0.009
+	ball.height = 0.018
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1.0, 0.12, 0.06)
+	ball.material = m
+	_led.mesh = ball
+	_led.position = LED
+	_node("answering_machine").add_child(_led)
+
+
+func _process(dt: float) -> void:
+	super(dt)
+	_led.visible = _new_message and fmod(Time.get_ticks_msec() / 1000.0, 2.0 * BLINK) < BLINK
 
 
 func on_enter(_from: String) -> void:
 	if not Game.flag("intro_done"):
 		Game.set_flag("intro_done")
-		Game.main.ui.show_hint("Linksklick: gehen, Aktionsmenü  ·  Rechtsklick: ansehen  ·  Gegenstand benutzen, dann auf etwas anderes klicken: anwenden oder kombinieren")
+		_new_message = true
+		Game.main.ui.show_hint("Linksklick: gehen, Aktionsmenü  ·  Rechtsklick: ansehen  ·  Pfeiltasten: umsehen  ·  Gegenstand benutzen, dann auf etwas anderes klicken: kombinieren")
 		await Game.wait(0.8)
 		await narrate("[Der Anrufbeantworter blinkt. Eine neue Nachricht.]")
 		await message()
@@ -50,13 +103,14 @@ func on_enter(_from: String) -> void:
 
 func message() -> void:
 	await Game.say("ackermann", "Herr Kessler, Ackermann hier. Im Altarraum … da ist Dreck. Auf Ihrem Altar. Asche oder so was. Ich hab nichts angefasst. Kommen Sie bitte. Ordnung muss sein.", "ackermann/answering_machine_phone")
+	_new_message = false
 
 
 func look(hid: String) -> void:
 	match hid:
 		"window":
 			await say("Ein grauer Morgen. Passt zum Altar.")
-		"bookshelf":
+		"bookshelf", "bookshelf2":
 			await say("Fachliteratur. Ägyptische Steinmetzkunst, Schellack, Pigmente. Spannender als jeder Krimi.")
 		"poster", "poster2":
 			await say("Billige Abenteuerromantik. Ich mag es trotzdem.")
@@ -64,6 +118,8 @@ func look(hid: String) -> void:
 			await say("Sie lebt. Das ist mehr, als man von meinen anderen Projekten sagen kann.")
 		"sofa":
 			await say("Mein Sofa. Die Fernbedienung liegt darauf.")
+		"tv":
+			await say("Fernsehen wird ohnehin überschätzt.", "martin/tv_overrated")
 		"desk":
 			await say("Mein Schreibtisch, mit Laptop und Anrufbeantworter.")
 		"answering_machine":
@@ -98,7 +154,7 @@ func use(hid: String) -> void:
 				await take("batteries")
 				await say("Fernsehen wird ohnehin überschätzt.", "martin/tv_overrated")
 		"door":
-			await go("lobby", "door_open")
+			await go("lobby", "door")
 		"sofa":
 			await refuse("Keine Zeit. Der Altar wartet.")
 		_:

@@ -415,7 +415,9 @@ func close_entry_door(from: String) -> void:
 
 func take(item: String, line := "") -> void:
 	var g := _pop_gesture()
-	if g != "" and not Game.fast:
+	if g != "" and not Game.fast and not _things.has(item):
+		await Game.main.player.gesture(g)      # steckt in etwas anderem, ist selbst nicht zu sehen
+	elif g != "" and not Game.fast:
 		var node: Node3D = _things[item]["node"]
 		var home := node.transform
 		var parent := node.get_parent()

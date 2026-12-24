@@ -16,6 +16,8 @@ var box := AABB()
 ## Körper, die nicht zwischen Kamera und Martin geraten sollen (Podest, Treppe): die Kamera rückt davor. Säulen nicht:
 ## Martin darf kurz verdeckt sein, das stört weniger als ein Sprung der Kamera
 var solids: Array[AABB] = []
+## Dachschrägen (Normale zeigt nach außen): die Kamera bleibt darunter
+var slopes: Array[Plane] = []
 ## Bereiche am Boden, in denen die Kamera über Martins Kopf hinweg nach oben blickt: [Rect2 (x, z), Höhe des
 ## Blickpunkts, höchste Neigung beim Betreten]
 var lifts: Array = []
@@ -77,6 +79,8 @@ func _goal() -> Transform3D:
 	var b := Basis.from_euler(Vector3(deg_to_rad(-_pitch), deg_to_rad(_yaw), 0))
 	var look := target.position + Vector3(0, _look_y, 0)
 	var p := (look + b.z * _dist).clamp(box.position, box.end)
+	for s in slopes:
+		p -= s.normal * maxf(s.distance_to(p), 0.0)
 	for s in solids:
 		var hit = s.intersects_segment(look, p)
 		if hit != null:

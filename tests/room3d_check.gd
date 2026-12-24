@@ -256,10 +256,10 @@ func _check_workshop() -> void:
 ## es wieder freigegeben.
 func _check_preload() -> void:
 	var path := Room3D.model_path("workshop")
-	main._load_room("apartment", "")
+	main._load_room("inner_earth_station", "")
 	main._free_old_rooms()
 	await get_tree().create_timer(0.3).timeout
-	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Wohnung freigegeben")
+	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Innenerde freigegeben")
 	main._load_room("lobby", "")
 	var t0 := Time.get_ticks_msec()
 	var last := t0
