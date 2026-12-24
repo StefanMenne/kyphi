@@ -9,7 +9,7 @@ var errors := 0
 
 
 func _ready() -> void:
-	get_tree().create_timer(200.0, true, false, true).timeout.connect(func():
+	get_tree().create_timer(300.0, true, false, true).timeout.connect(func():
 		print("!! FEHLER: hängt")
 		get_tree().quit(1))
 	main = load("res://game/main.tscn").instantiate()
@@ -40,6 +40,7 @@ func _run() -> void:
 		if main.ROOMS[rid].get_base_script() == Room3D:
 			await _check_room(rid)
 	await _check_altar_room()
+	await _check_depot()
 	await _check_workshop()
 	print("ERGEBNIS: ", "OK" if errors == 0 else "%d Fehler" % errors)
 	get_tree().quit(1 if errors else 0)
@@ -59,8 +60,11 @@ func _check_room(rid: String) -> void:
 	var room: Room3D = main.room
 	# Rundblick von beiden Seiten: jeder Hotspot muss irgendwo zu treffen sein
 	var hit := {}
+	var wanted := room.hotspots.map(func(hs): return hs["id"]).filter(func(hid): return room.is_active(hid))
 	for x in [-1.5, 0.0, 1.8]:
 		for yaw in [-40.0, 0.0, 40.0]:
+			if hit.has_all(wanted):
+				return
 			main.player.position = room.floor_point(Vector3(x, 0, 2.5))
 			room.camera._yaw = yaw
 			room.camera.snap()
@@ -70,9 +74,9 @@ func _check_room(rid: String) -> void:
 					var hs = room.hotspot_at(Vector2(px, py))
 					if hs:
 						hit[hs["id"]] = true
-	for hs in room.hotspots:
-		if room.is_active(hs["id"]) and not hit.has(hs["id"]):
-			await _check_clickable(hs["id"])
+	for hid in wanted:
+		if not hit.has(hid):
+			await _check_clickable(hid)
 
 
 ## Von seinem Laufpunkt aus angesehen ist der Hotspot mit der Maus zu treffen
@@ -81,7 +85,7 @@ func _check_clickable(hid: String) -> void:
 	var hs: Dictionary = room.find_hotspot(hid)
 	main.player.position = hs["walk"]
 	var to: Vector3 = room._things[hid]["center"] - hs["walk"]
-	for pitch in [8.0, -12.0, 30.0]:
+	for pitch in [8.0, -12.0, 30.0, room.camera.min_pitch]:
 		room.camera.view(rad_to_deg(atan2(-to.x, -to.z)), pitch, 4.0)
 		room.camera.snap()
 		await get_tree().physics_frame
@@ -92,6 +96,87 @@ func _check_clickable(hid: String) -> void:
 					return
 	await shot("missing_" + hid)
 	expect(false, "%s in %s ist nicht anklickbar" % [hid, room.id])
+
+
+## Treppe hinunter und wieder hinauf; Licht nur, solange Martin am Taster steht, mit Kreppband immer
+func _check_depot() -> void:
+	main._load_room("depot", "lobby")
+	await shot("depot_entry")
+	var room: Room3D = main.room
+	var p: Martin3D = main.player
+	var floor_5 := room._node("floor_5").material_override as StandardMaterial3D
+	var dark := floor_5.albedo_texture
+	Engine.time_scale = 4.0
+	await p.walk_to(room.find_hotspot("switch")["walk"])
+	expect(p.position.y == 0.0, "Martin ist unten im Depot")
+	Game.fast = true
+	await room.use("switch")
+	room._flicker = 1000.0       # kein Aussetzer der Röhre während der Prüfung
+	room._out = false
+	room._show_light()
+	expect(room.lit() and floor_5.albedo_texture != dark, "Taster gedrückt: Licht")
+	await shot("depot_lit")
+	await p.walk_to(room.find_hotspot("shelf_d")["walk"])
+	await get_tree().process_frame
+	expect(not room.lit() and floor_5.albedo_texture == dark, "Taster losgelassen: dunkel")
+	await shot("depot_dark")
+	Game.fast = false
+	Game.set_flag("switch_taped")
+	Game.set_flag("box_found")
+	room.refresh()
+	for hid in ["box", "switch"]:
+		await _check_clickable(hid)
+	await _check_box()
+	await _check_stairs_floor()
+	await p.walk_to(room.find_hotspot("exit")["walk"])
+	expect(absf(p.position.y - 1.87) < 0.01, "Martin steht oben auf dem Absatz (%.2f)" % p.position.y)
+	await shot("depot_landing")
+	Engine.time_scale = 1.0
+	Game.reset()
+	main.in_game = true
+
+
+## Hollmanns Kiste in der Nahansicht: öffnen, messen, Zwischenboden, alles darunter ist mit der Maus zu treffen
+func _check_box() -> void:
+	var room: Room3D = main.room
+	Game.fast = true
+	await room.use("box")
+	await get_tree().physics_frame
+	await shot("depot_box_open")
+	await room.use_item("box", "caliper")
+	await room.use_item("box", "spatula")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	await shot("depot_box_finds")
+	var hit := {}
+	for y in range(4, 768, 6):
+		for x in range(4, 1344, 6):
+			var hs = room.hotspot_at(Vector2(x, y))
+			if hs:
+				hit[hs["id"]] = true
+	for item in room.FINDS:
+		expect(hit.has(item), item + " in der Kiste ist anklickbar")
+	expect(room.walk_target(Vector2(300, 600)) == null, "in der Nahansicht läuft Martin nicht")
+	for item in room.FINDS:
+		await room.use(item)
+	expect(not room.in_close_up() and main.player.visible, "Nahansicht schließt, wenn die Kiste leer ist")
+	Game.fast = false
+
+
+## Klicks auf die Treppe gelten dem Boden, nur der Durchgang oben führt hinaus
+func _check_stairs_floor() -> void:
+	var room: Room3D = main.room
+	main.player.position = Vector3(3.1, 0, 6.3)
+	room.camera.view(-10.0, 12.0, 3.0)
+	room.camera.snap()
+	await get_tree().physics_frame
+	for step in [2, 5, 8]:
+		var p := Vector3(3.5, (step + 1) * Stairs.RISE, 5.5 - (step + 0.5) * Stairs.TREAD)
+		var at := room.camera.to_screen(p)
+		expect(room.hotspot_at(at) == null, "Stufe %d ist Boden" % step)
+		var goal = room.walk_target(at)
+		expect(goal != null and absf(goal.z - p.z) < 0.4, "Stufe %d ist als Ziel wählbar" % step)
+	await _check_clickable("exit")
 
 
 ## Treppe hinauf und um den Baldachin herum, Leiter, Paneel 4, Stahltür

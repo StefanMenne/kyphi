@@ -87,9 +87,9 @@ Die Werkstatt ist Martins Arbeitsraum und liefert die meisten Werkzeuge für die
 
 ### Keller mit Depot
 
-Im Depot lagert das Museum alles, was nicht ausgestellt ist.
+Im Depot lagert das Museum alles, was nicht ausgestellt ist: ein altes Kreuzgratgewölbe aus Ziegeln auf Sandsteinpfeilern. Eine Steintreppe führt von der Lobby hinunter; ohne Licht fällt nur von dort ein warmer Schein herein.
 
-- Lange Regalreihen mit **Lagerkisten**, jede mit einer Inventarnummer
+- Vier Regale A bis D mit Emailschildern, voller **Lagerkisten**, jede mit einer Inventarnummer
 - **Schlechte Beleuchtung**: Eine Neonröhre flackert, die Regalschilder sind kaum lesbar
 - **Lichttaster**: Das Licht brennt nur, solange jemand den Taster gedrückt hält
 
@@ -193,14 +193,12 @@ Das Kellerlicht hängt an einem Taster: Es brennt nur, solange jemand draufdrüc
 
 **Rätsel 5b – Der doppelte Boden**
 
-In der Kiste liegt nur altes Werkzeug. Martin: *„Nichts. … Aber die Kiste ist zu schwer für das bisschen Werkzeug.“*
+Die Kiste wird in einer Nahansicht geöffnet und untersucht. Obenauf liegt nur altes Werkzeug. Martin: *„Altes Werkzeug. Dafür war sie verdammt schwer.“* Sieht man noch einmal hin: *„Von außen wirkt sie tiefer als von innen.“*
 
-1. Mit dem **Messschieber** außen messen: 18 cm Tiefe.
-2. Mit dem Tiefenmaß des Messschiebers innen messen: 14 cm.
-3. Martin: *„Vier Zentimeter fehlen. Da ist ein doppelter Boden.“*
-4. Den Boden mit dem **Spatel** an der Kante anheben.
+1. Mit dem **Messschieber** messen, erst außen, dann mit dem Tiefenmaß innen: *„Außen achtzehn. Innen vierzehn. Da fehlen vier Zentimeter.“*
+2. Den Zwischenboden mit dem **Spatel** an der Kante anheben.
 
-Im Versteck liegen:
+Im Versteck liegen, einzeln zu nehmen:
 
 - **Graue Karte**: eine Chipkarte, ganz grau, ohne Namen und Foto, nur mit einer roten 666. Hollmann hat sie der Sekte abgenommen und dafür mit dem Leben bezahlt
 - **Notizbuch** mit einer Skizze der Westwand: fünf Paneele, von hinten nach vorn nummeriert, eines davon schraffiert, aber welche Nummer, ist verwischt. Im Spiel heißen die Paneele entsprechend „Paneel 1“ bis „Paneel 5“

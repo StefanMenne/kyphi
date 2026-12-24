@@ -68,8 +68,8 @@ Grafik viel schneller sind.
   die Ecken der Lauffläche herum; Treppen beschreiben `ground()`, `ground_step()` und `steps()`
   (`FootIK` setzt die Füße auf die Stufen), Bereiche mit Blick nach oben `camera.lifts`, große Körper für die Kamera `camera.solids`,
   Säulen dagegen `clear_from_inside` (die Kamera bleibt stehen, Martin ist kurz verdeckt).
-  Polierter Boden: `mirror_in_floor()`. Personen: `add_npc3d()` (`Npc3D`: eigenes Modell an Martins Skelett, Bewegungen aus
-  `martin.glb`; bisher Pjotr und Frau Ackermann). Nahansicht mit eigener Kamera: `HeatingCloseUp` im Kontrollraum der Antarktis. Raum ohne Martin: `show_player = false` und ein eigener Blickpunkt (`train_cabin.gd`).
+  Polierter Boden: `mirror_in_floor()`. Licht im Raum ausschalten: `set_dark()`, zeigt das zweite Einbrennen aus `dark()` im Bauskript (Depot). Personen: `add_npc3d()` (`Npc3D`: eigenes Modell an Martins Skelett, Bewegungen aus
+  `martin.glb`; bisher Pjotr und Frau Ackermann). Nahansicht, in der Klicks und Gegenstände wie sonst auf Hotspots wirken: `Room3D.enter_close_up()` (Hollmanns Kiste im Depot, `hollmann_box.gd`); eigene Bedienung dagegen in `HeatingCloseUp` im Kontrollraum der Antarktis. Raum ohne Martin: `show_player = false` und ein eigener Blickpunkt (`train_cabin.gd`).
 - **Modell:** `assets/rooms3d/<raum>.glb`, Licht und Material sind in die Texturen eingebrannt. Gebaut wird es im Repo
   kyphi-assets (`rooms3d/`).
 - **Ablage:** Die GLBs sind Bauergebnisse und liegen nicht in Git, sondern im Release
@@ -146,7 +146,7 @@ kyphi-3d, Übergabe-Info `assets/characters/martin3d/README.md`.
 
 Bilder entstehen in der Regel in zwei Schritten: ein Entwurf mit `generate_image` (Qwen-Image-2512), danach
 Bearbeitung und Angleichung mit `edit_image` (`qwen-image-edit`). Der Altbestand (Figuren Ackermann, Hollmann;
-Schauplätze Altarraum, Depot, Werkstatt, Wohnung; viele Inventar-Icons) entstand mit `flux2-klein`
+Schauplätze Altarraum, Werkstatt, Wohnung; viele Inventar-Icons) entstand mit `flux2-klein`
 (FLUX.2 \[klein\] 4B, Apache-2.0); das Modell ist seit gb10-assets 1.3 nicht mehr auf dem Server, diese
 Entwürfe lassen sich also nicht neu erzeugen und werden bei Bedarf mit Qwen-Image neu aufgebaut.
 

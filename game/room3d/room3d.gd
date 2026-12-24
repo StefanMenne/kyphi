@@ -29,6 +29,12 @@ var _model: Node3D
 var _mirror: Node3D
 ## hid -> {node, shadow (oder null), body, center (Mitte in Weltkoordinaten)}
 var _things := {}
+## Bilder ohne Raumlicht (zweites Einbrennen, dark() im Bauskript): Material -> [hell, dunkel]
+var _dark_textures := {}
+var _env := Environment.new()
+## Nahansicht (enter_close_up): Kamera, die sonst Martin folgt, und Knopf „Zurück“; null, wenn keine offen ist
+var _follow_camera: Room3DCamera
+var _back: CanvasLayer
 var _hover := ""
 var _highlight := StandardMaterial3D.new()
 var _columns: Array[MeshInstance3D] = []
@@ -60,16 +66,70 @@ func setup() -> void:
 func _baked_material(mi: MeshInstance3D) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_texture = (mi.mesh.surface_get_material(0) as StandardMaterial3D).albedo_texture
+	var source := mi.mesh.surface_get_material(0) as StandardMaterial3D
+	m.albedo_texture = source.albedo_texture
+	if source.emission_texture:
+		_dark_textures[m] = [source.albedo_texture, source.emission_texture]
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	if mi.name.begins_with("shadow_"):
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	return m
 
 
+## Nahansicht: feste Kamera, Martin ist ausgeblendet und läuft nicht. Klicks und Gegenstände wirken wie sonst auf die
+## Hotspots; welche hier gelten, sagt is_active() des Raums über in_close_up().
+func enter_close_up(view: Transform3D) -> void:
+	if in_close_up():
+		return
+	Game.main.player.stop()
+	Game.main.player.hide()
+	_follow_camera = camera
+	_follow_camera.keys = false
+	camera = Room3DCamera.new()
+	add_child(camera)
+	camera.global_transform = view
+	camera.make_current()
+	_back = CanvasLayer.new()
+	_back.layer = 5      # unter der Oberfläche
+	var b := Button.new()
+	b.text = "Zurück"
+	b.add_theme_font_size_override("font_size", 26)
+	b.position = Vector2(bg_size.x / 2.0 - 90, 700)
+	b.custom_minimum_size = Vector2(180, 52)
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(func(): if not Game.main.busy: leave_close_up())
+	_back.add_child(b)
+	add_child(_back)
+
+
+## Fährt die Kamera der Nahansicht an eine andere Stelle
+func move_close_up(view: Transform3D, time := 0.6) -> void:
+	if Game.fast:
+		camera.global_transform = view
+		return
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(camera, "global_transform", view, time)
+	await t.finished
+
+
+func leave_close_up() -> void:
+	if not in_close_up():
+		return
+	camera.queue_free()
+	_back.queue_free()
+	camera = _follow_camera
+	_follow_camera = null
+	camera.make_current()
+	Game.main.player.show()
+
+
+func in_close_up() -> bool:
+	return _follow_camera != null
+
+
 ## Umgebungslicht; wirkt nur auf Martin, der Raum ist unbeleuchtet
 func _setup_environment() -> void:
-	var env := Environment.new()
+	var env := _env
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color.BLACK
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -80,23 +140,33 @@ func _setup_environment() -> void:
 	add_child(we)
 
 
+## Raumlicht aus- oder einschalten (nur Räume mit zweitem Einbrennen); ambient: Umgebungslicht auf Martin. Die Lampen
+## für Martin schaltet der Raum selbst.
+func set_dark(on: bool, ambient: float) -> void:
+	for m: StandardMaterial3D in _dark_textures:
+		m.albedo_texture = _dark_textures[m][1 if on else 0]
+	_env.ambient_light_energy = ambient
+
+
 ## Gerichtetes Licht für Martin (Grad)
-func martin_light(rot_deg: Vector3, energy: float, color := Color(1.0, 0.95, 0.87)) -> void:
+func martin_light(rot_deg: Vector3, energy: float, color := Color(1.0, 0.95, 0.87)) -> Light3D:
 	var l := DirectionalLight3D.new()
 	l.rotation_degrees = rot_deg
 	l.light_color = color
 	l.light_energy = energy
 	add_child(l)
+	return l
 
 
 ## Lampe im Raum, deren Schein nur Martin trifft
-func martin_lamp(pos: Vector3, energy: float, reach: float, color: Color) -> void:
+func martin_lamp(pos: Vector3, energy: float, reach: float, color: Color) -> Light3D:
 	var l := OmniLight3D.new()
 	l.position = pos
 	l.light_color = color
 	l.light_energy = energy
 	l.omni_range = reach
 	add_child(l)
+	return l
 
 
 ## Figur an ihrem Platz (Npc3D); ein Hotspot npc_id gehört zu ihr, npc_id ist zugleich der Sprecher. size: siehe Npc3D
@@ -291,6 +361,8 @@ func face_for_look(hs: Dictionary) -> void:
 
 ## Boden unter dem Mauszeiger, null wenn der Sehstrahl keinen trifft
 func walk_target(mouse: Vector2) -> Variant:
+	if in_close_up():
+		return null
 	var dir := camera.ray(mouse)
 	var from := camera.global_position
 	var above := 0.0
@@ -312,9 +384,11 @@ func _over_ground(p: Vector3) -> bool:
 	return p.y > ground(Vector2(p.x, p.z))
 
 
-func hotspot_at(mouse: Vector2) -> Variant:
+## through: Körper, durch die der Klick hindurchgeht
+func hotspot_at(mouse: Vector2, through: Array[RID] = []) -> Variant:
 	var from := camera.global_position
 	var q := PhysicsRayQueryParameters3D.create(from, from + camera.ray(mouse) * 30.0)
+	q.exclude = through
 	var hit := camera.get_world_3d().direct_space_state.intersect_ray(q)
 	if hit.is_empty():
 		return null
@@ -323,7 +397,7 @@ func hotspot_at(mouse: Vector2) -> Variant:
 
 
 func gesture_for(hs: Dictionary, with_item: bool, _feet = null) -> String:
-	if hs["gesture"] == "none" and not with_item:
+	if in_close_up() or (hs["gesture"] == "none" and not with_item):
 		return ""
 	if hs["gesture"] in ["low", "hip", "high"]:
 		return hs["gesture"]

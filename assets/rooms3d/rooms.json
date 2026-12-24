@@ -23,6 +23,10 @@
   "file": "antarctica_platform-v1.glb",
   "sha256": "750fb0b1f49d655ed05ee5120c0074ace5fd382ff71ad11e911fe07f9f72c32a"
  },
+ "depot": {
+  "file": "depot-v1.glb",
+  "sha256": "aca10d77a137db13c8b5a5eb693defd554ce2c01201266062b7a6012b2a2d511"
+ },
  "lobby": {
   "file": "lobby-v1.glb",
   "sha256": "575be5850be32cdcc35b20aca85cd2c29878669929642ca9dd158685e65ca24d"

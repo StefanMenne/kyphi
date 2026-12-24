@@ -1493,14 +1493,6 @@
      "file": "voices/martin/science.wav",
      "text": "Wissenschaft."
     },
-    "box_too_heavy": {
-     "file": "voices/martin/box_too_heavy.wav",
-     "text": "Nichts. … Aber die Kiste ist zu schwer für das bisschen Werkzeug."
-    },
-    "false_bottom": {
-     "file": "voices/martin/false_bottom.wav",
-     "text": "Vier Zentimeter fehlen. Da ist ein doppelter Boden."
-    },
     "notebook": {
      "file": "voices/martin/notebook.wav",
      "text": "Sie kommen durch die Wand. Rauch lügt nicht."
@@ -1849,10 +1841,6 @@
      "file": "voices/martin/eine_neonrohre_die_flackert_typisch.wav",
      "text": "Eine Neonröhre, die flackert. Typisch Keller."
     },
-    "ein_taster_licht_gibt_es": {
-     "file": "voices/martin/ein_taster_licht_gibt_es.wav",
-     "text": "Ein Taster. Licht gibt es nur, solange jemand draufdrückt. Die Verwaltung spart."
-    },
     "die_treppe_hoch_in_die": {
      "file": "voices/martin/die_treppe_hoch_in_die.wav",
      "text": "Die Treppe hoch in die Lobby."
@@ -1868,18 +1856,6 @@
     "regale_voller_kisten_man_sieht": {
      "file": "voices/martin/regale_voller_kisten_man_sieht.wav",
      "text": "Regale voller Kisten. Man sieht kaum etwas."
-    },
-    "klebt_fest_das_licht_bleibt": {
-     "file": "voices/martin/klebt_fest_das_licht_bleibt.wav",
-     "text": "Klebt fest. Das Licht bleibt an."
-    },
-    "die_verwaltung_kann_mich_mal": {
-     "file": "voices/martin/die_verwaltung_kann_mich_mal.wav",
-     "text": "Die Verwaltung kann mich mal."
-    },
-    "wieder_dunkel_kaum_lasse_ich": {
-     "file": "voices/martin/wieder_dunkel_kaum_lasse_ich.wav",
-     "text": "Wieder dunkel. Kaum lasse ich den Taster los, ist das Licht aus."
     },
     "zu_dunkel_die_schilder_kann": {
      "file": "voices/martin/zu_dunkel_die_schilder_kann.wav",
@@ -1904,10 +1880,6 @@
     "den_boden_hebe_ich_mit": {
      "file": "voices/martin/den_boden_hebe_ich_mit.wav",
      "text": "Den Boden hebe ich mit etwas Flachem an der Kante an."
-    },
-    "zu_schwer_fur_das_bisschen": {
-     "file": "voices/martin/zu_schwer_fur_das_bisschen.wav",
-     "text": "Zu schwer für das bisschen Werkzeug. Wie tief ist sie eigentlich?"
     },
     "das_versteck_ist_leer": {
      "file": "voices/martin/das_versteck_ist_leer.wav",
@@ -2237,10 +2209,6 @@
      "file": "voices/martin/das_diktiergerat_liegt_gut_versteckt.wav",
      "text": "Das Diktiergerät liegt gut versteckt. Jetzt nach Hause."
     },
-    "na_also_licht": {
-     "file": "voices/martin/na_also_licht.wav",
-     "text": "Na also. Licht."
-    },
     "regal_d_fach_09_platz": {
      "file": "voices/martin/regal_d_fach_09_platz.wav",
      "text": "Regal D, Fach 09, Platz 12 … da. D-0912, Hollmann, Nachlass."
@@ -2248,10 +2216,6 @@
     "altes_werkzeug": {
      "file": "voices/martin/altes_werkzeug.wav",
      "text": "Altes Werkzeug."
-    },
-    "aussen_achtzehn_zentimeter_innen_vierzehn": {
-     "file": "voices/martin/aussen_achtzehn_zentimeter_innen_vierzehn.wav",
-     "text": "Außen achtzehn Zentimeter. Innen … vierzehn."
     },
     "mal_sehen_was_du_versteckst": {
      "file": "voices/martin/mal_sehen_was_du_versteckst.wav",
@@ -5888,6 +5852,42 @@
     "purpur_bleibt_purpur": {
      "file": "voices/martin/purpur_bleibt_purpur.wav",
      "text": "Purpur bleibt Purpur."
+    },
+    "depot_switch_look": {
+     "file": "voices/martin/depot_switch_look.wav",
+     "text": "Ein Taster, kein Schalter. Loslassen heißt dunkel."
+    },
+    "depot_switch_press": {
+     "file": "voices/martin/depot_switch_press.wav",
+     "text": "Licht. Solange ich hier stehen bleibe."
+    },
+    "depot_switch_release": {
+     "file": "voices/martin/depot_switch_release.wav",
+     "text": "Und wieder dunkel. Der müsste gedrückt bleiben."
+    },
+    "depot_shelf_dark": {
+     "file": "voices/martin/depot_shelf_dark.wav",
+     "text": "Drücken und lesen geht nicht gleichzeitig. So lang sind meine Arme nicht."
+    },
+    "depot_switch_tape": {
+     "file": "voices/martin/depot_switch_tape.wav",
+     "text": "Kreppband. Hält in diesem Haus mehr als die Verwaltung."
+    },
+    "depot_switch_taped": {
+     "file": "voices/martin/depot_switch_taped.wav",
+     "text": "Hält."
+    },
+    "depot_box_open": {
+     "file": "voices/martin/depot_box_open.wav",
+     "text": "Altes Werkzeug. Dafür war sie verdammt schwer."
+    },
+    "depot_box_depth": {
+     "file": "voices/martin/depot_box_depth.wav",
+     "text": "Von außen wirkt sie tiefer als von innen."
+    },
+    "depot_box_measure": {
+     "file": "voices/martin/depot_box_measure.wav",
+     "text": "Außen achtzehn. Innen vierzehn. Da fehlen vier Zentimeter."
     }
    }
   },

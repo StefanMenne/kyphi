@@ -474,7 +474,7 @@ func say(speaker: String, text: String, voice_id := "") -> void:
 			voice.play()
 			seconds = voice.stream.get_length() + 0.35
 	var anchor = room.speaker_anchor(speaker)
-	if speaker == "martin":
+	if speaker == "martin" and player.visible:
 		anchor = player.head_screen_pos()
 	room.set_talking(speaker, true)
 	if speaker == "martin":
