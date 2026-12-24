@@ -1,6 +1,6 @@
 class_name Npc
 extends Sprite2D
-## Einfache Figur, die an ihrem Platz steht (Frau Ackermann, Pjotr): Einzelbilder aus
+## Einfache Figur, die an ihrem Platz steht (z. B. Kowalke): Einzelbilder aus
 ## res://assets/characters/<name>/, schon in der Größe für ihren Raum (keine Skalierung, kein Fußpunkt).
 ## Beim Sprechen (talking) wechselt der Mund zufällig zwischen talk_small, talk_open und idle; sonst zeigt sie
 ## das Ruhebild rest. Mit einem anderen Ruhebild als idle (z. B. etwas in der Hand) bleibt der Mund zu, weil

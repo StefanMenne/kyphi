@@ -4,7 +4,7 @@
 
 ### Frau Ackermann (Rezeptionistin)
 
-Frau Ackermann sitzt am Empfangstresen in der Lobby. Sie ist Anfang 60, streng, korrekt und heimlich herzlich. Ihr Lieblingssatz lautet: *„Ordnung muss sein.“*
+Frau Ackermann steht hinter dem Empfangstresen in der Lobby. Sie ist Anfang 60, streng, korrekt und heimlich herzlich. Ihr Lieblingssatz lautet: *„Ordnung muss sein.“*
 
 - Sie trägt ihr **langes graues Haar** hochgesteckt. Das macht sie zur falschen Fährte für das Haar unter dem Klebeband.
 - Sie raucht heimlich, gibt das aber nie zu, und spielt ständig nervös mit einem **Feuerzeug**.
@@ -38,13 +38,13 @@ Die Wohnung besteht aus **einem einzigen Raum**, einem Wohnzimmer mit Arbeitseck
 
 ### Lobby
 
-Die Lobby ist der Knotenpunkt des Museums: hell, modern und wegen der Renovierung voller Abdeckplanen. Hier sitzt Frau Ackermann am Empfangstresen.
+Die Lobby ist der Knotenpunkt des Museums: eine Halle aus Sandstein um 1900, mit Pilastern, Marmorboden mit grünem Rautengitter und Morgensonne durch das Portal. Wegen der Renovierung sind die Sofas verhüllt, an der Stirnwand steht ein Gerüst. Hier steht Frau Ackermann hinter dem Empfangstresen aus dunklem Holz.
 
-- **Archivkartei**: ein moderner Karteischrank, alphabetisch nach Nachlässen sortiert
+- **Archivkartei**: ein Karteischrank aus Holz mit vielen kleinen Schubladen, alphabetisch nach Nachlässen sortiert
 - **Schlüsselbrett**: Der Depotschlüssel hängt hinter Frau Ackermann und ist nur über sie erreichbar
 - **Dienstplan**: Er zeigt, dass Martin als Einziger im gesperrten Flügel arbeitet und die Reinigungsfirma nur montags kommt
 - **Ausleihbuch**: Frau Ackermann trägt hier jeden ausgegebenen Schlüssel ein
-- **Türen** (von links nach rechts):
+- **Türen** (links neben dem Tresen, hinten, hinten rechts, rechts):
   - Tür zum Treppenhaus, hinunter in den Keller mit dem Depot
   - Gläserne Doppeltür zum öffentlichen Museumsbereich; sie steht für Besucher offen, Martin darf aber nicht hindurch (keine Absperrung, Frau Ackermann hält ihn auf)
   - Tür zur Werkstatt, direkt neben der Glastür

@@ -86,6 +86,8 @@ func _ready() -> void:
 		frames += 1
 		await get_tree().process_frame
 	expect(Game.room_id == "lobby", "Doppelklick auf die Tür führt in die Lobby")
-	expect(main.player is Player3D, "in der Lobby steht wieder die 2D-Raum-Figur")
+	expect(main.player is Martin3D, "in der Lobby steht Martin 3D")
+	main._load_room("apartment", "")
+	expect(main.player is Player3D, "in der gemalten Wohnung steht die 2D-Raum-Figur")
 	print("ERGEBNIS: ", "OK" if errors == 0 else "%d Fehler" % errors)
 	get_tree().quit(1 if errors else 0)

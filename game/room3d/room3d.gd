@@ -99,9 +99,9 @@ func martin_lamp(pos: Vector3, energy: float, reach: float, color: Color) -> voi
 	add_child(l)
 
 
-## Figur an ihrem Platz (Npc3D); ein Hotspot npc_id gehört zu ihr, npc_id ist zugleich der Sprecher
-func add_npc3d(npc_id: String, glb: String, p: Vector3, yaw: float) -> Npc3D:
-	var n := Npc3D.new(glb, self)
+## Figur an ihrem Platz (Npc3D); ein Hotspot npc_id gehört zu ihr, npc_id ist zugleich der Sprecher. size: siehe Npc3D
+func add_npc3d(npc_id: String, glb: String, p: Vector3, yaw: float, size := 1.0) -> Npc3D:
+	var n := Npc3D.new(glb, self, size)
 	n.name = npc_id
 	add_child(n)
 	n.place(p, yaw)

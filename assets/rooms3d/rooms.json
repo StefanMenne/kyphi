@@ -23,6 +23,10 @@
   "file": "antarctica_platform-v1.glb",
   "sha256": "750fb0b1f49d655ed05ee5120c0074ace5fd382ff71ad11e911fe07f9f72c32a"
  },
+ "lobby": {
+  "file": "lobby-v1.glb",
+  "sha256": "575be5850be32cdcc35b20aca85cd2c29878669929642ca9dd158685e65ca24d"
+ },
  "museum_station": {
   "file": "museum_station-v1.glb",
   "sha256": "6923d18cbaa258b166fe6a356001da6fbf2bd4432c32b45a0f351ee896e03896"

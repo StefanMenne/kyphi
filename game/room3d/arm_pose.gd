@@ -1,6 +1,6 @@
 class_name ArmPose
 extends SkeletonModifier3D
-## Hält Knochen in einer Haltung, während der Rest des Körpers seine Animation spielt (Pjotrs Arm mit dem Becher). Die
+## Hält Knochen in einer Haltung, während der Rest des Körpers seine Animation spielt (der Arm mit Pjotrs Becher, mit Frau Ackermanns Feuerzeug). Die
 ## Haltungen stehen in einer Animation; time wählt die Stelle.
 
 var time := 0.0

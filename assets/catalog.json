@@ -515,34 +515,6 @@
     }
    }
   },
-  "lobby": {
-   "name": "Lobby",
-   "background": "scenes/lobby/background.png",
-   "size": [
-    2048,
-    576
-   ],
-   "layers": {
-    "stairs_door_open": {
-     "name": "Tür zum Treppenhaus/Keller offen",
-     "type": "door",
-     "file": "scenes/lobby/sprites/stairs_door_open.png",
-     "x": 85,
-     "y": 118,
-     "w": 120,
-     "h": 356
-    },
-    "workshop_door_open": {
-     "name": "Tür zur Werkstatt offen",
-     "type": "door",
-     "file": "scenes/lobby/sprites/workshop_door_open.png",
-     "x": 1403,
-     "y": 154,
-     "w": 85,
-     "h": 233
-    }
-   }
-  },
   "depot": {
    "name": "Keller mit Depot",
    "background": "scenes/depot/background.png",
@@ -1486,33 +1458,6 @@
   }
  },
  "characters": {
-  "ackermann": {
-   "name": "Frau Ackermann",
-   "scene": "lobby",
-   "note": "Oberkörper links hinter der langen Tresenkante, Blick nach rechts unten (zum Spieler); unten an der Hinterkante der Tresenplatte abgeschnitten, was auf dem Tresen steht (Telefon) liegt vor ihr; ganze Figur 229 px (1,62 m, Maßstab wie Martin). Alle Zustände deckungsgleich. Sprechen: idle, talk_small und talk_open wechseln.",
-   "x": 402,
-   "y": 216,
-   "w": 55,
-   "h": 87,
-   "states": {
-    "idle": {
-     "file": "characters/ackermann/idle.png",
-     "name": "Grundzustand, Dreiviertelansicht, Blick nach rechts unten"
-    },
-    "talk_small": {
-     "file": "characters/ackermann/talk_small.png",
-     "name": "Sprechen, Mund leicht offen"
-    },
-    "talk_open": {
-     "file": "characters/ackermann/talk_open.png",
-     "name": "Sprechen, Mund weit offen"
-    },
-    "incense_cone": {
-     "file": "characters/ackermann/incense_cone.png",
-     "name": "riecht am Räucherkegel (Kapitel 6a)"
-    }
-   }
-  },
   "martin": {
    "name": "Martin Kessler",
    "note": "3D-Figur: characters/martin3d/ (Repo kyphi-3d, Übergabe-Info README.md dort). Die 2D-Sprites (martin, martin_suit) liegen im Git-Tag martin2d.",

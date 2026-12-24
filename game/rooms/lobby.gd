@@ -1,34 +1,69 @@
-extends Room
-## Lobby: Frau Ackermann, Archivkartei, Depotschlüssel, Feuerzeug.
+extends Room3D
+## Lobby: Frau Ackermann hinter dem Empfangstresen, Archivkartei, Depotschlüssel, Feuerzeug.
+## Maße wie in kyphi-assets/rooms3d/lobby/scene.py.
 
-## Frau Ackermann hinter dem Tresen (Sprite oben links; unten an der Tresenkante abgeschnitten)
-var ackermann: Npc
+const ACKERMANN := "res://assets/characters/ackermann3d/ackermann.glb"
+const ACKERMANN_SIZE := 0.92             # das Modell hat Martins Größe
+const FLOORS: Array[String] = ["floor_1", "floor_2", "floor_3", "floor_4", "floor_5", "floor_6", "floor_7", "floor_8", "floor_9"]
 
-
-func _init() -> void:
-	asset_dir = "lobby"
+var ackermann: Npc3D
 
 
 func build() -> void:
-	ackermann = add_npc("ackermann", ["incense_cone"])
+	camera_box = AABB(Vector3(-3.9, 0.25, 0.8), Vector3(7.8, 3.3, 6.5))
+	camera.min_pitch = -12.0
+	mirror_in_floor(FLOORS, 0.82)
+	# frei zwischen Tresen und Kellertür links, Kartei hinten, Sofas und Portal rechts, Gerüst vorn
+	floor_poly = PackedVector2Array([
+		Vector2(-3.6, 0.9), Vector2(2.7, 0.9), Vector2(2.7, 2.65), Vector2(3.1, 3.5), Vector2(3.9, 3.7), Vector2(3.9, 4.9),
+		Vector2(3.1, 5.1), Vector2(2.6, 5.9), Vector2(2.6, 6.7), Vector2(-1.85, 6.7), Vector2(-1.85, 2.6), Vector2(-3.6, 2.6)])
+	doors = {"stairs_door": -80.0, "workshop_door": -80.0}
+	entries = {
+		"": [Vector3(0.6, 0, 4.4), -130.0, ""],
+		"apartment": [Vector3(3.2, 0, 4.3), -90.0, ""],
+		"depot": [Vector3(-3.2, 0, 1.75), 60.0, "stairs_door"],
+		"workshop": [Vector3(2.1, 0, 1.3), -25.0, "workshop_door"],
+	}
+	walks = {"ackermann": Vector2(-1.85, 3.7), "counter": Vector2(-1.85, 3.7), "key_board": Vector2(-1.85, 4.45),
+		"roster": Vector2(-2.6, 2.6), "portal": Vector2(3.6, 4.3), "stairs_door": Vector2(-3.55, 1.7),
+		"painting": Vector2(2.6, 1.9)}
+	# Morgensonne durch das Portal, warmer Schein der Deckenlampe und der Tischlampen, vorn etwas Tageslicht
+	martin_light(Vector3(-32, 75, 0), 0.6, Color(1.0, 0.86, 0.64))
+	martin_light(Vector3(-40, -25, 0), 0.35, Color(1.0, 0.95, 0.87))
+	for z in [3.4, 5.6]:
+		martin_lamp(Vector3(-2.7, 1.5, z), 0.35, 1.9, Color(1.0, 0.80, 0.52))
+	ackermann = add_npc3d("ackermann", ACKERMANN, Vector3(-3.42, 0, 4.3), 90.0, ACKERMANN_SIZE)
+	var flame := ackermann.parts["Ackermann_Flame"].get_surface_override_material(0) as StandardMaterial3D
+	flame.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_update_hand()
 
 	hotspot("covers", "Abdeckplanen")
+	hotspot("covers2", "Abdeckplanen")
 	hotspot("roster", "Dienstplan")
 	hotspot("key_board", "Schlüsselbrett")
 	hotspot("counter", "Empfangstresen", "none")
 	hotspot("ackermann", "Frau Ackermann", "none")
 	hotspot("archive", "Archivkartei")
 	hotspot("glass_door", "Glastür zum öffentlichen Bereich")
-	hotspot("workshop_door", "Tür zur Werkstatt")
+	hotspot("workshop_door", "Tür zur Werkstatt", "hip")
 	hotspot("portal", "Eingangsportal (nach Hause)", "none")
 	hotspot("painting", "Gemälde")
-	hotspot("stairs_door", "Tür zum Keller")
+	hotspot("stairs_door", "Tür zum Keller", "hip")
 	set_verbs({"ackermann": "talk", "workshop_door": "go", "portal": "go", "stairs_door": "go", "glass_door": "go"})
 
 
-## mit dem Räucherkegel in der Hand spricht sie ohne Mundbewegung (Npc.rest)
 func _process(_dt: float) -> void:
-	ackermann.rest = "incense_cone" if Game.flag("ack_holds_cone") else "idle"
+	_update_hand()
+
+
+## In der Hand: das Feuerzeug, bis sie es Martin gibt; in der Szene davor kurz der Räucherkegel
+func _update_hand() -> void:
+	var cone := Game.flag("ack_holds_cone")
+	var lighter := not cone and not Game.flag("lighter_given") and not Game.has("lighter")
+	ackermann.set_holding(cone or lighter)
+	ackermann.parts["Ackermann_Cone"].visible = cone
+	ackermann.parts["Ackermann_Lighter"].visible = lighter
+	ackermann.parts["Ackermann_Flame"].visible = lighter and ackermann.lifted() > 0.95
 
 
 func ack(text: String, voice := "") -> void:
@@ -37,7 +72,7 @@ func ack(text: String, voice := "") -> void:
 
 func look(hid: String) -> void:
 	match hid:
-		"covers":
+		"covers", "covers2":
 			await say("Abdeckplanen. Die Renovierung dauert länger als jede Restaurierung.")
 		"roster":
 			await Game.note("Dienstplan\n\nGesperrter Flügel: M. Kessler\nReinigung: montags")
@@ -70,7 +105,9 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"ackermann", "counter":
+			ackermann.turn_to(Game.main.player.position)
 			await talk()
+			ackermann.turn_back()
 		"key_board":
 			await ack("Finger weg vom Schlüsselbrett, Herr Kessler.")
 		"archive":
@@ -78,7 +115,7 @@ func use(hid: String) -> void:
 		"glass_door":
 			await ack("Da drüben ist Publikumsverkehr, Herr Kessler. Sie mit Ihrem Staubkittel? Nein.", "ackermann/glass_door")
 		"workshop_door":
-			await go("workshop", "workshop_door_open")
+			await go("workshop", "workshop_door")
 		"portal":
 			if Game.has("depot_key"):
 				await ack("Herr Kessler. Der Depotschlüssel.")
@@ -87,7 +124,7 @@ func use(hid: String) -> void:
 			await go("apartment")
 		"stairs_door":
 			if Game.has("depot_key"):
-				await go("depot", "stairs_door_open")
+				await go("depot", "stairs_door")
 			else:
 				await say("Abgeschlossen. Den Schlüssel hat Frau Ackermann.")
 		_:
@@ -98,6 +135,7 @@ func use_item(hid: String, item: String) -> void:
 	if hid == "stairs_door" and item == "depot_key":
 		await use(hid)
 	elif hid in ["ackermann", "counter"]:
+		ackermann.turn_to(Game.main.player.position)
 		match item:
 			"depot_key":
 				await return_key()
@@ -109,6 +147,7 @@ func use_item(hid: String, item: String) -> void:
 				await refuse("Besser nicht. Noch nicht.")
 			_:
 				await ack("Was soll ich damit, Herr Kessler?")
+		ackermann.turn_back()
 	else:
 		await super(hid, item)
 
@@ -203,11 +242,11 @@ func give_cone() -> void:
 	if Game.has("lighter"):
 		await ack("Den hatten Sie mir schon gezeigt, Herr Kessler.")
 		return
-	ackermann.talking = false
 	Game.set_flag("ack_holds_cone")
 	await Game.wait(0.6)
 	await ack("Ein Räucherkegel … So einen hatte meine Mutter immer im Räuchermännchen. Weihnachten, die ganze Wohnung hat danach gerochen.", "ackermann/incense_memory")
 	Game.set_flag("ack_holds_cone", false)
 	await ack("Hier. Nehmen Sie beides.")
 	Game.add_item("lighter")
+	Game.set_flag("lighter_given")
 	await ack("Aber nicht hier in der Lobby. Und Sie haben das nicht von mir.", "ackermann/not_from_me")
