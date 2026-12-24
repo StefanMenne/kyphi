@@ -515,25 +515,6 @@
     }
    }
   },
-  "depot": {
-   "name": "Keller mit Depot",
-   "background": "scenes/depot/background.png",
-   "size": [
-    2048,
-    576
-   ],
-   "layers": {
-    "hollmann_box": {
-     "name": "Hollmanns Kiste (Kapitel 5), vor Regal D",
-     "type": "item",
-     "file": "scenes/depot/sprites/hollmann_box.png",
-     "x": 1180,
-     "y": 471,
-     "w": 88,
-     "h": 89
-    }
-   }
-  },
   "inner_earth_station": {
    "name": "Innenerde: Bahnhof",
    "background": "scenes/inner_earth_station/background.png",
