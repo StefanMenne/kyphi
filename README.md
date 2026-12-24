@@ -48,8 +48,8 @@ Martin ist eine 3D-Figur: in gemalten Räumen `game/player3d.gd`, in 3D-Räumen 
 Skelett und Animationen kommen aus dem Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) und liegen mit einer
 Übergabe-Info (`README.md`: Animationen, Lizenzen) in `assets/characters/martin3d/`; dort nicht von Hand ändern, sondern
 in kyphi-3d neu bauen und mit `./export.sh <pfad zu kyphi>` übergeben. Testbilder in sechs Räumen:
-`godot --path . res://tests/player3d_shots.tscn`. Noch offen: Kälteanzug (draußen trägt er normale Kleidung),
-Licht je gemaltem Raum, Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
+`godot --path . res://tests/player3d_shots.tscn`. Draußen in der Antarktis trägt er den Kälteanzug
+(`suit.glb`, `Room.suit`, nur in 3D-Räumen). Noch offen: Licht je gemaltem Raum, Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
 
 Entwicklermodus (nur in Debug-Builds, also beim Start aus dem Projekt; nur gemalte Räume): **F9** blendet Lauffläche, Tiefe,
 Eingänge, Hotspot-Bereiche, Laufpunkte und verschiebbare Sprites (Leiter, Frau Ackermann) des Raums ein und eine Martin-Silhouette in der Größe an der

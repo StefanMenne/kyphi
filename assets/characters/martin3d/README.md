@@ -1,12 +1,13 @@
 # Martin 3D: Übergabe an das Spiel
 
-Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `93aa1f5`, am 2026-12-18.
+Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `9f1635f`, am 2026-12-24.
 Nicht von Hand ändern: neu erzeugen und mit `export.sh` übergeben. Wie alles entsteht, steht dort in
 `martin/rig/README.md` und `martin/model/README.md`.
 
 ## Dateien
 
 - `martin.glb`: Modell, Skelett, alle Animationen (glTF 2.0, Godot-Import ohne Einstellungen).
+- `suit.glb`: Kälteanzug am selben Skelett, ohne Animationen (Teile unten).
 - `martin.json`: Daten je Animation für den Spielcode (Format unten).
 - `README.md`: diese Datei.
 
@@ -17,6 +18,8 @@ Nicht von Hand ändern: neu erzeugen und mit `export.sh` übergeben. Wie alles e
 - Mesh `Martin_Mouth`: Mund-Aufkleber zum Sprechen. Sein Material zeigt einen Atlas mit 5 Mundformen nebeneinander:
   0 zu, 1 halb offen, 2 offen (A), 3 rund (O), 4 breit (E). Form wählen: `uv1_offset.x = form / 5.0`.
   Material im Spiel mit Alpha-Transparenz und `render_priority = 1`, ohne Schattenwurf.
+- Kälteanzug (`suit.glb`): `Martin_Suit`, `Martin_Suit_Tape` (Gewebeband), `Martin_Suit_Head` (Kopf ohne Material, bekommt
+  das von `Martin`). Die Teile an Martins Skelett hängen und `Martin` ausblenden; `Martin_Mouth` bleibt sichtbar.
 - Skelett `Martin_Skeleton`: 73 Knochen (Rigify-Exportskelett `DEF-*`, ohne Gesicht). Für Gegenstände in der Hand:
   `DEF-hand.L`, `DEF-hand.R`; Kopf: `DEF-spine.006`.
 
@@ -108,5 +111,5 @@ C Mesh2Motion-Motion-Capture), `file` (Quelldatei in Mesh2Motion) und bei Gehsch
 
 ## Offen
 
-- Kälteanzug (Antarktis), Lippensynchronisation (zurzeit zufällige Mundformen beim Sprechen).
+- Lippensynchronisation (zurzeit zufällige Mundformen beim Sprechen).
 - Welche der Animationen das Spiel außer den oben benutzten braucht, entscheidet sich beim Spielen.

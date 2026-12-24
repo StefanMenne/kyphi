@@ -5,6 +5,8 @@ extends Node3D
 ## talking, room, suit.
 
 const GLB := preload("res://assets/characters/martin3d/martin.glb")
+## Kälteanzug: gleiches Skelett, Teile Martin_Suit, Martin_Suit_Tape (Gewebeband), Martin_Suit_Head (ohne Material)
+const SUIT := "res://assets/characters/martin3d/suit.glb"
 const INFO := "res://assets/characters/martin3d/martin.json"
 const HEIGHT := 1.8
 const IDLE := "Idle_Subtle"
@@ -23,6 +25,9 @@ var talking := false
 var hand := BoneAttachment3D.new()
 
 var _speed: float
+var _skel: Skeleton3D
+var _body: MeshInstance3D
+var _suit := {}
 var _anim: AnimationPlayer
 var _legs: FootIK
 var _mouth: StandardMaterial3D
@@ -40,8 +45,9 @@ func _init() -> void:
 	add_child(body)
 	for mi: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
 		_setup_material(mi)
-	var skel: Skeleton3D = body.find_children("*", "Skeleton3D", true, false)[0]
-	skel.add_child(hand)
+	_body = body.find_child("Martin", true, false)
+	_skel = body.find_children("*", "Skeleton3D", true, false)[0]
+	_skel.add_child(hand)
 	hand.bone_name = "DEF-hand.R"
 	_anim = body.find_child("AnimationPlayer", true, false)
 	for a in [IDLE, WALK]:
@@ -49,8 +55,8 @@ func _init() -> void:
 	_anim.play(IDLE)
 	var step := func(p: Vector2) -> float: return room.ground_step(p) if room else 0.0
 	_legs = FootIK.new(step)
-	skel.add_child(_legs)
-	add_child(SoftShadow.new(skel, step))
+	_skel.add_child(_legs)
+	add_child(SoftShadow.new(_skel, step))
 
 
 ## Das GLB leuchtet selbst (für Betrachter ohne Licht); hier soll das Licht des Raums gelten.
@@ -172,9 +178,29 @@ func gesture(kind: String, at_contact := Callable()) -> void:
 	_anim.play(IDLE, 0.4)
 
 
-## Kälteanzug: gibt es in 3D noch nicht
+## Kälteanzug an oder aus; mit Gewebeband, sobald er abgebunden ist. Der Körper darunter ist ausgeblendet.
 func set_suit(on: bool) -> void:
 	suit = on
+	if on and _suit.is_empty():
+		_load_suit()
+	_body.visible = not on
+	for part: String in _suit:
+		_suit[part].visible = on and (part != "Martin_Suit_Tape" or Game.flag("suit_taped"))
+
+
+func _load_suit() -> void:
+	var glb := (load(SUIT) as PackedScene).instantiate()
+	for mi: MeshInstance3D in glb.find_children("*", "MeshInstance3D", true, false):
+		mi.owner = null
+		mi.reparent(_skel, false)
+		mi.skeleton = NodePath("..")
+		if mi.name == "Martin_Suit_Head":
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.set_surface_override_material(0, _body.get_surface_override_material(0))
+		else:
+			_setup_material(mi)
+		_suit[String(mi.name)] = mi
+	glb.free()
 
 
 ## Nur in gemalten Räumen nötig (Player3D)
