@@ -482,6 +482,7 @@ func flash(color: Color, times := 3) -> void:
 ## entries: Array von [Text, Callable]
 func show_menu(entries: Array, title := false) -> void:
 	for c in menu_box.get_children():
+		c.visible = false  # zählt sonst bis zum Freigeben noch zur Größe
 		c.queue_free()
 	for e in entries:
 		var b := Button.new()
@@ -493,7 +494,8 @@ func show_menu(entries: Array, title := false) -> void:
 	bar.visible = not title
 	menu_panel.visible = true
 	menu_panel.reset_size()
-	menu_panel.position = Vector2(TITLE_W / 2 - 180, 420) if title else Vector2(W / 2 - 180, 260)
+	menu_panel.position = Vector2(maxf(24, (TITLE_W - menu_panel.size.x) / 2), 400) if title \
+			else Vector2((W - menu_panel.size.x) / 2, 220)
 
 
 func hide_menu() -> void:

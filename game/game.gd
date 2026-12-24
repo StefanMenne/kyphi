@@ -3,7 +3,8 @@ extends Node
 
 signal inventory_changed
 
-const SAVE_PATH := "user://save.json"
+## Name des automatischen Spielstands
+const AUTO := "save"
 
 var catalog: Dictionary = {}
 var flags: Dictionary = {}
@@ -14,6 +15,8 @@ var main: Node = null
 var fast := false
 ## false: Spielstand nicht schreiben (Tests, die in Echtzeit laufen)
 var saving := true
+## Verzeichnis der Spielstände (Tests nehmen ein eigenes)
+var save_dir := "user://"
 ## Testmodus: Teiltexte der Antworten, die choose() der Reihe nach wählt.
 var choice_script: Array = []
 ## Sprecher -> {Text: Stimmen-ID} aus dem Katalog; Zeilen ohne eigene ID finden ihre Aufnahme über den Text.
@@ -117,33 +120,52 @@ func wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
 
 
-func save_game() -> void:
+## Spielstand schreiben: AUTO bei jedem Raumwechsel, sonst ein Platz aus SaveMenu. Erst in eine Nebendatei, damit
+## ein Abbruch beim Schreiben den alten Stand nicht zerstört.
+func save_game(save := AUTO) -> void:
 	if fast or not saving:
 		return
 	var pos: Vector2 = main.room.saved_position()
+	var now := Time.get_datetime_dict_from_system()
 	var data := {
 		"room": room_id,
 		"x": pos.x,
 		"y": pos.y,
 		"flags": flags,
 		"inventory": inventory,
+		"saved_at": "%02d.%02d.%d %02d:%02d" % [now["day"], now["month"], now["year"], now["hour"], now["minute"]],
 	}
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	f.store_string(JSON.stringify(data, " "))
+	var tmp := _save_path(save) + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		push_error("Spielstand nicht geschrieben: %s" % error_string(FileAccess.get_open_error()))
+		return
+	var written := f.store_string(JSON.stringify(data, " "))
+	f.close()
+	if not written or DirAccess.rename_absolute(tmp, _save_path(save)) != OK:
+		push_error("Spielstand nicht geschrieben: %s" % _save_path(save))
 
 
-func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+func _save_path(save: String) -> String:
+	return save_dir.path_join(save + ".json")
 
 
-func load_save() -> Dictionary:
-	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+func has_save(save := AUTO) -> bool:
+	return not read_save(save).is_empty()
+
+
+## Inhalt eines Spielstands, leer wenn er fehlt oder nicht lesbar ist.
+func read_save(save := AUTO) -> Dictionary:
+	if not FileAccess.file_exists(_save_path(save)):
+		return {}
+	var data = JSON.parse_string(FileAccess.get_file_as_string(_save_path(save)))
+	return data if data is Dictionary else {}
+
+
+## Spielstand zum aktuellen Zustand machen; Raum und Position setzt main.gd.
+func load_save(save := AUTO) -> Dictionary:
+	var data := read_save(save)
 	flags = data["flags"]
 	inventory = data["inventory"]
 	inventory_changed.emit()
 	return data
-
-
-func delete_save() -> void:
-	if has_save():
-		DirAccess.remove_absolute(SAVE_PATH)

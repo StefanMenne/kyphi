@@ -86,6 +86,7 @@ var voice := AudioStreamPlayer.new()
 var sfx := AudioStreamPlayer.new()
 var ui: GameUI
 var editor: LayoutEditor
+var save_menu := SaveMenu.new(self)
 var items := ItemLogic.new()
 var preloader := RoomPreloader.new()
 var room: Room
@@ -139,7 +140,9 @@ func title_menu() -> void:
 	in_game = false
 	var entries := [["Neues Spiel", new_game]]
 	if Game.has_save():
-		entries.push_front(["Fortsetzen", continue_game])
+		entries.push_front(["Fortsetzen", load_game])
+	if SaveMenu.any_saved():
+		entries.append(["Spiel laden", save_menu.show_load.bind(title_menu, true)])
 	entries.append(["Beenden", get_tree().quit])
 	ui.fade.color.a = 0.0
 	ui.show_menu(entries, true)
@@ -151,9 +154,9 @@ func new_game() -> void:
 	await enter_game("apartment", "")
 
 
-func continue_game() -> void:
+func load_game(save := Game.AUTO) -> void:
 	ui.hide_menu()
-	var data := Game.load_save()
+	var data := Game.load_save(save)
 	await enter_game(data["room"], "", Vector2(data["x"], data["y"]))
 
 
@@ -213,11 +216,19 @@ func cheat_secret_door() -> void:
 
 
 func pause_menu() -> void:
-	ui.show_menu([
+	# sonst käme Martin hinter dem Menü an und die Aktion liefe los, während man speichert oder lädt
+	player.stop()
+	var entries := [
 		["Weiterspielen", ui.hide_menu],
+		["Spiel speichern", save_menu.show_save.bind(pause_menu)],
+	]
+	if SaveMenu.any_saved():
+		entries.append(["Spiel laden", save_menu.show_load.bind(pause_menu)])
+	entries.append_array([
 		["Hauptmenü", func(): Game.save_game(); title_menu()],
 		["Beenden", func(): Game.save_game(); get_tree().quit()],
 	])
+	ui.show_menu(entries)
 
 
 # Räume
