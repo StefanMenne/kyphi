@@ -562,25 +562,6 @@
     }
    }
   },
-  "antarctica_control_room": {
-   "name": "Antarktis: Kontrollraum",
-   "background": "scenes/antarctica_control_room/background.png",
-   "size": [
-    2048,
-    576
-   ],
-   "layers": {
-    "coffee_open": {
-     "name": "Kaffeeautomat, Wartungsklappe offen mit Sicherung F7",
-     "type": "state",
-     "file": "scenes/antarctica_control_room/sprites/coffee_open.png",
-     "x": 185,
-     "y": 328,
-     "w": 125,
-     "h": 103
-    }
-   }
-  },
   "inner_earth_station": {
    "name": "Innenerde: Bahnhof",
    "background": "scenes/inner_earth_station/background.png",
@@ -1536,30 +1517,6 @@
    "name": "Martin Kessler",
    "note": "3D-Figur: characters/martin3d/ (Repo kyphi-3d, Übergabe-Info README.md dort). Die 2D-Sprites (martin, martin_suit) liegen im Git-Tag martin2d.",
    "dir": "characters/martin3d/"
-  },
-  "pjotr": {
-   "name": "Pjotr",
-   "scene": "antarctica_control_room",
-   "part": 2,
-   "note": "Techniker, steht links zwischen Kaffeeautomat und Pult, Dreiviertelansicht nach rechts mit Kaffeebecher; ganze Figur 300 px (Größe noch an Martins Tiefe im Raum anpassen, sobald der Kontrollraum gebaut ist). Alle Zustände deckungsgleich. Sprechen: idle, talk_small und talk_open wechseln.",
-   "x": 360,
-   "y": 178,
-   "w": 100,
-   "h": 300,
-   "states": {
-    "idle": {
-     "file": "characters/pjotr/idle.png",
-     "name": "Grundzustand, Dreiviertelansicht, Blick nach rechts unten"
-    },
-    "talk_small": {
-     "file": "characters/pjotr/talk_small.png",
-     "name": "Mund leicht offen"
-    },
-    "talk_open": {
-     "file": "characters/pjotr/talk_open.png",
-     "name": "Mund offen"
-    }
-   }
   }
  },
  "voices": {
@@ -7281,14 +7238,6 @@
   "scope_ring": {
    "file": "ui/scope_ring.png",
    "name": "Fernrohr-Rand (Maske, 1344 x 768)"
-  },
-  "heating_panel": {
-   "file": "ui/heating_panel.png",
-   "name": "Schalttafel Leiterheizung (Nahansicht, 1344 x 768, Schalterfeld 305-1035 x 268-590)"
-  },
-  "rotary_knob": {
-   "file": "ui/rotary_knob.png",
-   "name": "Drehschalter, Zeiger oben"
   }
  }
 }

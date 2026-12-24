@@ -99,9 +99,25 @@ func martin_lamp(pos: Vector3, energy: float, reach: float, color: Color) -> voi
 	add_child(l)
 
 
+## Figur an ihrem Platz (Npc3D); ein Hotspot npc_id gehört zu ihr, npc_id ist zugleich der Sprecher
+func add_npc3d(npc_id: String, glb: String, p: Vector3, yaw: float) -> Npc3D:
+	var n := Npc3D.new(glb, self)
+	n.name = npc_id
+	add_child(n)
+	n.place(p, yaw)
+	npcs[npc_id] = n
+	return n
+
+
 ## Verbindet einen Hotspot mit seinem Knoten: Klickfläche aus den Maßen des Netzes, Laufpunkt davor
 func _link_hotspot(hs: Dictionary) -> void:
 	var hid: String = hs["id"]
+	if npcs.has(hid):
+		var npc: Npc3D = npcs[hid]
+		npc.body.set_meta("id", hid)
+		_things[hid] = {"node": npc, "shadow": null, "body": npc.body, "center": npc.position + Vector3(0, 1.3, 0)}
+		hs["walk"] = floor_point(Vector3(walks[hid].x, 0, walks[hid].y))
+		return
 	var node := _node(hid) if _node(hid) else _node("tool_" + hid)
 	if node == null:
 		push_error("Hotspot %s hat keinen Knoten in %s.glb" % [hid, id])
@@ -388,7 +404,10 @@ func _process(_dt: float) -> void:
 
 
 func highlight(hid: String, on: bool) -> void:
-	_things[hid]["node"].material_overlay = _highlight if on else null
+	var node: Node3D = _things[hid]["node"]
+	var parts: Array = (node as Npc3D).meshes if node is Npc3D else [node]
+	for mi: MeshInstance3D in parts:
+		mi.material_overlay = _highlight if on else null
 
 
 func _unhandled_input(e: InputEvent) -> void:

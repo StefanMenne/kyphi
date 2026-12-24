@@ -15,7 +15,6 @@ const TURN_SPEED := 10.0
 ## Anteil des Laufzyklus, bei dem der Körper auf der Treppe über der Stufenmitte ist, wenn der linke Fuß mitten auf
 ## ihr steht (gemessen: die Fußmitte liegt bei 0.22 rund 5 cm vor dem Körper)
 const LEFT_STANCE := 0.29
-const MOUTH_FRAMES := 5
 ## Zeitpunkt des Zugreifens, Anteil der Geste
 const CONTACT := 0.45
 
@@ -30,8 +29,7 @@ var _body: MeshInstance3D
 var _suit := {}
 var _anim: AnimationPlayer
 var _legs: FootIK
-var _mouth: StandardMaterial3D
-var _mouth_next := 0.0
+var _mouth: Mouth3D
 var _want_yaw := 0.0
 ## restliche Wegpunkte (x, z)
 var _path := PackedVector2Array()
@@ -44,8 +42,9 @@ func _init() -> void:
 	var body := GLB.instantiate()
 	add_child(body)
 	for mi: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
-		_setup_material(mi)
+		FigureParts.matte(mi)
 	_body = body.find_child("Martin", true, false)
+	_mouth = Mouth3D.new(body.find_child("Martin_Mouth", true, false))
 	_skel = body.find_children("*", "Skeleton3D", true, false)[0]
 	_skel.add_child(hand)
 	hand.bone_name = "DEF-hand.R"
@@ -57,22 +56,6 @@ func _init() -> void:
 	_legs = FootIK.new(step)
 	_skel.add_child(_legs)
 	add_child(SoftShadow.new(_skel, step))
-
-
-## Das GLB leuchtet selbst (für Betrachter ohne Licht); hier soll das Licht des Raums gelten.
-func _setup_material(mi: MeshInstance3D) -> void:
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for s in mi.mesh.get_surface_count():
-		var m := mi.mesh.surface_get_material(s).duplicate() as StandardMaterial3D
-		m.emission_enabled = false
-		m.metallic = 0.0
-		m.roughness = 0.85
-		m.metallic_specular = 0.0
-		mi.set_surface_override_material(s, m)
-		if mi.name == "Martin_Mouth":
-			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			m.render_priority = 1
-			_mouth = m
 
 
 func _process(dt: float) -> void:
@@ -90,7 +73,7 @@ func _process(dt: float) -> void:
 		_anim.speed_scale = 1.0
 		_legs.stride = move_toward(_legs.stride, 1.0, dt)
 	rotation.y = lerp_angle(rotation.y, _want_yaw, 1.0 - exp(-TURN_SPEED * dt))
-	_update_mouth(dt)
+	_mouth.update(dt, talking)
 
 
 ## Geht zu p; false, wenn ein neuer Weg oder stop() diesen abgelöst hat
@@ -190,17 +173,15 @@ func set_suit(on: bool) -> void:
 
 func _load_suit() -> void:
 	var glb := (load(SUIT) as PackedScene).instantiate()
-	for mi: MeshInstance3D in glb.find_children("*", "MeshInstance3D", true, false):
-		mi.owner = null
-		mi.reparent(_skel, false)
-		mi.skeleton = NodePath("..")
-		if mi.name == "Martin_Suit_Head":
+	_suit = FigureParts.attach(_skel, glb)
+	glb.free()
+	for part: String in _suit:
+		var mi: MeshInstance3D = _suit[part]
+		if part == "Martin_Suit_Head":
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.set_surface_override_material(0, _body.get_surface_override_material(0))
 		else:
-			_setup_material(mi)
-		_suit[String(mi.name)] = mi
-	glb.free()
+			FigureParts.matte(mi)
 
 
 ## Nur in gemalten Räumen nötig (Player3D)
@@ -210,14 +191,3 @@ func update_scale() -> void:
 
 func head_screen_pos() -> Vector2:
 	return room.camera.to_screen(position + Vector3(0, HEIGHT + 0.1, 0))
-
-
-## Platzhalter für Lippensynchronisation: zufällige Mundformen beim Sprechen
-func _update_mouth(dt: float) -> void:
-	if not talking:
-		_mouth.uv1_offset.x = 0.0
-		return
-	_mouth_next -= dt
-	if _mouth_next <= 0.0:
-		_mouth.uv1_offset.x = float(randi() % MOUTH_FRAMES) / MOUTH_FRAMES
-		_mouth_next = randf_range(0.07, 0.14)

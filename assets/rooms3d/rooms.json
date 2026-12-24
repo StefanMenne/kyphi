@@ -11,6 +11,10 @@
   "file": "antarctica_antenna-v1.glb",
   "sha256": "ab088deace5b6a9c83b05e0bf1b686f05eae7f4bf0bf6b4202bb12fa00e7db88"
  },
+ "antarctica_control_room": {
+  "file": "antarctica_control_room-v1.glb",
+  "sha256": "04962e769cd5427c064f25e42d8eee1adfd52922f11047d018741238efca86a3"
+ },
  "antarctica_observation": {
   "file": "antarctica_observation-v1.glb",
   "sha256": "266e9c9a360c93034073ddb2cb510d8a17315d0b69301675bbcc614bf95f7be1"

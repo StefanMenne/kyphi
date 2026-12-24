@@ -12,7 +12,7 @@ Sabotage.
 | Raum | Code | Inhalt |
 |---|---|---|
 | Bahnsteig | `antarctica_platform` | 3D-Raum: eingefrorene ägyptische Säulenhalle im Gletscher. Links der Zug in der Schleuse, hinten die Türen zu Kontrollraum und Schleuse, darüber ein Pharao im Eis (Kulisse), rechts die Treppe zur Außenbeobachtung. |
-| Kontrollraum | `antarctica_control_room` | Pjotr, sein Kaffeeautomat mit Sicherung F7, Sicherungskasten, Schalttafel der Leiterheizung |
+| Kontrollraum | `antarctica_control_room` | 3D-Raum: schwarzer Granit mit Goldlinien und Hieroglyphenband, zwischen zwei Lotussäulen eine gebogene Bildschirmwand mit Pult. Links Pjotr neben seinem Kaffeeautomaten (Sicherung F7 hinter der Wartungsklappe), rechts Schalttafel der Leiterheizung, Sicherungskasten und die Tür zum Bahnsteig. |
 | Schleuse | `antarctica_airlock` | Spind mit XXL-Kälteanzug, Außentor, Wartungsschrank mit Glykol-Kanister |
 | Außenbeobachtung | `antarctica_observation` | 3D-Raum: Glaskuppel über dem Schneehang mit Blick auf die ganze Anlage. Kartentisch mit Hologramm des Antennenfelds und Windschreiber (Kulisse), eingefrorenes Fernrohr, links die Treppe hinunter zum Bahnsteig. |
 | Antenne | `antarctica_antenna` | 3D-Raum im Freien: Weg von der Schleuse zum Fuß der großen Antenne, dort 412s Steigschutzläufer im Schnee. Hochmoderne, düstere Anlage der Sekte, die das Energiefeld des Universums anzapft: Antennenfeld im Polarlicht, Umspannfeld, Gebäude, dahinter ein riesiger Schakal und ein Pferd mit roten Augen. |
@@ -50,7 +50,7 @@ Martin („Klar bürge ich!“), hat aber nur eine schwarze Karte; in Area 52 z�
 
 ### Kontrollraum: Leiterheizung
 
-- Schalttafel (Vollbild) mit **6 Drehschaltern**, je Ebene **Aus, Low, High**.
+- Schalttafel (Nahansicht im Raum) mit **6 Drehschaltern**, je Ebene **Aus, Low, High**.
 - Richtig: **kein Wind = Aus, normaler Wind = Low, Sturm = High**.
 - Die Sicherung trägt genau die Last der richtigen Einstellung (Low = 1, High = 2). Mehr, und sie fliegt raus und
   alle Schalter springen auf Aus. Ob die Einstellung stimmt, zeigt sich erst beim Aufstieg.

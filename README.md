@@ -48,7 +48,7 @@ Martin ist eine 3D-Figur: in gemalten Räumen `game/player3d.gd`, in 3D-Räumen 
 Skelett und Animationen kommen aus dem Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) und liegen mit einer
 Übergabe-Info (`README.md`: Animationen, Lizenzen) in `assets/characters/martin3d/`; dort nicht von Hand ändern, sondern
 in kyphi-3d neu bauen und mit `./export.sh <pfad zu kyphi>` übergeben. Testbilder in sechs Räumen:
-`godot --path . res://tests/player3d_shots.tscn`. Draußen in der Antarktis trägt er den Kälteanzug
+`godot --path . res://tests/player3d_shots.tscn`. Pjotr (`assets/characters/pjotr3d/`) kommt aus demselben Repo. Draußen in der Antarktis trägt er den Kälteanzug
 (`suit.glb`, `Room.suit`, nur in 3D-Räumen). Noch offen: Licht je gemaltem Raum, Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
 
 Entwicklermodus (nur in Debug-Builds, also beim Start aus dem Projekt; nur gemalte Räume): **F9** blendet Lauffläche, Tiefe,
@@ -59,7 +59,7 @@ Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geo
 ## 3D-Räume
 
 Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
-(bisher in 3D: Werkstatt, Altarraum, Museum Bahn, Zugabteil, in der Antarktis Bahnsteig, Schleuse, Außenbeobachtung und Antenne). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+(bisher in 3D: Werkstatt, Altarraum, Museum Bahn, Zugabteil, in der Antarktis alle Räume). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
 Grafik viel schneller sind.
 
 - **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.
@@ -67,7 +67,8 @@ Grafik viel schneller sind.
   die Ecken der Lauffläche herum; Treppen beschreiben `ground()`, `ground_step()` und `steps()`
   (`FootIK` setzt die Füße auf die Stufen), Bereiche mit Blick nach oben `camera.lifts`, große Körper für die Kamera `camera.solids`,
   Säulen dagegen `clear_from_inside` (die Kamera bleibt stehen, Martin ist kurz verdeckt).
-  Polierter Boden: `mirror_in_floor()`. Raum ohne Martin: `show_player = false` und ein eigener Blickpunkt (`train_cabin.gd`).
+  Polierter Boden: `mirror_in_floor()`. Personen: `add_npc3d()` (`Npc3D`: eigenes Modell an Martins Skelett, Bewegungen aus
+  `martin.glb`; bisher Pjotr). Nahansicht mit eigener Kamera: `HeatingCloseUp` im Kontrollraum der Antarktis. Raum ohne Martin: `show_player = false` und ein eigener Blickpunkt (`train_cabin.gd`).
 - **Modell:** `assets/rooms3d/<raum>.glb`, Licht und Material sind in die Texturen eingebrannt. Gebaut wird es im Repo
   kyphi-assets (`rooms3d/`).
 - **Ablage:** Die GLBs sind Bauergebnisse und liegen nicht in Git, sondern im Release
@@ -92,9 +93,9 @@ Bauen prüfen: `godot --headless --path . --script res://tools/fetch_rooms.gd --
 
 **Noch zu entscheiden oder offen:**
 
-- Personen (bisher 2D-Bilder) in 3D-Räumen; zuerst nötig für Frau Ackermann in der Lobby.
+- Frau Ackermann (Lobby) als 3D-Figur, nach dem Muster von Pjotr (`pjotr/` in kyphi-3d).
 - Videos, die nahtlos an einen gemalten Raum anschließen, neu erzeugen, sobald der Raum in 3D ist.
-- `Room3D` kann noch keine Nahansichten und nur eine Bodenhöhe je Punkt (`ground()`), also keine Brücken.
+- `Room3D` kann nur eine Bodenhöhe je Punkt (`ground()`), also keine Brücken.
 - `run.bat` ist mit den 3D-Räumen noch nicht unter Windows getestet.
 - Ganz am Ende, wenn alle gemalten Räume weg sind: Git-Historie einmal neu schreiben, damit das Repo klein wird.
 
