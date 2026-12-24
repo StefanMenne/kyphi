@@ -1,35 +1,68 @@
-extends Room
+extends Room3D
 ## Antarktis: Fuß der großen Antenne (Teil 2, draußen, Martin im Kälteanzug). Die unteren drei Meter der
 ## Turmleiter fehlen: hier kommt die Malerleiter hin. Im Schnee liegt 412s Steigschutzläufer.
 ## Aufstieg: Bild dunkel, Martin kommt wieder herunter und berichtet die erste nicht erfüllte Bedingung:
 ## Läufer -> Feder (412s Läufer) -> Anzug abgebunden (Wind) -> Leiterheizung (Ebene x zugefroren) -> Medaille.
 
+## Die Anlage ist dieselbe wie vor der Außenbeobachtung; was weiter weg ist, steckt im Himmelsbild (AntarcticSky).
+## Maße wie in kyphi-assets/rooms3d/build/station.py und antarctica_antenna/scene.py.
+
 const CR := preload("res://game/rooms/antarctica_control_room.gd")
+## Mitte des Himmelsbilds, Spitze der großen Antenne
+const EYE := Vector3(0, 1.6, 5.0)
+const TIP := Vector3(0, 63, -8)
+
+var _sky := AntarcticSky.new()
 
 
 func _init() -> void:
-	asset_dir = "antarctica_antenna"
 	suit = true
 
 
 func build() -> void:
-	tint = Color(0.82, 0.9, 0.92)
-	shadow_alpha = 0.35
+	_sky.setup(self, EYE)
+	AntarcticSky.fog(_model)
+	_sky.beam(TIP)
+	# über dem Weg und unter dem Turm; am Turm Blick hinauf
+	camera_box = AABB(Vector3(-3.6, 0.35, -11.5), Vector3(7.2, 7.0, 27.6))
+	camera.max_dist = 8.0
+	camera.min_pitch = -38.0
+	camera.view(0.0, -4.0, 4.5)
+	camera.lifts = [[Rect2(-3.5, -11.0, 7.0, 8.5), 2.0, -12.0]]
+	# Weg und Platte unter der Antenne, um den Schaft herum
+	floor_poly = PackedVector2Array([
+		Vector2(1.35, 16.0), Vector2(1.35, -4.7), Vector2(2.7, -6.3), Vector2(3.1, -8.0), Vector2(2.5, -9.8),
+		Vector2(1.3, -10.8), Vector2(1.3, -7.4), Vector2(0.75, -5.5), Vector2(-0.75, -5.5), Vector2(-1.3, -7.4),
+		Vector2(-1.3, -10.8), Vector2(-2.5, -9.8), Vector2(-3.1, -8.0), Vector2(-2.7, -6.3), Vector2(-1.35, -4.7),
+		Vector2(-1.35, 16.0)])
+	entries = {
+		"": [Vector3(0, 0, 11.5), 180.0, ""],
+		"antarctica_airlock": [Vector3(0, 0, 11.5), 180.0, ""],
+	}
+	walks = {"tower": Vector2(0, -5.4), "ladder": Vector2(0.3, -5.4), "station": Vector2(0, 15.9), "runner_broken": Vector2(1.3, -3.7)}
+	# Mond von links hinten, grüner Schein von oben, rote Lampen am Weg
+	martin_light(Vector3(-27, 142, 0), 0.75, Color(0.62, 0.79, 1.0))
+	martin_light(Vector3(-75, 0, 0), 0.35, Color(0.35, 0.95, 0.6))
+	martin_light(Vector3(-20, -20, 0), 0.18, Color(0.5, 0.65, 0.9))
+	for z in [13.0, 6.0, -1.0]:
+		martin_lamp(Vector3(-1.95, 0.4, z), 0.8, 3.0, Color(1.0, 0.15, 0.1))
+		martin_lamp(Vector3(1.95, 0.4, z), 0.8, 3.0, Color(1.0, 0.15, 0.1))
+
 	hotspot("tower", "Antenne")
 	hotspot("ladder", "Malerleiter")
-	hotspot("runner", "Etwas im Schnee")
+	hotspot("runner_broken", "Etwas im Schnee")
 	hotspot("station", "Zurück zur Station", "none")
 	set_verbs({"station": "go", "ladder": "take"})
 
 
 func refresh() -> void:
-	layers["ladder"].visible = Game.flag("antenna_ladder")
-	layers["runner_broken"].visible = not Game.flag("took_runner_broken")
+	show_thing("ladder", Game.flag("antenna_ladder"))
+	show_thing("runner_broken", not Game.flag("took_runner_broken"))
 
 
 func is_active(hid: String) -> bool:
 	match hid:
-		"runner":
+		"runner_broken":
 			return not Game.flag("took_runner_broken")
 		"ladder":
 			return Game.flag("antenna_ladder")
@@ -58,7 +91,7 @@ func look(hid: String) -> void:
 				await say("Die Turmleiter fängt erst drei Meter über dem Schnee an. Abgebaut, damit keiner raufklettert.")
 		"ladder":
 			await say("Die Malerleiter reicht genau bis zur ersten Sprosse der Turmleiter.")
-		"runner":
+		"runner_broken":
 			await say("Da liegt etwas Metallisches im Schnee.")
 		"station":
 			await say("Die Schleuse zurück in die Station.")
@@ -70,7 +103,7 @@ func use(hid: String) -> void:
 	match hid:
 		"station":
 			await go("antarctica_airlock")
-		"runner":
+		"runner_broken":
 			await take("runner_broken")
 			await say("Ein Steigschutzläufer. Er muss von oben heruntergefallen sein. Die Feder ist gebrochen.")
 		"ladder":

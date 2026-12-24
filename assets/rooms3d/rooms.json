@@ -7,6 +7,14 @@
   "file": "antarctica_airlock-v1.glb",
   "sha256": "c6db4ef8e3d4b04558405cc4f88de1f60c324787d48f6d0208398e04777739f4"
  },
+ "antarctica_antenna": {
+  "file": "antarctica_antenna-v1.glb",
+  "sha256": "ab088deace5b6a9c83b05e0bf1b686f05eae7f4bf0bf6b4202bb12fa00e7db88"
+ },
+ "antarctica_observation": {
+  "file": "antarctica_observation-v1.glb",
+  "sha256": "266e9c9a360c93034073ddb2cb510d8a17315d0b69301675bbcc614bf95f7be1"
+ },
  "antarctica_platform": {
   "file": "antarctica_platform-v1.glb",
   "sha256": "750fb0b1f49d655ed05ee5120c0074ace5fd382ff71ad11e911fe07f9f72c32a"

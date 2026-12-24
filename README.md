@@ -28,19 +28,21 @@ godot --headless --path . res://tests/walkthrough.tscn   # Teil 1 automatisch du
 godot --path . res://tests/room3d_check.tscn             # 3D-Räume prüfen (Klickflächen, Gesten, Türen)
 godot --headless --fixed-fps 30 --path . res://tests/room3d_mouse.tscn   # Mausbedienung der 3D-Räume
 godot --headless --fixed-fps 30 --path . res://tests/walk_areas.tscn     # Laufen über Treppen und Schächte
+godot --headless --path . res://tests/save_slots.tscn    # Speichern und Laden
 ```
 
 Steuerung: Linksklick auf den Boden geht dorthin. Linksklick auf ein Objekt, eine Person oder einen Gegenstand im
 Inventar öffnet ein kleines Aktionsmenü (Ansehen, Benutzen, Nehmen, Sprechen), bei Türen geht Martin direkt hindurch (Doppelklick: ohne Laufen sofort); Rechtsklick sieht direkt
 an. „Benutzen“ im Inventar nimmt den Gegenstand in die Hand, ein Klick auf etwas anderes wendet ihn darauf an
-oder kombiniert; Rechtsklick legt ihn zurück. Esc öffnet das Menü; der
-Spielstand wird bei jedem Raumwechsel gespeichert.
+oder kombiniert; Rechtsklick legt ihn zurück. Esc öffnet das Menü
+mit „Spiel speichern“ und „Spiel laden“ (sechs Plätze). Außerdem wird bei jedem Raumwechsel automatisch gespeichert;
+diesen Stand nimmt „Fortsetzen“ im Titelmenü.
 
 In 3D-Räumen folgt die Kamera Martin; Pfeiltasten oder Ziehen mit der mittleren Maustaste drehen sie um ihn, das
 Mausrad ändert den Abstand.
 
 Cheatmenü (nur in Debug-Builds): **F10** öffnet ein Menü, das an bestimmte Stellen der Handlung springt, z. B. die
-Geheimtür im Altarraum öffnen (weiter mit Liftfahrt und Bahnhof).
+Geheimtür im Altarraum öffnen (weiter mit Liftfahrt und Bahnhof), und gibt alle Gegenstände für die Antarktis.
 
 Martin ist eine 3D-Figur: in gemalten Räumen `game/player3d.gd`, in 3D-Räumen `game/room3d/martin3d.gd`. Modell,
 Skelett und Animationen kommen aus dem Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) und liegen mit einer
@@ -57,7 +59,7 @@ Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geo
 ## 3D-Räume
 
 Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
-(bisher in 3D: Werkstatt, Altarraum, Museum Bahn, Zugabteil, Bahnsteig und Schleuse der Antarktis). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+(bisher in 3D: Werkstatt, Altarraum, Museum Bahn, Zugabteil, in der Antarktis Bahnsteig, Schleuse, Außenbeobachtung und Antenne). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
 Grafik viel schneller sind.
 
 - **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.

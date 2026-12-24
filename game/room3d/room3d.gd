@@ -381,10 +381,14 @@ func _process(_dt: float) -> void:
 	if hid == _hover:
 		return
 	if _hover != "":
-		_things[_hover]["node"].material_overlay = null
+		highlight(_hover, false)
 	_hover = hid
 	if hid != "":
-		_things[hid]["node"].material_overlay = _highlight
+		highlight(hid, true)
+
+
+func highlight(hid: String, on: bool) -> void:
+	_things[hid]["node"].material_overlay = _highlight if on else null
 
 
 func _unhandled_input(e: InputEvent) -> void:

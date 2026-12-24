@@ -14,8 +14,8 @@ Sabotage.
 | Bahnsteig | `antarctica_platform` | 3D-Raum: eingefrorene ägyptische Säulenhalle im Gletscher. Links der Zug in der Schleuse, hinten die Türen zu Kontrollraum und Schleuse, darüber ein Pharao im Eis (Kulisse), rechts die Treppe zur Außenbeobachtung. |
 | Kontrollraum | `antarctica_control_room` | Pjotr, sein Kaffeeautomat mit Sicherung F7, Sicherungskasten, Schalttafel der Leiterheizung |
 | Schleuse | `antarctica_airlock` | Spind mit XXL-Kälteanzug, Außentor, Wartungsschrank mit Glykol-Kanister |
-| Außenbeobachtung | `antarctica_observation` | Glaskuppel, eingefrorenes Fernrohr, Windschreiber (Kulisse) |
-| Antenne | `antarctica_antenna` | Draußen, ein Bildschirm: Fuß der großen Antenne, 412s Steigschutzläufer im Schnee |
+| Außenbeobachtung | `antarctica_observation` | 3D-Raum: Glaskuppel über dem Schneehang mit Blick auf die ganze Anlage. Kartentisch mit Hologramm des Antennenfelds und Windschreiber (Kulisse), eingefrorenes Fernrohr, links die Treppe hinunter zum Bahnsteig. |
+| Antenne | `antarctica_antenna` | 3D-Raum im Freien: Weg von der Schleuse zum Fuß der großen Antenne, dort 412s Steigschutzläufer im Schnee. Hochmoderne, düstere Anlage der Sekte, die das Energiefeld des Universums anzapft: Antennenfeld im Polarlicht, Umspannfeld, Gebäude, dahinter ein riesiger Schakal und ein Pferd mit roten Augen. |
 
 ## Figur
 

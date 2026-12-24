@@ -1,26 +1,99 @@
-extends Room
+extends Room3D
 ## Antarktis: Außenbeobachtung unter der Glaskuppel (Teil 2). Das Fernrohr ist eingefroren und wird mit dem Tee
 ## aus der Thermoskanne aufgetaut. Dann zeigt es die Antenne: Ebene 1-6 mit je einer Windfahne (kein Wind,
 ## normaler Wind, Sturm; fest je Spiel, siehe Kontrollraum) und die oberste Ebene mit dem erfrorenen 412.
 
+## Draußen steht das Rundumbild der Anlage (AntarcticSky). Maße wie in kyphi-assets/rooms3d/antarctica_observation/scene.py.
+
 const CR := preload("res://game/rooms/antarctica_control_room.gd")
+const STAIRWELL := preload("res://game/room3d/shaders/stairwell.gdshader")
+const EYE := Vector3(0, 2.0, 0)
+const RADIUS := 5.6
+## Treppenloch: x von, z von, x bis, z bis
+const HOLE := Vector4(-3.35, 0.55, -1.95, 3.55)
+const TABLE := Vector3(-0.2, 0.93, -1.7)
 
-
-func _init() -> void:
-	asset_dir = "antarctica_observation"
+var _sky := AntarcticSky.new()
+var _map := AntennaMap.new()
 
 
 func build() -> void:
-	tint = Color(0.8, 0.86, 0.95)
+	camera_box = AABB(Vector3(-3.7, 0.3, -3.7), Vector3(7.4, 3.6, 7.4))
+	camera.max_dist = 5.5
+	camera.min_pitch = -35.0
+	camera.view(0.0, 3.0, 4.2)
+	mirror_in_floor(["floor"], 0.72, ["stairs"])
+	_sky.setup(self, EYE, RADIUS)
+	_see_through_hole("stairs")
+	_map.position = TABLE
+	add_child(_map)
+	_map.setup(_sky.tips)
+	# um Tisch, Fernrohr, Windschreiber und Treppenloch herum
+	floor_poly = PackedVector2Array([
+		Vector2(-1.5, -4.4), Vector2(-1.5, -2.4), Vector2(-1.1, -0.5), Vector2(0.7, -0.5), Vector2(1.1, -1.2),
+		Vector2(1.1, -4.6), Vector2(1.55, -4.6), Vector2(1.55, -1.5), Vector2(2.0, -0.7), Vector2(3.3, -0.7),
+		Vector2(3.8, -1.4), Vector2(4.5, -1.6), Vector2(4.7, 0.2), Vector2(3.35, 0.5), Vector2(3.2, 1.7),
+		Vector2(4.1, 2.2), Vector2(3.5, 3.5), Vector2(2.0, 4.6), Vector2(0.0, 5.0), Vector2(-1.5, 4.7),
+		Vector2(-1.5, 0.2), Vector2(-4.7, 0.2), Vector2(-4.5, -1.8), Vector2(-3.4, -3.5)])
+	entries = {
+		"": [Vector3(-0.4, 0, 1.6), 180.0, ""],
+		"antarctica_platform": [Vector3(-2.65, 0, 0.15), 150.0, ""],
+	}
+	walks = {"stairs": Vector2(-2.65, 0.2), "telescope": Vector2(2.97, -0.65), "recorder": Vector2(3.2, 1.4),
+		"antennas": Vector2(-1.55, -4.2)}
+	# Himmel, Mond von links, Schein des Hologramms und der Lichtlinie
+	martin_light(Vector3(-60, 20, 0), 0.35, Color(0.5, 0.85, 0.8))
+	martin_light(Vector3(-27, 142, 0), 0.4, Color(0.62, 0.79, 1.0))
+	martin_lamp(TABLE + Vector3(0, 0.5, 0), 1.2, 3.5, Color(0.25, 0.8, 1.0))
+	martin_lamp(Vector3(1.2, 3.2, 1.6), 1.2, 4.5, Color(1.0, 0.72, 0.42))
+	martin_lamp(Vector3(-2.65, -0.8, 1.8), 1.5, 3.2, Color(1.0, 0.7, 0.35))
+
+	_window("antennas", Vector3(0, 2.6, -6.0), Vector3(9.0, 3.4, 0.1))
 	hotspot("stairs", "Treppe nach unten", "none")
 	hotspot("antennas", "Antennenfeld")
-	hotspot("telescope", "Fernrohr")
+	hotspot("telescope", "Fernrohr", "high")
 	hotspot("recorder", "Windschreiber")
 	set_verbs({"stairs": "go"})
 
 
+## Das Treppenloch reicht unter den durchscheinenden Boden und ist nur durch das Loch zu sehen
+func _see_through_hole(n: String) -> void:
+	var m := ShaderMaterial.new()
+	m.shader = STAIRWELL
+	m.set_shader_parameter("albedo", (_node(n).material_override as StandardMaterial3D).albedo_texture)
+	m.set_shader_parameter("hole", HOLE)
+	_node(n).material_override = m
+
+
+func highlight(hid: String, on: bool) -> void:
+	if hid == "stairs":      # sonst leuchtet das Loch durch den Boden
+		(_node(hid).material_override as ShaderMaterial).set_shader_parameter("glow", HIGHLIGHT if on else Color.TRANSPARENT)
+	else:
+		super(hid, on)
+
+
+## Unsichtbare Klickfläche für die Aussicht
+func _window(hid: String, center: Vector3, size: Vector3) -> void:
+	var mi := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	mi.mesh = box
+	mi.name = hid
+	mi.position = center
+	mi.visible = false
+	_model.add_child(mi)
+	mi.owner = _model            # sonst findet _node ihn nicht
+
+
 func refresh() -> void:
-	layers["telescope_frozen"].visible = not Game.flag("telescope_thawed")
+	show_part("tool_telescope_ice", not Game.flag("telescope_thawed"))
+
+
+func place_player(from: String, pos = null) -> void:
+	super(from, pos)
+	if from == "antarctica_platform":
+		camera.view(-22.0, 6.0, 4.5)     # über Martin hinweg auf Hologramm und große Antenne
+		camera.snap()
 
 
 func on_enter(from: String) -> void:
@@ -91,47 +164,59 @@ func view_telescope() -> void:
 	v.queue_free()
 
 
-## Fernrohr-Ansicht: Vollbild mit rundem Rand, Hoch/Runter schwenken um eine Ebene, Verlassen.
+## Fernrohr-Ansicht: Vollbild mit rundem Rand, Hoch/Runter schwenken um eine Ebene, Verlassen. Bilder und Ankerpunkte
+## kommen aus kyphi-assets/rooms3d (antarctica_observation/scene.py, telescope_views).
 class TelescopeView extends CanvasLayer:
 	signal closed
 
+	const DIR := "res://assets/scenes/antarctica_telescope/"
 	const W := 1344.0
 	const H := 768.0
 	const TOP := 7
-	## Wie stark die Fahne im Fernrohr erscheint (Bildpixel des Hintergrunds -> Fahnenhöhe)
-	const VANE_H := 190.0
+	## Bild nach rechts gerückt, damit Mast und Fahne im runden Ausschnitt liegen
+	const SHIFT := 75.0
+	## Spitze des Fahnenmasts je Ebene (Bildpunkte) und Bildpunkte je Meter
+	const MASTS := [Vector2(320, 108), Vector2(374, 120), Vector2(385, 138), Vector2(401, 163), Vector2(419, 191), Vector2(438, 218)]
+	const SCALES := [203.3, 196.4, 188.8, 178.3, 166.4, 154.2]
+	## In den Fahnenbildern: Spitze des Masts, Bildpunkte je Meter
+	const VANE_ORIGIN := Vector2(100, 80)
+	const VANE_SCALE := 200.0
+	## Fahne im Wind: Welle läuft vom Mast nach außen
+	const FLUTTER := """
+shader_type canvas_item;
+uniform float amount;
+uniform float speed;
+void fragment() {
+	float x = max(UV.x - 0.21, 0.0);
+	vec2 at = UV + vec2(0.0, amount * x * (sin(x * 17.0 - TIME * speed) + 0.4 * sin(x * 31.0 - TIME * speed * 1.7)));
+	vec4 c = texture(TEXTURE, at);
+	c.rgb *= 1.0 + 6.0 * amount * cos(x * 17.0 - TIME * speed) * step(0.001, x);
+	COLOR = c * COLOR;
+}
+"""
 
 	var level := 1
 	var _bg := TextureRect.new()
 	var _vane := TextureRect.new()
+	var _flutter := ShaderMaterial.new()
 	var _label := Label.new()
 	var _up := Button.new()
 	var _down := Button.new()
-	var _tex := {}
-	var _vane_info := {}
-	var _t := 0.0
 	var _busy := false
 
 	func _ready() -> void:
 		layer = 5
-		_tex["level"] = load("res://assets/scenes/antarctica_telescope_level/background.png")
-		_tex["top"] = load("res://assets/scenes/antarctica_telescope_top/background.png")
-		_vane_info = Game.catalog["scenes"]["antarctica_telescope_level"]["vane"]
-		for st in ["calm", "breeze", "storm"]:
-			_tex["vane_" + st] = load("res://assets/" + _vane_info["states"][st]["file"])
 		var black := ColorRect.new()
 		black.color = Color.BLACK
 		black.size = Vector2(W, 864)
 		add_child(black)
-		# Bild auf Fensterhöhe skaliert, waagerecht mittig
-		var s := H / 576.0
-		_bg.size = Vector2(2048, 576) * s
-		_bg.position = Vector2((W - 2048 * s) / 2, 0)
-		_bg.stretch_mode = TextureRect.STRETCH_SCALE
-		_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_bg.size = Vector2(W, H)
+		_bg.position.x = SHIFT
 		add_child(_bg)
+		_flutter.shader = Shader.new()
+		_flutter.shader.code = FLUTTER
+		_vane.material = _flutter
 		_vane.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		_vane.stretch_mode = TextureRect.STRETCH_SCALE
 		add_child(_vane)
 		var ring := TextureRect.new()
 		ring.texture = load("res://assets/ui/scope_ring.png")
@@ -165,36 +250,19 @@ class TelescopeView extends CanvasLayer:
 
 	func _show() -> void:
 		var top := level == TOP
-		_bg.texture = _tex["top" if top else "level"]
+		_bg.texture = load(DIR + ("top.jpg" if top else "level_%d.jpg" % level))
 		_label.text = "Spitze" if top else "Ebene %d" % level
 		_up.disabled = top
 		_down.disabled = level == 1
 		_vane.visible = not top
 		if not top:
-			var st: String = ["calm", "breeze", "storm"][int(CR.wind()[level - 1])]
-			var info: Dictionary = _vane_info["states"][st]
-			var k := VANE_H / float(info["h"]) * (H / 576.0)
-			_vane.texture = _tex["vane_" + st]
-			_vane.size = Vector2(info["w"], info["h"]) * k
-			_vane.pivot_offset = Vector2(info["anchor"][0], info["anchor"][1]) * k
-			var foot: Array = _vane_info["mast_foot"]
-			_vane.position = _bg.position + Vector2(foot[0], foot[1]) * (H / 576.0) - _vane.pivot_offset
-			_vane.set_meta("state", st)
-
-	func _process(dt: float) -> void:
-		_t += dt
-		if not _vane.visible:
-			return
-		match _vane.get_meta("state", "calm"):
-			"breeze":
-				_vane.scale = Vector2(1.0 + 0.06 * sin(_t * 3.0), 1.0)
-				_vane.rotation = 0.02 * sin(_t * 2.1)
-			"storm":
-				_vane.scale = Vector2(1.0 + 0.08 * sin(_t * 23.0) + 0.04 * sin(_t * 37.0), 1.0)
-				_vane.rotation = 0.015 * sin(_t * 29.0)
-			_:
-				_vane.scale = Vector2.ONE
-				_vane.rotation = 0.0
+			var wind := int(CR.wind()[level - 1])
+			var k: float = SCALES[level - 1] / VANE_SCALE
+			_vane.texture = load(DIR + "vane_%s.png" % ["calm", "breeze", "storm"][wind])
+			_vane.size = _vane.texture.get_size() * k
+			_vane.position = _bg.position + MASTS[level - 1] - VANE_ORIGIN * k
+			_flutter.set_shader_parameter("amount", [0.004, 0.035, 0.05][wind])
+			_flutter.set_shader_parameter("speed", [1.0, 4.0, 26.0][wind])
 
 	func _move(d: int) -> void:
 		if _busy:
