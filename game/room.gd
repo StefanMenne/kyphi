@@ -1,15 +1,9 @@
 class_name Room
 extends Node2D
 ## Basis aller Schauplätze, zugleich der gemalte 2D-Raum (3D-Räume: Room3D): Hintergrund und Ebenen aus dem Katalog, Hotspots, Laufbereich.
-## Alle Koordinaten sind Pixel des Hintergrundbilds. Die Geometrie (Laufflächen, Tiefe, Verbindungsstrecken,
+## Alle Koordinaten sind Pixel des Hintergrundbilds. Die Geometrie (Lauffläche, Tiefe,
 ## Eingänge, Bereiche und Laufpunkte der Hotspots, Position verschiebbarer Sprites) steht in game/rooms/<id>.json und
 ## lässt sich im Entwicklermodus (F9) bearbeiten.
-##
-## Laufflächen: Meist eine („floor“ und „depth“ in der JSON-Datei, hier die Fläche „main“). Räume mit mehreren
-## Ebenen (Bahnhof der Innenerde, Luftschacht) haben „areas“: je Fläche ein Polygon und eine eigene Tiefe, und
-## „links“: Verbindungsstrecken (Treppenläufe, Schächte) als Linienzug von Fläche a nach Fläche b, mit einer
-## Figurhöhe je Punkt. Martin sucht den kürzesten Weg über Flächen und Strecken (route); seine Größe folgt der
-## Fläche oder Strecke, auf der er gerade ist (cur_area, cur_link).
 
 const LOOK_FAIL := ["Nichts Besonderes.", "Sieht aus wie immer."]
 const USE_FAIL := ["Das bringt mir nichts.", "Lieber nicht.", "Nein."]
@@ -19,27 +13,10 @@ var id := ""
 ## Verzeichnis unter assets/scenes
 var asset_dir := ""
 var bg_size := Vector2.ZERO
-## Laufflächen: id -> {"poly": PackedVector2Array, "depth": [Vector2(y, Höhe) hinten, Vector2(y, Höhe) vorn]}
-var areas := {"main": {"poly": PackedVector2Array(), "depth": [Vector2(400, 300), Vector2(768, 500)]}}
-## Verbindungsstrecken: [{"a": Fläche, "b": Fläche, "points": PackedVector2Array (von a nach b), "heights": Array}]
-var links: Array = []
-## Wo Martin gerade ist (für seine Größe): Fläche, oder Strecke (Index in links, sonst -1)
-var cur_area := "main"
-var cur_link := -1
-## Fläche, die der Layout-Editor gerade bearbeitet (floor_poly, depth)
-var edit_area := "main"
-## Polygon und Tiefe der bearbeiteten Fläche (bei einer Fläche: die Lauffläche des Raums)
-var floor_poly: PackedVector2Array:
-	get:
-		return areas[edit_area]["poly"]
-	set(v):
-		areas[edit_area]["poly"] = v
+## Lauffläche
+var floor_poly := PackedVector2Array()
 ## Figurhöhe in Pixeln abhängig von der Fußhöhe: [Vector2(y, Höhe) hinten, Vector2(y, Höhe) vorn]
-var depth: Array:
-	get:
-		return areas[edit_area]["depth"]
-	set(v):
-		areas[edit_area]["depth"] = v
+var depth: Array = [Vector2(400, 300), Vector2(768, 500)]
 ## Herkunftsraum -> [Position, Blickrichtung, Tür-Ebene oder ""]; "" ist der Start
 var entries := {}
 ## Tönung von Martin, nach dem Licht der Szene
@@ -165,27 +142,8 @@ static func _poly(ps: Array) -> PackedVector2Array:
 
 ## Geometrie aus einem Dictionary im Format von game/rooms/<id>.json übernehmen.
 func apply_layout(d: Dictionary) -> void:
-	areas = {}
-	var src: Dictionary = d["areas"] if d.has("areas") else {"main": {"floor": d["floor"], "depth": d["depth"]}}
-	for aid in src:
-		var a: Dictionary = src[aid]
-		areas[aid] = {"poly": _poly(a["floor"]), "depth": [_vec(a["depth"][0]), _vec(a["depth"][1])]}
-	if not areas.has(edit_area):
-		edit_area = areas.keys()[0]
-	links = []
-	for l in d.get("links", []):
-		var pts := _poly(l["points"])
-		var hs: Array = l.get("heights", [])
-		# fehlende Höhen: an den Enden aus der Tiefe der Fläche, dazwischen linear
-		if hs.size() != pts.size():
-			hs = []
-			var h0 := area_height(l["a"], pts[0].y)
-			var h1 := area_height(l["b"], pts[-1].y)
-			for i in pts.size():
-				hs.append(lerpf(h0, h1, float(i) / maxf(1, pts.size() - 1)))
-		links.append({"a": l["a"], "b": l["b"], "points": pts, "heights": hs.map(func(h): return float(h))})
-	cur_area = areas.keys()[0]
-	cur_link = -1
+	floor_poly = _poly(d["floor"])
+	depth = [_vec(d["depth"][0]), _vec(d["depth"][1])]
 	entries = {}
 	for k in d["entries"]:
 		var e: Dictionary = d["entries"][k]
@@ -213,25 +171,8 @@ func apply_layout(d: Dictionary) -> void:
 func save_layout() -> void:
 	var v := func(p: Vector2) -> String: return "[%d, %d]" % [roundi(p.x), roundi(p.y)]
 	var lines := ["{"]
-	if areas.size() == 1 and areas.has("main") and links.is_empty():
-		lines.append(' "floor": [%s],' % ", ".join(Array(areas["main"]["poly"]).map(v)))
-		lines.append(' "depth": [%s],' % ", ".join(areas["main"]["depth"].map(v)))
-	else:
-		lines.append(' "areas": {')
-		var al := []
-		for aid in areas:
-			al.append('  %s: {"floor": [%s], "depth": [%s]}' % [JSON.stringify(aid),
-				", ".join(Array(areas[aid]["poly"]).map(v)), ", ".join(areas[aid]["depth"].map(v))])
-		lines.append(",\n".join(al))
-		lines.append(" },")
-		lines.append(' "links": [')
-		var ll := []
-		for l in links:
-			ll.append('  {"a": %s, "b": %s, "points": [%s], "heights": [%s]}' % [JSON.stringify(l["a"]),
-				JSON.stringify(l["b"]), ", ".join(Array(l["points"]).map(v)),
-				", ".join(l["heights"].map(func(h): return str(roundi(h))))])
-		lines.append(",\n".join(ll))
-		lines.append(" ],")
+	lines.append(' "floor": [%s],' % ", ".join(Array(floor_poly).map(v)))
+	lines.append(' "depth": [%s],' % ", ".join(depth.map(v)))
 	lines.append(' "entries": {')
 	var es := []
 	for k in entries:
@@ -289,38 +230,11 @@ func hotspot_at(p: Vector2) -> Variant:
 	return null
 
 
-## Figurhöhe an der Fußhöhe y auf der Fläche, auf der Martin gerade ist.
+## Figurhöhe an der Fußhöhe y.
 func height_at(y: float) -> float:
-	return area_height(cur_area, y)
-
-
-func area_height(aid: String, y: float) -> float:
-	var dp: Array = areas[aid]["depth"]
-	if is_equal_approx(dp[0].x, dp[1].x):
-		return dp[0].y
-	return lerpf(dp[0].y, dp[1].y, (y - dp[0].x) / (dp[1].x - dp[0].x))
-
-
-## Figurhöhe an der Stelle p: auf einer Strecke nach dem nächsten Punkt des Linienzugs, sonst nach der Fläche.
-func height_for(p: Vector2) -> float:
-	if cur_link >= 0:
-		return link_height(cur_link, p)
-	return area_height(cur_area, p.y)
-
-
-func link_height(li: int, p: Vector2) -> float:
-	var l: Dictionary = links[li]
-	var pts: PackedVector2Array = l["points"]
-	var best := INF
-	var h: float = l["heights"][0]
-	for i in pts.size() - 1:
-		var q := Geometry2D.get_closest_point_to_segment(p, pts[i], pts[i + 1])
-		if q.distance_to(p) < best:
-			best = q.distance_to(p)
-			var seg := pts[i].distance_to(pts[i + 1])
-			var t := pts[i].distance_to(q) / seg if seg > 0.0 else 0.0
-			h = lerpf(l["heights"][i], l["heights"][i + 1], t)
-	return h
+	if is_equal_approx(depth[0].x, depth[1].x):
+		return depth[0].y
+	return lerpf(depth[0].y, depth[1].y, (y - depth[0].x) / (depth[1].x - depth[0].x))
 
 
 static func _clamp_poly(p: Vector2, poly: PackedVector2Array) -> Vector2:
@@ -336,124 +250,9 @@ static func _clamp_poly(p: Vector2, poly: PackedVector2Array) -> Vector2:
 	return best
 
 
-## Fläche, in der p liegt, sonst die nächste.
-func area_of(p: Vector2) -> String:
-	var best := ""
-	var best_d := INF
-	for aid in areas:
-		var d := _clamp_poly(p, areas[aid]["poly"]).distance_to(p)
-		if d < best_d:
-			best_d = d
-			best = aid
-	return best
-
-
-## Auf die nächste Lauffläche.
+## Auf die Lauffläche.
 func clamp_to_floor(p: Vector2) -> Vector2:
-	return _clamp_poly(p, areas[area_of(p)]["poly"])
-
-
-## Martin steht an p (nach Raumwechsel, Doppelklick auf Türen): Fläche neu bestimmen.
-func set_location(p: Vector2) -> void:
-	cur_area = area_of(p)
-	cur_link = -1
-
-
-static func _path_len(pts: Array) -> float:
-	var s := 0.0
-	for i in pts.size() - 1:
-		s += (pts[i] as Vector2).distance_to(pts[i + 1])
-	return s
-
-
-## Teil des Linienzugs einer Strecke von p (auf der Strecke) bis zum Ende a (to_b false) oder b (to_b true).
-func _link_part(li: int, p: Vector2, to_b: bool) -> Array:
-	var pts: PackedVector2Array = links[li]["points"]
-	var best := INF
-	var seg := 0
-	for i in pts.size() - 1:
-		var d := Geometry2D.get_closest_point_to_segment(p, pts[i], pts[i + 1]).distance_to(p)
-		if d < best:
-			best = d
-			seg = i
-	var out := [p]
-	if to_b:
-		for i in range(seg + 1, pts.size()):
-			out.append(pts[i])
-	else:
-		for i in range(seg, -1, -1):
-			out.append(pts[i])
-	return out
-
-
-## Weg von Martins Standort (cur_area/cur_link, Position from) zum Ziel goal (wird auf eine Fläche gesetzt):
-## Abschnitte [{"points": [Vector2 ...], "area": Fläche oder "", "link": Index oder -1}], kürzester Weg über die
-## Enden der Strecken (Dijkstra). Ohne Strecken ein Abschnitt in gerader Linie.
-func route(from: Vector2, goal: Vector2) -> Array:
-	var gaid := area_of(goal)
-	goal = _clamp_poly(goal, areas[gaid]["poly"])
-	if links.is_empty() or (cur_link < 0 and cur_area == gaid):
-		return [{"points": [goal], "area": gaid, "link": -1}]
-	# Knoten: 0 Start, 1 Ziel, dann je Strecke ihr Anfang (a) und Ende (b)
-	var pos := [from, goal]
-	var area := [cur_area if cur_link < 0 else "", gaid]
-	for l in links:
-		pos.append(l["points"][0])
-		area.append(l["a"])
-		pos.append(l["points"][-1])
-		area.append(l["b"])
-	var n := pos.size()
-	# Kanten: [nach, Länge, Abschnitt]
-	var edges := []
-	for i in n:
-		edges.append([])
-	var add := func(i: int, j: int, w: float, leg: Dictionary) -> void:
-		edges[i].append([j, w, leg])
-	for i in n:
-		for j in n:
-			if i != j and j != 0 and area[i] != "" and area[i] == area[j]:
-				add.call(i, j, (pos[i] as Vector2).distance_to(pos[j]), {"points": [pos[j]], "area": area[i], "link": -1})
-	for li in links.size():
-		var pts := Array(links[li]["points"])
-		var a := 2 + li * 2
-		var r := pts.duplicate()
-		r.reverse()
-		add.call(a, a + 1, _path_len(pts), {"points": pts.slice(1), "area": "", "link": li})
-		add.call(a + 1, a, _path_len(pts), {"points": r.slice(1), "area": "", "link": li})
-	if cur_link >= 0:
-		var a := 2 + cur_link * 2
-		for to_b in [false, true]:
-			var part := _link_part(cur_link, from, to_b)
-			add.call(0, a + (1 if to_b else 0), _path_len(part), {"points": part.slice(1), "area": "", "link": cur_link})
-	# Dijkstra
-	var dist := []
-	var prev := []
-	for i in n:
-		dist.append(INF)
-		prev.append(null)
-	dist[0] = 0.0
-	var open := range(n)
-	while not open.is_empty():
-		var u: int = open[0]
-		for i in open:
-			if dist[i] < dist[u]:
-				u = i
-		open.erase(u)
-		if u == 1 or dist[u] == INF:
-			break
-		for e in edges[u]:
-			var alt: float = dist[u] + e[1]
-			if alt < dist[e[0]]:
-				dist[e[0]] = alt
-				prev[e[0]] = [u, e[2]]
-	if prev[1] == null:
-		return [{"points": [goal], "area": gaid, "link": -1}]
-	var legs := []
-	var v := 1
-	while v != 0:
-		legs.push_front(prev[v][1])
-		v = prev[v][0]
-	return legs
+	return _clamp_poly(p, floor_poly)
 
 
 ## Bildschirmpunkt für Untertitel einer Figur dieses Raums, sonst null.
@@ -478,7 +277,6 @@ func place_player(from: String, pos = null) -> void:
 	var p: Player3D = Game.main.player
 	var e: Array = entries.get(from, entries[""])
 	p.position = pos if pos != null else e[0]
-	set_location(p.position)
 	p.face(e[1], true)
 	p.update_scale()
 	if e.size() > 2 and e[2] != "":
@@ -494,7 +292,6 @@ func jump_player(hs: Dictionary) -> void:
 	var p: Player3D = Game.main.player
 	p.stop()
 	p.position = clamp_to_floor(hs["walk"])
-	set_location(p.position)
 	p.update_scale()
 
 

@@ -185,7 +185,8 @@ func use_door() -> void:
 	if STATION.weather_alarm():
 		await refuse("Gesperrt. Die Leuchte über der Tür ist rot.")
 		return
-	if Game.has("walnut_oil"):
+	# schon hinausgeschmuggeltes Öl bemerkt er nicht (die Flasche käme sonst nicht aufs Bord zurück)
+	if Game.has("walnut_oil") and not Game.flag("walnut_oil_out"):
 		await Game.main.flush_gesture()
 		await Game.say("cook", "Halt! Die Flasche bleibt hier. Das ist Küchenöl, kein Souvenir.")
 		Game.remove_item("walnut_oil")
@@ -262,7 +263,6 @@ func take_contents() -> void:
 func talk_cook() -> void:
 	await say("Was gibt es heute?")
 	await Game.say("cook", "Steht an der Tafel. Lesen kann jeder.")
-	Game.set_flag("dish_known")
 	var c := await Game.choose(["Was ist mit dem Lift?", "Darf ich mir etwas Öl leihen?", "Schon gut."])
 	match c:
 		0:

@@ -157,18 +157,28 @@ Anderthalb Bildschirme. Die Liftluke links und der Herd rechts sind nie zugleich
   Anzeige „Nicht betriebsbereit“. Von hier lässt sich das Öl nicht wegschicken: Ist irgendwo eine andere Luke
   offen, öffnet Martin die Küchenluke zwar ohne Warnton, aber die Knöpfe tun nichts. Sind alle anderen Luken
   zu, ertönt beim Öffnen das Warnsignal, der Koch wird aufmerksam, und Martin kommt nicht weiter.
-- **Kühlschrank**, raumhoch, rechts neben der Luke. Die Luke liegt am anderen Ende des Raums, anderthalb
-  Bildschirme vom Herd entfernt; der Koch hat dort nur seine Töpfe im Blick und merkt nichts, solange kein
-  Warnsignal ertönt. Die Tür sieht er.
+- **Kühlschrank**, raumhoch, rechts neben der Luke. Er ragt weit in den Raum und **verdeckt die Luke vom Herd aus**
+  wirklich: Der Koch merkt dort nichts, solange kein Warnsignal ertönt. Die Tür in der linken Wand sieht er.
 - **Tafel** mit dem, was gerade gekocht wird.
 - Arbeitsfläche, darüber ein Bord mit mehreren **Ölflaschen**. Nur trocknende Öle binden Farbe: Martin braucht das
   **Walnussöl**, Olivenöl trocknet nie. Leinöl steht nicht dabei. Er kann die Flasche nehmen, aber der Koch
-  lässt ihn damit nicht aus der Küche.
+  lässt ihn damit nicht aus der Küche. Die Regel des Kochs: „Hier drin kannst du dran riechen, so viel du willst.
+  Raus geht nichts.“ Einmal hinausgeschmuggeltes Öl bemerkt er nicht mehr (sonst wäre es verloren).
 - **Herd** mit Abzugshaube, davor der **Koch**. Der gelbe Kanal kommt links von der Haube aus der Decke (der
   Steigschacht aus der Hydroponik), läuft unter der Decke nach rechts in die Haube und weiter durch die rechte
   Wand zum Maschinenraum. Über dem Herd ist der Boden des Kanals ein offener Gitterrost.
 - Zeigt der Lift „Nicht betriebsbereit“, schimpft der Koch („Das Ding spinnt, sobald irgendwo eine Klappe
   offen ist“). So lernt der Spieler die Liftregel.
+- **Weitere Hinweise im Gespräch mit dem Koch**, ohne die Lösung zu nennen:
+  - Dunst: „Wenn die am Bahnhof die Schleuse verstellen, zieht die Haube nicht. Dann sehe ich meine eigenen Töpfe
+    nicht.“
+  - Gewicht: „Ich schaue mir jede Karte an. Und die Waage schaut mit.“
+  - Haupthandlung (Tageslänge in der Zeitkammer): „Schichtende ist Mitternacht. Und Mitternacht kommt jeden Tag ein
+    bisschen später.“
+- **Kein Dunst im Raum:** Im Wetteralarm sind alle Türen gesperrt, Martin sieht die Küche dann nie. Der Dunst ist nur
+  im Luftschacht über dem Haubenrost zu sehen.
+- **Stimmung:** Stil der Anlage, altägyptisch und High Tech, gebaut für Hunderte. Ein einziger Koch kocht für einen
+  einzigen Gast.
 
 ### Maschinenraum
 
@@ -248,8 +258,7 @@ Mit der grauen Karte gibt es das Standardmenü, mit der schwarzen das bessere (m
 Verbindet **Bahnhof ↔ Hydroponik ↔ Küche ↔ Maschinenraum**. Man kommt nur kriechend voran. Der Raum ist ein
 **Schnittbild** von der Seite (ein Bildschirm): Der Fels ist eine dunkle Fläche, der Schacht darin ein gelber
 Kanal in Form einer Stufe. Aus jeder Öffnung fällt das Licht des Raums dahinter, so erkennt der Spieler die
-Ausgänge. Oberer Lauf, Steigschacht und unterer Lauf sind drei Verbindungsstrecken wie die Treppenläufe im
-Bahnhof; Martin kriecht darin sichtbar. Von links nach rechts:
+Ausgänge. Er besteht aus oberem Lauf, Steigschacht und unterem Lauf; Martin kriecht darin sichtbar. Von links nach rechts:
 
 | Stelle | Im Schnittbild | Licht | Führt nach |
 |---|---|---|---|
@@ -287,11 +296,13 @@ dem Herd, an dem der Koch steht, und der würde ihn sehen. Es sei denn, in der K
 **Kantinengast:** Die Menüanzeige ist defekt, er wartet auf sein Lieblingsgericht und bestellt vorher nicht.
 Martin liest in der Küche an der Tafel, was gekocht wird, und sagt es ihm. Das muss in den Dialogen stecken:
 
-- Gast, erstes Gespräch: nennt das Gericht, auf das er wartet, und schimpft über die kaputte Anzeige („Ich
+- Gast, erstes Gespräch: nennt sein Leibgericht (Linseneintopf mit Würstchen), auf das er wartet, und schimpft über die kaputte Anzeige („Ich
   bestelle doch nicht blind.“).
-- Koch bzw. Tafel in der Küche: was es heute gibt.
+- Tafel in der Küche: was es heute gibt. Der Koch verweist nur auf die Tafel, nur das Lesen zählt.
+- Im Gespräch mit dem Gast stehen immer mehrere Gerichte zur Wahl.
 - Gast, wenn Martin es ihm sagt: steht auf und steckt seine Karte in den Automaten.
-- Sagt Martin es ihm, ohne es zu wissen, oder das Falsche, bleibt er sitzen.
+- Sagt Martin es ihm, ohne die Tafel gelesen zu haben, fragt er nach („Woher wollen Sie das wissen?“) und bleibt
+  sitzen, ebenso beim falschen Gericht.
 
 ### Dunst in der Küche
 
@@ -372,7 +383,7 @@ echten Grund:
   Tütchen, die leeren bleiben im Inventar (für den Kohlestaub).
 - **Küche** (`inner_earth_kitchen.gd`): Koch als einfache Figur (`assets/characters/cook/`, drei Bilder), Anzeige
   „Nicht betriebsbereit“ und Tafel als Schrift im Spiel, Walnussöl als Gegenstand. Öl hinausschmuggeln wie oben;
-  der Koch nimmt die Flasche an der Tür ab, die Küchenluke piept bei betriebsbereitem Lift, und er schickt Martin
+  der Koch nimmt die Flasche an der Tür ab (geschmuggeltes Öl nicht mehr), die Küchenluke piept bei betriebsbereitem Lift, und er schickt Martin
   weg. Im Wetteralarm Dunst über Herd und Haube, der Koch verschwindet darin.
 - **Kantine** (`inner_earth_canteen.gd`): Gast als einfache Figur mit zwei Haltungen (sitzend mit eigenem Stuhl,
   stehend am Kartenschlitz; `assets/characters/guest/`). Er bestellt, wenn Martin ihm das Gericht von der Tafel
@@ -383,7 +394,8 @@ echten Grund:
   Was in der Kabine lag, stellt der Automat auf die Ablage (Martin holt es an der Ausgabe). Salzstreuer zum
   Mitnehmen.
 - Damit ist die ganze Innenerde (ohne Scheibenhalle und Zeitkammer) spielbar.
-- **Fehlt:** Dunst in der Küche selbst (kommt mit der Küche).
+- **Kommt mit dem 3D-Umbau der Küche** (neue Sprachaufnahmen): Regel und Hinweise des Kochs, der Kühlschrank als
+  Sichtschutz, die Gerichte zur Wahl beim Gast; der gemalte Dunst in der Küche entfällt.
 - **Karte umarbeiten** (Hydroponik, Pikiertisch): Walnussöl und Kohlestaub (oder Ruß, falsche Fährte) auf dem
   Tisch zu Farbe anrühren; Karte mit Pinsel und Kreppband (666 abkleben) streichen, sie trocknet unter der Lampe
   und ist fertig, wenn Martin den Raum verlassen hat und wiederkommt. Ruß bleibt klebrig, Martin wischt ab. Jede

@@ -5,10 +5,10 @@ extends Node2D
 ## Die frühere 2D-Figur (Sprites, player.gd, walker.gd) liegt im Git-Tag martin2d.
 ##
 ## Er ist ein Node2D im Raum (Position = Fußpunkt in Pixeln des Hintergrunds, Skalierung nach
-## room.height_for), damit Ebenen, Verdecken, Scrollen, mehrere Laufflächen und Strecken unverändert gelten. Die
+## room.height_at), damit Ebenen, Verdecken und Scrollen unverändert gelten. Die
 ## Figur rendert in einen eigenen SubViewport, den ein Sprite zeigt. Dessen Kamera ist ein Ausschnitt (Frustum)
 ## des Hintergrundbilds als waagerechte Lochkamera mit Shift: Brennweite aus FOV, Horizont aus der Tiefentabelle,
-## Abstand so, dass Martin genau room.height_for(position) Pixel hoch ist. Waagerecht liegt der Bildhauptpunkt immer
+## Abstand so, dass Martin genau room.height_at(position.y) Pixel hoch ist. Waagerecht liegt der Bildhauptpunkt immer
 ## auf Martin (er wird nie schräg von der Seite gesehen): Gemalte, vor allem breite scrollende Hintergründe haben
 ## keine einheitliche Mitte, und ein Hauptpunkt in der Bildmitte verzerrt ihn am Rand stark. Martin selbst steht
 ## immer im Ursprung.
@@ -74,8 +74,6 @@ var _proj := {}
 var _token := 0
 var _walking := false
 var _target := Vector2.ZERO
-var _routing := false
-var _route_token := 0
 var _busy := false
 var _want_yaw := 60.0
 var _idle_t := 0.0
@@ -143,7 +141,7 @@ func _camera_for(h: float) -> void:
 	var c := Vector2(position.x, size.y / 2.0)
 	var f := size.y / 2.0 / tan(deg_to_rad(FOV) / 2.0)
 	if room:
-		var dp: Array = room.areas[room.cur_area]["depth"]
+		var dp: Array = room.depth
 		if dp[1].y - dp[0].y > 1.0 and dp[1].x - dp[0].x > 1.0:
 			var horizon: float = dp[0].x - dp[0].y * (dp[1].x - dp[0].x) / (dp[1].y - dp[0].y)
 			c.y = clampf(horizon, -size.y, size.y * 0.9)
@@ -170,7 +168,7 @@ func _project(p: Vector3) -> Vector2:
 
 
 func _update_view() -> void:
-	_h = room.height_for(position) if room else 300.0
+	_h = room.height_at(position.y) if room else 300.0
 	_camera_for(_h)
 	_jx = (_project(Vector3(0.1, 0, 0)) - position) * 10.0
 	_jz = (_project(Vector3(0, 0, 0.1)) - position) * 10.0
@@ -223,9 +221,6 @@ func _walk_step(dt: float) -> void:
 	if v.length() < 1.0:
 		_walking = false
 		return
-	if room.cur_link >= 0:
-		_link_step(v, dt)
-		return
 	# Bildrichtung -> Bodenrichtung (Meter): v = jx * gx + jz * gz
 	var det := _jx.x * _jz.y - _jx.y * _jz.x
 	if absf(det) < 1e-6:
@@ -241,52 +236,15 @@ func _walk_step(dt: float) -> void:
 	var step_m := minf(_speed * facing_k * dt, g.length())
 	var d := g.normalized() * step_m
 	var np := position + _jx * d.x + _jz * d.y
-	position = np if _routing else room.clamp_to_floor(np)
+	position = room.clamp_to_floor(np)
 
 
-## Schritt auf einer Verbindungsstrecke (Treppe, Schacht): im Bild entlang der Linie, Tempo nach der Figurhöhe. Die
-## Abbildung auf den Boden gilt hier nicht: Am Horizont der Fläche wird sie null, und Martin bliebe stehen.
-func _link_step(v: Vector2, dt: float) -> void:
-	var want := atan2(v.x, v.y)
-	yaw = rad_to_deg(lerp_angle(deg_to_rad(yaw), want, 1.0 - exp(-TURN_SPEED * dt)))
-	_want_yaw = yaw
-	var facing_k := clampf(cos(angle_difference(deg_to_rad(yaw), want)), 0.2, 1.0)
-	position = position.move_toward(_target, _speed * facing_k * dt * _h / FIGURE_H)
+# Gehen (gerade Linie)
 
-
-# Gehen (Wegplanung über Room.route)
-
-func walk_to(target: Vector2) -> bool:
-	if room.links.is_empty():
-		return await _walk_leg(target)
-	_route_token += 1
-	var my := _route_token
-	var legs := room.route(position, target)
-	for leg in legs:
-		if leg["link"] >= 0:
-			room.cur_link = leg["link"]
-		else:
-			room.cur_link = -1
-			room.cur_area = leg["area"]
-		for pt in leg["points"]:
-			if pt != legs[-1]["points"][-1] and position.distance_to(pt) < 0.2 * room.height_for(position):
-				continue
-			_routing = true
-			var ok: bool = await _walk_leg(pt)
-			if my != _route_token:
-				return false
-			_routing = false
-			if not ok:
-				return false
-	if not _walking and _anim.current_animation == "Walk":
-		_anim.play(IDLE, 0.3)
-	return true
-
-
-func _walk_leg(goal: Vector2) -> bool:
+func walk_to(goal: Vector2) -> bool:
 	_token += 1
 	var my := _token
-	_target = goal if _routing else room.clamp_to_floor(goal)
+	_target = room.clamp_to_floor(goal)
 	if Game.fast:
 		position = _target
 		update_scale()
@@ -305,14 +263,11 @@ func _walk_leg(goal: Vector2) -> bool:
 		await get_tree().process_frame
 	if my != _token:
 		return false
-	if not _routing:
-		_anim.play(IDLE, 0.3)
+	_anim.play(IDLE, 0.3)
 	return true
 
 
 func stop() -> void:
-	_route_token += 1
-	_routing = false
 	_token += 1
 	if _walking:
 		_walking = false
@@ -389,7 +344,7 @@ func reload() -> void:
 func update_scale() -> void:
 	if room == null:
 		return
-	var k := room.height_for(position) / BODY_PX
+	var k := room.height_at(position.y) / BODY_PX
 	scale = Vector2(k, k)
 	_sprite.modulate = room.tint
 	_shadow.visible = show_shadow

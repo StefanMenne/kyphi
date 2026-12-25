@@ -158,6 +158,8 @@ static func run_order() -> Dictionary:
 		var shelf: Array = (Game.value("canteen_shelf", []) as Array).duplicate()
 		shelf.append_array(cleared)
 		Game.set_flag("canteen_shelf", shelf)
+		if "walnut_oil" in cleared:
+			Game.set_flag("walnut_oil_out")
 	var w := TRAY + card_weight(card)
 	var result := "standard"
 	if card == "guest_card":

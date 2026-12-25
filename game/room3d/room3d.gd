@@ -4,7 +4,7 @@ extends Room
 ## kommt aus assets/rooms3d/<id>.glb (gebaut in kyphi-assets/rooms3d, geladen mit tools/fetch_rooms.gd). Licht und
 ## Material sind in dessen Texturen eingebrannt, deshalb wird der Raum ohne Lichtberechnung gezeichnet.
 ##
-## Einheiten: Meter; x nach rechts, y nach oben, z zum Betrachter, Rückwand bei z = 0. Laufflächen (areas), Eingänge
+## Einheiten: Meter; x nach rechts, y nach oben, z zum Betrachter, Rückwand bei z = 0. Lauffläche, Eingänge
 ## und Laufpunkte sind hier (x, z) bzw. Vector3 in Metern statt Pixeln; es gibt keine game/rooms/<id>.json.
 ##
 ## Knoten im GLB: ein Hotspot heißt wie der Knoten <hid> oder tool_<hid>, der Schatten eines Gegenstands

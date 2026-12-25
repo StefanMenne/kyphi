@@ -489,6 +489,14 @@ func run() -> void:
 	check(Game.has("walnut_oil") and Game.flag("walnut_oil_out"), "Walnussöl in der Hydroponik")
 	await act("hatch")
 	await act("back")
+	# mit dem geschmuggelten Öl noch einmal durch die Küche: Der Koch nimmt es nicht mehr ab
+	await act("door")
+	await act("kitchen_door")
+	in_room("inner_earth_kitchen")
+	await act("door")
+	in_room("inner_earth_station")
+	check(Game.has("walnut_oil"), "geschmuggeltes Öl bleibt")
+	await act("hydro_door")
 	# Karte umarbeiten: Ruß als falsche Fährte, dann vier Schichten Kohlefarbe, nachwiegen
 	in_room("inner_earth_hydroponics")
 	await act("table", "id_card")

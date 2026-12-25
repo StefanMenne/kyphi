@@ -27,7 +27,6 @@ godot --path . -e                   # im Editor öffnen
 godot --headless --path . res://tests/walkthrough.tscn   # Teil 1 automatisch durchspielen
 godot --path . res://tests/room3d_check.tscn             # 3D-Räume prüfen (Klickflächen, Gesten, Türen)
 godot --headless --fixed-fps 30 --path . res://tests/room3d_mouse.tscn   # Mausbedienung der 3D-Räume
-godot --headless --fixed-fps 30 --path . res://tests/walk_areas.tscn     # Laufen über Treppen und Schächte
 godot --headless --path . res://tests/save_slots.tscn    # Speichern und Laden
 ```
 
