@@ -393,7 +393,7 @@ func run() -> void:
 	# im Dunst durch den Schacht über den Rost und zurück
 	await act("grille")
 	in_room("inner_earth_air_shaft")
-	check(main.room.layers["haze"].visible, "Dunst im Schacht")
+	check(main.room.haze() and not main.room.cook.visible, "Dunst im Schacht")
 	await act("end_grille")
 	in_room("inner_earth_machine_room")
 	# Pigment abschleifen

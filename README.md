@@ -38,7 +38,7 @@ mit „Spiel speichern“ und „Spiel laden“ (sechs Plätze). Außerdem wird 
 diesen Stand nimmt „Fortsetzen“ im Titelmenü.
 
 In 3D-Räumen folgt die Kamera Martin; Pfeiltasten oder Ziehen mit der mittleren Maustaste drehen sie um ihn, das
-Mausrad ändert den Abstand.
+Mausrad ändert den Abstand. Im Luftschacht sieht man mit Martins Augen; dort drehen dieselben Tasten den Blick.
 
 Cheatmenü (nur in Debug-Builds): **F10** öffnet ein Menü, das an bestimmte Stellen der Handlung springt, z. B. die
 Geheimtür im Altarraum öffnen (weiter mit Liftfahrt und Bahnhof), und gibt alle Gegenstände für die Antarktis.

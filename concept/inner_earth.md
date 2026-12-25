@@ -63,7 +63,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Hydroponik (mit Nahansicht der Liftluke) | `inner_earth_hydroponics` | 3D | – | – |
 | Küche | `inner_earth_kitchen` | 3D | – | – |
 | Maschinenraum (mit Nahansicht des Schleifrings) | `inner_earth_machine_room` | 3D | – | – |
-| Luftschacht | `inner_earth_air_shaft` | 1344×768 | 1, Schnittbild | kriechend, etwa 200 px lang |
+| Luftschacht | `inner_earth_air_shaft` | 3D | aus Martins Sicht | nicht zu sehen |
 | Scheibenhalle | `inner_earth_disc_hall` | 1344×768 | 1 | klein, etwa 154 px (ein Fünftel) |
 | Zeitkammer (Blick durchs Fenster) | `inner_earth_time_chamber` | 1344×768 | Vollbild | nicht zu sehen |
 
@@ -258,18 +258,18 @@ Mit der grauen Karte gibt es das Standardmenü, mit der schwarzen das bessere (m
 
 ## Luftschacht
 
-Verbindet **Bahnhof ↔ Hydroponik ↔ Küche ↔ Maschinenraum**. Man kommt nur kriechend voran. Der Raum ist ein
-**Schnittbild** von der Seite (ein Bildschirm): Der Fels ist eine dunkle Fläche, der Schacht darin ein gelber
-Kanal in Form einer Stufe. Aus jeder Öffnung fällt das Licht des Raums dahinter, so erkennt der Spieler die
-Ausgänge. Er besteht aus oberem Lauf, Steigschacht und unterem Lauf; Martin kriecht darin sichtbar. Von links nach rechts:
+Verbindet **Bahnhof ↔ Hydroponik ↔ Küche ↔ Maschinenraum**. Man kommt nur kriechend voran. Der Spieler sieht den Schacht
+**aus Martins Sicht**: ein enger, gelber Kanal aus genieteten Blechtafeln, staubig und dunkel. Aus jeder Öffnung fällt das
+Licht des Raums dahinter, so erkennt der Spieler die Ausgänge. Er besteht aus oberem Lauf, Steigschacht und unterem Lauf. Der
+Reihe nach:
 
-| Stelle | Im Schnittbild | Licht | Führt nach |
+| Stelle | Im Kanal | Licht | Führt nach |
 |---|---|---|---|
-| Gitter Bahnhof | senkrechtes Gitter am linken Ende des oberen Laufs | kaltweiß | Bahnhof, obere Terrasse |
+| Gitter Bahnhof | Gitter am Anfang des oberen Laufs | kaltweiß | Bahnhof, obere Terrasse |
 | Klappe Hydroponik | Öffnung im Boden des oberen Laufs | rosaviolett | Hydroponik, über das Regal hinab |
 | Steigschacht | senkrecht mit Sprossen, ein Stockwerk tief | – | verbindet oberen und unteren Lauf |
 | Haubenrost | langer Gitterrost im Boden des unteren Laufs, gleich hinter dem Steigschacht | warmgelb, Dampf | kein Ausgang (fest, darunter der heiße Herd) |
-| Endgitter | senkrechtes Gitter am rechten Ende des unteren Laufs | blauweißes Flackern | Maschinenraum, über die Werkbank hinab |
+| Endgitter | Gitter am Ende des unteren Laufs | blauweißes Flackern | Maschinenraum, über die Werkbank hinab |
 
 Am Haubenrost geht es nicht weiter zum Maschinenraum: Martin müsste über den offenen Rost kriechen, direkt über
 dem Herd, an dem der Koch steht, und der würde ihn sehen. Es sei denn, in der Küche steht eine **Dunstwolke**
@@ -378,9 +378,9 @@ echten Grund:
   und Gewicht auf der Anzeige; Martin nennt das Gewicht der schwarzen, seiner grauen und seiner gestrichenen Karte.
   Gegenstände lassen sich in die Kabine legen und wiegen. Angerührte Farbe und trocknende Karte liegen auf dem Tisch.
 - **Essenslift** (`inner_earth_lift.gd`, Klasse `Lift`): gemeinsames Modell für Hydroponik, Kantine und Küche.
-- **Luftschacht** (`inner_earth_air_shaft.gd`): Schnittbild ohne sichtbaren Martin (noch keine Kriech-Animation);
-  eine Marke zeigt, wo er ist, jede Strecke ist eine Blende mit kurzem Text. Über den Haubenrost nur bei Dunst
-  (Wetteralarm); zurück geht es immer. Am Endgitter geht es über die Werkbank in den Maschinenraum.
+- **Luftschacht** (`inner_earth_air_shaft.gd`), in 3D aus Martins Sicht: Die Kamera kriecht zwischen vier Haltepunkten (`shaft_pos`),
+  dort kann man sich frei umsehen; ein Klick überspringt eine Strecke. Durch den Haubenrost sieht man den Koch am Herd. Über den
+  Rost geht es nur bei Dunst (Wetteralarm), hin wie zurück; der Dampf verdeckt dann den Koch.
 - **Maschinenraum** (`inner_earth_machine_room.gd`), seit 25.12.2026 in 3D. Der stehende Antrieb ist eine Nahansicht im selben
   Raum: Pigment abschleifen wie oben, mit Fehlversuch ohne Tütchen. Der Ring dreht sich sichtbar, die Bürste wird kürzer, der
   Staub rieselt ins Tütchen oder durch den Rost. Danach steckt ein Stummel im Halter; für einen neuen Versuch braucht es eine
@@ -424,8 +424,6 @@ echten Grund:
 
 ## Offen
 
-- **Kriechen im Luftschacht:** Martin hat noch keine Kriech-Animation (Kriechzyklus, dazu Klettern im
-  Steigschacht oder dort eine Blende).
 - **Gericht des Tages:** vorläufig „Linseneintopf mit Würstchen“ (Konstante `DISH` in der Küche). Die Tafel bleibt
   im Hintergrundbild leer, das Spiel setzt die Schrift.
 

@@ -44,6 +44,7 @@ func _run() -> void:
 	var checks := {"altar_room": _check_altar_room, "depot": _check_depot, "inner_earth_station": _check_inner_earth_station,
 		"inner_earth_kitchen": _check_inner_earth_kitchen, "inner_earth_canteen": _check_inner_earth_canteen,
 		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
+		"inner_earth_air_shaft": _check_inner_earth_air_shaft,
 		"workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -64,6 +65,8 @@ func _check_room(rid: String) -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 	await shot(rid + "_start")
 	var room: Room3D = main.room
+	if room.camera.first_person:      # Luftschacht: eigene Prüfung der Klickflächen
+		return
 	# Rundblick von beiden Seiten: jeder Hotspot muss irgendwo zu treffen sein
 	var hit := {}
 	var wanted := room.hotspots.map(func(hs): return hs["id"]).filter(func(hid): return room.is_active(hid))
@@ -459,6 +462,96 @@ func _check_inner_earth_hydroponics() -> void:
 	main.in_game = true
 
 
+## Hotspot unter dem Punkt p des Raums
+func _hit(p: Vector3) -> String:
+	await get_tree().physics_frame
+	var hs = main.room.hotspot_at(main.room.camera.to_screen(p))
+	return hs["id"] if hs else ""
+
+
+func _check_inner_earth_air_shaft() -> void:
+	Game.set_flag("air_shaft_seen")
+	main._load_room("inner_earth_air_shaft", "inner_earth_station")
+	var room: Room3D = main.room
+	await get_tree().create_timer(0.8).timeout
+	await shot("shaft_start")
+	expect(await _hit(Vector3(-0.8, 3.33, 0.33)) == "upper_duct", "Kanalwand anzuklicken")
+	expect(await _hit(Vector3(0.2, 2.97, 0)) == "flap", "Klappe vom Bahnhof aus anzuklicken")
+	expect(await _hit(Vector3(2.09, 3.4, 0.1)) == "riser", "Steigschacht vom Bahnhof aus anzuklicken")
+	room.camera.view(90.0, 4.0, 0.0)
+	room.camera.snap()
+	await shot("shaft_station")
+	expect(await _hit(Vector3(-2.7, 3.32, -0.1)) == "station_grille", "Gitter zum Bahnhof anzuklicken")
+	await _run_through(func(): await room.crawl_to("flap"))
+	await get_tree().create_timer(0.8).timeout
+	await shot("shaft_flap")
+	expect(await _hit(Vector3(0.05, 2.9, 0)) == "flap", "Klappe anzuklicken")
+	# hinunter: unterwegs an den Sprossen
+	var climb := func(): await room.crawl_to("bottom")
+	climb.call()
+	await get_tree().create_timer(3.4).timeout
+	await shot("shaft_climb")
+	while room.spot() != "bottom":
+		main.ui.advanced.emit(main.ui._seq)
+		await get_tree().process_frame
+	await get_tree().create_timer(0.8).timeout
+	await shot("shaft_cook")
+	await _measure("Rost ohne Dunst")
+	expect(await _hit(Vector3(3.15, -1.2, 0.35)) == "cook", "Koch durch den Rost anzuklicken")
+	expect(await _hit(Vector3(3.93, -1.9, -0.72)) == "hood_grating", "Rost anzuklicken")
+	await _run_through(func(): await room.use("hood_grating"))
+	expect(room.spot() == "bottom", "ohne Dunst nicht über den Rost")
+	room.camera.view(-90.0, 4.0, 0.0)
+	room.camera.snap()
+	await shot("shaft_ahead")
+	expect(await _hit(Vector3(6.05, 0.32, 0.03)) == "end_grille", "Gitter am Ende anzuklicken")
+	# vom Maschinenraum her genauso
+	main._load_room("inner_earth_air_shaft", "inner_earth_machine_room")
+	room = main.room
+	await get_tree().create_timer(0.5).timeout
+	await shot("shaft_back")
+	await _run_through(func(): await room.use("riser"))
+	expect(room.spot() == "end", "ohne Dunst auch vom Maschinenraum her nicht über den Rost")
+	room.camera.view(-90.0, 0.0, 0.0)
+	room.camera.snap()
+	await shot("shaft_end_closed")
+	Game.set_flag("machine_grille_open")
+	room.refresh()
+	await shot("shaft_end")
+	# Wetteralarm: Dampf quillt durch den Rost, der Koch ist nicht zu sehen
+	Game.set_flag("gate1", "on_ladder")
+	Game.set_flag("ladder_in_gate")
+	Game.set_flag("gate2_open")
+	Game.set_flag("shaft_pos", "bottom")
+	main._load_room("inner_earth_air_shaft", "")
+	room = main.room
+	await get_tree().create_timer(2.5).timeout
+	await shot("shaft_haze")
+	await _measure("Rost bei Dunst")
+	room.camera.view(-90.0, 6.0, 0.0)
+	room.camera.snap()
+	await shot("shaft_haze_ahead")
+	room.camera.view(-90.0, 50.0, 0.0)
+	room.camera.snap()
+	expect(await _hit(Vector3(3.15, -1.2, 0.35)) == "hood_grating", "bei Dunst ist der Koch nicht anzuklicken")
+	await _run_through(func(): await room.crawl_to("end"))
+	expect(room.spot() == "end", "bei Dunst über den Rost")
+	await _run_through(func(): await room.crawl_to("station"))
+	expect(room.spot() == "station", "zurück bis zum Bahnhof")
+	Game.reset()
+	main.in_game = true
+
+
+## Bilder je Sekunde an der jetzigen Stelle
+func _measure(what: String) -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var t0 := Time.get_ticks_usec()
+	for i in 60:
+		await get_tree().process_frame
+	print("%s: %d Bilder/s" % [what, 60e6 / (Time.get_ticks_usec() - t0)])
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+
+
 func _check_inner_earth_machine_room() -> void:
 	Game.set_flag("machine_room_seen")
 	Game.set_flag("machine_grille_open")
@@ -629,7 +722,7 @@ func _check_workshop() -> void:
 ## es wieder freigegeben.
 func _check_preload() -> void:
 	var path := Room3D.model_path("workshop")
-	main._load_room("inner_earth_air_shaft", "")
+	main._load_room("inner_earth_disc_hall", "")
 	main._free_old_rooms()
 	await get_tree().create_timer(0.3).timeout
 	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Innenerde freigegeben")

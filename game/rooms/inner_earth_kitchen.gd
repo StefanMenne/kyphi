@@ -58,7 +58,7 @@ func build() -> void:
 	_show_glass()
 	_setup_display()
 	for at in SOUP:
-		add_child(_steam(at))
+		add_child(Steam.new(at))      # die Haube zieht den Dampf ab
 	hotspot("door", "Tür zum Bahnhof", "hip")
 	hotspot("cook", "Koch", "none")
 	hotspot("hatch", "Liftluke")
@@ -95,41 +95,6 @@ func _setup_display() -> void:
 	display.line_spacing = -8
 	display.modulate = Color(1.0, 0.45, 0.3)
 	add_child(display)
-
-
-## Dampf über einem Topf, die Haube zieht ihn ab
-func _steam(at: Vector3) -> CPUParticles3D:
-	var p := CPUParticles3D.new()
-	p.position = at
-	p.amount = 14
-	p.lifetime = 2.2
-	p.preprocess = 2.2
-	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	p.emission_sphere_radius = 0.08
-	p.direction = Vector3.UP
-	p.spread = 6.0
-	p.gravity = Vector3(0, 0.08, 0)
-	p.initial_velocity_min = 0.22
-	p.initial_velocity_max = 0.32
-	p.scale_amount_min = 0.7
-	p.scale_amount_max = 1.5
-	var g := Gradient.new()
-	g.offsets = [0.0, 0.3, 1.0]
-	g.colors = [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-	p.color_ramp = g
-	var puff := QuadMesh.new()
-	puff.size = Vector2(0.2, 0.2)
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	m.billboard_keep_scale = true
-	m.vertex_color_use_as_albedo = true
-	m.albedo_color = Color(1.0, 0.98, 0.94, 0.2)
-	m.albedo_texture = SoftShadow._blob_texture()
-	puff.material = m
-	p.mesh = puff
-	return p
 
 
 func refresh() -> void:

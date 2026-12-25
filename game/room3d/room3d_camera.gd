@@ -23,6 +23,9 @@ var slopes: Array[Plane] = []
 var lifts: Array = []
 var max_dist := 5.0
 var min_pitch := -5.0
+var max_pitch := 60.0
+## Blick aus target heraus, ohne Abstand: Pfeiltasten und Ziehen drehen den Kopf, statt um target zu kreisen
+var first_person := false
 ## Pfeiltasten wirken (nicht im Menü)
 var keys := false
 var _yaw := 14.0
@@ -41,8 +44,9 @@ func _init() -> void:
 
 
 func orbit(rel: Vector2) -> void:
-	_yaw -= rel.x * 0.3
-	_pitch = clampf(_pitch + rel.y * 0.2, min_pitch, 60.0)
+	var way := -1.0 if first_person else 1.0
+	_yaw -= rel.x * 0.3 * way
+	_pitch = clampf(_pitch + rel.y * 0.2 * way, min_pitch, max_pitch)
 
 
 func zoom(k: float) -> void:
@@ -54,6 +58,11 @@ func view(yaw: float, pitch: float, dist: float) -> void:
 	_yaw = yaw
 	_pitch = pitch
 	_dist = dist
+
+
+## Blickrichtung (Grad): Drehung und Neigung wie in view()
+func aim() -> Vector2:
+	return Vector2(_yaw, _pitch)
 
 
 ## Zone, in der Martin steht: Blickpunkt heben; die Neigung nur beim Betreten, danach darf der Spieler sie ändern
@@ -78,7 +87,7 @@ func snap() -> void:
 func _goal() -> Transform3D:
 	var b := Basis.from_euler(Vector3(deg_to_rad(-_pitch), deg_to_rad(_yaw), 0))
 	var look := target.position + Vector3(0, _look_y, 0)
-	var p := (look + b.z * _dist).clamp(box.position, box.end)
+	var p := (look + b.z * (0.0 if first_person else _dist)).clamp(box.position, box.end)
 	for s in slopes:
 		p -= s.normal * maxf(s.distance_to(p), 0.0)
 	for s in solids:

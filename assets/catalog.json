@@ -476,25 +476,6 @@
   }
  },
  "scenes": {
-  "inner_earth_air_shaft": {
-   "name": "Innenerde: Luftschacht",
-   "background": "scenes/inner_earth_air_shaft/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "haze": {
-     "name": "Dampf im unteren Kanal",
-     "type": "state",
-     "file": "scenes/inner_earth_air_shaft/sprites/haze.png",
-     "x": 651,
-     "y": 451,
-     "w": 693,
-     "h": 229
-    }
-   }
-  },
   "inner_earth_disc_hall": {
    "name": "Innenerde: Scheibenhalle",
    "background": "scenes/inner_earth_disc_hall/background.png",
@@ -2533,10 +2514,6 @@
     "blaues_flackern_dahinter_brummt_etwas": {
      "file": "voices/martin/blaues_flackern_dahinter_brummt_etwas.wav",
      "text": "Blaues Flackern. Dahinter brummt etwas Großes."
-    },
-    "durch_den_rost_darunter_ist": {
-     "file": "voices/martin/durch_den_rost_darunter_ist.wav",
-     "text": "Durch den Rost? Darunter ist ein heißer Herd."
     },
     "uber_den_offenen_rost_direkt": {
      "file": "voices/martin/uber_den_offenen_rost_direkt.wav",
@@ -5657,6 +5634,18 @@
     "machine_switchgear_use": {
      "file": "voices/martin/machine_switchgear_use.wav",
      "text": "Hochspannung. Nichts für einen Restaurator."
+    },
+    "shaft_cook": {
+     "file": "voices/martin/shaft_cook.wav",
+     "text": "Der Koch. Er müsste nur einmal nach oben schauen."
+    },
+    "shaft_cook_use": {
+     "file": "voices/martin/shaft_cook_use.wav",
+     "text": "Bloß nicht auf mich aufmerksam machen."
+    },
+    "shaft_lower_duct": {
+     "file": "voices/martin/shaft_lower_duct.wav",
+     "text": "Der untere Kanal. Mittendrin nur ein Rost, und darunter die Küche."
     }
    }
   },
