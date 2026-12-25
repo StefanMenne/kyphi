@@ -2,16 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsu1cykjxu2m5"
-path="res://.godot/imported/hatch_open.png-f919742b8a8cb443be0c074a82ee66df.ctex"
+uid="uid://cn2rturfo4k67"
+path="res://.godot/imported/cook_mouth_atlas.png-1f3ed3e62f2913e9754c38f9a2b568f3.ctex"
 metadata={
 "vram_texture": false
+}
+generator_parameters={
+"md5": "dd8020c50e5a948bffea3abe55491a29"
 }
 
 [deps]
 
-source_file="res://assets/scenes/inner_earth_kitchen/sprites/hatch_open.png"
-dest_files=["res://.godot/imported/hatch_open.png-f919742b8a8cb443be0c074a82ee66df.ctex"]
+source_file="res://assets/characters/cook3d/cook_mouth_atlas.png"
+dest_files=["res://.godot/imported/cook_mouth_atlas.png-1f3ed3e62f2913e9754c38f9a2b568f3.ctex"]
 
 [params]
 
@@ -23,7 +26,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

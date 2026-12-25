@@ -13,6 +13,8 @@ const BODY := Vector3(0.62, 1.8, 0.62)     # Klickfläche (m)
 const LIFT_PAUSE := Vector2(9.0, 20.0)      # s zwischen zweimal Anheben
 
 var talking := false
+## Stelle der Haltungs-Animation (s), solange die Figur redet oder sich jemandem zugewandt hat (der Koch senkt die Kelle)
+var talk_hold := 0.0
 var meshes: Array[MeshInstance3D] = []
 ## Alle Teile des GLB: Name -> MeshInstance3D
 var parts := {}
@@ -108,13 +110,15 @@ func lifted() -> float:
 
 ## Ab und zu anheben, aber nicht beim Reden
 func _update_hold(dt: float) -> void:
-	if talking:
+	if talking or (talk_hold > 0.0 and _want != _home):
 		if _lifting:
 			_lifting.kill()
 			_lifting = null
-		_hold.time = move_toward(_hold.time, 0.0, dt * 1.5)
+		_hold.time = move_toward(_hold.time, talk_hold, dt * 1.5)
 		_lift_in = maxf(_lift_in, 4.0)
 		return
+	if _lifting == null or not _lifting.is_valid():
+		_hold.time = move_toward(_hold.time, 0.0, dt * 1.5)
 	_lift_in -= dt
 	if _lift_in <= 0.0:
 		_lift_in = randf_range(LIFT_PAUSE.x, LIFT_PAUSE.y)

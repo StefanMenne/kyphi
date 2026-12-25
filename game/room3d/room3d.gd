@@ -438,6 +438,32 @@ func take(item: String, line := "") -> void:
 		await say(line)
 
 
+## Gegenteil von take(): Martin trägt den Gegenstand sichtbar an seinen Platz zurück und stellt ihn ab. grip: Lage in
+## der Hand
+func put_back(item: String, grip: Transform3D) -> void:
+	var player: Martin3D = Game.main.player
+	var hs: Dictionary = find_hotspot(item)
+	Game.remove_item(item)
+	if Game.fast:
+		await player.walk_to(hs["walk"])
+		refresh()
+		return
+	var node: Node3D = _things[item]["node"]
+	var home := node.transform
+	var parent := node.get_parent()
+	node.reparent(player.hand)
+	node.transform = grip
+	node.show()
+	await player.walk_to(hs["walk"])
+	await player.face(_things[item]["center"])
+	await player.gesture(gesture_for(hs, true), func():
+		node.reparent(parent)
+		create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "transform", home, 0.2)
+		if _things[item]["shadow"]:
+			_things[item]["shadow"].show())
+	refresh()
+
+
 func go(room_id: String, door := "") -> void:
 	var g := _pop_gesture()
 	if door != "" and not Game.fast:

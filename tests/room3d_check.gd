@@ -42,6 +42,7 @@ func _run() -> void:
 		if main.ROOMS[rid].get_base_script() == Room3D and only in ["", rid]:
 			await _check_room(rid)
 	var checks := {"altar_room": _check_altar_room, "depot": _check_depot, "inner_earth_station": _check_inner_earth_station,
+		"inner_earth_kitchen": _check_inner_earth_kitchen,
 		"workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -271,6 +272,85 @@ func _check_inner_earth_station() -> void:
 	main.in_game = true
 
 
+## Küche der Innenerde: Kühlschrank verdeckt die Luke vom Herd aus, Koch rührt und kostet, Luke mit und ohne Öl
+func _check_inner_earth_kitchen() -> void:
+	main._load_room("inner_earth_kitchen", "inner_earth_station")
+	await get_tree().create_timer(0.3).timeout
+	await shot("kitchen_entry")
+	var room: Room3D = main.room
+	var p: Martin3D = main.player
+	var eyes: Vector3 = room.cook.position + Vector3(0, 1.65, 0)
+	var fridge := AABB(Vector3(-2.45, 0, 0), Vector3(1.1, 2.3, 1.42))
+	expect(fridge.intersects_segment(eyes, Vector3(-3.25, 1.27, 0.05)) != null, "der Kühlschrank verdeckt die Luke vom Herd aus")
+	await _view("walnut_oil", 10.0, 2.0, 3.0)
+	await shot("kitchen_work")
+	await _view("pots", -50.0, 4.0, 3.2)
+	await shot("kitchen_cook")
+	room.cook._lift_in = 0.0
+	await get_tree().create_timer(1.6).timeout
+	await shot("kitchen_taste")
+	await _view("cook", -35.0, 0.0, 2.2)
+	room.cook.turn_to(p.position)
+	room.cook.talking = true
+	await get_tree().create_timer(1.6).timeout
+	await shot("kitchen_talk")
+	room.cook.talking = false
+	room.cook.turn_back()
+	await _check_put_back(room, p)
+	await _view("plate_racks", 180.0, 4.0, 3.0)
+	await shot("kitchen_plates")
+	await _view("hatch", 12.0, 4.0, 2.2)
+	await shot("kitchen_hatch_closed")
+	Lift.open_hatch("hydroponics")
+	Game.add_item("walnut_oil")
+	Game.fast = true
+	await room.toggle_hatch()
+	await room.put_item("walnut_oil")
+	Game.fast = false
+	await get_tree().create_timer(0.6).timeout
+	expect(not room.is_active("walnut_oil") and room.is_active("cabin"), "Öl in der Kabine, Bord leer")
+	await shot("kitchen_hatch_open")
+	await _check_clickable("cabin")
+	Game.reset()
+	main.in_game = true
+
+
+## Martin trägt das Öl von der Tür zurück aufs Bord
+func _check_put_back(room: Room3D, p: Martin3D) -> void:
+	var oil := room._node("tool_walnut_oil")
+	var home := oil.global_transform
+	Game.add_item("walnut_oil")
+	room.refresh()
+	await _view("door", 20.0, 0.0, 2.6)
+	var done := [false]
+	var run := func():
+		await room.put_back("walnut_oil", room.OIL_GRIP)
+		done[0] = true
+	run.call()
+	await get_tree().create_timer(1.2).timeout
+	expect(oil.is_visible_in_tree() and p.hand.is_ancestor_of(oil), "Martin trägt das Öl in der Hand")
+	await shot("kitchen_oil_carry")
+	var shots := 0
+	for i in 200:
+		if done[0]:
+			break
+		await get_tree().create_timer(0.1).timeout
+		if not p._walking and shots < 4 and i % 4 == 0:
+			shots += 1
+			await shot("kitchen_oil_put_%d" % shots)
+	expect(done[0] and oil.global_transform.is_equal_approx(home), "Öl steht wieder an seinem Platz")
+	expect(room.is_active("walnut_oil") and not Game.has("walnut_oil"), "Öl wieder auf dem Bord zu nehmen")
+
+
+## Martin steht am Laufpunkt des Hotspots, Kamera aus der angegebenen Richtung
+func _view(hid: String, yaw: float, pitch: float, dist: float) -> void:
+	main.player.position = main.room.find_hotspot(hid)["walk"]
+	main.room.face_hotspot(main.room.find_hotspot(hid), true)
+	main.room.camera.view(yaw, pitch, dist)
+	main.room.camera.snap()
+	await get_tree().physics_frame
+
+
 func _check_workshop() -> void:
 	main._load_room("workshop", "lobby")
 	expect(absf(main.room._door_leaf("lobby_door").rotation.y) > 1.3, "Tür zur Lobby steht beim Hereinkommen offen")
@@ -313,7 +393,7 @@ func _check_workshop() -> void:
 ## es wieder freigegeben.
 func _check_preload() -> void:
 	var path := Room3D.model_path("workshop")
-	main._load_room("inner_earth_kitchen", "")
+	main._load_room("inner_earth_canteen", "")
 	main._free_old_rooms()
 	await get_tree().create_timer(0.3).timeout
 	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Innenerde freigegeben")

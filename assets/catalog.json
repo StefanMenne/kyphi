@@ -476,43 +476,6 @@
   }
  },
  "scenes": {
-  "inner_earth_kitchen": {
-   "name": "Innenerde: Küche",
-   "background": "scenes/inner_earth_kitchen/background.png",
-   "size": [
-    2048,
-    768
-   ],
-   "layers": {
-    "hatch_open": {
-     "name": "Liftluke offen, leere Kabine",
-     "type": "door",
-     "file": "scenes/inner_earth_kitchen/sprites/hatch_open.png",
-     "x": 231,
-     "y": 350,
-     "w": 297,
-     "h": 205
-    },
-    "haze": {
-     "name": "Dunst über dem Herd",
-     "type": "state",
-     "file": "scenes/inner_earth_kitchen/sprites/haze.png",
-     "x": 1070,
-     "y": 0,
-     "w": 978,
-     "h": 731
-    },
-    "walnut_oil": {
-     "name": "Walnussöl",
-     "type": "item",
-     "file": "scenes/inner_earth_kitchen/sprites/walnut_oil.png",
-     "x": 1242,
-     "y": 309,
-     "w": 29,
-     "h": 62
-    }
-   }
-  },
   "inner_earth_canteen": {
    "name": "Innenerde: Kantine",
    "background": "scenes/inner_earth_canteen/background.png",
@@ -5766,6 +5729,38 @@
     "depot_box_measure": {
      "file": "voices/martin/depot_box_measure.wav",
      "text": "Außen achtzehn. Innen vierzehn. Da fehlen vier Zentimeter."
+    },
+    "kitchen_ask_lift": {
+     "file": "voices/martin/kitchen_ask_lift.wav",
+     "text": "Was ist mit dem Lift?"
+    },
+    "kitchen_ask_oil": {
+     "file": "voices/martin/kitchen_ask_oil.wav",
+     "text": "Darf ich mir etwas Öl leihen?"
+    },
+    "kitchen_ask_hood": {
+     "file": "voices/martin/kitchen_ask_hood.wav",
+     "text": "Zieht die Haube gut?"
+    },
+    "kitchen_ask_cards": {
+     "file": "voices/martin/kitchen_ask_cards.wav",
+     "text": "Prüfen Sie jede Karte?"
+    },
+    "kitchen_ask_shift": {
+     "file": "voices/martin/kitchen_ask_shift.wav",
+     "text": "Wann haben Sie Feierabend?"
+    },
+    "canteen_fish_cakes": {
+     "file": "voices/martin/canteen_fish_cakes.wav",
+     "text": "Heute gibt es Fischfrikadellen."
+    },
+    "kitchen_plates": {
+     "file": "voices/martin/kitchen_plates.wav",
+     "text": "Geschirr für Hunderte. Und ein einziger Teller ist in Gebrauch."
+    },
+    "canteen_guessed": {
+     "file": "voices/martin/canteen_guessed.wav",
+     "text": "Geraten."
     }
    }
   },
@@ -6045,10 +6040,6 @@
      "file": "voices/cook/tur_zu_hier_wird_gekocht.wav",
      "text": "Tür zu! Hier wird gekocht, nicht gelüftet."
     },
-    "gucken_kostet_nix_anfassen_schon": {
-     "file": "voices/cook/gucken_kostet_nix_anfassen_schon.wav",
-     "text": "Gucken kostet nix. Anfassen schon."
-    },
     "und_das_ding_spinnt_schon": {
      "file": "voices/cook/und_das_ding_spinnt_schon.wav",
      "text": "Und das Ding spinnt schon wieder. Sobald irgendwo eine Klappe offen ist, geht gar nichts mehr."
@@ -6081,9 +6072,25 @@
      "file": "voices/cook/der_lift_spinnt_sobald_irgendwo.wav",
      "text": "Der Lift spinnt, sobald irgendwo eine Klappe offen ist. Dann steht alles, und ich darf rennen."
     },
-    "nein_und_wenn_du_s": {
-     "file": "voices/cook/nein_und_wenn_du_s.wav",
-     "text": "Nein. Und wenn du's versuchst, merk ich's."
+    "kitchen_looking_is_free": {
+     "file": "voices/cook/kitchen_looking_is_free.wav",
+     "text": "Gucken kostet nix. Raus geht nichts."
+    },
+    "kitchen_smell_only": {
+     "file": "voices/cook/kitchen_smell_only.wav",
+     "text": "Nein. Hier drin kannst du dran riechen, so viel du willst. Raus geht nichts."
+    },
+    "kitchen_hood_airlock": {
+     "file": "voices/cook/kitchen_hood_airlock.wav",
+     "text": "Wenn die am Bahnhof die Schleuse verstellen, zieht die Haube nicht. Dann sehe ich meine eigenen Töpfe nicht."
+    },
+    "kitchen_card_scale": {
+     "file": "voices/cook/kitchen_card_scale.wav",
+     "text": "Ich schaue mir jede Karte an. Und die Waage schaut mit."
+    },
+    "kitchen_midnight": {
+     "file": "voices/cook/kitchen_midnight.wav",
+     "text": "Schichtende ist Mitternacht. Und Mitternacht kommt jeden Tag ein bisschen später."
     }
    }
   },
@@ -6103,10 +6110,6 @@
      "file": "voices/guest/ob_er_gut_wird_entscheidet.wav",
      "text": "Ob er gut wird, entscheidet sich, wenn ich weiß, was es gibt."
     },
-    "auf_mein_leibgericht_die_anzeige": {
-     "file": "voices/guest/auf_mein_leibgericht_die_anzeige.wav",
-     "text": "Auf mein Leibgericht. Die Anzeige ist kaputt, und ich bestelle doch nicht blind."
-    },
     "noch_eine_portion_warum_eigentlich": {
      "file": "voices/guest/noch_eine_portion_warum_eigentlich.wav",
      "text": "Noch eine Portion? Warum eigentlich nicht."
@@ -6122,6 +6125,14 @@
     "linseneintopf_mit_wurstchen_das_hatten": {
      "file": "voices/guest/linseneintopf_mit_wurstchen_das_hatten.wav",
      "text": "Linseneintopf mit Würstchen? Das hätten Sie gleich sagen können!"
+    },
+    "canteen_favourite": {
+     "file": "voices/guest/canteen_favourite.wav",
+     "text": "Auf mein Leibgericht, Linseneintopf mit Würstchen. Die Anzeige ist kaputt, und ich bestelle doch nicht blind."
+    },
+    "canteen_read_or_guessed": {
+     "file": "voices/guest/canteen_read_or_guessed.wav",
+     "text": "Haben Sie das gelesen, oder raten Sie?"
     }
    }
   },

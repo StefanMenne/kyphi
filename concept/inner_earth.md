@@ -61,7 +61,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Bahnhof | `inner_earth_station` | 3D | – | – |
 | Kantine | `inner_earth_canteen` | 1344×768 | 1 | normal, etwa 300 / 500 px |
 | Hydroponik | `inner_earth_hydroponics` | 1344×768 | 1 | normal |
-| Küche | `inner_earth_kitchen` | 2048×768 | 1,5, scrollt | normal |
+| Küche | `inner_earth_kitchen` | 3D | – | – |
 | Maschinenraum | `inner_earth_machine_room` | 2048×768 | 1,5, scrollt | normal |
 | Luftschacht | `inner_earth_air_shaft` | 1344×768 | 1, Schnittbild | kriechend, etwa 200 px lang |
 | Liftluke (Nahansicht) | `inner_earth_lift_hatch` | 1344×768 | Vollbild | nicht zu sehen |
@@ -150,7 +150,8 @@ Ein Bildschirm, rosaviolettes Pflanzenlicht. Von links nach rechts:
 
 ### Küche
 
-Anderthalb Bildschirme. Die Liftluke links und der Herd rechts sind nie zugleich im Bild. Von links nach rechts:
+In 3D (`rooms3d/inner_earth_kitchen/` in kyphi-assets), heller Alabaster und Edelstahl. Der Kühlschrank verdeckt die
+Liftluke links vom Herd rechts aus. Von links nach rechts:
 
 - Tür zum Bahnhof (linke Wand).
 - **Liftluke** links an der Rückwand, daneben dieselben drei Lift-Knöpfe wie in der Hydroponik, darüber die
@@ -381,21 +382,21 @@ echten Grund:
   Wetteralarm bleibt sie zu.
 - **Fundtütchen:** Martin hat aus der Werkstatt einen ganzen Stapel. Das Haar im Altarraum kommt in ein eigenes
   Tütchen, die leeren bleiben im Inventar (für den Kohlestaub).
-- **Küche** (`inner_earth_kitchen.gd`): Koch als einfache Figur (`assets/characters/cook/`, drei Bilder), Anzeige
-  „Nicht betriebsbereit“ und Tafel als Schrift im Spiel, Walnussöl als Gegenstand. Öl hinausschmuggeln wie oben;
-  der Koch nimmt die Flasche an der Tür ab (geschmuggeltes Öl nicht mehr), die Küchenluke piept bei betriebsbereitem Lift, und er schickt Martin
-  weg. Im Wetteralarm Dunst über Herd und Haube, der Koch verschwindet darin.
+- **Küche** (`inner_earth_kitchen.gd`), seit 25.12.2026 in 3D: Der Koch (`assets/characters/cook3d/`) rührt im Topf,
+  kostet ab und zu und wendet sich zum Reden Martin zu. Auf der Tafel steht das Gericht als Bild (`DISH` im Skript muss
+  dazu passen), Walnussöl als Gegenstand. Öl hinausschmuggeln wie oben; der Koch nimmt die Flasche an der Tür ab
+  (geschmuggeltes Öl nicht mehr), die Küchenluke piept bei betriebsbereitem Lift, und er schickt Martin weg. Der
+  Kühlschrank verdeckt die Luke vom Herd aus.
 - **Kantine** (`inner_earth_canteen.gd`): Gast als einfache Figur mit zwei Haltungen (sitzend mit eigenem Stuhl,
-  stehend am Kartenschlitz; `assets/characters/guest/`). Er bestellt, wenn Martin ihm das Gericht von der Tafel
-  nennt (auch mehrmals). Bestellungen laufen über das Liftmodell (`Lift.order`, `Lift.run_order`): Ist eine Luke
+  stehend am Kartenschlitz; `assets/characters/guest/`). Er nennt sein Leibgericht; drei Gerichte stehen
+  immer zur Wahl. Er bestellt nur, wenn Martin das richtige nennt und die Tafel gelesen hat (auch mehrmals), sonst
+  fragt er, ob Martin rät. Bestellungen laufen über das Liftmodell (`Lift.order`, `Lift.run_order`): Ist eine Luke
   offen, wartet der Automat; wird die Luke in der Hydroponik geschlossen, fährt die Kabine am Fenster vorbei, die
   Anzeige zeigt Tablett und Karte (Tablett 412,3 g: schwarz 418,9 g, grau 417,9 g). Martins Karte: grau gibt das
   Standardmenü, schwarz mit richtigem Gewicht das bessere mit Thermoskanne, falsches Gewicht weist der Koch ab.
   Was in der Kabine lag, stellt der Automat auf die Ablage (Martin holt es an der Ausgabe). Salzstreuer zum
   Mitnehmen.
 - Damit ist die ganze Innenerde (ohne Scheibenhalle und Zeitkammer) spielbar.
-- **Kommt mit dem 3D-Umbau der Küche** (neue Sprachaufnahmen): Regel und Hinweise des Kochs, der Kühlschrank als
-  Sichtschutz, die Gerichte zur Wahl beim Gast; der gemalte Dunst in der Küche entfällt.
 - **Karte umarbeiten** (Hydroponik, Pikiertisch): Walnussöl und Kohlestaub (oder Ruß, falsche Fährte) auf dem
   Tisch zu Farbe anrühren; Karte mit Pinsel und Kreppband (666 abkleben) streichen, sie trocknet unter der Lampe
   und ist fertig, wenn Martin den Raum verlassen hat und wiederkommt. Ruß bleibt klebrig, Martin wischt ab. Jede

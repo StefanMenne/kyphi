@@ -4,7 +4,8 @@ extends Room
 ## und kaputter Menüanzeige, daneben am kleinen Tisch der Gast mit der schwarzen Karte, rechts die langen Tische mit
 ## den Salzstreuern.
 ##
-## Der Gast bestellt erst, wenn Martin ihm sagt, was es heute gibt (Tafel in der Küche). Bestellungen laufen über
+## Der Gast wartet auf sein Leibgericht und bestellt erst, wenn Martin ihm sagt, dass es das heute gibt (Tafel in der
+## Küche; ohne sie gelesen zu haben, kann Martin nur raten). Bestellungen laufen über
 ## das Liftmodell (Lift.order, Lift.run_order): Ist irgendwo eine Luke offen, wartet der Automat.
 
 const KITCHEN := preload("res://game/rooms/inner_earth_kitchen.gd")
@@ -35,7 +36,7 @@ func build() -> void:
 
 
 func dish() -> String:
-	return KITCHEN.DISH.replace("\n", " ")
+	return KITCHEN.DISH
 
 
 func guest_state() -> String:
@@ -197,15 +198,16 @@ func talk_guest() -> void:
 		Game.set_flag("guest_met")
 		await say("Guten Tag.")
 		await Game.say("guest", "Ob er gut wird, entscheidet sich, wenn ich weiß, was es gibt.")
-	var opts := ["Worauf warten Sie?"]
-	if Game.flag("dish_known"):
-		opts.append("Heute gibt es %s." % dish())
-	opts.append_array(["Heute gibt es Schnitzel.", "Was ist das für eine Karte?", "Auf Wiedersehen."])
+	var opts := ["Worauf warten Sie?", "Heute gibt es Schnitzel.", "Heute gibt es %s." % dish(), "Heute gibt es Fischfrikadellen.",
+		"Was ist das für eine Karte?", "Auf Wiedersehen."]
 	var c: String = opts[await Game.choose(opts)]
 	if c != "Auf Wiedersehen.":
 		await say(c)
 	if c.begins_with("Worauf"):
-		await Game.say("guest", "Auf mein Leibgericht. Die Anzeige ist kaputt, und ich bestelle doch nicht blind.")
+		await Game.say("guest", "Auf mein Leibgericht, Linseneintopf mit Würstchen. Die Anzeige ist kaputt, und ich bestelle doch nicht blind.")
+	elif c.ends_with(dish() + ".") and not Game.flag("dish_known"):
+		await Game.say("guest", "Haben Sie das gelesen, oder raten Sie?")
+		await say("Geraten.")
 	elif c.ends_with(dish() + "."):
 		if guest_state() == "eating":
 			await Game.say("guest", "Noch eine Portion? Warum eigentlich nicht.")
