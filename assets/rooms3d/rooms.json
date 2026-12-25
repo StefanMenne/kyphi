@@ -43,6 +43,10 @@
   "file": "inner_earth_kitchen-v1.glb",
   "sha256": "2bdc890de62bb94b74f48ba63a1c25649627acd6081b9ecc6b2edeacbe7a5859"
  },
+ "inner_earth_machine_room": {
+  "file": "inner_earth_machine_room-v1.glb",
+  "sha256": "68a59ac777ec1cabe15311f3b3a0a4cc5dfc789c599712ec00bcdd402285c25f"
+ },
  "inner_earth_station": {
   "file": "inner_earth_station-v1.glb",
   "sha256": "b126282b5e4bf6d4aab2b1c9d30bfd7f67a530e4c54adb1835ccd6981b6aec6a"

@@ -43,7 +43,7 @@ func _run() -> void:
 			await _check_room(rid)
 	var checks := {"altar_room": _check_altar_room, "depot": _check_depot, "inner_earth_station": _check_inner_earth_station,
 		"inner_earth_kitchen": _check_inner_earth_kitchen, "inner_earth_canteen": _check_inner_earth_canteen,
-		"inner_earth_hydroponics": _check_inner_earth_hydroponics,
+		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
 		"workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -459,6 +459,85 @@ func _check_inner_earth_hydroponics() -> void:
 	main.in_game = true
 
 
+func _check_inner_earth_machine_room() -> void:
+	Game.set_flag("machine_room_seen")
+	Game.set_flag("machine_grille_open")
+	main._load_room("inner_earth_machine_room", "inner_earth_air_shaft")
+	await get_tree().create_timer(0.8).timeout
+	await shot("machine_entry")
+	var room: Room3D = main.room
+	await _view("bench", -10.0, 8.0, 3.0)
+	await shot("machine_bench")
+	main.player.position = Vector3(-1.2, 0, 2.6)
+	room.camera.view(22.0, -14.0, 3.4)
+	room.camera.snap()
+	await get_tree().physics_frame
+	await shot("machine_grille")
+	var over = room.hotspot_at(room.camera.to_screen(room._things["grille"]["node"].to_global(Vector3(0, 0.3, 0))))
+	expect(over != null and over["id"] in ["grille", "duct"], "Gitter am Kanal zu treffen")
+	await _view("door", 60.0, 4.0, 3.0)
+	await shot("machine_door")
+	await _view("switchgear", -70.0, 6.0, 3.2)
+	await shot("machine_switchgear")
+	await _view("relief", 180.0, 4.0, 3.6)
+	await shot("machine_relief")
+	main.player.position = Vector3(0.6, 0, 3.4)
+	room.camera.view(0.0, 8.0, 3.8)
+	room.camera.snap()
+	await shot("machine_drives")
+	await _view("left_drive", 10.0, 6.0, 2.4)
+	await shot("machine_running")
+	await _view("middle_drive", -18.0, 8.0, 2.8)
+	await shot("machine_middle")
+	for hid in ["middle_drive", "tag", "cover"]:
+		await _check_clickable(hid)
+	expect(not room.is_active("drum"), "der Ring ist nur in der Nahansicht anzuklicken")
+	# geschlossenes Gehäuse: Mit einem Gegenstand geht erst die Tür auf
+	Game.set_flag("cover_closed")
+	room.refresh()
+	await get_tree().create_timer(0.7).timeout
+	await shot("machine_closed")
+	await _run_through(func(): await room.use_item("middle_drive", "spatula"))
+	expect(not Game.flag("cover_closed") and room.in_close_up(), "Tür auf, dann Nahansicht")
+	await get_tree().create_timer(0.6).timeout
+	for hid in ["drum", "holder", "grating", "button", "tag"]:
+		var hs = room.hotspot_at(room.camera.to_screen(room._things[hid]["center"]))
+		expect(hs != null and hs["id"] == hid, "%s in der Nahansicht zu treffen, nicht %s" % [hid, hs["id"] if hs else "nichts"])
+	await shot("machine_near_empty")
+	for item in ["emery_cloth", "spare_brush", "evidence_bag", "masking_tape"]:
+		Game.add_item(item)
+	await _run_through(func(): await room.use_item("drum", "emery_cloth"))
+	await _run_through(func(): await room.use_item("holder", "spare_brush"))
+	await shot("machine_near_ready")
+	var home: Vector3 = room._node("tool_brush").position
+	var turned := [false]
+	get_tree().create_timer(2.5).timeout.connect(func():
+		turned[0] = room._turning and room._dust.emitting and absf(room._node("drum").rotation.z) > 1.0
+		shot("machine_near_turning"))
+	await _run_through(func(): await room.turn(), 1.0)
+	expect(turned[0], "der Ring dreht sich, Staub rieselt")
+	expect(room._node("tool_brush").position.distance_to(home) > 0.04, "die Bürste ist kürzer geworden")
+	expect(Game.flag("dust_lost") and room._node("tool_dust_lost").visible, "ohne Tütchen: Staub in der Wanne")
+	await get_tree().create_timer(0.8).timeout
+	await shot("machine_near_lost")
+	Game.add_item("spare_brush")
+	await _run_through(func(): await room.use_item("holder", "spare_brush"))
+	await _run_through(func(): await room.use_item("grating", "evidence_bag"))
+	await shot("machine_near_bag")
+	await _run_through(func(): await room.turn())
+	expect(room.bag() == "full" and room._node("tool_bag_full").visible, "Staub im Tütchen")
+	await shot("machine_near_full")
+	room.leave_close_up()
+	expect(room.is_active("middle_drive") and not room.is_active("holder"), "zurück im Raum")
+	Game.set_flag("drawer_open")
+	room.refresh()
+	await get_tree().create_timer(0.6).timeout
+	await _view("drawer", -55.0, 34.0, 2.2)
+	await shot("machine_drawer")
+	Game.reset()
+	main.in_game = true
+
+
 ## Führt eine Aktion aus und klickt dabei alle Texte weiter
 func _run_through(action: Callable, speed := 4.0) -> void:
 	Engine.time_scale = speed
@@ -550,7 +629,7 @@ func _check_workshop() -> void:
 ## es wieder freigegeben.
 func _check_preload() -> void:
 	var path := Room3D.model_path("workshop")
-	main._load_room("inner_earth_machine_room", "")
+	main._load_room("inner_earth_air_shaft", "")
 	main._free_old_rooms()
 	await get_tree().create_timer(0.3).timeout
 	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Innenerde freigegeben")

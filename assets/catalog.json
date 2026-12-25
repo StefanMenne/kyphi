@@ -476,43 +476,6 @@
   }
  },
  "scenes": {
-  "inner_earth_machine_room": {
-   "name": "Innenerde: Maschinenraum",
-   "background": "scenes/inner_earth_machine_room/background.png",
-   "size": [
-    2048,
-    768
-   ],
-   "layers": {
-    "cover_closed": {
-     "name": "Mittleres Gehäuse geschlossen",
-     "type": "door",
-     "file": "scenes/inner_earth_machine_room/sprites/cover_closed.png",
-     "x": 1329,
-     "y": 241,
-     "w": 340,
-     "h": 490
-    },
-    "grille_open": {
-     "name": "Gitter am Kanal offen",
-     "type": "state",
-     "file": "scenes/inner_earth_machine_room/sprites/grille_open.png",
-     "x": 963,
-     "y": 238,
-     "w": 134,
-     "h": 189
-    },
-    "drawer_open": {
-     "name": "Schublade mit Ersatzbürsten offen",
-     "type": "state",
-     "file": "scenes/inner_earth_machine_room/sprites/drawer_open.png",
-     "x": 477,
-     "y": 527,
-     "w": 277,
-     "h": 236
-    }
-   }
-  },
   "inner_earth_air_shaft": {
    "name": "Innenerde: Luftschacht",
    "background": "scenes/inner_earth_air_shaft/background.png",
@@ -529,61 +492,6 @@
      "y": 451,
      "w": 693,
      "h": 229
-    }
-   }
-  },
-  "inner_earth_slip_ring": {
-   "name": "Innenerde: Schleifring",
-   "background": "scenes/inner_earth_slip_ring/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "cloth": {
-     "name": "Schleifleinen um die Trommel",
-     "type": "state",
-     "file": "scenes/inner_earth_slip_ring/sprites/cloth.png",
-     "x": 264,
-     "y": 67,
-     "w": 520,
-     "h": 553
-    },
-    "brush": {
-     "name": "Bürste im Halter",
-     "type": "state",
-     "file": "scenes/inner_earth_slip_ring/sprites/brush.png",
-     "x": 646,
-     "y": 468,
-     "w": 146,
-     "h": 114
-    },
-    "bag": {
-     "name": "Fundtütchen unter dem Halter",
-     "type": "state",
-     "file": "scenes/inner_earth_slip_ring/sprites/bag.png",
-     "x": 724,
-     "y": 592,
-     "w": 180,
-     "h": 111
-    },
-    "bag_full": {
-     "name": "Fundtütchen mit Kohlestaub",
-     "type": "state",
-     "file": "scenes/inner_earth_slip_ring/sprites/bag_full.png",
-     "x": 725,
-     "y": 592,
-     "w": 179,
-     "h": 111
-    },
-    "dust_lost": {
-     "name": "Staub fällt durch den Rost",
-     "type": "state",
-     "file": "scenes/inner_earth_slip_ring/sprites/dust_lost.png",
-     "x": 771,
-     "y": 530,
-     "w": 280,
-     "h": 190
     }
    }
   },
@@ -3110,14 +3018,6 @@
      "file": "voices/martin/der_mittlere_antrieb_steht_das.wav",
      "text": "Der mittlere Antrieb steht. Das Gehäuse ist offen."
     },
-    "die_tur_des_gehauses_steht": {
-     "file": "voices/martin/die_tur_des_gehauses_steht.wav",
-     "text": "Die Tür des Gehäuses steht offen."
-    },
-    "ein_anhanger_darauf_steht_scheibe": {
-     "file": "voices/martin/ein_anhanger_darauf_steht_scheibe.wav",
-     "text": "Ein Anhänger. Darauf steht: „Scheibe 3 – Revision“."
-    },
     "eine_kohleburste_davon_liegen_hier": {
      "file": "voices/martin/eine_kohleburste_davon_liegen_hier.wav",
      "text": "Eine Kohlebürste. Davon liegen hier Dutzende."
@@ -3154,17 +3054,9 @@
      "file": "voices/martin/sie_geht_trotzdem_nicht_auf.wav",
      "text": "Sie geht trotzdem nicht auf. Wetteralarm."
     },
-    "ich_schneide_mir_einen_streifen": {
-     "file": "voices/martin/ich_schneide_mir_einen_streifen.wav",
-     "text": "Ich schneide mir einen Streifen ab, so lang wie mein Arm."
-    },
     "schleifleinen_um_den_ring_kornung": {
      "file": "voices/martin/schleifleinen_um_den_ring_kornung.wav",
      "text": "Schleifleinen um den Ring, Körnung nach außen, mit Kreppband festgeklebt."
-    },
-    "ein_schleifring_aus_kupfer_einen": {
-     "file": "voices/martin/ein_schleifring_aus_kupfer_einen.wav",
-     "text": "Ein Schleifring aus Kupfer, einen Meter breit. Spiegelglatt."
     },
     "die_ersatzburste_sitzt_im_halter": {
      "file": "voices/martin/die_ersatzburste_sitzt_im_halter.wav",
@@ -3190,10 +3082,6 @@
      "file": "voices/martin/ein_gruner_taster_drehvorrichtung_fur.wav",
      "text": "Ein grüner Taster. Drehvorrichtung, für die Wartung. Dreht die Welle langsam."
     },
-    "zuruck_in_den_maschinenraum": {
-     "file": "voices/martin/zuruck_in_den_maschinenraum.wav",
-     "text": "Zurück in den Maschinenraum."
-    },
     "rein_in_den_halter_die": {
      "file": "voices/martin/rein_in_den_halter_die.wav",
      "text": "Rein in den Halter. Die Feder drückt sie an den Ring."
@@ -3218,10 +3106,6 @@
      "file": "voices/martin/und_alles_durch_den_rost.wav",
      "text": "Und alles durch den Rost in die Wanne. Zum Fett."
     },
-    "kupfer_schleift_nicht_die_burste": {
-     "file": "voices/martin/kupfer_schleift_nicht_die_burste.wav",
-     "text": "Kupfer schleift nicht. Die Bürste soll sich daran abschleifen, nicht der Ring."
-    },
     "leer_da_gehort_eine_burste": {
      "file": "voices/martin/leer_da_gehort_eine_burste.wav",
      "text": "Leer. Da gehört eine Bürste hinein."
@@ -3237,10 +3121,6 @@
     "da_liegt_schon_eins": {
      "file": "voices/martin/da_liegt_schon_eins.wav",
      "text": "Da liegt schon eins."
-    },
-    "der_alte_staub_ist_fettig": {
-     "file": "voices/martin/der_alte_staub_ist_fettig.wav",
-     "text": "Der alte Staub ist fettig. Fett trocknet nicht, die Farbe würde ewig schmieren."
     },
     "mit_dem_spatel_bekomme_ich": {
      "file": "voices/martin/mit_dem_spatel_bekomme_ich.wav",
@@ -3405,10 +3285,6 @@
     "eine_kohleburste_mit_kupferlitze_graphit": {
      "file": "voices/martin/eine_kohleburste_mit_kupferlitze_graphit.wav",
      "text": "Eine Kohlebürste mit Kupferlitze. Graphit mit Kupfer, schwer für ihre Größe."
-    },
-    "ein_streifen_schleifleinen_so_lang": {
-     "file": "voices/martin/ein_streifen_schleifleinen_so_lang.wav",
-     "text": "Ein Streifen Schleifleinen, so lang wie mein Arm."
     },
     "feiner_schwarzer_staub_mit_einem": {
      "file": "voices/martin/feiner_schwarzer_staub_mit_einem.wav",
@@ -5737,6 +5613,50 @@
     "tray_my_card_419_4": {
      "file": "voices/martin/tray_my_card_419_4.wav",
      "text": "Tablett und meine Karte: 419,4 g."
+    },
+    "machine_cut_cloth": {
+     "file": "voices/martin/machine_cut_cloth.wav",
+     "text": "Ich schneide mir einen Streifen ab, so lang wie die im Eimer."
+    },
+    "item_emery_cloth_2": {
+     "file": "voices/martin/item_emery_cloth_2.wav",
+     "text": "Ein Streifen Schleifleinen, so lang wie die im Abfalleimer."
+    },
+    "machine_smooth_copper": {
+     "file": "voices/martin/machine_smooth_copper.wav",
+     "text": "Glattes Kupfer. Daran schleift sich nichts ab."
+    },
+    "machine_old_dust": {
+     "file": "voices/martin/machine_old_dust.wav",
+     "text": "Der alte Staub ist fettig. Fett trocknet nicht."
+    },
+    "machine_tag": {
+     "file": "voices/martin/machine_tag.wav",
+     "text": "Ein Anhänger. Darauf steht: „Scheibe 3 – Revision. Techniker nach Area 52 versetzt.“"
+    },
+    "machine_tag_after": {
+     "file": "voices/martin/machine_tag_after.wav",
+     "text": "Dann kommt hier so bald keiner vorbei."
+    },
+    "machine_ring": {
+     "file": "voices/martin/machine_ring.wav",
+     "text": "Ein Schleifring aus Kupfer, groß wie ein Autorad. Spiegelglatt."
+    },
+    "machine_brush_worn": {
+     "file": "voices/martin/machine_brush_worn.wav",
+     "text": "Von der Bürste ist nur noch ein Stummel übrig."
+    },
+    "machine_relief": {
+     "file": "voices/martin/machine_relief.wav",
+     "text": "Drei Ringe um eine Sonne. Wie ein Kreisel, der sich nicht umwerfen lässt."
+    },
+    "machine_switchgear": {
+     "file": "voices/martin/machine_switchgear.wav",
+     "text": "Ein Schaltschrank. Die Zeiger stehen ganz schön weit rechts."
+    },
+    "machine_switchgear_use": {
+     "file": "voices/martin/machine_switchgear_use.wav",
+     "text": "Hochspannung. Nichts für einen Restaurator."
     }
    }
   },

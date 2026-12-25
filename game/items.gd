@@ -34,7 +34,7 @@ const LOOK := {
 	"duct_tape": "Gewebeband. Hält alles, was nicht halten will.",
 	"medal": "Die Medaille von 412. Gesprungen. Und durch den Sprung riecht es nicht nach Kyphi. Eher nach Knoblauch.",
 	"spare_brush": "Eine Kohlebürste mit Kupferlitze. Graphit mit Kupfer, schwer für ihre Größe.",
-	"emery_cloth": "Ein Streifen Schleifleinen, so lang wie mein Arm.",
+	"emery_cloth": "Ein Streifen Schleifleinen, so lang wie die im Abfalleimer.",
 	"evidence_bag_coal": "Feiner schwarzer Staub mit einem Kupferschimmer. Ein echtes Pigment.",
 	"walnut_oil": "Walnussöl. Ein trocknendes Öl, wie es Maler seit Jahrhunderten nehmen.",
 	"cup": "Ein leerer Becher aus der Werkstatt.",

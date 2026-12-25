@@ -62,9 +62,8 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Kantine | `inner_earth_canteen` | 3D | – | – |
 | Hydroponik (mit Nahansicht der Liftluke) | `inner_earth_hydroponics` | 3D | – | – |
 | Küche | `inner_earth_kitchen` | 3D | – | – |
-| Maschinenraum | `inner_earth_machine_room` | 2048×768 | 1,5, scrollt | normal |
+| Maschinenraum (mit Nahansicht des Schleifrings) | `inner_earth_machine_room` | 3D | – | – |
 | Luftschacht | `inner_earth_air_shaft` | 1344×768 | 1, Schnittbild | kriechend, etwa 200 px lang |
-| Schleifring (Nahansicht) | `inner_earth_slip_ring` | 1344×768 | Vollbild | nicht zu sehen |
 | Scheibenhalle | `inner_earth_disc_hall` | 1344×768 | 1 | klein, etwa 154 px (ein Fünftel) |
 | Zeitkammer (Blick durchs Fenster) | `inner_earth_time_chamber` | 1344×768 | Vollbild | nicht zu sehen |
 
@@ -185,23 +184,24 @@ Liftluke links vom Herd rechts aus. Von links nach rechts:
 
 ### Maschinenraum
 
-Anderthalb Bildschirme. Raum bei den Drehlagern und Antrieben der Scheiben; die Scheibenhalle liegt hinter der
-Rückwand. Der Raum gehört zur Unterdruckseite, seine Tür zum Bahnhof ist deshalb verschlossen und lässt sich wie in
+Türkise Fayencekacheln über schwarzem Granit, Säulen aus Bronze. Raum bei den Drehlagern und Antrieben der Scheiben; die
+Scheibenhalle liegt hinter der Rückwand. Der Raum gehört zur Unterdruckseite, seine Tür zum Bahnhof ist deshalb verschlossen und lässt sich wie in
 der Hydroponik **von innen entriegeln**. Beim ersten Mal kommt Martin nur durch den Luftschacht hinein, also nur
 bei Dunst. Danach kann er die Wetterschleuse wieder in Ordnung bringen. Von links nach rechts:
 
 - Tür zum Bahnhof (linke Wand) mit Drehknauf innen.
-- **Luftschacht:** Der gelbe Kanal läuft oben an der Rückwand entlang und endet mit einem Gitter rechts neben
-  der Werkbank. Martin steigt dort hinab und wieder hinauf.
+- **Luftschacht:** Der gelbe Kanal läuft oben an der Rückwand entlang und endet mit einem Gitter über dem rechten
+  Ende der Werkbank. Martin steigt dort hinab und wieder hinauf.
 - **Werkbank** mit Schublade (**Ersatzbürsten**) und einer Rolle **Schleifleinen**, daneben ein Abfalleimer mit
   gebrauchten Streifen.
 - Drei **Scheibenantriebe** nebeneinander an der Rückwand: Aus der Wand kommt je ein Wellenende mit einem
-  radgroßen kupfernen Schleifring, davor **Kohlebürsten** (Kupfergraphit), darum ein Blechgehäuse mit Tür und
-  Sichtfenster. Der Abrieb der Bürsten ist ein echtes schwarzes Pigment. Der linke und der rechte Antrieb laufen,
+  radgroßen kupfernen Schleifring, davor **Kohlebürsten** (Kupfergraphit), darum ein Gehäuse wie ein ägyptischer Schrein mit Tür
+  und Rundfenster. Der Abrieb der Bürsten ist ein echtes schwarzes Pigment. Der linke und der rechte Antrieb laufen,
   ihre Türen sind verriegelt.
-- Der mittlere Antrieb steht. Am Gehäuse hängt ein Anhänger, zu klein, um ihn im Raum zu entziffern; mit
-  „Lesen“ sagt Martin, was draufsteht: „Scheibe 3 – Revision“. Seine Tür geht auf, die Bürstenhalter sind leer. Er hat eine
-  **Drehvorrichtung** mit Taster, die die Welle langsam dreht (Nahansicht).
+- Der mittlere Antrieb steht. Am Gehäuse hängt ein Anhänger: „Scheibe 3 – Revision. Techniker nach Area 52 versetzt.“ Das
+  erklärt, warum hier niemand arbeitet (wie die leere Kantine). Seine Tür steht offen, die Bürstenhalter sind leer. Er hat
+  eine **Drehvorrichtung** mit Taster, die die Welle langsam dreht (Nahansicht).
+- Rechts ein Schaltschrank; gegenüber den Antrieben ein Relief: drei Ringe um eine Sonne, wie ein Kreisel (die drei Scheiben).
 - Vor und unter den Antrieben Gitterrost, unter jedem Ring eine Wanne mit altem Staub, verklebt mit Lagerfett.
 
 ### Noch nicht eingeordnet
@@ -381,10 +381,12 @@ echten Grund:
 - **Luftschacht** (`inner_earth_air_shaft.gd`): Schnittbild ohne sichtbaren Martin (noch keine Kriech-Animation);
   eine Marke zeigt, wo er ist, jede Strecke ist eine Blende mit kurzem Text. Über den Haubenrost nur bei Dunst
   (Wetteralarm); zurück geht es immer. Am Endgitter geht es über die Werkbank in den Maschinenraum.
-- **Maschinenraum** (`inner_earth_machine_room.gd`) mit der Nahansicht des stehenden Antriebs
-  (`inner_earth_slip_ring.gd`): Pigment abschleifen wie oben, mit Fehlversuch ohne Tütchen. Neue Gegenstände
-  Ersatzbürste, Schleifleinen, Fundtütchen mit Kohlestaub. Die Tür zum Bahnhof entriegelt Martin von innen; im
-  Wetteralarm bleibt sie zu.
+- **Maschinenraum** (`inner_earth_machine_room.gd`), seit 25.12.2026 in 3D. Der stehende Antrieb ist eine Nahansicht im selben
+  Raum: Pigment abschleifen wie oben, mit Fehlversuch ohne Tütchen. Der Ring dreht sich sichtbar, die Bürste wird kürzer, der
+  Staub rieselt ins Tütchen oder durch den Rost. Danach steckt ein Stummel im Halter; für einen neuen Versuch braucht es eine
+  neue Ersatzbürste. Ist die Gehäusetür zu, öffnet Martin sie, bevor er einen Gegenstand benutzt. Der Streifen Schleifleinen
+  ist so lang wie die im Abfalleimer (Ringumfang gut zwei Meter). Die Tür zum Bahnhof entriegelt Martin von innen; im
+  Wetteralarm bleibt sie zu, die Leuchte darüber blinkt rot.
 - **Fundtütchen:** Martin hat aus der Werkstatt einen ganzen Stapel. Das Haar im Altarraum kommt in ein eigenes
   Tütchen, die leeren bleiben im Inventar (für den Kohlestaub).
 - **Küche** (`inner_earth_kitchen.gd`), seit 25.12.2026 in 3D: Der Koch (`assets/characters/cook3d/`) rührt im Topf,
