@@ -74,6 +74,9 @@ func look(hid: String) -> void:
 		"door":
 			await say("Die Tür zur Galerie.")
 		"hatch":
+			if not shelf().is_empty():
+				await narrate("[Auf der Ablage liegt: %s.]" % shelf_text())
+				return
 			match Game.value("canteen_tray", ""):
 				"better":
 					await say("Ein Tablett mit Essen, meiner Karte und einer Thermoskanne.")
@@ -158,20 +161,30 @@ func run_here() -> void:
 		return
 	await narrate("[Surren im Schacht. Nach einer Weile klappt die Ausgabe auf.]")
 	refresh()
+	if not r["cleared"].is_empty():
+		await narrate("[Was in der Kabine lag, hat der Automat auf die Ablage gelegt: %s.]" % shelf_text())
 	if r["who"] == "guest":
 		await narrate("[Der Gast nimmt sein Tablett, mit Thermoskanne, und setzt sich wieder.]")
 	elif r["result"] == "rejected":
 		await say("Nur meine Karte, kein Essen. Der Koch hat sie abgelehnt.")
 
 
+## Gegenstände, die der Automat aus der Kabine geräumt hat
+func shelf() -> Array:
+	return Game.value("canteen_shelf", [])
+
+
+func shelf_text() -> String:
+	return ", ".join(shelf().map(func(i): return Game.item_name(i)))
+
+
 func take_tray() -> void:
 	var tray: String = Game.value("canteen_tray", "")
-	var shelf: Array = Game.value("canteen_shelf", [])
-	if tray == "" and shelf.is_empty():
+	if tray == "" and shelf().is_empty():
 		await refuse("Die Luke öffnet nur der Automat.")
 		return
 	await Game.main.flush_gesture()
-	for item in shelf:
+	for item in shelf():
 		Game.add_item(item)
 	Game.set_flag("canteen_shelf", [])
 	if tray != "":
@@ -208,6 +221,11 @@ func talk_guest() -> void:
 	elif c.ends_with(dish() + ".") and not Game.flag("dish_known"):
 		await Game.say("guest", "Haben Sie das gelesen, oder raten Sie?")
 		await say("Geraten.")
+	elif c.ends_with(dish() + ".") and Lift.pending():
+		# es gibt nur eine wartende Bestellung; eine zweite würde Martins Karte verschlucken
+		await narrate("[Der Gast sieht zum Automaten. Dort steckt noch Martins Karte. Er bleibt sitzen.]")
+	elif c.ends_with(dish() + ".") and Game.value("canteen_tray", "") != "":
+		await narrate("[Der Gast sieht zur Ausgabe. Dort steht noch Martins Tablett. Er bleibt sitzen.]")
 	elif c.ends_with(dish() + "."):
 		if guest_state() == "eating":
 			await Game.say("guest", "Noch eine Portion? Warum eigentlich nicht.")

@@ -186,6 +186,8 @@ func watch_order() -> void:
 		return
 	refresh()
 	await narrate("[Surren. Die Kabine fährt hinauf zur Kantine.]")
+	if not r["cleared"].is_empty():
+		await narrate("[Oben klappert es. Der Automat räumt sie aus.]")
 	await narrate("[Kurz darauf gleitet sie wieder herunter, am Fenster vorbei: ein Tablett, darauf eine Karte. Die Anzeige: %s.]" % r["down"])
 	await narrate("[Wenig später fährt sie beladen wieder hinauf.]")
 	var key: String = "weight_seen_black" if r["card"] == "guest_card" else "weight_seen_" + r["card"]
