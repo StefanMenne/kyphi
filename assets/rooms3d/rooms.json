@@ -1,4 +1,8 @@
 {
+ "abc_station": {
+  "file": "abc_station-v1.glb",
+  "sha256": "57bb6054cee72f8cbc1b6de2a7426a82b35054fcbdccf20b4e626c19e28e5ebb"
+ },
  "altar_room": {
   "file": "altar_room-v1.glb",
   "sha256": "9680a4dfb2db3994131e000ce2de959f351f65f366aa26ec2e38f8f49772204c"

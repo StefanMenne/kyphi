@@ -60,7 +60,7 @@ Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geo
 
 Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
 (bisher in 3D: das ganze Museum samt Lobby, Depot und Martins Wohnung, das Zugabteil, die ganze Antarktis und
-die ganze Innenerde; noch gemalt: ABC GmbH, Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+die ganze Innenerde, Werkstor der ABC GmbH; noch gemalt: übrige ABC GmbH, Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
 Grafik viel schneller sind.
 
 - **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.

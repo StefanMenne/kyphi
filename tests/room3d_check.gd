@@ -45,7 +45,7 @@ func _run() -> void:
 		"inner_earth_kitchen": _check_inner_earth_kitchen, "inner_earth_canteen": _check_inner_earth_canteen,
 		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
-		"workshop": _check_workshop}
+		"abc_station": _check_abc_station, "workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -751,14 +751,53 @@ func _check_inner_earth_disc_hall() -> void:
 	room.leave_close_up()
 
 
+## Werkstor: Ansichten, Nahansichten von Tafel, Sprengplan und Sprengstoffbuch, Tafel vor und nach der Rettung
+func _check_abc_station() -> void:
+	main._load_room("abc_station", "train_cabin")
+	var room: Room3D = main.room
+	await get_tree().create_timer(0.3).timeout
+	await shot("abc_arrive")
+	for v in [["wide", 0.5, 9.0, 0.0, -6.0, 8.0], ["gate", -0.4, 1.2, 12.0, 6.0, 5.0], ["doors", 4.1, 1.6, -14.0, 4.0, 5.0],
+			["bunker", 9.2, 4.3, 16.0, 6.0, 4.6], ["lock", -5.6, 11.8, 70.0, 5.0, 6.0], ["front", 2.0, 6.0, 175.0, 3.0, 5.0],
+			["carts", -4.6, 6.0, 40.0, 10.0, 4.5], ["high", 1.0, 5.0, 20.0, 40.0, 8.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("abc_" + v[0])
+		await _measure("Werkstor " + v[0])
+	for flag in ["board_seen", "blast_plan_seen", "board_zero_seen"]:
+		Game.set_flag(flag)
+	for hid: String in room.VIEWS:
+		await room.look_near(hid)
+		expect(main.player.position.distance_to(room.find_hotspot(hid)["walk"]) < 0.05, "Martin geht vor der Nahansicht von %s erst hin" % hid)
+		await get_tree().create_timer(0.3).timeout
+		await shot("abc_near_" + hid)
+		for other in ["board", "blast_plan", "ledger", "gate"]:
+			expect(room.is_active(other) == (other == hid and hid != "blast_plan"), "%s in der Nahansicht von %s" % [other, hid])
+		for part: String in (room.PLAN_PARTS.keys() if hid == "blast_plan" else [hid]):
+			var hs = room.hotspot_at(room.camera.to_screen(room._things[part]["center"]))
+			expect(hs != null and hs["id"] == part, "%s ist in der Nahansicht anzuklicken" % part)
+		room.leave_close_up()
+	expect(room._node("tool_counter").visible and not room._node("tool_counter_zero").visible, "Tafel steht auf 4.012")
+	Game.set_flag("board_zero")
+	room.refresh()
+	expect(room._node("tool_counter_zero").visible and not room._node("tool_counter").visible, "Tafel steht auf 0")
+	await room.look_near("board")
+	await get_tree().create_timer(0.3).timeout
+	await shot("abc_near_board_zero")
+	room.leave_close_up()
+
+
 ## Aus einem Nachbarraum: Das Modell ist bereit, bis Martin an der Tür ist, und das Bild stockt nicht. Weit weg wird
 ## es wieder freigegeben.
 func _check_preload() -> void:
 	var path := Room3D.model_path("workshop")
-	main._load_room("abc_station", "")
+	main._load_room("area_52_station", "")
 	main._free_old_rooms()
 	await get_tree().create_timer(0.3).timeout
-	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der ABC GmbH freigegeben")
+	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in Area 52 freigegeben")
 	main._load_room("lobby", "")
 	var t0 := Time.get_ticks_msec()
 	var last := t0

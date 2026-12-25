@@ -23,9 +23,6 @@ const ROOMS := {
 	"inner_earth_canteen": preload("res://game/rooms/inner_earth_canteen.gd"),
 	"inner_earth_disc_hall": preload("res://game/rooms/inner_earth_disc_hall.gd"),
 	"abc_station": preload("res://game/rooms/abc_station.gd"),
-	"abc_safety_board": preload("res://game/rooms/abc_safety_board.gd"),
-	"abc_blast_plan": preload("res://game/rooms/abc_blast_plan.gd"),
-	"abc_ledger": preload("res://game/rooms/abc_ledger.gd"),
 	"abc_workshop": preload("res://game/rooms/abc_workshop.gd"),
 	"abc_store": preload("res://game/rooms/abc_store.gd"),
 	"abc_payroll_office": preload("res://game/rooms/abc_payroll_office.gd"),
@@ -53,7 +50,8 @@ const ROOMS := {
 }
 ## Räume, die es nur noch in alten Spielständen gibt: Sie gehören jetzt zu einem anderen
 const MERGED_ROOMS := {"inner_earth_lift_hatch": "inner_earth_hydroponics", "inner_earth_slip_ring": "inner_earth_machine_room",
-	"inner_earth_time_chamber": "inner_earth_disc_hall"}
+	"inner_earth_time_chamber": "inner_earth_disc_hall",
+	"abc_safety_board": "abc_station", "abc_blast_plan": "abc_station", "abc_ledger": "abc_station"}
 const SPEAKER_COLORS := {
 	"martin": Color("f4e8c8"),
 	"ackermann": Color("ffb59a"),

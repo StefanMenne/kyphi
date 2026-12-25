@@ -56,7 +56,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 - **Aussehen:** ein deutscher Betrieb der Siebzigerjahre, in den Berg gebaut. Werkstatt, Lager und Halle haben
   cremeweiße Wände über einem dunkelgrünen Ölsockel, Emaille-Hängelampen und dunkelgrüne Stahltüren mit kleinem
   Drahtglasfenster; die Büros sind holzgetäfelt, die Tür zur Betriebsleitung ist mit Leder gepolstert. Am
-  Werkstor steht eine Klinkerfassade vor dem Fels. Dunkelgrün ist die Farbe des Betriebs (Türen, Tor,
+  Werkstor steht ein roter Klinkerbau vor dem Fels. Dunkelgrün ist die Farbe des Betriebs (Türen, Tor,
   Bohranlage), Gelb die der Maschinen unter Tage (Bohrwagen).
 - **Schrift:** Im Bild steht nur große Schrift („ABC GmbH“ über dem Tor, „HFC“ auf dem Fass, die Tafel in der
   Nahansicht). Alles Kleine (Anhänger, Säcke, Listen, Einträge) liest Martin vor oder setzt das Spiel.
@@ -65,16 +65,13 @@ Feste Regeln, damit die Bilder zueinander passen:
 
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
-| Werkstor (Bahnhof) | `abc_station` | 2688×768 | 2, scrollt | klein, etwa 150 / 190 px |
+| Werkstor (Bahnhof) | `abc_station` | 3D-Raum | – | – |
 | Werkstatt | `abc_workshop` | 2048×768 | 1,5, scrollt | normal, etwa 300 / 500 px |
 | Materiallager | `abc_store` | 1344×768 | 1 | normal |
 | Lohnbüro | `abc_payroll_office` | 1344×768 | 1 | normal |
 | Maschinenhalle | `abc_machine_hall` | 2944×768 | 2,2, scrollt | mittel, etwa 230 / 320 px |
 | Kammer in Stollen 7 | `abc_chamber` | 2048×768 | 1,5, scrollt | normal |
 | Brenners Büro | `abc_manager_office` | 1344×768 | 1 | normal |
-| Tafel „Unfallfrei“ (Nahansicht) | `abc_safety_board` | 1344×768 | Vollbild | nicht zu sehen |
-| Sprengplan (Nahansicht) | `abc_blast_plan` | 1344×768 | Vollbild | nicht zu sehen |
-| Sprengstoffbuch (Nahansicht) | `abc_ledger` | 1344×768 | Vollbild | nicht zu sehen |
 | Bohrwagen, Wartungsklappe (Nahansicht) | `abc_rig_panel` | 1344×768 | Vollbild | nicht zu sehen |
 | Foto in Brenners Büro (Nahansicht) | `abc_photo` | 1344×768 | Vollbild | nicht zu sehen |
 
@@ -85,24 +82,26 @@ Die englischen Raumbeschreibungen und Bildprompts mit allen Zuständen stehen in
 
 ### 1. Werkstor (Bahnhof)
 
-Zwei Bildschirme breit, hoher Felsraum wie die anderen Bahnhöfe, Martin ist klein. Die Rückwand ist frontal zu
-sehen, davor über die ganze Breite der Bahnsteig. Von links nach rechts:
+3D-Raum in einer Felshöhle, hinten der Betrieb: ein roter Klinkerbau mit Vordach, darauf in Leuchtbuchstaben „ABC GmbH“, links
+ein Treppenturm aus Glasbausteinen. Von links nach rechts:
 
-- **Vakuumröhre** mit Schleuse und Zug wie in der Innenerde (linkes Drittel).
-- **Sprengstofflager:** niedriger Betonbunker vor dem Fels mit schwerer Stahltür und Warnraute. Rechts neben der
-  Tür die Ausgabeluke in Brusthöhe, darunter ein schmales Stahlbord mit dem Sprengstoffbuch an der Kette.
-- **Klinkerfassade** bis zur Decke (rechte Hälfte): Stechuhr zwischen zwei Kartenregalen, Schwarzes Brett mit dem
-  Sprengplan, Tür zur Werkstatt, Tür zum Lohnbüro. Über den beiden Türen hängt groß die Tafel „Unfallfrei“.
-- **Werkstor:** ganz rechts ein breites, dunkelgrünes Schiebetor, doppelt so hoch wie eine Tür, mit Schlupftür;
-  darüber in Metallbuchstaben „ABC GmbH“. Das Tor bleibt zu, Martin geht durch die Schlupftür in die
+- **Vakuumröhre** und Schleuse mit dem Zug in der linken Wand, wie in der Innenerde. Von dort führt ein Feldbahngleis über
+  zwei Drehplatten ins Werkstor; auf dem Abstellgleis stehen zwei Loren.
+- **Werkstor:** breites, dunkelgrünes Tor, doppelt so hoch wie eine Tür. Es bleibt zu, Martin geht durch die Schlupftür in die
   Maschinenhalle.
+- **Stechuhr** zwischen zwei Kartenregalen, daneben die Türen zu Werkstatt und Lohnbüro. Darüber groß die Tafel „Unfallfrei“,
+  rechts der Aushang mit dem Sprengplan.
+- **Sprengstofflager:** niedriger Betonbunker mit schwerer Stahltür und Warnraute, daneben die Ausgabeluke, darunter auf einem
+  Stahlbord das Sprengstoffbuch an der Kette.
+
+Tafel, Sprengplan und Sprengstoffbuch sind Nahansichten im selben Raum.
 
 | Objekt | Aktion |
 |---|---|
 | Zug in der Schleuse | Ein- und Aussteigen |
 | Tafel „Unfallfrei seit 4.012 Tagen“ | Ansehen (Nahansicht). Am Ende springt sie auf 0. |
 | Stechuhr mit Kartenregal | Ansehen: Die Karten von Brenner und Mirko sind bis heute gestempelt (Kowalke stempelt für sie). Nur Kulisse. |
-| Aushang „Sprengplan Stollen 7“ | Ansehen (Nahansicht): links die Ortsbrust von vorn mit den Bohrlöchern, rechts der Stollen im Längsschnitt. Bohrlöcher nur in der Ortsbrust, keine in der Firste. Jedes Loch trägt seine Zündstufe, 1 bis 9; eine Stufe 0 kommt im Plan nicht vor. |
+| Aushang „Sprengplan Stollen 7“ | Ansehen (Nahansicht): links die Ortsbrust von vorn mit den Bohrlöchern, rechts der Stollen im Längsschnitt. Bohrlöcher nur in der Ortsbrust, keine in der Firste. Jedes Loch trägt seine Zündstufe, 1 bis 6; eine Stufe 0 kommt im Plan nicht vor. |
 | Sprengstofflager: Stahltür, Ausgabeluke zu | Nicht zu öffnen. |
 | Sprengstoffbuch an der Kette | Ansehen (Nahansicht): Listen ohne Bedeutung. Zünderdraht mit Stufenschild benutzen: Eintrag „6 Zünder Stufe 0, 412“. Die Einträge setzt das Spiel als Schrift. |
 | Türen | Werkstatt, Lohnbüro, Schlupftür im Tor zur Maschinenhalle |
@@ -317,9 +316,26 @@ Grundregel der technischen Rettung. HFC besteht etwa zur Hälfte aus Wasser: Gly
 zusammen die richtige Flüssigkeit. Hydraulische Maschinen haben eine Handpumpe für den Notbetrieb. In einem
 Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der Momentzünder.
 
+## Umstellung auf 3D (beschlossen am 25.12.2026)
+
+Der Stil bleibt der deutsche Betrieb der Siebzigerjahre, als Kontrast zur Innenerde; nur Röhre und Zug sind von der
+Sekte. Reihenfolge: Werkstor, Werkstatt mit Materiallager (Kowalke), Lohnbüro (Siebert), Maschinenhalle, Kammer mit
+Einfahrt (Brenner, Mirko), Brenners Büro. Dabei ändert sich:
+
+- **Schlauch und Versorgungsrohr:** Der Schlauch passt durch das Rohr, aber unten kann ihn keiner einbauen. Martin:
+  „Den bringe ich selbst.“
+- **Zwei Brüche an einem Tag** (nicht in einer Woche), wie in `concept/area_52.md`.
+- **Unfallanzeige** nennt das Datum (21.) und die Zünderdrähte in der Firste.
+- **Fünf Drähte** in der Kammer; das Foto im Büro ist dasselbe Bild wie in der Nahansicht.
+- **Schneidrad** wirklich 9 m hoch. Kowalke: Damit wurde die Scheibenhalle gegraben.
+- **Einfahrt** aus Martins Sicht durch das Bohrloch statt der zwei Videos.
+- **Heben:** Bohrarm, Träger und Kanthölzer bewegen sich als Teile des Raums.
+- **Nahansichten** (Tafel, Sprengplan, Sprengstoffbuch, Wartungsklappe, Foto) liegen in ihren Räumen.
+- **Grüne Tür** in der Rückwand der Werkstatt entfällt.
+
 ## Offen / Ideen
 
-- Wohin Stollen 7 führt. Vorschlag: zweiter, unfertiger Zugang unter Area 52, Fluchtweg im Finale.
+- Stollen 7 hält auf einen zweiten Zugang unter Area 52 zu (`concept/area_52.md`); Rolle im Finale offen.
 - Wer 666 vorher war (Beitragsliste).
 - Akku als Rätsel weiterhin zu einfach.
 

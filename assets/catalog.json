@@ -476,62 +476,6 @@
   }
  },
  "scenes": {
-  "abc_station": {
-   "name": "ABC GmbH: Werkstor",
-   "background": "scenes/abc_station/background.png",
-   "size": [
-    2688,
-    768
-   ],
-   "layers": {
-    "board_zero": {
-     "name": "Tafel auf 0",
-     "type": "state",
-     "file": "scenes/abc_station/sprites/board_zero.png",
-     "x": 1982,
-     "y": 82,
-     "w": 246,
-     "h": 97
-    }
-   }
-  },
-  "abc_safety_board": {
-   "name": "ABC GmbH: Tafel „Unfallfrei“",
-   "background": "scenes/abc_safety_board/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "zero": {
-     "name": "Zählwerk auf 0",
-     "type": "state",
-     "file": "scenes/abc_safety_board/sprites/zero.png",
-     "x": 348,
-     "y": 264,
-     "w": 662,
-     "h": 238
-    }
-   }
-  },
-  "abc_blast_plan": {
-   "name": "ABC GmbH: Sprengplan",
-   "background": "scenes/abc_blast_plan/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {}
-  },
-  "abc_ledger": {
-   "name": "ABC GmbH: Sprengstoffbuch",
-   "background": "scenes/abc_ledger/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {}
-  },
   "abc_workshop": {
    "name": "ABC GmbH: Werkstatt",
    "background": "scenes/abc_workshop/background.png",
@@ -5648,6 +5592,22 @@
     "time_chamber_longer": {
      "file": "voices/martin/time_chamber_longer.wav",
      "text": "Plus? Seit wann werden Tage länger?"
+    },
+    "abc_carts": {
+     "file": "voices/martin/abc_carts.wav",
+     "text": "Feldbahnloren. Damit holen sie seit 1974 den Berg heraus, Schaufel für Schaufel."
+    },
+    "abc_sign": {
+     "file": "voices/martin/abc_sign.wav",
+     "text": "„ABC GmbH“. Meterhohe Buchstaben. Wofür sie stehen, steht nirgends."
+    },
+    "abc_carts_use": {
+     "file": "voices/martin/abc_carts_use.wav",
+     "text": "Die bleiben, wo sie sind."
+    },
+    "abc_sign_use": {
+     "file": "voices/martin/abc_sign_use.wav",
+     "text": "Da komme ich ohne Leiter nicht hinauf."
     }
    }
   },
