@@ -22,7 +22,6 @@ const ROOMS := {
 	"inner_earth_kitchen": preload("res://game/rooms/inner_earth_kitchen.gd"),
 	"inner_earth_canteen": preload("res://game/rooms/inner_earth_canteen.gd"),
 	"inner_earth_disc_hall": preload("res://game/rooms/inner_earth_disc_hall.gd"),
-	"inner_earth_time_chamber": preload("res://game/rooms/inner_earth_time_chamber.gd"),
 	"abc_station": preload("res://game/rooms/abc_station.gd"),
 	"abc_safety_board": preload("res://game/rooms/abc_safety_board.gd"),
 	"abc_blast_plan": preload("res://game/rooms/abc_blast_plan.gd"),
@@ -53,7 +52,8 @@ const ROOMS := {
 	"area_52_trip_board": preload("res://game/rooms/area_52_trip_board.gd"),
 }
 ## Räume, die es nur noch in alten Spielständen gibt: Sie gehören jetzt zu einem anderen
-const MERGED_ROOMS := {"inner_earth_lift_hatch": "inner_earth_hydroponics", "inner_earth_slip_ring": "inner_earth_machine_room"}
+const MERGED_ROOMS := {"inner_earth_lift_hatch": "inner_earth_hydroponics", "inner_earth_slip_ring": "inner_earth_machine_room",
+	"inner_earth_time_chamber": "inner_earth_disc_hall"}
 const SPEAKER_COLORS := {
 	"martin": Color("f4e8c8"),
 	"ackermann": Color("ffb59a"),

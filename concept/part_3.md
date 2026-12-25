@@ -777,7 +777,7 @@ Martin hat den Rang der Revision, und die Revision sperrt.
 - **ABC GmbH:** Siebert legt Tilda die Rechnung vor: 26 Monate Beitrag. „Gestohlen? Dann brauche ich eine
   Verlustanzeige. Rückwirkend.“ Hollmann: „Schicken Sie sie mir.“
 - **Innenerde:** Mit der purpurnen Karte öffnet Martin die Zeitkammer. Das Pendel, die Anzeige: „Tageslänge
-  heute: 86.400,0021 Sekunden.“ Er schaltet die Scheiben ab und klebt Kreppband über den Hauptschalter.
+  heute: 86.400,0064 Sekunden.“ Er schaltet die Scheiben ab und klebt Kreppband über den Hauptschalter.
   „Gesperrt durch die Revision.“
 - **Antarktis:** Pjotr trennt die Antenne. „Klar schalte ich ab! Den Kaffeeautomaten auch?“ – „Den nicht.“
 - **Unter der Insel:** Ohne Strom aus der Antarktis springen bei Sonnenuntergang keine LEDs mehr an. Zum ersten

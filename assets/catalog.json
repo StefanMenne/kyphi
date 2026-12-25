@@ -476,24 +476,6 @@
   }
  },
  "scenes": {
-  "inner_earth_disc_hall": {
-   "name": "Innenerde: Scheibenhalle",
-   "background": "scenes/inner_earth_disc_hall/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {}
-  },
-  "inner_earth_time_chamber": {
-   "name": "Innenerde: Zeitkammer (Blick durchs Fenster)",
-   "background": "scenes/inner_earth_time_chamber/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {}
-  },
   "abc_station": {
    "name": "ABC GmbH: Werkstor",
    "background": "scenes/abc_station/background.png",
@@ -3303,10 +3285,6 @@
      "file": "voices/martin/tablett_und_meine_graue_karte.wav",
      "text": "Tablett und meine graue Karte: 417,9 g."
     },
-    "scheiben_gross_wie_hauser_und": {
-     "file": "voices/martin/scheiben_gross_wie_hauser_und.wav",
-     "text": "Scheiben. Groß wie Häuser. Und sie drehen sich."
-    },
     "die_tur_durch_die_ich": {
      "file": "voices/martin/die_tur_durch_die_ich.wav",
      "text": "Die Tür, durch die ich gekommen bin. Dahinter die Schleuse."
@@ -3322,10 +3300,6 @@
     "dasselbe_zeichen_wie_uberall_hier": {
      "file": "voices/martin/dasselbe_zeichen_wie_uberall_hier.wav",
      "text": "Dasselbe Zeichen wie überall hier. Nur mit Licht dahinter."
-    },
-    "stahlscheiben_auf_einer_achse_dicht": {
-     "file": "voices/martin/stahlscheiben_auf_einer_achse_dicht.wav",
-     "text": "Stahlscheiben auf einer Achse, dicht an dicht. Die Ränder flimmern blau."
     },
     "ein_kreisel_ein_sehr_grosser": {
      "file": "voices/martin/ein_kreisel_ein_sehr_grosser.wav",
@@ -3362,10 +3336,6 @@
     "ein_foucault_pendel_es_zeigt": {
      "file": "voices/martin/ein_foucault_pendel_es_zeigt.wav",
      "text": "Ein Foucault-Pendel. Es zeigt, wie sich die Erde unter ihm dreht."
-    },
-    "tageslange_plus_siebenundvierzig_sekunden_plus": {
-     "file": "voices/martin/tageslange_plus_siebenundvierzig_sekunden_plus.wav",
-     "text": "„Tageslänge plus siebenundvierzig Sekunden.“ Plus? Seit wann werden Tage länger?"
     },
     "der_lehrring_erst_wenn_das": {
      "file": "voices/martin/der_lehrring_erst_wenn_das.wav",
@@ -5646,6 +5616,38 @@
     "shaft_lower_duct": {
      "file": "voices/martin/shaft_lower_duct.wav",
      "text": "Der untere Kanal. Mittendrin nur ein Rost, und darunter die Küche."
+    },
+    "disc_hall_seen": {
+     "file": "voices/martin/disc_hall_seen.wav",
+     "text": "Scheiben. Jede so hoch wie der Eiffelturm. Und sie drehen sich."
+    },
+    "disc_hall_discs": {
+     "file": "voices/martin/disc_hall_discs.wav",
+     "text": "Stahlscheiben auf einer Welle, dicht an dicht, einmal rundherum. Die Ränder flimmern blau."
+    },
+    "disc_hall_disc_3": {
+     "file": "voices/martin/disc_hall_disc_3.wav",
+     "text": "Nur eine steht still. Das muss Scheibe 3 sein."
+    },
+    "time_chamber_dial": {
+     "file": "voices/martin/time_chamber_dial.wav",
+     "text": "Ein Zifferblatt für das Pendel. Es liest die Erde ab wie eine Uhr."
+    },
+    "time_chamber_switch": {
+     "file": "voices/martin/time_chamber_switch.wav",
+     "text": "„Hauptschalter.“ Rot, groß und hinter dickem Glas. Natürlich."
+    },
+    "time_chamber_glass": {
+     "file": "voices/martin/time_chamber_glass.wav",
+     "text": "Da komme ich nicht heran. Das Glas ist fingerdick."
+    },
+    "time_chamber_display": {
+     "file": "voices/martin/time_chamber_display.wav",
+     "text": "„Tageslänge heute: 86.400,0064 Sekunden. Summe seit Beginn: plus siebenundvierzig Sekunden.“"
+    },
+    "time_chamber_longer": {
+     "file": "voices/martin/time_chamber_longer.wav",
+     "text": "Plus? Seit wann werden Tage länger?"
     }
    }
   },

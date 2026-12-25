@@ -44,7 +44,7 @@ func _run() -> void:
 	var checks := {"altar_room": _check_altar_room, "depot": _check_depot, "inner_earth_station": _check_inner_earth_station,
 		"inner_earth_kitchen": _check_inner_earth_kitchen, "inner_earth_canteen": _check_inner_earth_canteen,
 		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
-		"inner_earth_air_shaft": _check_inner_earth_air_shaft,
+		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -718,14 +718,47 @@ func _check_workshop() -> void:
 	await _check_preload()
 
 
+## Scheibenhalle: Ansichten rundum, Klickflächen, Zeitkammer als Nahansicht
+func _check_inner_earth_disc_hall() -> void:
+	Game.reset()
+	main._load_room("inner_earth_disc_hall", "")
+	var room: Room3D = main.room
+	await get_tree().create_timer(0.5).timeout
+	await shot("disc_wide")
+	await _measure("Scheibenhalle weit")
+	await _run_through(func(): await room.on_enter(""))
+	expect(room.camera.target == main.player, "nach dem ersten Satz folgt die Kamera Martin")
+	for v: Array in [["view", room.VIEW], ["out", [180.0, 4.0, 5.0]], ["right", [255.0, 8.0, 10.0]], ["back", [20.0, 5.0, 9.0]],
+			["down", [110.0, 40.0, 9.0]], ["up", [110.0, -20.0, 5.0]]]:
+		room.camera.view(v[1][0], v[1][1], v[1][2])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("disc_" + v[0])
+		await _measure("Scheibenhalle " + v[0])
+	room.camera.view(room.VIEW[0], room.VIEW[1], room.VIEW[2])
+	room.camera.snap()
+	await get_tree().physics_frame
+	var hs = room.hotspot_at(Vector2(150, 330))
+	expect(hs != null and hs["id"] == "discs", "die Scheiben sind links vom Podest anzuklicken")
+	expect(not room.is_active("display"), "die Anzeige ist nur in der Nahansicht anzuklicken")
+	Game.set_flag("time_chamber_seen")
+	await room.look_window()
+	await get_tree().create_timer(0.3).timeout
+	await shot("disc_chamber")
+	for hid in room.IN_CHAMBER:
+		var at: Vector2 = room.camera.to_screen(room._things[hid]["center"])
+		expect(Rect2(0, 0, 1344, 768).has_point(at), "%s liegt in der Nahansicht außerhalb des Bilds" % hid)
+	room.leave_close_up()
+
+
 ## Aus einem Nachbarraum: Das Modell ist bereit, bis Martin an der Tür ist, und das Bild stockt nicht. Weit weg wird
 ## es wieder freigegeben.
 func _check_preload() -> void:
 	var path := Room3D.model_path("workshop")
-	main._load_room("inner_earth_disc_hall", "")
+	main._load_room("abc_station", "")
 	main._free_old_rooms()
 	await get_tree().create_timer(0.3).timeout
-	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Innenerde freigegeben")
+	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der ABC GmbH freigegeben")
 	main._load_room("lobby", "")
 	var t0 := Time.get_ticks_msec()
 	var last := t0

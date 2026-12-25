@@ -39,6 +39,10 @@
   "file": "inner_earth_canteen-v1.glb",
   "sha256": "8b78781e48b4b06fd7b2214022f930fd4dcd99d0db03fbbc8b887d35458559e0"
  },
+ "inner_earth_disc_hall": {
+  "file": "inner_earth_disc_hall-v1.glb",
+  "sha256": "b5c690a7ce8b9df2a00dcc134b015086734d09dede60797ac91342ace7ed53ce"
+ },
  "inner_earth_hydroponics": {
   "file": "inner_earth_hydroponics-v1.glb",
   "sha256": "e2f25a46d63b48c7fbe2f34874fe37a9d2ac46bede3313a0dc252abf00c5d96e"

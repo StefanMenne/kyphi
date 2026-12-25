@@ -64,12 +64,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Küche | `inner_earth_kitchen` | 3D | – | – |
 | Maschinenraum (mit Nahansicht des Schleifrings) | `inner_earth_machine_room` | 3D | – | – |
 | Luftschacht | `inner_earth_air_shaft` | 3D | aus Martins Sicht | nicht zu sehen |
-| Scheibenhalle | `inner_earth_disc_hall` | 1344×768 | 1 | klein, etwa 154 px (ein Fünftel) |
-| Zeitkammer (Blick durchs Fenster) | `inner_earth_time_chamber` | 1344×768 | Vollbild | nicht zu sehen |
-
-Gemalte Räume sind 768 px hoch. Die Scheibenhalle ist breiter als die 2048 px, die Qwen-Image-2512 in einem Bild
-erzeugt; wie sie entsteht, steht bei den Bildprompts. Die englischen Bildprompts mit allen Zuständen stehen in
-`concept/inner_earth_prompts.md` (kyphi-assets).
+| Scheibenhalle (mit Nahansicht der Zeitkammer) | `inner_earth_disc_hall` | 3D | – | – |
 
 ### Bahnhof
 
@@ -194,28 +189,30 @@ bei Dunst. Danach kann er die Wetterschleuse wieder in Ordnung bringen. Von link
   Ende der Werkbank. Martin steigt dort hinab und wieder hinauf.
 - **Werkbank** mit Schublade (**Ersatzbürsten**) und einer Rolle **Schleifleinen**, daneben ein Abfalleimer mit
   gebrauchten Streifen.
-- Drei **Scheibenantriebe** nebeneinander an der Rückwand: Aus der Wand kommt je ein Wellenende mit einem
+- Drei **Scheibenantriebe** nebeneinander an der Rückwand (von 72, die übrigen Maschinenräume sieht man nicht): Aus der Wand kommt je ein Wellenende mit einem
   radgroßen kupfernen Schleifring, davor **Kohlebürsten** (Kupfergraphit), darum ein Gehäuse wie ein ägyptischer Schrein mit Tür
   und Rundfenster. Der Abrieb der Bürsten ist ein echtes schwarzes Pigment. Der linke und der rechte Antrieb laufen,
   ihre Türen sind verriegelt.
 - Der mittlere Antrieb steht. Am Gehäuse hängt ein Anhänger: „Scheibe 3 – Revision. Techniker nach Area 52 versetzt.“ Das
   erklärt, warum hier niemand arbeitet (wie die leere Kantine). Seine Tür steht offen, die Bürstenhalter sind leer. Er hat
   eine **Drehvorrichtung** mit Taster, die die Welle langsam dreht (Nahansicht).
-- Rechts ein Schaltschrank; gegenüber den Antrieben ein Relief: drei Ringe um eine Sonne, wie ein Kreisel (die drei Scheiben).
+- Rechts ein Schaltschrank; gegenüber den Antrieben ein Relief: drei Ringe um eine Sonne, wie ein Kreisel.
 - Vor und unter den Antrieben Gitterrost, unter jedem Ring eine Wanne mit altem Staub, verklebt mit Lagerfett.
 
-### Noch nicht eingeordnet
+### Scheibenhalle
 
-- **Scheibenhalle:** ein Bildschirm (1344×768), Blick von oben in eine tiefe Grube mit den riesigen Scheiben.
-  Oben rechts eine Aussichtsplattform an der Felswand, Martin darauf etwa ein Fünftel der Bildhöhe. Rechts die
-  graue Stahltür, durch die Martin hereinkommt: Vorerst erreicht er die Halle nur im **Wetterkurzschluss**, rechts
-  an der Leiter vorbei durch die Schleusenkammer und das offene Tor 2 (eine Treppe hinab, nicht zu sehen); die
-  Stahltür führt wieder dorthin zurück. Links die Front der **Zeitkammer**: ein großes gebogenes Fenster und
-  daneben eine Holztür mit purpurnem Kartenleser und Sektenzeichen darüber.
-- **Zeitkammer:** hinter dem Fenster auf der Plattform der Scheibenhalle. Foucault-Pendel, das die Erdrotation
-  misst, eine Anzeige, um wie viel der Tag schon verlängert wurde („Tageslänge +00:00:47“), und der Hauptschalter
-  der Scheiben (Epilog von Teil 3). Nur mit purpurner Karte zu öffnen. Ein Blick durchs Fenster zeigt die Kammer
-  als Vollbild (`inner_earth_time_chamber`), ein Klick schließt es.
+Riesige runde Halle aus schwarzem Granit mit haushohen Papyrussäulen, Türkisbändern und einer Sternenkuppel. 72 **Scheiben** von
+300 m Durchmesser stehen dicht an dicht auf einer Welle, die sich zum Kreis schließt; Tragarme mit Stegen halten sie an der Hallenwand.
+Ihre Ränder flimmern blau. Nur **Scheibe 3** steht dunkel dazwischen (Revision, siehe Maschinenraum).
+
+- Martin steht auf einem kleinen **Podest** hoch an der Wand. Beim ersten Betreten zeigt die Kamera es von weitem.
+- Hinter dem Podest ein Vorbau wie ein ägyptischer Schrein. Rechts die **Stahltür**: Vorerst erreicht Martin die Halle nur im
+  **Wetterkurzschluss**, rechts an der Leiter vorbei durch die Schleusenkammer und das offene Tor 2; die Tür führt dorthin zurück.
+- Links die **Zeitkammer**: ein großes Fenster und daneben eine Holztür mit purpurnem Kartenleser, darüber die geflügelte Sonne vor
+  purpurnem Licht. Nur mit purpurner Karte zu öffnen (Teil 3). Der Blick durchs Fenster ist eine Nahansicht.
+- In der Zeitkammer: ein **Foucault-Pendel** über einem Zifferblatt, der **Hauptschalter** der Scheiben (Epilog von Teil 3) und die
+  **Anzeige**: „Tageslänge heute 86.400,0064 s, Summe seit Beginn +00:00:47“. Der Tag ist also erst um 6,4 Millisekunden länger, das fällt oben
+  niemandem auf; in rund 20 Jahren sind so 47 Sekunden zusammengekommen.
 
 ## Essenslift
 
@@ -410,7 +407,7 @@ echten Grund:
   - Der Gast sagt, warum er nicht selbst nachsieht (zwei Treppen), dass man mit der schwarzen Karte auch in Area 52
     am Posten vorbeikommt, und warum die Kantine leer ist: Die meisten wurden nach Area 52 verlegt, „für den großen
     Tag“, geschrieben hat noch keiner. (In Area 52 und Teil 3 trifft Martin deshalb kaum jemanden.)
-  - Die Uhr hat nach der Zwölf noch einen kurzen Strich mehr (Tageslänge +47 Sekunden in der Zeitkammer).
+  - Die Uhr hat nach der Zwölf noch einen kurzen Strich mehr (die 47 Sekunden auf der Anzeige der Zeitkammer).
 - **Karte umarbeiten** (Hydroponik, Pikiertisch): Walnussöl und Kohlestaub (oder Ruß, falsche Fährte) auf dem
   Tisch zu Farbe anrühren; Karte mit Pinsel und Kreppband (666 abkleben) streichen, sie trocknet unter der Lampe
   und ist fertig, wenn Martin den Raum verlassen hat und wiederkommt. Ruß bleibt klebrig, Martin wischt ab und muss
