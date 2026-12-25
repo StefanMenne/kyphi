@@ -60,7 +60,8 @@ Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geo
 ## 3D-Räume
 
 Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
-(bisher in 3D: Werkstatt, Altarraum, Museum Bahn, Zugabteil, in der Antarktis alle Räume). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+(bisher in 3D: das ganze Museum samt Lobby, Depot und Martins Wohnung, das Zugabteil und die ganze Antarktis und
+der Bahnhof der Innenerde; noch gemalt: übrige Innenerde, ABC GmbH, Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
 Grafik viel schneller sind.
 
 - **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.
@@ -95,7 +96,8 @@ Bauen prüfen: `godot --headless --path . --script res://tools/fetch_rooms.gd --
 **Noch zu entscheiden oder offen:**
 
 - Videos, die nahtlos an einen gemalten Raum anschließen, neu erzeugen, sobald der Raum in 3D ist.
-- `Room3D` kann nur eine Bodenhöhe je Punkt (`ground()`), also keine Brücken.
+- `Room3D` kann nur eine Bodenhöhe je Punkt (`ground()`), also keine Brücken und Balkone. Stockwerke deshalb als Terrassen
+  bauen, jede hinter der darunter (`inner_earth_station.gd`).
 - `run.bat` ist mit den 3D-Räumen noch nicht unter Windows getestet.
 - Ganz am Ende, wenn alle gemalten Räume weg sind: Git-Historie einmal neu schreiben, damit das Repo klein wird.
 

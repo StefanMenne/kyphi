@@ -81,13 +81,13 @@ func _ready() -> void:
 
 	await stand(Vector3(0.5, 0, 2.6), 40.0)
 	await mouse(find("lobby_door"), MOUSE_BUTTON_LEFT, true)
-	var frames := 0
-	while (Game.room_id == "workshop" or main.busy) and frames < 600:
-		frames += 1
+	# in Echtzeit: das Modell der Lobby lädt im Hintergrund, Bilder vergehen ohne Fenster viel schneller
+	var t0 := Time.get_ticks_msec()
+	while (Game.room_id == "workshop" or main.busy) and Time.get_ticks_msec() - t0 < 40000:
 		await get_tree().process_frame
 	expect(Game.room_id == "lobby", "Doppelklick auf die Tür führt in die Lobby")
 	expect(main.player is Martin3D, "in der Lobby steht Martin 3D")
-	main._load_room("inner_earth_station", "")
-	expect(main.player is Player3D, "im gemalten Bahnhof der Innenerde steht die 2D-Raum-Figur")
+	main._load_room("inner_earth_kitchen", "")
+	expect(main.player is Player3D, "in der gemalten Küche der Innenerde steht die 2D-Raum-Figur")
 	print("ERGEBNIS: ", "OK" if errors == 0 else "%d Fehler" % errors)
 	get_tree().quit(1 if errors else 0)

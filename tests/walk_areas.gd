@@ -1,6 +1,6 @@
 extends Node
 ## Mehrere Laufflächen mit Verbindungsstrecken (Room.areas, Room.links, Room.route): Bahnsteig, Balkon und Galerie
-## wie im Bahnhof der Innenerde, verbunden durch zwei Treppen mit Podest. Prüft die Wegsuche, die Figurhöhe auf
+## wie in einem Raum mit Stockwerken, verbunden durch zwei Treppen mit Podest. Prüft die Wegsuche, die Figurhöhe auf
 ## Flächen und Strecken, Laufen über beide Treppen und einen Zielwechsel mitten auf der Treppe, danach in allen
 ## Räumen mit Strecken im Spiel: von jeder Fläche auf jede andere.
 ## godot --headless --fixed-fps 30 --path . res://tests/walk_areas.tscn
@@ -25,7 +25,7 @@ var failed := false
 
 class TestRoom extends Room:
 	func _init() -> void:
-		asset_dir = "inner_earth_station"
+		asset_dir = "area_52_cliff_path"
 
 	func load_layout() -> void:
 		apply_layout(LAYOUT)

@@ -31,6 +31,10 @@
   "file": "depot-v1.glb",
   "sha256": "aca10d77a137db13c8b5a5eb693defd554ce2c01201266062b7a6012b2a2d511"
  },
+ "inner_earth_station": {
+  "file": "inner_earth_station-v1.glb",
+  "sha256": "b126282b5e4bf6d4aab2b1c9d30bfd7f67a530e4c54adb1835ccd6981b6aec6a"
+ },
  "lobby": {
   "file": "lobby-v1.glb",
   "sha256": "575be5850be32cdcc35b20aca85cd2c29878669929642ca9dd158685e65ca24d"

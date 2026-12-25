@@ -31,11 +31,11 @@ den Block (links der Bahnhof):
 ```
  Bahnhof          Versorgungsblock                           Maschinenraum
                ┌──────────────────────────────┐
- Galerie ─Tür─▶│ Kantine      [Automat]       │
+ Terr. 2 ─Tür─▶│ Kantine      [Automat]       │
  Gitter ▒══════╪═════════════════╤═══════╗    │   oberer Lauf, unter der Decke der Hydroponik
                │               Klappe    ║    │
- Zwischen-─Tür▶│ Hydroponik   [Luke]     ║    │   Steigschacht in der hinteren rechten Ecke
- geschoss      ├─────────────────────────╫────┴──────────────┬──────────────────────┐
+ Terr. 1 ─Tür─▶│ Hydroponik   [Luke]     ║    │   Steigschacht in der hinteren rechten Ecke
+               ├─────────────────────────╫────┴──────────────┬──────────────────────┐
                │                         ╚═▒▒▒ Haube ▒▒▒═════╪════▒ Endgitter       │
  Bahnsteig─Tür▶│ Küche        [Luke]         Herd, Koch      │       Werkbank       │
                └─────────────────────────────────────────────┴──────────────────────┘
@@ -58,7 +58,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
-| Bahnhof | `inner_earth_station` | 2688×768 | 2, scrollt | klein, etwa 150 / 190 px |
+| Bahnhof | `inner_earth_station` | 3D | – | – |
 | Kantine | `inner_earth_canteen` | 1344×768 | 1 | normal, etwa 300 / 500 px |
 | Hydroponik | `inner_earth_hydroponics` | 1344×768 | 1 | normal |
 | Küche | `inner_earth_kitchen` | 2048×768 | 1,5, scrollt | normal |
@@ -69,53 +69,31 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Scheibenhalle | `inner_earth_disc_hall` | 1344×768 | 1 | klein, etwa 154 px (ein Fünftel) |
 | Zeitkammer (Blick durchs Fenster) | `inner_earth_time_chamber` | 1344×768 | Vollbild | nicht zu sehen |
 
-Alle Räume sind 768 px hoch, auch der Bahnhof: Seine drei Ebenen sollen zugleich zu sehen sein, weil der Spieler
-daran versteht, dass Küche, Hydroponik und Kantine übereinanderliegen. Bahnhof und Scheibenhalle sind breiter als
-die 2048 px, die Qwen-Image-2512 in einem Bild erzeugt; wie sie entstehen, steht bei den Bildprompts. Die
-englischen Bildprompts mit allen Zuständen stehen in `concept/inner_earth_prompts.md` (kyphi-assets).
+Gemalte Räume sind 768 px hoch. Die Scheibenhalle ist breiter als die 2048 px, die Qwen-Image-2512 in einem Bild
+erzeugt; wie sie entsteht, steht bei den Bildprompts. Die englischen Bildprompts mit allen Zuständen stehen in
+`concept/inner_earth_prompts.md` (kyphi-assets).
 
 ### Bahnhof
 
-Langgezogener, hoher Raum wie in der Antarktis, zwei Bildschirme breit. Hier kommt der Zug an. Die Rückwand ist
-frontal zu sehen, davor über die ganze Breite der Bahnsteig. Weil drei Ebenen ins Bild müssen, ist Martin hier
-klein. Von links nach rechts:
+Hohe Halle im Fels, in 3D (`rooms3d/inner_earth_station/` in kyphi-assets). Hier kommt der Zug an. Der Versorgungsblock
+ist gebaut wie der Terrassentempel der Hatschepsut: drei Ebenen aus dunklem Stein, jede 2,89 m hoch und 4,4 m weiter hinten
+als die darunter. So ist von unten zu sehen, dass Küche, Hydroponik und Kantine übereinanderliegen, und jeder Punkt im
+Grundriss hat nur eine Bodenhöhe.
 
-- **Vakuumröhre:** ein riesiges Stahlrohr aus Ringsegmenten, das links aus dem Fels kommt und an der Rückwand
-  entlangläuft. In seiner Seite sitzt die Schleuse mit genietetem Rahmen und roten Warnleuchten wie in „Museum
-  Bahn“; dahinter steht der Zug in der Röhre, eine Tür offen.
-- **Versorgungsblock:** eine dreistöckige Fassade im Fels mit drei gleichen Türen genau übereinander:
-  **Küche** (Bahnsteig), **Hydroponik** (Zwischengeschoss, Stahlbalkon), **Kantine** (Galerie).
-- **Zweite Galerietür:** auf der Galerie links hinter der Treppe, wie die anderen mit grüner Leuchte. Sie ist
-  verschlossen („Abgeschlossen.“) und vorerst ohne Funktion; Platz für später.
-- **Treppe:** am linken Ende der Fassade, im Zickzack wie eine Feuertreppe und von der Seite zu sehen. Je
-  Stockwerk zwei Läufe mit einem Zwischenpodest auf halber Höhe: Der erste Lauf steigt vom Bahnsteig nach rechts
-  zum Podest, der zweite zurück nach links zum linken Ende des Balkons; vom Balkon geht es ebenso über ein zweites
-  Podest zum linken Ende der Galerie. Die Galerie läuft über die ganze Breite der Fassade, der Balkon nur rechts
-  der Treppe.
-- **Luftschachtgitter:** auf der Galerie links neben der Kantinentür, in Bodenhöhe, mit gelbem Rahmen. Es lässt
+- **Links:** die Vakuumröhre aus Ringsegmenten, davor die Schleuse mit dem Zug wie in „Museum Bahn“.
+- **Hinten:** drei gleiche Stahltüren in ägyptischen Portalen genau übereinander: **Küche** (Bahnsteig), **Hydroponik**
+  (erste Terrasse, außen keine Klinke), **Kantine** (zweite Terrasse).
+- **Treppe:** links der Terrassen, gerade, mit einem Absatz auf Höhe der ersten Terrasse.
+- **Zweite Tür oben:** auf der zweiten Terrasse rechts, wie die anderen mit grüner Leuchte. Sie ist verschlossen
+  („Abgeschlossen.“) und vorerst ohne Funktion; Platz für später.
+- **Luftschachtgitter:** auf der zweiten Terrasse rechts neben der Kantinentür, in Bodenhöhe, mit gelbem Rahmen. Es lässt
   sich ohne Hilfsmittel öffnen (zwei Flügelmuttern).
-- **Tür zum Maschinenraum:** auf Bahnsteigebene rechts vom Block, mit Hochspannungszeichen.
-- **Wetterschleuse:** ganz rechts in der Rückwand, siehe unten.
-
-**Laufflächen:** Martin läuft auf allen drei Ebenen und sichtbar die Treppe hinauf. Dafür braucht die Engine
-mehrere Laufflächen je Raum, jede mit eigener Figurgröße, und Verbindungsstrecken dazwischen (bisher: eine
-Lauffläche, Figurgröße linear nach der Fußhöhe, `game/room.gd`).
-
-| Lauffläche | Form | Fußhöhe (Richtwert) | Martin |
-|---|---|---|---|
-| Bahnsteig | Fläche über die ganze Breite | y 610 hinten bis 768 vorn | 150 bis 190 px |
-| Treppe unten | zwei Strecken mit Podest, erst nach rechts, dann nach links oben | y 610 → 510 → 410 | 150 px |
-| Balkon | Streifen | y 410 | 150 px |
-| Treppe oben | zwei Strecken mit Podest, erst nach rechts, dann nach links oben | y 410 → 310 → 210 | 150 px |
-| Galerie | Streifen | y 210 | 150 px |
-
-Ein Stockwerk ist damit 200 px hoch, eine Tür etwa 165 px. Klickt der Spieler auf eine andere Ebene, sucht die
-Engine den Weg über die Treppenläufe. Die Geländer von Treppe, Balkon und Galerie liegen als Vordergrund-Ebenen
-vor Martin.
+- **Rechts:** Tür zum Maschinenraum mit Hochspannungszeichen, Steuerkasten, Wetterschleuse (siehe unten).
+- **Vorn** (hinter dem Betrachter): eine Scheintür wie in einem Grab, nur Schmuck.
 
 ### Wetterschleuse
 
-Zwei große **Rolltore** hintereinander in der Rückwand des Bahnhofs, dazwischen eine Schleusenkammer, so tief wie
+Zwei große **Rolltore** hintereinander in der rechten Wand des Bahnhofs, dazwischen eine Schleusenkammer, so tief wie
 ein Transportwagen. Tor 1 liegt am Bahnhof, Tor 2 an der Anlage. Beide Tore rollen sich nach oben in einen Kasten
 über der Öffnung auf.
 Eines muss immer geschlossen sein, sonst entsteht ein **Wetterkurzschluss** (so heißt das im Bergbau wirklich): Die
@@ -145,7 +123,7 @@ offen, bricht er zusammen.
 
 Ein Bildschirm, heller Raum. Von links nach rechts:
 
-- Tür zur Galerie (linke Wand).
+- Tür zur oberen Terrasse (linke Wand).
 - **Essensautomat:** kein Verkaufsautomat mit Fächern, sondern eine **Ausgabe aus Edelstahl**, in die Rückwand
   eingebaut. Sie ist die oberste Station des Essenslifts: dieselbe **Liftluke** mit Glasfenster wie in Hydroponik
   und Küche, aber **ohne Knöpfe**, davor eine kurze Tablettablage, daneben eine Säule mit Kartenschlitz und der
@@ -275,7 +253,7 @@ Bahnhof; Martin kriecht darin sichtbar. Von links nach rechts:
 
 | Stelle | Im Schnittbild | Licht | Führt nach |
 |---|---|---|---|
-| Gitter Bahnhof | senkrechtes Gitter am linken Ende des oberen Laufs | kaltweiß | Bahnhof, Galerie |
+| Gitter Bahnhof | senkrechtes Gitter am linken Ende des oberen Laufs | kaltweiß | Bahnhof, obere Terrasse |
 | Klappe Hydroponik | Öffnung im Boden des oberen Laufs | rosaviolett | Hydroponik, über das Regal hinab |
 | Steigschacht | senkrecht mit Sprossen, ein Stockwerk tief | – | verbindet oberen und unteren Lauf |
 | Haubenrost | langer Gitterrost im Boden des unteren Laufs, gleich hinter dem Steigschacht | warmgelb, Dampf | kein Ausgang (fest, darunter der heiße Herd) |
@@ -319,7 +297,7 @@ Martin liest in der Küche an der Tafel, was gekocht wird, und sagt es ihm. Das 
 
 1. Bahnhof: Tor 1 der Wetterschleuse öffnen, die Leiter in die Öffnung stellen, Tor 1 auf die Leiter herunterfahren,
    Tor 2 öffnen. Alle Türen sind gesperrt, in der Küche sammelt sich Dunst.
-2. Galerie: durch das Gitter in den Luftschacht, den Steigschacht hinab und über den Haubenrost an der Küche
+2. Obere Terrasse: durch das Gitter in den Luftschacht, den Steigschacht hinab und über den Haubenrost an der Küche
    vorbei in den Maschinenraum.
 3. Kohlestaub holen (siehe „Pigment abschleifen“), Tür von innen entriegeln. Sie bleibt gesperrt, solange der
    Wetteralarm anhält.
@@ -378,8 +356,8 @@ echten Grund:
 
 ## Stand im Spiel
 
-- **Gebaut (14.11.2026):** Bahnhof (`game/rooms/inner_earth_station.gd`) mit Bahnsteig, Balkon, Galerie und den
-  zwei Treppen als Laufflächen und Strecken; Wetterschleuse mit Rolltoren, Leiter und Wetteralarm (rote
+- **Bahnhof** (`game/rooms/inner_earth_station.gd`), seit 25.12.2026 in 3D: Bahnsteig, zwei Terrassen und Treppe als eine
+  Lauffläche; Wetterschleuse mit Rolltoren, Leiter und Wetteralarm (rote
   Türleuchten, alle Türen gesperrt). Hydroponik (`inner_earth_hydroponics.gd`) und die Nahansicht der Liftluke
   (`inner_earth_lift_hatch.gd`); der Essenslift als gemeinsames Modell (`inner_earth_lift.gd`, Klasse `Lift`)
   für Kantine und Küche. Gegenstände lassen sich in die Kabine legen und wiegen.
@@ -405,7 +383,6 @@ echten Grund:
   Was in der Kabine lag, stellt der Automat auf die Ablage (Martin holt es an der Ausgabe). Salzstreuer zum
   Mitnehmen.
 - Damit ist die ganze Innenerde (ohne Scheibenhalle und Zeitkammer) spielbar.
-- **Bahnhof, Geländer:** Vordergrund-Ebene `railings`, liegt vor Martin, solange er nicht auf dem Bahnsteig ist.
 - **Fehlt:** Dunst in der Küche selbst (kommt mit der Küche).
 - **Karte umarbeiten** (Hydroponik, Pikiertisch): Walnussöl und Kohlestaub (oder Ruß, falsche Fährte) auf dem
   Tisch zu Farbe anrühren; Karte mit Pinsel und Kreppband (666 abkleben) streichen, sie trocknet unter der Lampe
@@ -419,11 +396,6 @@ echten Grund:
 
 ## Offen
 
-- **Engine:** Mehrere Laufflächen je Raum mit eigener Figurgröße, Verbindungsstrecken und Wegsuche sind gebaut
-  (`areas`/`links` in `game/rooms/<id>.json`, `Room.route`, Test `tests/walk_areas.tscn`). Offen: Martin läuft
-  Treppen mit dem normalen Laufzyklus (keine Treppen- oder Kletteranimation), hält an jedem Podest kurz an;
-  Geländer als Vordergrund-Ebenen vor Martin; im Layout-Editor lassen sich Strecken noch nicht bearbeiten
-  (nur Flächen, Tab wechselt die Fläche).
 - **Kriechen im Luftschacht:** Martin hat noch keine Kriech-Animation (Kriechzyklus, dazu Klettern im
   Steigschacht oder dort eine Blende).
 - **Gericht des Tages:** vorläufig „Linseneintopf mit Würstchen“ (Konstante `DISH` in der Küche). Die Tafel bleibt

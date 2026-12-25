@@ -5,18 +5,20 @@ extends RefCounted
 const TREAD := 0.34
 const RISE := 0.17
 
-## z der untersten Stufenkante, Zahl der Stufen, Bereich in x
+## z der untersten Stufenkante, Zahl der Stufen, Bereich in x, Höhe des Fußes
 var foot: float
 var count: int
 var x0: float
 var x1: float
+var base: float
 
 
-func _init(foot_z: float, steps_count: int, from_x: float, to_x: float) -> void:
+func _init(foot_z: float, steps_count: int, from_x: float, to_x: float, base_y := 0.0) -> void:
 	foot = foot_z
 	count = steps_count
 	x0 = from_x
 	x1 = to_x
+	base = base_y
 
 
 func height() -> float:
@@ -37,11 +39,11 @@ func _at(p: Vector2) -> float:
 
 ## Rampe durch die Mitten der Stufen, etwas tiefer: gebeugte Knie, sonst reicht das hintere Bein nicht hinunter
 func ground(p: Vector2) -> float:
-	return clampf((_at(p) + 0.5) * RISE - 0.06, 0.0, height())
+	return base + clampf((_at(p) + 0.5) * RISE - 0.06, 0.0, height())
 
 
 func ground_step(p: Vector2) -> float:
-	return ceilf(_at(p)) * RISE if p.y < foot and p.y > top() else ground(p)
+	return base + ceilf(_at(p)) * RISE if p.y < foot and p.y > top() else ground(p)
 
 
 ## Zahl der Stufen ab dem Fuß (Kommazahl), NAN davor und dahinter

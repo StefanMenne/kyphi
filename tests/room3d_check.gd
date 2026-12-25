@@ -2,14 +2,16 @@ extends Node
 ## Prüflauf der 3D-Räume im echten Spiel: jeder Hotspot ist mit der Maus zu treffen; in der Werkstatt lassen sich alle
 ## Werkzeuge nehmen (mit Gesten, vierfaches Tempo), die Türen gehen auf und führen weiter, Speicherpunkt bleibt gleich.
 ## godot --path . res://tests/room3d_check.tscn   (Bilder nach $SHOTS, falls gesetzt; Rückgabewert 1 bei Fehler)
+## ROOM=<raum>: nur diesen Raum prüfen
 
 var main: Node
 var out := OS.get_environment("SHOTS")
+var only := OS.get_environment("ROOM")
 var errors := 0
 
 
 func _ready() -> void:
-	get_tree().create_timer(300.0, true, false, true).timeout.connect(func():
+	get_tree().create_timer(600.0, true, false, true).timeout.connect(func():
 		print("!! FEHLER: hängt")
 		get_tree().quit(1))
 	main = load("res://game/main.tscn").instantiate()
@@ -37,11 +39,13 @@ func _run() -> void:
 	Game.reset()
 	main.in_game = true
 	for rid in main.ROOMS:
-		if main.ROOMS[rid].get_base_script() == Room3D:
+		if main.ROOMS[rid].get_base_script() == Room3D and only in ["", rid]:
 			await _check_room(rid)
-	await _check_altar_room()
-	await _check_depot()
-	await _check_workshop()
+	var checks := {"altar_room": _check_altar_room, "depot": _check_depot, "inner_earth_station": _check_inner_earth_station,
+		"workshop": _check_workshop}
+	for rid: String in checks:
+		if only in ["", rid]:
+			await checks[rid].call()
 	print("ERGEBNIS: ", "OK" if errors == 0 else "%d Fehler" % errors)
 	get_tree().quit(1 if errors else 0)
 
@@ -214,6 +218,59 @@ func _check_altar_room() -> void:
 	main.in_game = true
 
 
+## Bahnhof der Innenerde: von der Küche über beide Treppenläufe zur Kantine und zurück, Klick auf eine Fassade bleibt
+## unten, Tore der Wetterschleuse in allen Stellungen
+func _check_inner_earth_station() -> void:
+	main._load_room("inner_earth_station", "train_cabin")
+	await shot("station_entry")
+	var room: Room3D = main.room
+	var p: Martin3D = main.player
+	p.position = room.find_hotspot("kitchen_door")["walk"]
+	expect(p.position.y == 0.0, "vor der Küche ist der Boden unten")
+	Engine.time_scale = 4.0
+	var area := Geometry2D.offset_polygon(room.floor_poly, 0.05)[0]
+	var worst := [0.0, true]
+	var last := [p.position]
+	var watch := func():
+		var step := Vector2(p.position.x - last[0].x, p.position.z - last[0].z).length()
+		worst[0] = maxf(worst[0], absf(p.position.y - last[0].y) - step)
+		worst[1] = worst[1] and Geometry2D.is_point_in_polygon(Vector2(p.position.x, p.position.z), area)
+		last[0] = p.position
+	get_tree().process_frame.connect(watch)
+	for goal in [["hydro_door", 2.89], ["canteen_door", 5.78], ["kitchen_door", 0.0]]:
+		await p.walk_to(room.find_hotspot(goal[0])["walk"])
+		expect(absf(p.position.y - goal[1]) < 0.01, "%s: Höhe %.2f" % [goal[0], p.position.y])
+		room.camera.view(0.0, 6.0, 5.0)
+		room.camera.snap()
+		await shot("station_" + goal[0])
+	get_tree().process_frame.disconnect(watch)
+	expect(worst[0] < 0.05, "kein Sprung in der Höhe unterwegs (%.2f)" % worst[0])
+	expect(worst[1], "Martin bleibt auf der Lauffläche")
+	expect(room.floor_point(Vector3(2.0, 0, 8.79)).y == 0.0, "Klick auf die Fassade der Küche: Martin bleibt unten")
+	Engine.time_scale = 1.0
+	Game.fast = true
+	Game.add_item("ladder")
+	p.position = Vector3(3.2, 0, 15.6)
+	room.camera.view(-90.0, 2.0, 4.5)
+	await shot("station_gate_closed")
+	await room.press_gate1()
+	await shot("station_gate_open")
+	await room.use_item("gate", "ladder")
+	await room.press_gate1()
+	await shot("station_gate_ladder")
+	await room.press_gate2()
+	expect(room.weather_alarm(), "Wetteralarm")
+	await shot("station_alarm")
+	await _check_clickable("gate")
+	p.position = Vector3(-3.0, 0, 15.0)
+	room.camera.view(-14.0, -4.0, 6.0)
+	room.camera.snap()
+	await shot("station_alarm_hall")
+	Game.fast = false
+	Game.reset()
+	main.in_game = true
+
+
 func _check_workshop() -> void:
 	main._load_room("workshop", "lobby")
 	expect(absf(main.room._door_leaf("lobby_door").rotation.y) > 1.3, "Tür zur Lobby steht beim Hereinkommen offen")
@@ -256,7 +313,7 @@ func _check_workshop() -> void:
 ## es wieder freigegeben.
 func _check_preload() -> void:
 	var path := Room3D.model_path("workshop")
-	main._load_room("inner_earth_station", "")
+	main._load_room("inner_earth_kitchen", "")
 	main._free_old_rooms()
 	await get_tree().create_timer(0.3).timeout
 	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Innenerde freigegeben")

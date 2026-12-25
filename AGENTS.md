@@ -10,7 +10,7 @@ Das Spiel besteht aus 5 Arealen (Änderungen möglich), verbunden durch einen Ho
 - **Museum** (Teil 1, „Der Zugang“): fertig und spielbar; Änderungen sind möglich, um andere Orte anzubinden.
 - **Antarktis:** weitgehend fertig, aber mit offenen Fäden, z. B. Gegenständen, die noch nicht platziert sind.
 - **ABC GmbH:** fertig und spielbar.
-- **Innenerde:** Konzept fertig, noch nicht gebaut.
+- **Innenerde:** fertig und spielbar; im Luftschacht fehlt noch die Kriech-Animation.
 - **Area 52:** fertig und spielbar bis zur purpurnen Karte; enthält einen abgegrenzten Bereich, der nur mit der purpurnen
   Karte betreten werden kann (Teil 3, Konzept fertig, noch nicht gebaut).
 

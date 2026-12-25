@@ -351,13 +351,13 @@ func run() -> void:
 	in_room("inner_earth_hydroponics")
 	await act("door")
 	in_room("inner_earth_station")
-	check(Game.flag("hydroponics_door_unlocked") and main.room.cur_area == "balcony", "durch die Tür auf den Balkon")
+	check(Game.flag("hydroponics_door_unlocked") and main.player.position.y > 2.8, "durch die Tür auf die erste Terrasse")
 	# Wetterschleuse mit der Leiter
 	if not Game.has("ladder"):
 		Game.add_item("ladder")
 	Game.choice_script = ["Tor 2"]
 	await act("control_box")
-	check(main.room.cur_area == "platform", "über die Treppe zum Steuerkasten")
+	check(main.player.position.y == 0.0, "über die Treppe zum Steuerkasten")
 	check(main.room.gate2_open() and not main.room.weather_alarm(), "normale Schleuse: Tor 2 auf, Tor 1 zu, kein Alarm")
 	Game.choice_script = ["Tor 1"]
 	await act("control_box")
@@ -431,7 +431,7 @@ func run() -> void:
 	in_room("inner_earth_air_shaft")
 	await act("station_grille")
 	in_room("inner_earth_station")
-	check(main.room.cur_area == "gallery", "zurück auf der Galerie")
+	check(main.player.position.y > 5.7, "zurück auf der oberen Terrasse")
 	Game.choice_script = ["Tor 2"]
 	await act("control_box")
 	check(not main.room.weather_alarm(), "Tor 2 zu, Alarm vorbei")

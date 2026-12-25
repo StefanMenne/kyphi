@@ -20,7 +20,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	main.ui.hide_menu()
 	main.in_game = true
-	for rid in ["inner_earth_station", "antarctica_antenna", "area_52_hall", "abc_machine_hall"]:
+	for rid in ["inner_earth_kitchen", "area_52_hall", "abc_machine_hall"]:
 		if not main.ROOMS.has(rid):
 			print("kein Raum ", rid); continue
 		main._load_room(rid, "")

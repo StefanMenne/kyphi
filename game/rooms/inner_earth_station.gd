@@ -1,22 +1,47 @@
-extends Room
-## Innenerde: Bahnhof (concept/inner_earth.md, „Bahnhof“ und „Wetterschleuse“). Drei Laufflächen (Bahnsteig,
-## Balkon, Galerie) mit zwei Treppen; Martin ist hier klein. Links der Zug in der Vakuumröhre, in der Mitte der
-## Versorgungsblock (Küche, Hydroponik, Kantine übereinander, dazu die verschlossene zweite Galerietür und das
-## Gitter zum Luftschacht), rechts Maschinenraumtür, Steuerkasten und die Wetterschleuse.
+extends Room3D
+## Innenerde: Bahnhof (concept/inner_earth.md, „Bahnhof“ und „Wetterschleuse“). Hinten der Versorgungsblock als
+## Terrassentempel: Küche auf dem Bahnsteig, darüber und jeweils zurückgesetzt Hydroponik und Kantine, links eine gerade
+## Treppe mit Absatz. Links die Vakuumröhre und der Zug, rechts Maschinenraumtür, Steuerkasten und Wetterschleuse.
+## Maße wie in kyphi-assets/rooms3d/inner_earth_station/scene.py.
 ##
 ## Wetterschleuse: Tor 1 (vorn, Rolltor) "closed", "open" oder "on_ladder" (sitzt auf der Malerleiter), Tor 2
 ## (hinten) zu oder offen. Die Steuerung hält Tor 1 auch auf der Leiter für geschlossen (Kraftabschaltung) und
 ## öffnet dann Tor 2: Wetterkurzschluss, Wetteralarm (alle Türleuchten rot, alle Türen gesperrt).
-##
 
-## Türleuchten über den Türen (Bildpixel), im Wetteralarm rot
-const DOOR_LAMPS := [Vector2(1930, 238), Vector2(1930, 498), Vector2(1930, 2), Vector2(1480, 2), Vector2(2178, 426)]
+const FLOORS: Array[String] = ["floor_1", "floor_2", "floor_3", "floor_4", "floor_5"]
+## reichen unter den Boden: Zugschleuse (TrainLock.NOT_MIRRORED) und Treppe hinter Tor 2
+const NOT_MIRRORED: Array[String] = ["chamber", "chassis", "airlock_down"]
+## Mitte der Zugschleuse in der linken Wand (x, z)
+const LOCK := Vector2(-9.0, 17.3)
+## z der Fassaden von Küche und Hydroponik, dahinter liegt der Boden eine Ebene höher
+const WALL_1 := 8.8
+const WALL_2 := 4.4
+## Treppe: x von, bis; z der untersten Kante beider Läufe
+const ST0 := -6.9
+const ST1 := -5.1
+const FOOT_1 := 14.38
+const FOOT_2 := 7.2
+const DOOR_X := -1.0
+const GATE := Vector2(7.35, 15.6)
+## so weit rollt ein Tor hoch, auf der Leiter bleibt es darüber stehen (m)
+const GATE_UP := 3.95
+const GATE_ON_LADDER := 1.40
+const GATE_TIME := 2.6
+const GRILLE_OPEN := -115.0
+const GLASS_ALPHA := 0.16
+## Türleuchten: Mitte der Kappen; im Wetteralarm rot
+const LAMP_Y := 2.22
+const LAMP_OUT := 0.31
+const BEACON_IDLE := 0.45
 
-var lamps := Node2D.new()
-
-
-func _init() -> void:
-	asset_dir = "inner_earth_station"
+var _lock := TrainLock.new()
+var _flight_1 := Stairs.new(FOOT_1, 17, ST0, ST1)
+var _flight_2 := Stairs.new(FOOT_2, 17, ST0, ST1, _flight_1.height())
+var _halos: Array[MeshInstance3D] = []
+## Höhe, auf der die Tore stehen oder auf die sie gerade rollen: Knotenname -> m
+var _gate_up := {"tool_gate1": 0.0, "tool_gate2": 0.0}
+## Martin ist im Raum: ab jetzt rollen die Tore sichtbar
+var _entered := false
 
 
 static func gate1() -> String:
@@ -33,48 +58,180 @@ static func weather_alarm() -> bool:
 
 
 func build() -> void:
-	tint = Color(0.86, 0.88, 0.92)
-	add_child(lamps)
-	lamps.draw.connect(_draw_lamps)
+	var up := _flight_1.height()
+	camera_box = AABB(Vector3(-7.4, 0.25, 0.4), Vector3(14.3, 9.0, 20.7))
+	camera.max_dist = 9.0
+	camera.min_pitch = -20.0
+	camera.view(-14.0, -3.0, 6.5)
+	_camera_solids(up)
+	mirror_in_floor(FLOORS, 0.76, NOT_MIRRORED)
+	_lock.setup(self, Vector3(LOCK.x, 0, LOCK.y), 90.0)
+	_show_glass()
+	# Bahnsteig, links bis in die Schleuse, dann die Treppe hinauf bis zur oberen Terrasse und über die untere zurück
+	floor_poly = PackedVector2Array([
+		Vector2(-4.6, 9.3), Vector2(6.8, 9.3), Vector2(6.8, 20.4), Vector2(-8.2, 20.4),
+		_lock.floor_at(-2.2, 0.8), _lock.floor_at(-2.2, -0.85), _lock.floor_at(2.2, -0.85), _lock.floor_at(2.2, 0.8),
+		Vector2(-6.5, 15.1), Vector2(-6.5, 0.5), Vector2(6.8, 0.5), Vector2(6.8, 3.7), Vector2(-4.6, 3.7),
+		Vector2(-4.6, 1.3), Vector2(-5.5, 1.3), Vector2(-5.5, 7.4), Vector2(-4.6, 7.4), Vector2(-4.6, 4.9), Vector2(6.8, 4.9),
+		Vector2(6.8, 8.1), Vector2(-5.5, 8.1), Vector2(-5.5, 15.1), Vector2(-4.6, 15.1)])
+	doors = {"kitchen_door": -80.0, "hydro_door": -80.0, "canteen_door": -80.0, "machine_door": -80.0}
+	entries = {
+		"": [Vector3(-3.0, 0, 16.0), 160.0, ""],
+		# schon ein Stück vor der Schleuse, sonst passt die Kamera nicht hinter Martin
+		"train_cabin": [_lock.point(0.0, 3.6), 150.0, ""],
+		"inner_earth_kitchen": [Vector3(DOOR_X, 0, WALL_1 + 0.9), 0.0, "kitchen_door"],
+		"inner_earth_hydroponics": [Vector3(DOOR_X, up, WALL_2 + 0.9), 0.0, "hydro_door"],
+		"inner_earth_canteen": [Vector3(DOOR_X, 2 * up, 0.9), 0.0, "canteen_door"],
+		"inner_earth_air_shaft": [Vector3(0.55, 2 * up, 0.8), 0.0, ""],
+		"inner_earth_machine_room": [Vector3(6.4, 0, 10.9), -90.0, "machine_door"],
+		"inner_earth_disc_hall": [Vector3(6.2, 0, 16.2), -90.0, ""],
+	}
+	var platform := _lock.floor_at(TrainLock.DOOR_X, 0.5)
+	walks = {"train": platform, "train_door": platform, "tube": Vector2(-7.4, 15.1),
+		"kitchen_door": Vector2(DOOR_X + 0.15, WALL_1 + 0.75), "hydro_door": Vector2(DOOR_X + 0.15, WALL_2 + 0.75),
+		"canteen_door": Vector2(DOOR_X + 0.15, 0.75), "locked_door": Vector2(4.15, 0.75), "grille": Vector2(0.55, 0.7),
+		"machine_door": Vector2(6.6, 11.05), "control_box": Vector2(6.7, 12.6), "gate": Vector2(6.4, 16.1), "beacon": Vector2(3.4, 15.6)}
+	# kühles Licht der Hängeleuchten, warmer Schein von den Fassaden und aus dem Zug
+	martin_light(Vector3(-65, 15, 0), 0.4, Color(0.75, 0.87, 1.0))
+	for lamp in [Vector3(-1, 2.4, WALL_1 + 0.4), Vector3(-1, up + 2.4, WALL_2 + 0.4), Vector3(-1, 2 * up + 2.6, 0.4)]:
+		martin_lamp(lamp, 1.1, 6.0, Color(1.0, 0.72, 0.42))
+	martin_lamp(_lock.point(TrainLock.DOOR_X, -1.6) + Vector3(0, 1.7, 0), 1.3, 4.5, Color(1.0, 0.78, 0.45))
+	_build_halos(up)
+	_set_beacon(BEACON_IDLE)
+
 	hotspot("tube", "Vakuumröhre")
-	hotspot("train", "Zug")
+	hotspot("train", "Zug", "none")
 	hotspot("train_door", "Offene Zugtür", "none")
-	hotspot("kitchen_door", "Tür zur Küche", "none")
-	hotspot("hydro_door", "Tür zur Hydroponik", "none")
-	hotspot("canteen_door", "Tür zur Kantine", "none")
-	hotspot("locked_door", "Tür")
-	hotspot("grille", "Lüftungsgitter")
-	hotspot("machine_door", "Tür mit Hochspannungszeichen", "none")
-	hotspot("control_box", "Steuerkasten")
-	hotspot("gate", "Rolltor")
+	hotspot("kitchen_door", "Tür zur Küche", "hip")
+	hotspot("hydro_door", "Tür zur Hydroponik", "hip")
+	hotspot("canteen_door", "Tür zur Kantine", "hip")
+	hotspot("locked_door", "Tür", "hip")
+	hotspot("grille", "Lüftungsgitter", "low")
+	hotspot("machine_door", "Tür mit Hochspannungszeichen", "hip")
+	hotspot("control_box", "Steuerkasten", "hip")
+	hotspot("gate", "Rolltor", "hip")
 	hotspot("beacon", "Rundumleuchte")
 	set_verbs({"train_door": "go", "kitchen_door": "go", "hydro_door": "go", "canteen_door": "go",
 		"machine_door": "go"})
-	# Geländer vor Martin, solange er auf Treppe, Balkon oder Galerie ist (auf dem Bahnsteig steht er davor)
-	layers["railings"].z_index = 1
 
 
-func _process(_dt: float) -> void:
-	layers["railings"].visible = cur_link >= 0 or cur_area != "platform"
+## Terrassen und Treppe: die Kamera bleibt davor
+func _camera_solids(up: float) -> void:
+	camera.solids.append(AABB(Vector3(ST1, 0, WALL_2), Vector3(12.7, up, WALL_1 - WALL_2)))
+	camera.solids.append(AABB(Vector3(ST1, 0, 0), Vector3(12.7, 2 * up, WALL_2)))
+	for flight: Stairs in [_flight_1, _flight_2]:
+		for i in range(0, flight.count, 3):
+			var top := flight.base + (i + 1) * Stairs.RISE
+			camera.solids.append(AABB(Vector3(ST0, 0, flight.foot - (i + 3) * Stairs.TREAD), Vector3(ST1 - ST0, top, 3 * Stairs.TREAD)))
+	camera.solids.append(AABB(Vector3(ST0, 0, FOOT_2), Vector3(ST1 - ST0, up, _flight_1.top() - FOOT_2)))
+	camera.solids.append(AABB(Vector3(ST0, 0, 0), Vector3(ST1 - ST0, 2 * up, _flight_2.top())))
+
+
+## Glasfelder der Geländer
+func _show_glass() -> void:
+	for node in _with_mirror("tool_glass"):
+		var m := node.material_override as StandardMaterial3D
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		m.albedo_color.a = GLASS_ALPHA
+
+
+## Lichthof um jede Türleuchte, Farbe setzt refresh()
+func _build_halos(up: float) -> void:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.albedo_texture = SoftShadow._blob_texture()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.62, 0.62)
+	quad.material = m
+	for at: Vector3 in [Vector3(DOOR_X, 0, WALL_1), Vector3(DOOR_X, up, WALL_2), Vector3(DOOR_X, 2 * up, 0), Vector3(4.0, 2 * up, 0),
+			Vector3(GATE.x, 0, 10.9)]:
+		var halo := MeshInstance3D.new()
+		halo.mesh = quad
+		var on_right := at.x == GATE.x
+		halo.position = at + (Vector3(-LAMP_OUT, LAMP_Y, 0) if on_right else Vector3(0, LAMP_Y, LAMP_OUT))
+		halo.rotation.y = -PI / 2 if on_right else 0.0
+		add_child(halo)
+		_halos.append(halo)
+
+
+func ground(p: Vector2) -> float:
+	if p.x < LOCK.x:
+		return _lock.ground(p)
+	if _flight_1.covers(p):
+		return _flight(p).ground(p)
+	if p.x < ST0 or p.y > WALL_1:
+		return 0.0
+	return _flight_1.height() * (1 if p.y > WALL_2 else 2)
+
+
+func ground_step(p: Vector2) -> float:
+	return _flight(p).ground_step(p) if _flight_1.covers(p) else ground(p)
+
+
+func steps(p: Vector2) -> float:
+	return _flight(p).steps(p) if _flight_1.covers(p) else NAN
+
+
+func _flight(p: Vector2) -> Stairs:
+	return _flight_1 if p.y > (_flight_1.top() + FOOT_2) / 2.0 else _flight_2
+
+
+func place_player(from: String, pos = null) -> void:
+	super(from, pos)
+	_entered = true
+	match from:
+		"train_cabin":
+			camera.view(-22.0, -3.0, 4.5)      # auf Treppe und Terrassen
+			camera.snap()
+		"inner_earth_disc_hall", "inner_earth_machine_room":
+			camera.view(-50.0, 2.0, 5.5)
+			camera.snap()
 
 
 func refresh() -> void:
-	var g := gate1()
 	var ladder := Game.flag("ladder_in_gate")
-	layers["gate1_open"].visible = g == "open" and not ladder
-	layers["gate1_open_ladder"].visible = g == "open" and ladder
-	layers["gate1_on_ladder"].visible = g == "on_ladder" and not gate2_open()
-	layers["gate2_open"].visible = g == "on_ladder" and gate2_open()
-	layers["grille_open"].visible = Game.flag("station_grille_open")
-	lamps.queue_redraw()
+	show_part("tool_ladder", ladder)
+	_node("shadow_ladder").visible = ladder
+	show_part("tool_gate1_lit", gate1() != "open")
+	show_part("tool_gate2_lit", not gate2_open())
+	_roll("tool_gate1", {"closed": 0.0, "on_ladder": GATE_ON_LADDER, "open": GATE_UP}[gate1()])
+	_roll("tool_gate2", GATE_UP if gate2_open() else 0.0)
+	for node in _with_mirror("tool_grille_cover"):
+		node.rotation.y = deg_to_rad(GRILLE_OPEN if Game.flag("station_grille_open") else 0.0)
+	var alarm := weather_alarm()
+	show_part("door_lamps", not alarm)
+	show_part("tool_door_lamps_red", alarm)
+	for halo in _halos:
+		(halo.mesh.surface_get_material(0) as StandardMaterial3D).albedo_color = Color(1, 0.08, 0.05, 0.6) if alarm else Color(0.1, 0.8, 0.25, 0.3)
 
 
-func _draw_lamps() -> void:
-	if not weather_alarm():
+## Tor auf eine Höhe rollen; beim Betreten des Raums sofort
+func _roll(gate: String, height: float) -> void:
+	if height == _gate_up[gate]:
 		return
-	for p in DOOR_LAMPS:
-		lamps.draw_circle(p, 22.0, Color(1, 0.1, 0.05, 0.25))
-		lamps.draw_circle(p, 11.0, Color(1, 0.15, 0.1, 0.9))
+	_gate_up[gate] = height
+	var moving := _entered and not Game.fast
+	for node in _with_mirror(gate):
+		if moving:
+			create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "position:y", height, GATE_TIME)
+		else:
+			node.position.y = height
+	if moving:
+		_flash()
+
+
+func _set_beacon(k: float) -> void:
+	for node in _with_mirror("beacon"):
+		(node.material_override as StandardMaterial3D).albedo_color = Color(k, k, k)
+
+
+func _flash() -> void:
+	var t := create_tween().set_loops(5)
+	t.tween_method(_set_beacon, BEACON_IDLE, 1.0, GATE_TIME / 10.0)
+	t.tween_method(_set_beacon, 1.0, BEACON_IDLE, GATE_TIME / 10.0)
 
 
 func display_name(hs: Dictionary) -> String:
@@ -155,7 +312,8 @@ func use(hid: String) -> void:
 	match hid:
 		"train_door":
 			Game.set_flag("station", "inner_earth")
-			await Game.main.flush_gesture()
+			if not Game.fast:
+				await _lock.depart()
 			await go("train_cabin")
 		"train", "tube":
 			await refuse("Einsteigen geht nur durch die Tür.")
@@ -163,26 +321,26 @@ func use(hid: String) -> void:
 			if weather_alarm():
 				await refuse("Gesperrt. Die Leuchte ist rot.")
 			else:
-				await go("inner_earth_kitchen")
+				await go("inner_earth_kitchen", "kitchen_door")
 		"hydro_door":
 			if weather_alarm():
 				await refuse("Gesperrt. Die Leuchte ist rot.")
 			elif Game.flag("hydroponics_door_unlocked"):
-				await go("inner_earth_hydroponics")
+				await go("inner_earth_hydroponics", "hydro_door")
 			else:
 				await refuse("Verschlossen. Von außen komme ich da nicht rein.")
 		"canteen_door":
 			if weather_alarm():
 				await refuse("Gesperrt. Die Leuchte ist rot.")
 			else:
-				await go("inner_earth_canteen")
+				await go("inner_earth_canteen", "canteen_door")
 		"locked_door":
 			await refuse("Abgeschlossen.")
 		"machine_door":
 			if weather_alarm():
 				await refuse("Gesperrt. Die Leuchte ist rot.")
 			elif Game.flag("machine_door_unlocked"):
-				await go("inner_earth_machine_room")
+				await go("inner_earth_machine_room", "machine_door")
 			else:
 				await refuse("Verschlossen. Und Hochspannung.")
 		"grille":
