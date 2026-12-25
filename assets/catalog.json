@@ -476,34 +476,6 @@
   }
  },
  "scenes": {
-  "inner_earth_hydroponics": {
-   "name": "Innenerde: Hydroponik",
-   "background": "scenes/inner_earth_hydroponics/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "hatch_open": {
-     "name": "Liftluke offen",
-     "type": "door",
-     "file": "scenes/inner_earth_hydroponics/sprites/hatch_open.png",
-     "x": 250,
-     "y": 250,
-     "w": 319,
-     "h": 233
-    },
-    "card_drying": {
-     "name": "Karte trocknet unter der Lampe",
-     "type": "state",
-     "file": "scenes/inner_earth_hydroponics/sprites/card_drying.png",
-     "x": 619,
-     "y": 409,
-     "w": 123,
-     "h": 74
-    }
-   }
-  },
   "inner_earth_machine_room": {
    "name": "Innenerde: Maschinenraum",
    "background": "scenes/inner_earth_machine_room/background.png",
@@ -558,29 +530,6 @@
      "w": 693,
      "h": 229
     }
-   }
-  },
-  "inner_earth_lift_hatch": {
-   "name": "Innenerde: Liftluke",
-   "background": "scenes/inner_earth_lift_hatch/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "cabin": {
-     "name": "Kabine hinter dem Fenster",
-     "type": "state",
-     "file": "scenes/inner_earth_lift_hatch/sprites/cabin.png",
-     "x": 251,
-     "y": 140,
-     "w": 517,
-     "h": 481
-    }
-   },
-   "states": {
-    "open_cabin": "scenes/inner_earth_lift_hatch/background_open_cabin.png",
-    "open_shaft": "scenes/inner_earth_lift_hatch/background_open_shaft.png"
    }
   },
   "inner_earth_slip_ring": {
@@ -3084,10 +3033,6 @@
     "ein_topf_die_kuche_unten": {
      "file": "voices/martin/ein_topf_die_kuche_unten.wav",
      "text": "Ein Topf. Die Küche, unten."
-    },
-    "zuruck_in_die_hydroponik": {
-     "file": "voices/martin/zuruck_in_die_hydroponik.wav",
-     "text": "Zurück in die Hydroponik."
     },
     "eine_leere_edelstahlkabine_der_boden": {
      "file": "voices/martin/eine_leere_edelstahlkabine_der_boden.wav",
@@ -5740,6 +5685,58 @@
     "canteen_ask_taste": {
      "file": "voices/martin/canteen_ask_taste.wav",
      "text": "Schmeckt es?"
+    },
+    "hydro_no_cabin": {
+     "file": "voices/martin/hydro_no_cabin.wav",
+     "text": "Da ist keine Kabine. Nur der Schacht."
+    },
+    "hydro_racks_unharvested": {
+     "file": "voices/martin/hydro_racks_unharvested.wav",
+     "text": "Salat für Hunderte. Geerntet hat hier länger keiner."
+    },
+    "hydro_pool": {
+     "file": "voices/martin/hydro_pool.wav",
+     "text": "Salatköpfe auf kleinen Flößen. Die Wurzeln hängen im Wasser. Mehr brauchen sie nicht."
+    },
+    "hydro_pool_use": {
+     "file": "voices/martin/hydro_pool_use.wav",
+     "text": "Zum Baden zu flach. Und der Salat war zuerst da."
+    },
+    "hydro_paint_ready": {
+     "file": "voices/martin/hydro_paint_ready.wav",
+     "text": "Schwarze Farbe auf einem Untersetzer. Reicht für viele Schichten."
+    },
+    "hydro_ceiling": {
+     "file": "voices/martin/hydro_ceiling.wav",
+     "text": "Ein Himmel aus Leuchtplatten. Eine ist ausgefallen. Dahinter ist es dunkel."
+    },
+    "hydro_mural": {
+     "file": "voices/martin/hydro_mural.wav",
+     "text": "Papyrus, Lotus, Eisvögel. Ein Sumpf aus Farbe. Dreitausend Jahre alt, oder von letzter Woche."
+    },
+    "tray_my_card_418_2": {
+     "file": "voices/martin/tray_my_card_418_2.wav",
+     "text": "Tablett und meine Karte: 418,2 g."
+    },
+    "tray_my_card_418_4": {
+     "file": "voices/martin/tray_my_card_418_4.wav",
+     "text": "Tablett und meine Karte: 418,4 g."
+    },
+    "tray_my_card_418_7": {
+     "file": "voices/martin/tray_my_card_418_7.wav",
+     "text": "Tablett und meine Karte: 418,7 g."
+    },
+    "tray_my_card_418_9": {
+     "file": "voices/martin/tray_my_card_418_9.wav",
+     "text": "Tablett und meine Karte: 418,9 g."
+    },
+    "tray_my_card_419_2": {
+     "file": "voices/martin/tray_my_card_419_2.wav",
+     "text": "Tablett und meine Karte: 419,2 g."
+    },
+    "tray_my_card_419_4": {
+     "file": "voices/martin/tray_my_card_419_4.wav",
+     "text": "Tablett und meine Karte: 419,4 g."
     }
    }
   },

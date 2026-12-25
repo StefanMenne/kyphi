@@ -59,12 +59,11 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
 | Bahnhof | `inner_earth_station` | 3D | – | – |
-| Kantine | `inner_earth_canteen` | 1344×768 | 1 | normal, etwa 300 / 500 px |
-| Hydroponik | `inner_earth_hydroponics` | 1344×768 | 1 | normal |
+| Kantine | `inner_earth_canteen` | 3D | – | – |
+| Hydroponik (mit Nahansicht der Liftluke) | `inner_earth_hydroponics` | 3D | – | – |
 | Küche | `inner_earth_kitchen` | 3D | – | – |
 | Maschinenraum | `inner_earth_machine_room` | 2048×768 | 1,5, scrollt | normal |
 | Luftschacht | `inner_earth_air_shaft` | 1344×768 | 1, Schnittbild | kriechend, etwa 200 px lang |
-| Liftluke (Nahansicht) | `inner_earth_lift_hatch` | 1344×768 | Vollbild | nicht zu sehen |
 | Schleifring (Nahansicht) | `inner_earth_slip_ring` | 1344×768 | Vollbild | nicht zu sehen |
 | Scheibenhalle | `inner_earth_disc_hall` | 1344×768 | 1 | klein, etwa 154 px (ein Fünftel) |
 | Zeitkammer (Blick durchs Fenster) | `inner_earth_time_chamber` | 1344×768 | Vollbild | nicht zu sehen |
@@ -134,7 +133,9 @@ Sternendecke, warme Strahler.
 
 ### Hydroponik
 
-Ein Bildschirm, rosaviolettes Pflanzenlicht. Von links nach rechts:
+Tempelgarten aus hellem Sandstein, die Wände ein gemaltes Papyrusdickicht. In der Mitte ein flaches Wasserbecken, auf dem
+Salat auf Schilfflößen schwimmt, darüber eine Lichtdecke statt Himmel (eine Platte ist ausgefallen). Martin geht hinten um
+das Becken herum. Tür und Lift liegen wie in der Küche darunter. Von links nach rechts:
 
 - Tür zum Bahnhof (linke Wand) mit Drehknauf innen. Sie ist verschlossen, lässt sich aber **von innen
   entriegeln**. Beim ersten Mal kommt Martin von oben durch den Luftschacht, danach durch die Tür.
@@ -142,7 +143,8 @@ Ein Bildschirm, rosaviolettes Pflanzenlicht. Von links nach rechts:
   Martins Platz, um den Lift zu bedienen und Dinge in der Kabine zu wiegen (Nahansicht).
 - **Pikiertisch** in der Mitte der Rückwand: Hier mischt Martin die Farbe, streicht die Karte und lässt sie unter
   der Pflanzenlampe trocknen (Licht und Wärme lassen Öl wirklich schneller trocknen).
-- Pflanzregale an Rückwand und rechter Wand.
+- Pflanzregale mit rosaviolettem Licht an Rückwand und rechter Wand, dazu zwei weiß leuchtende Pflanzentürme. Gebaut für
+  Hunderte, geerntet hat hier länger keiner.
 - **Luftschacht:** Der gelbe Kanal kommt oben aus der linken Wand, läuft unter der Decke die Rückwand entlang und
   führt in der hinteren rechten Ecke senkrecht durch den Boden. An seiner Unterseite hängt eine Gitterklappe
   offen herab, direkt über dem ersten Pflanzregal. Dessen Seitenteil hat Sprossen: Martin klettert darüber hinab
@@ -370,9 +372,12 @@ echten Grund:
 
 - **Bahnhof** (`game/rooms/inner_earth_station.gd`), seit 25.12.2026 in 3D: Bahnsteig, zwei Terrassen und Treppe als eine
   Lauffläche; Wetterschleuse mit Rolltoren, Leiter und Wetteralarm (rote
-  Türleuchten, alle Türen gesperrt). Hydroponik (`inner_earth_hydroponics.gd`) und die Nahansicht der Liftluke
-  (`inner_earth_lift_hatch.gd`); der Essenslift als gemeinsames Modell (`inner_earth_lift.gd`, Klasse `Lift`)
-  für Kantine und Küche. Gegenstände lassen sich in die Kabine legen und wiegen.
+  Türleuchten, alle Türen gesperrt).
+- **Hydroponik** (`inner_earth_hydroponics.gd`), seit 25.12.2026 in 3D. Die Liftluke ist eine Nahansicht im selben Raum
+  (kein Raumwechsel, die Karte trocknet dabei also nicht). Die Kabine fährt sichtbar am Fenster vorbei, mit Tablett, Karte
+  und Gewicht auf der Anzeige; Martin nennt das Gewicht der schwarzen, seiner grauen und seiner gestrichenen Karte.
+  Gegenstände lassen sich in die Kabine legen und wiegen. Angerührte Farbe und trocknende Karte liegen auf dem Tisch.
+- **Essenslift** (`inner_earth_lift.gd`, Klasse `Lift`): gemeinsames Modell für Hydroponik, Kantine und Küche.
 - **Luftschacht** (`inner_earth_air_shaft.gd`): Schnittbild ohne sichtbaren Martin (noch keine Kriech-Animation);
   eine Marke zeigt, wo er ist, jede Strecke ist eine Blende mit kurzem Text. Über den Haubenrost nur bei Dunst
   (Wetteralarm); zurück geht es immer. Am Endgitter geht es über die Werkbank in den Maschinenraum.
@@ -406,7 +411,8 @@ echten Grund:
   - Die Uhr hat nach der Zwölf noch einen kurzen Strich mehr (Tageslänge +47 Sekunden in der Zeitkammer).
 - **Karte umarbeiten** (Hydroponik, Pikiertisch): Walnussöl und Kohlestaub (oder Ruß, falsche Fährte) auf dem
   Tisch zu Farbe anrühren; Karte mit Pinsel und Kreppband (666 abkleben) streichen, sie trocknet unter der Lampe
-  und ist fertig, wenn Martin den Raum verlassen hat und wiederkommt. Ruß bleibt klebrig, Martin wischt ab. Jede
+  und ist fertig, wenn Martin den Raum verlassen hat und wiederkommt. Ruß bleibt klebrig, Martin wischt ab und muss
+  neue Farbe anrühren. Jede
   Schicht Kohlefarbe wiegt 0,25 g; die graue Karte 5,6 g, die schwarze 6,6 g, also vier Schichten (`Lift.GREY_CARD`,
   `BLACK_CARD`, `PAINT_LAYER`). Zu viel Farbe schabt Martin mit dem Spatel wieder ab (Spatel + Karte). Die
   gestrichene Karte öffnet weiter die Stahltür im Museum (grauer Chip).

@@ -60,7 +60,7 @@ Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geo
 
 Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
 (bisher in 3D: das ganze Museum samt Lobby, Depot und Martins Wohnung, das Zugabteil und die ganze Antarktis und
-Bahnhof, Küche und Kantine der Innenerde; noch gemalt: übrige Innenerde, ABC GmbH, Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+Bahnhof, Küche, Kantine und Hydroponik der Innenerde; noch gemalt: übrige Innenerde, ABC GmbH, Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
 Grafik viel schneller sind.
 
 - **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.
@@ -69,7 +69,7 @@ Grafik viel schneller sind.
   (`FootIK` setzt die Füße auf die Stufen), Bereiche mit Blick nach oben `camera.lifts`, große Körper für die Kamera `camera.solids`,
   Säulen dagegen `clear_from_inside` (die Kamera bleibt stehen, Martin ist kurz verdeckt).
   Polierter Boden: `mirror_in_floor()`. Licht im Raum ausschalten: `set_dark()`, zeigt das zweite Einbrennen aus `dark()` im Bauskript (Depot). Personen: `add_npc3d()` (`Npc3D`: eigenes Modell an Martins Skelett, Bewegungen aus
-  `martin.glb`; bisher Pjotr, Frau Ackermann, der Koch und der Gast der Kantine; `talk_hold`: Armhaltung beim Reden, `set_sitting()`, `walk()`). Nahansicht, in der Klicks und Gegenstände wie sonst auf Hotspots wirken: `Room3D.enter_close_up()` (Hollmanns Kiste im Depot, `hollmann_box.gd`); eigene Bedienung dagegen in `HeatingCloseUp` im Kontrollraum der Antarktis. Raum ohne Martin: `show_player = false` und ein eigener Blickpunkt (`train_cabin.gd`).
+  `martin.glb`; bisher Pjotr, Frau Ackermann, der Koch und der Gast der Kantine; `talk_hold`: Armhaltung beim Reden, `set_sitting()`, `walk()`). Nahansicht, in der Klicks und Gegenstände wie sonst auf Hotspots wirken: `Room3D.enter_close_up()` (Hollmanns Kiste im Depot, `hollmann_box.gd`; Liftluke der Hydroponik); eigene Bedienung dagegen in `HeatingCloseUp` im Kontrollraum der Antarktis. Raum ohne Martin: `show_player = false` und ein eigener Blickpunkt (`train_cabin.gd`).
 - **Modell:** `assets/rooms3d/<raum>.glb`, Licht und Material sind in die Texturen eingebrannt. Gebaut wird es im Repo
   kyphi-assets (`rooms3d/`).
 - **Ablage:** Die GLBs sind Bauergebnisse und liegen nicht in Git, sondern im Release

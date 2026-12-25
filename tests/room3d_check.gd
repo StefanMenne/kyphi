@@ -43,6 +43,7 @@ func _run() -> void:
 			await _check_room(rid)
 	var checks := {"altar_room": _check_altar_room, "depot": _check_depot, "inner_earth_station": _check_inner_earth_station,
 		"inner_earth_kitchen": _check_inner_earth_kitchen, "inner_earth_canteen": _check_inner_earth_canteen,
+		"inner_earth_hydroponics": _check_inner_earth_hydroponics,
 		"workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -382,6 +383,95 @@ func _check_inner_earth_canteen() -> void:
 	main.in_game = true
 
 
+## Luke in der Nahansicht: Knöpfe treffen, Kabine kommt, Inhalt ist zu sehen; eine Bestellung gleitet vorbei; Karte und Farbe auf dem Tisch
+func _check_inner_earth_hydroponics() -> void:
+	Game.set_flag("hydroponics_seen")
+	main._load_room("inner_earth_hydroponics", "inner_earth_station")
+	await get_tree().create_timer(0.3).timeout
+	await shot("hydro_entry")
+	var room: Room3D = main.room
+	await _view("table", 0.0, 10.0, 3.0)
+	await shot("hydro_table")
+	await _view("pool", 0.0, 22.0, 3.0)
+	await shot("hydro_pool_back")
+	main.player.position = Vector3(-2.2, 0, 4.4)
+	room.camera.view(-70.0, 30.0, 3.0)
+	room.camera.snap()
+	await shot("hydro_pool")
+	await _view("ceiling_panels", 0.0, -30.0, 3.5)
+	await shot("hydro_ceiling")
+	await _view("side_rack", -60.0, 6.0, 3.4)
+	await shot("hydro_racks")
+	await _view("racks", -20.0, -10.0, 2.6)
+	await shot("hydro_flap")
+	await _view("door", 60.0, 4.0, 3.0)
+	await shot("hydro_door")
+	main.player.position = Vector3(-3.0, 0, 5.6)
+	room.camera.view(140.0, 8.0, 3.6)
+	room.camera.snap()
+	await shot("hydro_front")
+	var way := room.way(Vector2(-3.0, 5.0), Vector2(3.0, 5.0))
+	expect(way.size() == 3 and way[0].y < 1.75, "der Weg führt hinten um das Becken")
+	await _view("hatch", 12.0, 4.0, 2.4)
+	await shot("hydro_hatch")
+	expect(not room.is_active("btn_canteen") and room.is_active("button_plate"), "Knöpfe aus der Ferne: die ganze Tafel")
+	await _check_clickable("button_plate")
+	await _check_clickable("hatch")
+	await _run_through(func(): await room.enter_hatch_view())
+	expect(room.in_close_up(), "Nahansicht der Luke")
+	await get_tree().physics_frame
+	for hid in ["btn_canteen", "btn_hydroponics", "btn_kitchen", "hatch", "display", "alarm_lamp"]:
+		var hs = room.hotspot_at(room.camera.to_screen(room._things[hid]["center"]))
+		expect(hs != null and hs["id"] == hid, "%s in der Nahansicht zu treffen" % hid)
+	await shot("hydro_near_empty")
+	await _run_through(func(): await room.press("hydroponics"))
+	expect(room._node("tool_cabin").visible, "die Kabine steht hinter dem Fenster")
+	await shot("hydro_near_cabin")
+	await _run_through(func(): await room.toggle_hatch())
+	Game.add_item("walnut_oil")
+	Game.add_item("masking_tape")
+	await _run_through(func(): await room.put_item("walnut_oil"))
+	await _run_through(func(): await room.put_item("masking_tape"))
+	await get_tree().create_timer(0.6).timeout
+	expect(room.hotspot_at(room.camera.to_screen(room._things["cabin"]["center"]))["id"] == "cabin", "offene Kabine zu treffen")
+	await shot("hydro_near_open")
+	Lift.order("guest", "")
+	var seen := [0.0]
+	var watch := func():
+		if room._riding and room.display.text == "418,9 g" and absf(room._node("tool_cabin").position.y - room._cabin_y - 0.2) < 0.05:
+			seen[0] += 1
+			if seen[0] == 1:
+				await shot("hydro_near_order")
+	get_tree().process_frame.connect(watch)
+	await _run_through(func(): await room.toggle_hatch(), 1.0)
+	get_tree().process_frame.disconnect(watch)
+	expect(seen[0] > 2, "Tablett, Karte und Gewicht gleiten sichtbar am Fenster vorbei")
+	expect(Game.value("weight_seen_black", "") == "418,9 g" and not room._node("tool_cabin").visible, "Bestellung ist durch")
+	expect("walnut_oil" in Game.value("canteen_shelf", []), "der Automat hat die Kabine ausgeräumt")
+	room.leave_close_up()
+	expect(room.is_active("table") and not room.is_active("btn_kitchen"), "zurück im Raum")
+	Game.set_flag("paint", "coal")
+	Game.set_flag("card_drying")
+	room.refresh()
+	await _view("table", 0.0, 24.0, 1.9)
+	await shot("hydro_table_card")
+	Game.reset()
+	main.in_game = true
+
+
+## Führt eine Aktion aus und klickt dabei alle Texte weiter
+func _run_through(action: Callable, speed := 4.0) -> void:
+	Engine.time_scale = speed
+	var going := [true]
+	(func():
+		await action.call()
+		going[0] = false).call()
+	while going[0]:
+		main.ui.advanced.emit(main.ui._seq)
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+
+
 ## Martin trägt das Öl von der Tür zurück aufs Bord
 func _check_put_back(room: Room3D, p: Martin3D) -> void:
 	var oil := room._node("tool_walnut_oil")
@@ -460,7 +550,7 @@ func _check_workshop() -> void:
 ## es wieder freigegeben.
 func _check_preload() -> void:
 	var path := Room3D.model_path("workshop")
-	main._load_room("inner_earth_hydroponics", "")
+	main._load_room("inner_earth_machine_room", "")
 	main._free_old_rooms()
 	await get_tree().create_timer(0.3).timeout
 	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Innenerde freigegeben")

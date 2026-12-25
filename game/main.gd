@@ -17,7 +17,6 @@ const ROOMS := {
 	"antarctica_antenna": preload("res://game/rooms/antarctica_antenna.gd"),
 	"inner_earth_station": preload("res://game/rooms/inner_earth_station.gd"),
 	"inner_earth_hydroponics": preload("res://game/rooms/inner_earth_hydroponics.gd"),
-	"inner_earth_lift_hatch": preload("res://game/rooms/inner_earth_lift_hatch.gd"),
 	"inner_earth_air_shaft": preload("res://game/rooms/inner_earth_air_shaft.gd"),
 	"inner_earth_machine_room": preload("res://game/rooms/inner_earth_machine_room.gd"),
 	"inner_earth_slip_ring": preload("res://game/rooms/inner_earth_slip_ring.gd"),
@@ -54,6 +53,8 @@ const ROOMS := {
 	"area_52_kessler_board": preload("res://game/rooms/area_52_kessler_board.gd"),
 	"area_52_trip_board": preload("res://game/rooms/area_52_trip_board.gd"),
 }
+## Räume, die es nur noch in alten Spielständen gibt: Sie gehören jetzt zu einem anderen
+const MERGED_ROOMS := {"inner_earth_lift_hatch": "inner_earth_hydroponics"}
 const SPEAKER_COLORS := {
 	"martin": Color("f4e8c8"),
 	"ackermann": Color("ffb59a"),
@@ -157,7 +158,7 @@ func new_game() -> void:
 func load_game(save := Game.AUTO) -> void:
 	ui.hide_menu()
 	var data := Game.load_save(save)
-	await enter_game(data["room"], "", Vector2(data["x"], data["y"]))
+	await enter_game(MERGED_ROOMS.get(data["room"], data["room"]), "", Vector2(data["x"], data["y"]))
 
 
 func enter_game(room_id: String, from: String, pos = null) -> void:
