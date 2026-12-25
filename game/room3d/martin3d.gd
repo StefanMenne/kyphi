@@ -38,7 +38,7 @@ var _token := 0
 
 
 func _init() -> void:
-	_speed = JSON.parse_string(FileAccess.get_file_as_string(INFO))[WALK]["speed"]
+	_speed = walk_speed()
 	var body := GLB.instantiate()
 	add_child(body)
 	for mi: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
@@ -56,6 +56,11 @@ func _init() -> void:
 	_legs = FootIK.new(step)
 	_skel.add_child(_legs)
 	add_child(SoftShadow.new(_skel, step))
+
+
+## Tempo der Laufanimation (m/s)
+static func walk_speed() -> float:
+	return JSON.parse_string(FileAccess.get_file_as_string(INFO))[WALK]["speed"]
 
 
 func _process(dt: float) -> void:

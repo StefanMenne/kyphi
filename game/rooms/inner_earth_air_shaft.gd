@@ -76,7 +76,7 @@ func on_enter(from: String) -> void:
 func look(hid: String) -> void:
 	match hid:
 		"station_grille":
-			await say("Kaltes, weißes Licht. Dahinter die Galerie am Bahnhof.")
+			await say("Kaltes, weißes Licht. Dahinter die Terrasse am Bahnhof.")
 		"upper_duct":
 			await say("Der obere Kanal. Gerade so hoch, dass ich auf allen vieren durchpasse.")
 		"flap":

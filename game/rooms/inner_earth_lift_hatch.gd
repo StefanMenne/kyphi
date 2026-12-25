@@ -196,10 +196,6 @@ func watch_order() -> void:
 		await say("Tablett und schwarze Karte: %s." % r["down"])
 	elif r["card"] == "id_card":
 		await say("Tablett und meine graue Karte: %s." % r["down"])
-	if Game.value("weight_seen_black", "") != "" and Game.value("weight_seen_id_card", "") != "" \
-			and not Game.flag("black_weight_known"):
-		Game.set_flag("black_weight_known")
-		await say("Ein Gramm. So viel schwerer ist die schwarze Karte.")
 
 
 func put_item(item: String) -> void:

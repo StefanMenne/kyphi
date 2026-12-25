@@ -31,6 +31,10 @@
   "file": "depot-v1.glb",
   "sha256": "aca10d77a137db13c8b5a5eb693defd554ce2c01201266062b7a6012b2a2d511"
  },
+ "inner_earth_canteen": {
+  "file": "inner_earth_canteen-v1.glb",
+  "sha256": "8b78781e48b4b06fd7b2214022f930fd4dcd99d0db03fbbc8b887d35458559e0"
+ },
  "inner_earth_kitchen": {
   "file": "inner_earth_kitchen-v1.glb",
   "sha256": "2bdc890de62bb94b74f48ba63a1c25649627acd6081b9ecc6b2edeacbe7a5859"

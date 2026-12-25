@@ -47,8 +47,8 @@ Martin ist eine 3D-Figur: in gemalten Räumen `game/player3d.gd`, in 3D-Räumen 
 Skelett und Animationen kommen aus dem Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) und liegen mit einer
 Übergabe-Info (`README.md`: Animationen, Lizenzen) in `assets/characters/martin3d/`; dort nicht von Hand ändern, sondern
 in kyphi-3d neu bauen und mit `./export.sh <pfad zu kyphi>` übergeben. Testbilder in sechs Räumen:
-`godot --path . res://tests/player3d_shots.tscn`. Pjotr, Frau Ackermann und der Koch
-(`assets/characters/pjotr3d/`, `ackermann3d/`, `cook3d/`) kommen aus demselben Repo. Draußen in der Antarktis trägt Martin den Kälteanzug
+`godot --path . res://tests/player3d_shots.tscn`. Pjotr, Frau Ackermann, der Koch und der Gast der Kantine
+(`assets/characters/pjotr3d/`, `ackermann3d/`, `cook3d/`, `guest3d/`) kommen aus demselben Repo. Draußen in der Antarktis trägt Martin den Kälteanzug
 (`suit.glb`, `Room.suit`, nur in 3D-Räumen). Noch offen: Licht je gemaltem Raum, Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
 
 Entwicklermodus (nur in Debug-Builds, also beim Start aus dem Projekt; nur gemalte Räume): **F9** blendet Lauffläche, Tiefe,
@@ -60,7 +60,7 @@ Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geo
 
 Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
 (bisher in 3D: das ganze Museum samt Lobby, Depot und Martins Wohnung, das Zugabteil und die ganze Antarktis und
-Bahnhof und Küche der Innenerde; noch gemalt: übrige Innenerde, ABC GmbH, Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+Bahnhof, Küche und Kantine der Innenerde; noch gemalt: übrige Innenerde, ABC GmbH, Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
 Grafik viel schneller sind.
 
 - **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.
@@ -69,7 +69,7 @@ Grafik viel schneller sind.
   (`FootIK` setzt die Füße auf die Stufen), Bereiche mit Blick nach oben `camera.lifts`, große Körper für die Kamera `camera.solids`,
   Säulen dagegen `clear_from_inside` (die Kamera bleibt stehen, Martin ist kurz verdeckt).
   Polierter Boden: `mirror_in_floor()`. Licht im Raum ausschalten: `set_dark()`, zeigt das zweite Einbrennen aus `dark()` im Bauskript (Depot). Personen: `add_npc3d()` (`Npc3D`: eigenes Modell an Martins Skelett, Bewegungen aus
-  `martin.glb`; bisher Pjotr, Frau Ackermann und der Koch; `talk_hold`: Armhaltung beim Reden). Nahansicht, in der Klicks und Gegenstände wie sonst auf Hotspots wirken: `Room3D.enter_close_up()` (Hollmanns Kiste im Depot, `hollmann_box.gd`); eigene Bedienung dagegen in `HeatingCloseUp` im Kontrollraum der Antarktis. Raum ohne Martin: `show_player = false` und ein eigener Blickpunkt (`train_cabin.gd`).
+  `martin.glb`; bisher Pjotr, Frau Ackermann, der Koch und der Gast der Kantine; `talk_hold`: Armhaltung beim Reden, `set_sitting()`, `walk()`). Nahansicht, in der Klicks und Gegenstände wie sonst auf Hotspots wirken: `Room3D.enter_close_up()` (Hollmanns Kiste im Depot, `hollmann_box.gd`); eigene Bedienung dagegen in `HeatingCloseUp` im Kontrollraum der Antarktis. Raum ohne Martin: `show_player = false` und ein eigener Blickpunkt (`train_cabin.gd`).
 - **Modell:** `assets/rooms3d/<raum>.glb`, Licht und Material sind in die Texturen eingebrannt. Gebaut wird es im Repo
   kyphi-assets (`rooms3d/`).
 - **Ablage:** Die GLBs sind Bauergebnisse und liegen nicht in Git, sondern im Release

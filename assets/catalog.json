@@ -476,43 +476,6 @@
   }
  },
  "scenes": {
-  "inner_earth_canteen": {
-   "name": "Innenerde: Kantine",
-   "background": "scenes/inner_earth_canteen/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "hatch_open_tray": {
-     "name": "Ausgabe offen: Tablett mit Essen und Karte",
-     "type": "state",
-     "file": "scenes/inner_earth_canteen/sprites/hatch_open_tray.png",
-     "x": 274,
-     "y": 228,
-     "w": 245,
-     "h": 184
-    },
-    "hatch_open_thermos": {
-     "name": "Ausgabe offen: Tablett mit Thermoskanne",
-     "type": "state",
-     "file": "scenes/inner_earth_canteen/sprites/hatch_open_thermos.png",
-     "x": 274,
-     "y": 228,
-     "w": 246,
-     "h": 187
-    },
-    "salt_taken": {
-     "name": "Salzstreuer genommen",
-     "type": "state",
-     "file": "scenes/inner_earth_canteen/sprites/salt_taken.png",
-     "x": 1062,
-     "y": 380,
-     "w": 45,
-     "h": 73
-    }
-   }
-  },
   "inner_earth_hydroponics": {
    "name": "Innenerde: Hydroponik",
    "background": "scenes/inner_earth_hydroponics/background.png",
@@ -2690,10 +2653,6 @@
      "file": "voices/martin/eng_staubig_und_es_zieht.wav",
      "text": "Eng, staubig, und es zieht. Ein echter Bergwerksschacht."
     },
-    "kaltes_weisses_licht_dahinter_die": {
-     "file": "voices/martin/kaltes_weisses_licht_dahinter_die.wav",
-     "text": "Kaltes, weißes Licht. Dahinter die Galerie am Bahnhof."
-    },
     "der_obere_kanal_gerade_so": {
      "file": "voices/martin/der_obere_kanal_gerade_so.wav",
      "text": "Der obere Kanal. Gerade so hoch, dass ich auf allen vieren durchpasse."
@@ -2730,10 +2689,6 @@
      "file": "voices/martin/eine_kantine_ein_einziger_gast.wav",
      "text": "Eine Kantine. Ein einziger Gast, und der sieht aus, als warte er schon länger."
     },
-    "die_tur_zur_galerie": {
-     "file": "voices/martin/die_tur_zur_galerie.wav",
-     "text": "Die Tür zur Galerie."
-    },
     "ein_tablett_mit_essen_meiner": {
      "file": "voices/martin/ein_tablett_mit_essen_meiner.wav",
      "text": "Ein Tablett mit Essen, meiner Karte und einer Thermoskanne."
@@ -2754,10 +2709,6 @@
      "file": "voices/martin/die_menuanzeige_dunkel_mit_einem.wav",
      "text": "Die Menüanzeige. Dunkel, mit einem Sprung quer durchs Glas."
     },
-    "ein_kartenschlitz_er_leuchtet_freundlich": {
-     "file": "voices/martin/ein_kartenschlitz_er_leuchtet_freundlich.wav",
-     "text": "Ein Kartenschlitz. Er leuchtet freundlich, als wüsste er nicht, dass die Anzeige kaputt ist."
-    },
     "er_steht_am_automaten_und": {
      "file": "voices/martin/er_steht_am_automaten_und.wav",
      "text": "Er steht am Automaten und wartet. Ungeduldig."
@@ -2777,10 +2728,6 @@
     "ein_salzstreuer": {
      "file": "voices/martin/ein_salzstreuer.wav",
      "text": "Ein Salzstreuer."
-    },
-    "die_uhr_geht_immerhin": {
-     "file": "voices/martin/die_uhr_geht_immerhin.wav",
-     "text": "Die Uhr geht. Immerhin."
     },
     "nur_meine_karte_kein_essen": {
      "file": "voices/martin/nur_meine_karte_kein_essen.wav",
@@ -3149,10 +3096,6 @@
     "hier_unten_hort_das_keiner": {
      "file": "voices/martin/hier_unten_hort_das_keiner.wav",
      "text": "Hier unten hört das keiner. Hoffe ich."
-    },
-    "ein_gramm_so_viel_schwerer": {
-     "file": "voices/martin/ein_gramm_so_viel_schwerer.wav",
-     "text": "Ein Gramm. So viel schwerer ist die schwarze Karte."
     },
     "walnussol_ohne_dass_der_koch": {
      "file": "voices/martin/walnussol_ohne_dass_der_koch.wav",
@@ -3553,10 +3496,6 @@
     "heute_gibt_es_linseneintopf_mit": {
      "file": "voices/martin/heute_gibt_es_linseneintopf_mit.wav",
      "text": "Heute gibt es Linseneintopf mit Würstchen."
-    },
-    "linseneintopf_mit_wurstchen_nicht_schlecht": {
-     "file": "voices/martin/linseneintopf_mit_wurstchen_nicht_schlecht.wav",
-     "text": "Linseneintopf mit Würstchen. Nicht schlecht für eine Sekte."
     },
     "tablett_und_schwarze_karte_418": {
      "file": "voices/martin/tablett_und_schwarze_karte_418.wav",
@@ -5761,6 +5700,46 @@
     "canteen_guessed": {
      "file": "voices/martin/canteen_guessed.wav",
      "text": "Geraten."
+    },
+    "canteen_door": {
+     "file": "voices/martin/canteen_door.wav",
+     "text": "Die Tür zur Terrasse."
+    },
+    "air_shaft_terrace": {
+     "file": "voices/martin/air_shaft_terrace.wav",
+     "text": "Kaltes, weißes Licht. Dahinter die Terrasse am Bahnhof."
+    },
+    "canteen_stew": {
+     "file": "voices/martin/canteen_stew.wav",
+     "text": "Linseneintopf mit Würstchen. Riecht gar nicht schlecht."
+    },
+    "canteen_clock": {
+     "file": "voices/martin/canteen_clock.wav",
+     "text": "Fünf vor zwölf. Und hinter der Zwölf ist noch ein Strich. Wozu auch immer."
+    },
+    "canteen_no_guessing": {
+     "file": "voices/martin/canteen_no_guessing.wav",
+     "text": "Noch einmal rate ich nicht. Ich muss wissen, was eine echte wiegt."
+    },
+    "canteen_slot": {
+     "file": "voices/martin/canteen_slot.wav",
+     "text": "Ein Kartenschlitz. Der Automat liest die Karte nicht, er reicht sie nur an den Koch weiter."
+    },
+    "canteen_guest_eats": {
+     "file": "voices/martin/canteen_guest_eats.wav",
+     "text": "Er isst. Zum ersten Mal sieht er beinahe zufrieden aus."
+    },
+    "canteen_ask_look": {
+     "file": "voices/martin/canteen_ask_look.wav",
+     "text": "Warum sehen Sie nicht selbst nach?"
+    },
+    "canteen_ask_empty": {
+     "file": "voices/martin/canteen_ask_empty.wav",
+     "text": "Warum ist hier so wenig los?"
+    },
+    "canteen_ask_taste": {
+     "file": "voices/martin/canteen_ask_taste.wav",
+     "text": "Schmeckt es?"
     }
    }
   },
@@ -6118,10 +6097,6 @@
      "file": "voices/guest/woher_wollen_sie_das_wissen.wav",
      "text": "Woher wollen Sie das wissen? Raten kann ich selbst."
     },
-    "schwarz_hohere_stufe_damit_gibt": {
-     "file": "voices/guest/schwarz_hohere_stufe_damit_gibt.wav",
-     "text": "Schwarz. Höhere Stufe. Damit gibt es das bessere Menü, mit Tee. Ihre ist grau, nehme ich an."
-    },
     "linseneintopf_mit_wurstchen_das_hatten": {
      "file": "voices/guest/linseneintopf_mit_wurstchen_das_hatten.wav",
      "text": "Linseneintopf mit Würstchen? Das hätten Sie gleich sagen können!"
@@ -6133,6 +6108,30 @@
     "canteen_read_or_guessed": {
      "file": "voices/guest/canteen_read_or_guessed.wav",
      "text": "Haben Sie das gelesen, oder raten Sie?"
+    },
+    "canteen_two_stairs": {
+     "file": "voices/guest/canteen_two_stairs.wav",
+     "text": "Zwei Treppen, nur um eine Tafel zu lesen? Dafür gibt es eine Anzeige."
+    },
+    "canteen_moved": {
+     "file": "voices/guest/canteen_moved.wav",
+     "text": "Die meisten sind nach Area 52 verlegt. Für den großen Tag. Heißt es. Geschrieben hat noch keiner."
+    },
+    "canteen_black_card": {
+     "file": "voices/guest/canteen_black_card.wav",
+     "text": "Schwarz. Höhere Stufe. Damit gibt es das bessere Menü, mit Tee. Und in Area 52 lässt einen der Posten vorbei."
+    },
+    "canteen_yours_grey": {
+     "file": "voices/guest/canteen_yours_grey.wav",
+     "text": "Ihre ist grau, nehme ich an."
+    },
+    "canteen_eating": {
+     "file": "voices/guest/canteen_eating.wav",
+     "text": "Sie sehen doch, ich esse."
+    },
+    "canteen_taste": {
+     "file": "voices/guest/canteen_taste.wav",
+     "text": "Die Würstchen könnten heißer sein. Aber es ist Linseneintopf."
     }
    }
   },

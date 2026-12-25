@@ -42,7 +42,7 @@ func _run() -> void:
 		if main.ROOMS[rid].get_base_script() == Room3D and only in ["", rid]:
 			await _check_room(rid)
 	var checks := {"altar_room": _check_altar_room, "depot": _check_depot, "inner_earth_station": _check_inner_earth_station,
-		"inner_earth_kitchen": _check_inner_earth_kitchen,
+		"inner_earth_kitchen": _check_inner_earth_kitchen, "inner_earth_canteen": _check_inner_earth_canteen,
 		"workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -315,6 +315,73 @@ func _check_inner_earth_kitchen() -> void:
 	main.in_game = true
 
 
+## Der Gast sitzt und wartet, bestellt (geht zum Automaten), holt sein Tablett und isst; Ablage und Martins Tablett
+func _check_inner_earth_canteen() -> void:
+	main._load_room("inner_earth_canteen", "inner_earth_station")
+	Game.set_flag("canteen_seen")
+	await get_tree().create_timer(0.5).timeout
+	await shot("canteen_entry")
+	var room: Room3D = main.room
+	var guest: Npc3D = room.guest
+	expect(guest.sitting, "der Gast sitzt")
+	await _view("guest", -48.0, 4.0, 2.4)
+	await shot("canteen_guest")
+	await _view("hatch", 80.0, 6.0, 3.2)
+	await shot("canteen_hatch_closed")
+	await _view("clock", 0.0, -12.0, 3.0)
+	await shot("canteen_clock")
+	Game.set_flag("dish_known")
+	Game.set_flag("guest_met")
+	Lift.put("walnut_oil")
+	Lift.put("spatula")
+	Lift.put("brush")
+	Engine.time_scale = 4.0
+	await _view("guest", 30.0, 12.0, 4.5)
+	Game.set_flag("guest_state", "ordered")
+	Lift.order("guest", "")
+	var going := [true]
+	(func():
+		await room._guest_orders()
+		going[0] = false).call()
+	await get_tree().create_timer(1.0).timeout
+	await shot("canteen_stand_up")
+	await get_tree().create_timer(1.0).timeout
+	await shot("canteen_guest_walks")
+	while going[0]:
+		await get_tree().process_frame
+	expect(guest.position.distance_to(Vector3(-1.75, 0, 2.66)) < 0.03 and not guest.sitting, "der Gast steht am Automaten")
+	await get_tree().create_timer(1.0).timeout
+	await shot("canteen_at_slot")
+	await _check_clickable("guest")
+	going[0] = true
+	(func():
+		await room.run_here()
+		going[0] = false).call()
+	while going[0]:
+		main.ui.advanced.emit(main.ui._seq)
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+	expect(guest.sitting and room.guest_state() == "eating", "der Gast isst")
+	guest._lift_in = 0.0
+	await _view("guest", -48.0, 6.0, 2.2)
+	await get_tree().create_timer(0.4).timeout
+	await shot("canteen_eats_0")
+	await get_tree().create_timer(1.1).timeout
+	await shot("canteen_eats_1")
+	guest.talking = true
+	await get_tree().create_timer(1.0).timeout
+	await shot("canteen_eats_talk")
+	guest.talking = false
+	Game.set_flag("canteen_tray", "better")
+	Game.set_flag("canteen_tray_card", "id_card_black")
+	room.refresh()
+	await _view("hatch", 80.0, 6.0, 1.8)
+	await get_tree().create_timer(0.6).timeout
+	await shot("canteen_hatch_open")
+	Game.reset()
+	main.in_game = true
+
+
 ## Martin trägt das Öl von der Tür zurück aufs Bord
 func _check_put_back(room: Room3D, p: Martin3D) -> void:
 	var oil := room._node("tool_walnut_oil")
@@ -393,7 +460,7 @@ func _check_workshop() -> void:
 ## es wieder freigegeben.
 func _check_preload() -> void:
 	var path := Room3D.model_path("workshop")
-	main._load_room("inner_earth_canteen", "")
+	main._load_room("inner_earth_hydroponics", "")
 	main._free_old_rooms()
 	await get_tree().create_timer(0.3).timeout
 	expect(not ResourceLoader.has_cached(path), "Werkstatt ist in der Innenerde freigegeben")

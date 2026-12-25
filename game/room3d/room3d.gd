@@ -192,6 +192,13 @@ func _link_hotspot(hs: Dictionary) -> void:
 	if node == null:
 		push_error("Hotspot %s hat keinen Knoten in %s.glb" % [hid, id])
 		return
+	var center := node.transform * node.mesh.get_aabb().get_center()
+	_things[hid] = {"node": node, "shadow": _node("shadow_" + hid), "body": add_click_area(node, hid), "center": center}
+	hs["walk"] = floor_point(center) if not walks.has(hid) else floor_point(Vector3(walks[hid].x, 0, walks[hid].y))
+
+
+## Klickfläche des Hotspots hid aus den Maßen eines Netzes; auch für weitere Teile, die zum selben Hotspot gehören
+func add_click_area(node: MeshInstance3D, hid: String) -> StaticBody3D:
 	var aabb := node.mesh.get_aabb()
 	var box := BoxShape3D.new()
 	box.size = (aabb.size + Vector3.ONE * 0.02).max(Vector3.ONE * MIN_CLICK)
@@ -202,9 +209,7 @@ func _link_hotspot(hs: Dictionary) -> void:
 	body.add_child(shape)
 	body.set_meta("id", hid)
 	node.add_child(body)
-	var center := node.transform * aabb.get_center()
-	_things[hid] = {"node": node, "shadow": _node("shadow_" + hid), "body": body, "center": center}
-	hs["walk"] = floor_point(center) if not walks.has(hid) else floor_point(Vector3(walks[hid].x, 0, walks[hid].y))
+	return body
 
 
 func _node(n: String) -> MeshInstance3D:

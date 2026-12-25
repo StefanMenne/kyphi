@@ -121,16 +121,16 @@ offen, bricht er zusammen.
 
 ### Kantine
 
-Ein Bildschirm, heller Raum. Von links nach rechts:
+Dunkler Saal wie ein Grab bei Nacht: Schieferwände mit einem Fries feiernder Ägypter, bemalte Papyrussäulen, blaue
+Sternendecke, warme Strahler.
 
-- Tür zur oberen Terrasse (linke Wand).
-- **Essensautomat:** kein Verkaufsautomat mit Fächern, sondern eine **Ausgabe aus Edelstahl**, in die Rückwand
-  eingebaut. Sie ist die oberste Station des Essenslifts: dieselbe **Liftluke** mit Glasfenster wie in Hydroponik
-  und Küche, aber **ohne Knöpfe**, davor eine kurze Tablettablage, daneben eine Säule mit Kartenschlitz und der
-  defekten Menüanzeige (dunkel, Sprung im Glas). Die Luke öffnet nur der Automat; von Hand geht sie nicht auf.
-- Direkt daneben ein kleiner Tisch: Hier sitzt der **Gast mit schwarzer Karte** und wartet. Er muss nur aufstehen
-  und einen Schritt machen, um seine Karte einzustecken (zwei Einzelbilder genügen).
-- Rechts zwei lange Tische, auf jedem ein Salzstreuer.
+- Tür zur oberen Terrasse in der Rückwand, darüber die Uhr.
+- **Essensautomat:** kein Verkaufsautomat mit Fächern, sondern eine **Ausgabe aus Edelstahl** in der linken Wand. Sie ist
+  die oberste Station des Essenslifts: dieselbe **Liftluke** mit Glasfenster wie in Hydroponik und Küche, aber **ohne
+  Knöpfe**, darunter eine Ablage, davor eine Säule mit Kartenschlitz und der defekten Menüanzeige (dunkel, Sprung im
+  Glas). Die Luke öffnet nur der Automat; von Hand geht sie nicht auf.
+- Direkt neben der Säule ein kleiner Tisch: Hier sitzt der **Gast mit schwarzer Karte** und wartet.
+- Rechts und vorn links lange Tische mit Salzstreuern.
 
 ### Hydroponik
 
@@ -387,32 +387,23 @@ echten Grund:
   dazu passen), Walnussöl als Gegenstand. Öl hinausschmuggeln wie oben; der Koch nimmt die Flasche an der Tür ab
   (geschmuggeltes Öl nicht mehr), die Küchenluke piept bei betriebsbereitem Lift, und er schickt Martin weg. Der
   Kühlschrank verdeckt die Luke vom Herd aus.
-- **Kantine** (`inner_earth_canteen.gd`): Gast als einfache Figur mit zwei Haltungen (sitzend mit eigenem Stuhl,
-  stehend am Kartenschlitz; `assets/characters/guest/`). Er nennt sein Leibgericht; drei Gerichte stehen
-  immer zur Wahl. Er bestellt nur, wenn Martin das richtige nennt und die Tafel gelesen hat (auch mehrmals), sonst
-  fragt er, ob Martin rät. Bestellungen laufen über das Liftmodell (`Lift.order`, `Lift.run_order`): Ist eine Luke
-  offen, wartet der Automat; wird die Luke in der Hydroponik geschlossen, fährt die Kabine am Fenster vorbei, die
-  Anzeige zeigt Tablett und Karte (Tablett 412,3 g: schwarz 418,9 g, grau 417,9 g). Martins Karte: grau gibt das
-  Standardmenü, schwarz mit richtigem Gewicht das bessere mit Thermoskanne, falsches Gewicht weist der Koch ab.
-  Was in der Kabine lag, stellt der Automat auf die Ablage (Martin holt es an der Ausgabe). Es gibt immer nur eine
-  Bestellung: Solange Martins Karte im Automaten steckt oder sein Tablett in der Ausgabe steht, bleibt der Gast
+- **Kantine** (`inner_earth_canteen.gd`), seit 25.12.2026 in 3D: Der Gast (`assets/characters/guest3d/`) sitzt am
+  kleinen Tisch, steht zum Bestellen auf, geht zum Automaten, holt sein Tablett und isst sichtbar (`guest_state`). Er
+  nennt sein Leibgericht; drei Gerichte stehen zur Wahl. Er bestellt nur, wenn Martin das richtige nennt und die Tafel
+  gelesen hat (auch mehrmals), sonst fragt er, ob Martin rät. Bestellungen laufen über das Liftmodell (`Lift.order`,
+  `Lift.run_order`): Ist eine Luke offen, wartet der Automat; wird die Luke in der Hydroponik geschlossen, fährt die
+  Kabine am Fenster vorbei, die Anzeige zeigt Tablett und Karte (Tablett 412,3 g: schwarz 418,9 g, grau 417,9 g).
+  Martin nennt nur die Messwerte, das eine Gramm rechnet der Spieler selbst aus. Martins Karte: grau gibt das
+  Standardmenü, schwarz mit richtigem Gewicht das bessere mit Thermoskanne, falsches Gewicht weist der Koch ab. Der
+  Automat liest keine Karten, er reicht sie nur weiter (deshalb stört der graue Chip nicht). Nach der ersten Ablehnung
+  steckt Martin die schwarze Karte erst wieder ein, wenn er das Gewicht einer echten gesehen hat (`black_rejected`,
+  `weight_seen_black`); die graue geht weiter. Was in der Kabine lag, liegt sichtbar auf der Ablage. Es gibt immer nur
+  eine Bestellung: Solange Martins Karte im Automaten steckt oder sein Tablett in der Ausgabe steht, bleibt der Gast
   sitzen. Salzstreuer zum Mitnehmen.
-- **Kommt mit dem 3D-Umbau der Kantine** (vom Nutzer am 25.12.2026 beschlossen, neue Sprachaufnahmen nötig):
-  - Der Gast isst sichtbar (Tablett mit Thermoskanne) und spricht dann auch so, nicht mehr vom Warten.
-  - Was der Automat aus der Kabine räumt, liegt sichtbar auf der Ablage.
-  - „Ihre ist grau, nehme ich an“ nur, solange Martins Karte grau ist.
-  - Martin sagt neben dem Gast nicht mehr laut „Sekte“.
-  - „Tür zur Galerie“ heißt „Tür zur Terrasse“, ebenso der Satz am Bahnhofsgitter im Luftschacht.
-  - Der Automat liest keine Karten, er reicht sie nur weiter; geprüft wird beim Koch (deshalb stört der graue Chip nicht).
-  - Der Gast erklärt, warum er nicht selbst nachsieht: zwei Treppen, nur um eine Tafel zu lesen, dafür gibt es eine Anzeige.
-  - Wiegen lässt sich nicht durch Probieren umgehen: Nach der ersten Ablehnung steckt Martin die schwarze Karte erst
-    wieder ein, wenn er das Gewicht einer echten gesehen hat (`weight_seen_black`): „Noch einmal rate ich nicht. Ich
-    muss wissen, was eine echte wiegt.“ Die graue Karte geht weiter.
-  - Martin nennt nur die Messwerte, das eine Gramm rechnet der Spieler selbst aus (Satz in der Liftluke entfällt).
+  - Der Gast sagt, warum er nicht selbst nachsieht (zwei Treppen), dass man mit der schwarzen Karte auch in Area 52
+    am Posten vorbeikommt, und warum die Kantine leer ist: Die meisten wurden nach Area 52 verlegt, „für den großen
+    Tag“, geschrieben hat noch keiner. (In Area 52 und Teil 3 trifft Martin deshalb kaum jemanden.)
   - Die Uhr hat nach der Zwölf noch einen kurzen Strich mehr (Tageslänge +47 Sekunden in der Zeitkammer).
-  - Der Gast erwähnt, dass man mit der schwarzen Karte auch in Area 52 am Posten vorbeikommt.
-  - Die Kantine ist leer, weil die meisten nach Area 52 verlegt wurden, „für den großen Tag“. Der Gast zweifelt selbst
-    daran: „Heißt es. Geschrieben hat noch keiner.“ (In Area 52 und Teil 3 trifft Martin deshalb kaum jemanden.)
 - **Karte umarbeiten** (Hydroponik, Pikiertisch): Walnussöl und Kohlestaub (oder Ruß, falsche Fährte) auf dem
   Tisch zu Farbe anrühren; Karte mit Pinsel und Kreppband (666 abkleben) streichen, sie trocknet unter der Lampe
   und ist fertig, wenn Martin den Raum verlassen hat und wiederkommt. Ruß bleibt klebrig, Martin wischt ab. Jede
