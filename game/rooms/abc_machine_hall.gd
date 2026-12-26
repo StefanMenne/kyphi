@@ -286,3 +286,11 @@ func use_bomb() -> void:
 	await narrate("[Martin zwängt sich in die Bombe. Kowalke schließt die Klappe und geht an die Anlage.]")
 	Game.set_flag("descended")
 	await Game.main.descent()
+
+
+## Kowalke holt den Schlauch aus dem Materiallager
+func fetch_hose() -> void:
+	await Game.main.ui.fade_out(0.6)
+	Game.set_flag("hose_fetched")
+	await Game.wait(0.6)
+	await Game.main.ui.fade_in(0.6)

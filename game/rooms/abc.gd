@@ -118,7 +118,8 @@ static func talk_kowalke() -> void:
 				await kowalke(answers[mini(n, answers.size() - 1)])
 
 
-## Gegenstand an Kowalke geben; true, wenn er etwas damit anfängt
+## Gegenstand an Kowalke geben; true, wenn er etwas damit anfängt. Der Raum zeigt, wie er den Schlauch holt
+## (room.fetch_hose) und mit dem Salz zur Bohrung geht (room.start_rig, nur Werkstatt: in der Halle läuft sie schon).
 static func give_kowalke(item: String, room: Room) -> bool:
 	match item:
 		"runner_broken":
@@ -137,10 +138,7 @@ static func give_kowalke(item: String, room: Room) -> bool:
 			await Game.main.flush_gesture()
 			await kowalke("Unterschrieben. Mit links, aber unterschrieben. Moment.")
 			Game.remove_item("material_slip_signed")
-			await Game.main.ui.fade_out(0.6)
-			Game.set_flag("hose_fetched")
-			await Game.wait(0.6)
-			await Game.main.ui.fade_in(0.6)
+			await room.call("fetch_hose")
 			Game.add_item("hydraulic_hose")
 			await kowalke("Sechzehner, zwei Meter, Steckkupplungen. Geht ohne Werkzeug. Für Brenner das Beste, was wir haben.")
 			return true
@@ -158,16 +156,9 @@ static func give_kowalke(item: String, room: Room) -> bool:
 			await martin("Sie spülen Ihre Bohrung mit Wasser. Da unten quillt der Ton und hält den Meißel fest.")
 			await kowalke("Deshalb das Kaliumchlorid. Und das ist alle …")
 			await kowalke("Aber Salz ist Salz. Streusalz haben wir palettenweise!")
-			await Game.main.ui.fade_out(0.6)
-			Game.set_flag("rig", "running")
-			await Game.wait(0.6)
-			room.refresh()
-			await Game.main.ui.fade_in(0.6)
+			await kowalke("Ich gehe an die Anlage. Wenn Sie mich brauchen: am Bohrplatz.")
+			await room.call("start_rig")
 			await Game.say("", "[Kowalke kippt zwei Sack Streusalz in den Spültank. In der Halle springt die Bohranlage an.]")
-			if Game.room_id == "abc_machine_hall":
-				await kowalke("Sie läuft! Der Meißel ist frei! Das dauert jetzt noch, bis wir unten sind.")
-			else:
-				await kowalke("Ich gehe an die Anlage. Wenn Sie mich brauchen: am Bohrplatz.")
 			return true
 		"cup_clay":
 			await kowalke("Tonbrei. Genau das Zeug haben wir unten im Loch.")

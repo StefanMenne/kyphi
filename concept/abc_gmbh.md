@@ -53,8 +53,8 @@ Feste Regeln, damit die Bilder zueinander passen:
 - **Türen:** Die Tür zurück in Richtung Werkstor liegt in jedem Raum in der **linken Seitenwand**, die Tür weiter
   (Materiallager, Betriebsleitung) in der **rechten Seitenwand**. In der Maschinenhalle ist es das Tor in der
   linken Seitenwand.
-- **Aussehen:** ein deutscher Betrieb der Siebzigerjahre, in den Berg gebaut. Werkstatt, Lager und Halle haben
-  cremeweiße Wände über einem dunkelgrünen Ölsockel, Emaille-Hängelampen und dunkelgrüne Stahltüren mit kleinem
+- **Aussehen:** ein deutscher Betrieb der Siebzigerjahre, in den Berg gebaut. Die Werkstatt ist gelbgrün
+  gekachelt, Lager und Halle haben cremeweiße Wände über einem dunkelgrünen Ölsockel, Emaille-Hängelampen und dunkelgrüne Stahltüren mit kleinem
   Drahtglasfenster; die Büros sind holzgetäfelt, die Tür zur Betriebsleitung ist mit Leder gepolstert. Am
   Werkstor steht ein roter Klinkerbau vor dem Fels. Dunkelgrün ist die Farbe des Betriebs (Türen, Tor,
   Bohranlage), Gelb die der Maschinen unter Tage (Bohrwagen).
@@ -66,8 +66,8 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
 | Werkstor (Bahnhof) | `abc_station` | 3D-Raum | – | – |
-| Werkstatt | `abc_workshop` | 2048×768 | 1,5, scrollt | normal, etwa 300 / 500 px |
-| Materiallager | `abc_store` | 1344×768 | 1 | normal |
+| Werkstatt | `abc_workshop` | 3D-Raum | – | – |
+| Materiallager | `abc_store` | 3D-Raum | – | – |
 | Lohnbüro | `abc_payroll_office` | 1344×768 | 1 | normal |
 | Maschinenhalle | `abc_machine_hall` | 2944×768 | 2,2, scrollt | mittel, etwa 230 / 320 px |
 | Kammer in Stollen 7 | `abc_chamber` | 2048×768 | 1,5, scrollt | normal |
@@ -110,36 +110,34 @@ Gegenstände zum Mitnehmen: keine.
 
 ### 2. Werkstatt
 
-Anderthalb Bildschirme. Von links nach rechts: Tür zum Werkstor (linke Wand); Kaffeeecke mit Spüle, Kaffeemaschine
-und Becherstapel; Stahlregal mit dem Ladegerät; eine grüne Tür in der Rückwand (verschlossen, ohne Funktion); lange Werkbank mit Schraubstock, darüber die
-Lochwand mit Werkzeug; Tür zum Materiallager (rechte Wand). Kowalke steht vor der Werkbank. Er nimmt Gegenstände
-hier und später am Bohrplatz an.
+3D-Raum (Entwurf 70200): gelbgrüne Kacheln, darüber Klinker, grüne Stahlträger unter dem Dach, ein gelber Kettenzug. Linke Wand:
+Tür zum Werkstor, Spüle unter Glasbausteinen; Rückwand: Kaffeemaschinen und Becherstapel, Stahlregal mit dem Ladegerät,
+Ständerbohrmaschine; rechte Wand: Werkbank mit Schraubstock, darüber die Lochwand mit Werkzeug, Tür zum Materiallager; hinter der
+Kamera Spinde. Kowalke steht an der Werkbank. Er nimmt Gegenstände hier und später am Bohrplatz an.
 
 | Objekt | Aktion |
 |---|---|
 | Kowalke | Reden. Gegenstände geben (siehe unten). Wechselt an den Bohrplatz, sobald die Bohrung wieder läuft. |
-| Ladegerät im Regal | Akku (leer) benutzen: steckt. Ist geladen, sobald Martin die ABC GmbH einmal verlassen hat: Akku (geladen) nehmen. |
+| Ladegerät im Regal | Akku (leer) benutzen: steckt, Leuchte rot. Ist geladen (Leuchte grün), sobald Martin die ABC GmbH einmal verlassen hat: Akku (geladen) nehmen. |
 | Werkbank | Gewebeband nehmen. |
 | Kaffeeecke, Becherstapel | Becher nehmen (beliebig oft). |
 | Waschbecken | Becher benutzen: Becher mit Wasser. |
 | Tür | Materiallager |
-| Tür in der Rückwand | Verschlossen. Kowalke: „Da ist nur das alte Kabellager. Abgeschlossen, seit der Schlüssel weg ist.“ |
 
 An Kowalke geben:
 
 - Steigschutzläufer, kaputt → Steigschutzläufer, neu. „Die Feder ist angesägt. Den habe ich vor sechs
   Wochen geprüft, da war sie heil.“ (Hinweis 1)
-- Materialschein (unterschrieben) → Hydraulikschlauch (er holt ihn hinter dem Gitter).
-- Becher mit festem Brocken → er kippt Streusalz in den Spültank, die Bohrung läuft (nur wenn Martin vorher
+- Materialschein (unterschrieben) → Hydraulikschlauch (er geht sichtbar ins Lager und kommt mit dem Schlauch zurück).
+- Becher mit festem Brocken → er geht zum Werkstor hinaus und kippt Streusalz in den Spültank, man hört die Bohrung anlaufen (nur wenn Martin vorher
   den Brocken in klarem Wasser quellen sah).
 
 ### 3. Materiallager
 
-Ein Bildschirm. Tür zur Werkstatt in der linken Wand. Das linke Drittel der Rückwand ist gemauert, davor steht
-das Regal „Kleinteile“. Die rechten zwei Drittel der Rückwand sind das **Gitter** (grobes Drahtgitter vom Boden
-bis zur Decke, Gittertür mit Vorhängeschloss); dahinter liegt ein zweiter, dunklerer Lagerraum, in den man
-hineinsieht: links das Schlauchregal, in der Mitte das Fass, rechts die Palette. Martin kommt nie hinter das
-Gitter; Kowalke holt den Schlauch, während das Bild abblendet.
+3D-Raum (Entwurf 70300). Tür zur Werkstatt in der linken Wand, hinten links das Regal „Kleinteile“. Die rechten zwei Drittel trennt
+das **Gitter** ab (grobes Drahtgitter vom Boden bis zur Decke, Gittertür mit Vorhängeschloss); dahinter links die Schläuche, in der
+Mitte das Fass, rechts die Palette. Martin kommt nie hinter das Gitter. Hat Kowalke den Schlauch geholt, ist ein Haken leer; läuft
+die Bohrung, fehlen zwei Säcke. Das Fass ist beim Ansehen eine Nahansicht, auf dem Anhänger steht „LEER – Lieferung KW 47“.
 
 | Objekt | Aktion |
 |---|---|
@@ -319,7 +317,7 @@ Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der 
 ## Umstellung auf 3D (beschlossen am 25.12.2026)
 
 Der Stil bleibt der deutsche Betrieb der Siebzigerjahre, als Kontrast zur Innenerde; nur Röhre und Zug sind von der
-Sekte. Reihenfolge: Werkstor, Werkstatt mit Materiallager (Kowalke), Lohnbüro (Siebert), Maschinenhalle, Kammer mit
+Sekte. Fertig: Werkstor, Werkstatt mit Materiallager (Kowalke). Danach: Lohnbüro (Siebert), Maschinenhalle, Kammer mit
 Einfahrt (Brenner, Mirko), Brenners Büro. Dabei ändert sich:
 
 - **Schlauch und Versorgungsrohr:** Der Schlauch passt durch das Rohr, aber unten kann ihn keiner einbauen. Martin:
@@ -331,7 +329,6 @@ Einfahrt (Brenner, Mirko), Brenners Büro. Dabei ändert sich:
 - **Einfahrt** aus Martins Sicht durch das Bohrloch statt der zwei Videos.
 - **Heben:** Bohrarm, Träger und Kanthölzer bewegen sich als Teile des Raums.
 - **Nahansichten** (Tafel, Sprengplan, Sprengstoffbuch, Wartungsklappe, Foto) liegen in ihren Räumen.
-- **Grüne Tür** in der Rückwand der Werkstatt entfällt.
 
 ## Offen / Ideen
 

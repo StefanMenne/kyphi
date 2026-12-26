@@ -624,7 +624,7 @@ func abc_gmbh() -> void:
 	Game.add_item("drill_battery")
 	await act("charger", "drill_battery")
 	check(Abc.battery_state() == "charging", "Akku lädt")
-	await act("tape")
+	await act("duct_tape")
 	await act("cups")
 	await act("sink", "cup")
 	check(Game.has("cup_water"), "Becher mit Wasser")

@@ -45,7 +45,7 @@ func _run() -> void:
 		"inner_earth_kitchen": _check_inner_earth_kitchen, "inner_earth_canteen": _check_inner_earth_canteen,
 		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
-		"abc_station": _check_abc_station, "workshop": _check_workshop}
+		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store, "workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -788,6 +788,94 @@ func _check_abc_station() -> void:
 	await get_tree().create_timer(0.3).timeout
 	await shot("abc_near_board_zero")
 	room.leave_close_up()
+
+
+## Werkstatt der ABC GmbH: Ansichten, Ladegerät hinter der Klickfläche des Regals, Kowalke holt den Schlauch und geht mit dem
+## Salz hinaus (in Echtzeit, die Wege führen durch die Türen)
+func _check_abc_workshop() -> void:
+	main._load_room("abc_workshop", "abc_station")
+	var room: Room3D = main.room
+	Game.set_flag("abc_workshop_seen")
+	Game.set_flag("battery_at", 0)
+	Game.set_flag("abc_visits", 0)
+	room.refresh()
+	for v in [["wide", 0.0, 5.6, 0.0, 6.0, 4.5], ["coffee", -1.4, 1.6, 10.0, 8.0, 2.4], ["shelf", 0.3, 1.0, 0.0, 6.0, 2.0],
+			["bench", 1.2, 4.0, -50.0, 10.0, 2.6], ["sink", -1.6, 2.6, 80.0, 8.0, 2.6], ["store_door", 1.6, 5.0, -80.0, 6.0, 3.0],
+			["front", 0.0, 3.0, 175.0, 6.0, 2.4], ["roof", 0.0, 5.0, 10.0, -18.0, 4.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("abcw_" + v[0])
+		await _measure("Werkstatt ABC " + v[0])
+	for hid in ["charger", "shelf", "duct_tape"]:
+		await _check_clickable(hid)
+	expect(room._node("tool_led_red").visible and not room._node("tool_led_green").visible, "Akku lädt: Leuchte rot")
+	Game.set_flag("abc_visits", 1)
+	room.refresh()
+	expect(room._node("tool_led_green").visible and not room._node("tool_led_red").visible, "Akku voll: Leuchte grün")
+	main.player.position = room.find_hotspot("kowalke")["walk"]
+	room.camera.view(-30.0, 8.0, 2.4)
+	room.camera.snap()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abcw_kowalke")
+	Engine.time_scale = 2.0
+	var hose: MeshInstance3D = room.kowalke.parts["Kowalke_Hose"]
+	var done := [false]
+	(func(): await room.fetch_hose(); done[0] = true).call()
+	var seen_hose := false
+	var i := 0
+	while not done[0]:
+		await get_tree().create_timer(1.0).timeout
+		await shot("abcw_hose_%02d" % i)
+		i += 1
+		seen_hose = seen_hose or (hose.visible and room.kowalke.visible)
+	expect(seen_hose and not hose.visible and Game.flag("hose_fetched"), "Kowalke bringt den Schlauch")
+	expect(room.kowalke.position.distance_to(Vector3(room.KOWALKE_AT.x, 0, room.KOWALKE_AT.y)) < 0.05, "Kowalke steht wieder an der Werkbank")
+	done[0] = false
+	(func(): await room.start_rig(); done[0] = true).call()
+	i = 0
+	while not done[0]:
+		await get_tree().create_timer(1.0).timeout
+		await shot("abcw_salt_%02d" % i)
+		i += 1
+	Engine.time_scale = 1.0
+	expect(Abc.rig() == "running" and not room.is_active("kowalke"), "Kowalke ist an der Bohrung")
+	Game.reset()
+	main.in_game = true
+
+
+## Materiallager: Ansichten, hinter dem Gitter ist alles anzuklicken, Fass in der Nahansicht, Schlauch und Säcke fehlen später
+func _check_abc_store() -> void:
+	main._load_room("abc_store", "abc_workshop")
+	var room: Room3D = main.room
+	for v in [["wide", 0.0, 4.0, 0.0, 6.0, 4.0], ["shelf", -1.4, 0.9, 0.0, 14.0, 1.6], ["cage", 1.0, 2.4, 0.0, 6.0, 2.2],
+			["door", -1.4, 3.2, 90.0, 8.0, 2.6], ["front", 0.0, 3.0, 175.0, 8.0, 2.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("abcs_" + v[0])
+		await _measure("Materiallager " + v[0])
+	for hid in ["fuses", "hoses", "barrel", "pallet", "padlock", "grille", "shelf"]:
+		await _check_clickable(hid)
+	await room._look_at_barrel()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abcs_near_barrel")
+	expect(room.in_close_up() and room.is_active("barrel") and not room.is_active("grille"), "Nahansicht des Fasses")
+	room.leave_close_up()
+	Game.set_flag("hose_fetched")
+	Game.set_flag("rig", "running")
+	room.refresh()
+	expect(not room._node("tool_hose").visible and not room._node("tool_salt").visible, "Schlauch und zwei Säcke fehlen")
+	main.player.position = room.floor_point(Vector3(0.6, 0, 2.6))
+	room.camera.snap()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abcs_taken")
+	Game.reset()
+	main.in_game = true
 
 
 ## Aus einem Nachbarraum: Das Modell ist bereit, bis Martin an der Tür ist, und das Bild stockt nicht. Weit weg wird

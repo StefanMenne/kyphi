@@ -1,51 +1,92 @@
-extends Room
-## ABC GmbH: Werkstatt (concept/abc_gmbh.md, „Werkstatt“). Anderthalb Bildschirme: Tür zum Werkstor (links),
-## Kaffeeecke mit Spüle und Becherstapel, Stahlregal mit dem Ladegerät, verschlossene Tür in der Rückwand,
-## Werkbank mit Gewebeband und Lochwand, Tür zum Materiallager (rechts). Kowalke steht vor der Werkbank, bis die
-## Bohrung läuft (dann am Bohrplatz, Abc.kowalke_in_hall).
+extends Room3D
+## ABC GmbH: Werkstatt (concept/abc_gmbh.md, „Werkstatt“). Links die Tür zum Werkstor und die Spüle unter den Glasbausteinen,
+## hinten Kaffeeecke mit Becherstapel, Stahlregal mit dem Ladegerät und Ständerbohrmaschine, rechts Werkbank mit Gewebeband
+## und Lochwand und die Tür zum Materiallager. Kowalke steht an der Werkbank, bis die Bohrung läuft (dann am Bohrplatz,
+## Abc.kowalke_in_hall). Maße wie in kyphi-assets/rooms3d/abc_workshop/scene.py.
 
 const CUPS := ["cup", "cup_water", "cup_clay", "cup_salt_water", "cup_lump"]
+const KOWALKE := "res://assets/characters/kowalke3d/kowalke.glb"
+const RIG_START := preload("res://assets/sounds/drill_rig_start.ogg")
+## Kowalkes Platz an der Werkbank und seine Wege (x, z); hinter den Türen ist er nicht mehr zu sehen
+const KOWALKE_AT := Vector2(1.95, 3.0)
+const KOWALKE_YAW := -65.0
+const TO_STORE: PackedVector2Array = [Vector2(1.6, 4.3), Vector2(2.4, 5.25), Vector2(3.95, 5.25)]
+const TO_GATE: PackedVector2Array = [Vector2(1.5, 4.3), Vector2(-2.4, 5.0), Vector2(-3.95, 5.0)]
+const FLOOR: PackedVector2Array = [Vector2(-2.3, 1.0), Vector2(2.0, 1.0), Vector2(2.0, 4.35), Vector2(2.95, 4.5), Vector2(2.95, 5.85),
+	Vector2(-2.95, 5.85), Vector2(-2.95, 3.7), Vector2(-2.3, 3.6)]
+## Lauffläche, solange Kowalke an der Werkbank steht
+const FLOOR_KOWALKE: PackedVector2Array = [Vector2(-2.3, 1.0), Vector2(2.0, 1.0), Vector2(2.0, 2.2), Vector2(1.35, 2.5),
+	Vector2(1.35, 3.5), Vector2(2.0, 3.75), Vector2(2.0, 4.35), Vector2(2.95, 4.5), Vector2(2.95, 5.85), Vector2(-2.95, 5.85),
+	Vector2(-2.95, 3.7), Vector2(-2.3, 3.6)]
 
-var kowalke: Npc
+## So weit (Grad) schaut die Kamera an Martin vorbei, wenn Kowalke geht
+const PAST_MARTIN := 22.0
 
-
-func _init() -> void:
-	asset_dir = "abc_workshop"
+var kowalke: Npc3D
+var _sound := AudioStreamPlayer.new()
 
 
 func build() -> void:
-	tint = Color(1.0, 0.98, 0.94)
-	kowalke = add_npc("kowalke")
-	hotspot("door", "Tür zum Werkstor", "none")
+	camera_box = AABB(Vector3(-3.1, 0.25, 0.4), Vector3(6.2, 3.1, 5.75))      # vor den Spinden
+	camera.max_dist = 5.0
+	camera.min_pitch = -20.0
+	floor_poly = FLOOR
+	doors = {"door": -80.0, "store_door": 80.0}
+	entries = {
+		"": [Vector3(-0.6, 0, 4.2), 180.0, ""],
+		"abc_station": [Vector3(-2.7, 0, 5.0), 90.0, "door"],
+		"abc_store": [Vector3(2.7, 0, 5.25), -90.0, "store_door"],
+	}
+	walks = {"door": Vector2(-2.85, 5.05), "store_door": Vector2(2.85, 5.3), "kowalke": Vector2(0.85, 3.25), "sink": Vector2(-2.3, 2.15),
+		"cups": Vector2(-1.2, 1.0), "coffee": Vector2(-1.9, 1.0), "charger": Vector2(0.3, 1.0), "duct_tape": Vector2(2.0, 1.86),
+		"pegboard": Vector2(2.0, 2.0), "bench": Vector2(2.0, 2.0)}
+	containers = ["shelf"]
+	# Leuchtstofflampen, grünliches Licht aus den Glasbausteinen, Arbeitslampe über der Werkbank
+	martin_light(Vector3(-65, 25, 0), 0.55, Color(1.0, 0.97, 0.90))
+	martin_light(Vector3(-20, -90, 0), 0.25, Color(0.72, 0.95, 0.86))
+	martin_lamp(Vector3(2.6, 1.9, 1.9), 0.35, 2.2, Color(1.0, 0.80, 0.52))
+	kowalke = add_npc3d("kowalke", KOWALKE, Vector3(KOWALKE_AT.x, 0, KOWALKE_AT.y), KOWALKE_YAW)
+	kowalke.set_holding(false)
+	kowalke.parts["Kowalke_Hose"].hide()
+	_sound.stream = RIG_START
+	add_child(_sound)
+	hotspot("door", "Tür zum Werkstor", "hip")
 	hotspot("coffee", "Kaffeemaschine")
 	hotspot("cups", "Becherstapel")
 	hotspot("sink", "Spüle")
 	hotspot("shelf", "Stahlregal")
 	hotspot("charger", "Ladegerät")
-	hotspot("back_door", "Grüne Tür")
 	hotspot("pegboard", "Lochwand")
 	hotspot("bench", "Werkbank")
-	hotspot("tape", "Gewebeband")
-	hotspot("store_door", "Tür zum Materiallager", "none")
+	hotspot("duct_tape", "Gewebeband")
+	hotspot("store_door", "Tür zum Materiallager", "hip")
 	hotspot("kowalke", "Kowalke", "none")
-	set_verbs({"door": "go", "store_door": "go", "kowalke": "talk", "cups": "take", "tape": "take"})
+	set_verbs({"door": "go", "store_door": "go", "kowalke": "talk", "cups": "take", "duct_tape": "take"})
+	add_click_area(_node("tool_battery"), "charger")
+	add_click_area(_node("sink_table"), "sink")
+	add_click_area(_node("vise"), "bench")
 
 
 func refresh() -> void:
 	var b := Abc.battery_state()
-	layers["battery_charging"].visible = b == "charging"
-	layers["battery_ready"].visible = b == "ready"
-	layers["tape_taken"].visible = Game.flag("took_duct_tape")
-	kowalke.visible = not Abc.kowalke_in_hall()
-	var hs = find_hotspot("kowalke")
-	hs["area"] = Rect2(kowalke.position, kowalke.texture.get_size())
+	show_part("tool_battery", b != "")
+	show_part("tool_led_red", b == "charging")
+	show_part("tool_led_green", b == "ready")
+	show_thing("duct_tape", is_active("duct_tape"))
+	_show_kowalke(not Abc.kowalke_in_hall())
+
+
+func _show_kowalke(on: bool) -> void:
+	kowalke.visible = on
+	kowalke.body.collision_layer = 1 if on else 0
+	floor_poly = FLOOR_KOWALKE if on else FLOOR
 
 
 func is_active(hid: String) -> bool:
 	match hid:
 		"kowalke":
 			return kowalke.visible
-		"tape":
+		"duct_tape":
 			return not Game.flag("took_duct_tape")
 	return true
 
@@ -54,6 +95,55 @@ func on_enter(_from: String) -> void:
 	if not Game.flag("abc_workshop_seen"):
 		Game.set_flag("abc_workshop_seen")
 		await say("Eine Werkstatt wie aus dem Lehrbuch. Und ein Werkmeister wie aus dem Lehrbuch.")
+
+
+## Kowalke verlässt den Raum durch eine Tür, die Kamera schaut ihm an Martin vorbei nach
+func _kowalke_leaves(route: PackedVector2Array, door: String) -> void:
+	var to: Vector3 = _things[door]["center"] - Game.main.player.position
+	var yaw := rad_to_deg(atan2(-to.x, -to.z))
+	camera.view(yaw + signf(yaw) * PAST_MARTIN, 12.0, 3.0)
+	await kowalke.walk(route.slice(0, 2), kowalke.rotation_degrees.y)
+	await _open(door)
+	await kowalke.walk(route.slice(2), kowalke.rotation_degrees.y)
+	kowalke.hide()
+	_swing(door, 0.0)
+
+
+func _open(door: String) -> void:
+	_swing(door, doors[door])
+	await Game.wait(DOOR_TIME * 0.6)
+
+
+## Kowalke geht ins Materiallager und kommt mit dem Schlauch zurück (Abc.give_kowalke)
+func fetch_hose() -> void:
+	var before := camera.aim()
+	await _kowalke_leaves(TO_STORE, "store_door")
+	Game.set_flag("hose_fetched")
+	await Game.wait(2.0)
+	kowalke.parts["Kowalke_Hose"].show()
+	kowalke.set_holding(true)
+	await _open("store_door")
+	kowalke.show()
+	var back := TO_STORE.slice(0, 2)
+	back.reverse()
+	await kowalke.walk(back.slice(0, 1), -90.0)
+	_swing("store_door", 0.0)
+	await kowalke.walk(back.slice(1) + PackedVector2Array([KOWALKE_AT]), KOWALKE_YAW)
+	kowalke.turn_to(Game.main.player.position)
+	camera.view(before.x, before.y, 3.0)
+	await Game.wait(0.8)
+	kowalke.parts["Kowalke_Hose"].hide()
+	await kowalke.set_holding(false, 0.4)
+
+
+## Kowalke geht mit dem Salz zur Bohrung, dann ist sie zu hören (Abc.give_kowalke)
+func start_rig() -> void:
+	await _kowalke_leaves(TO_GATE, "door")
+	Game.set_flag("rig", "running")
+	refresh()
+	await Game.wait(1.5)
+	if not Game.fast:
+		_sound.play()
 
 
 func look(hid: String) -> void:
@@ -76,13 +166,11 @@ func look(hid: String) -> void:
 					await say("Ein Ladegerät für Akkuwerkzeug. Dieselbe Bauart wie mein Akkuschrauber.")
 		"shelf":
 			await say("Werkzeugkoffer, Kisten, ein Ladegerät.")
-		"back_door":
-			await say("Eine grüne Stahltür in der Rückwand. Abgeschlossen.")
 		"pegboard":
 			await say("Schraubenschlüssel, der Größe nach. Hier hat jemand Ordnung.")
 		"bench":
 			await say("Eine lange Werkbank mit Schraubstock.")
-		"tape":
+		"duct_tape":
 			await say("Eine Rolle Gewebeband.")
 		"store_door":
 			await say("Die Tür zum Materiallager.")
@@ -95,11 +183,13 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"door":
-			await go("abc_station")
+			await go("abc_station", hid)
 		"store_door":
-			await go("abc_store")
+			await go("abc_store", hid)
 		"kowalke":
+			kowalke.turn_to(Game.main.player.position)
 			await Abc.talk_kowalke()
+			kowalke.turn_back()
 		"cups":
 			await take_cup()
 		"coffee":
@@ -108,12 +198,8 @@ func use(hid: String) -> void:
 			await refuse("Meine Hände sind sauber genug.")
 		"charger":
 			await use_charger()
-		"tape":
+		"duct_tape":
 			await take("duct_tape", "Gewebeband. Kann man immer brauchen.")
-		"back_door":
-			await refuse("Abgeschlossen.")
-			if kowalke.visible:
-				await Game.say("kowalke", "Da ist nur das alte Kabellager. Abgeschlossen, seit der Schlüssel weg ist.")
 		"shelf", "bench", "pegboard":
 			await refuse("Das ist Kowalkes Werkzeug. Das lasse ich hier.")
 		_:
@@ -123,8 +209,10 @@ func use(hid: String) -> void:
 func use_item(hid: String, item: String) -> void:
 	match [hid, item]:
 		["kowalke", _]:
+			kowalke.turn_to(Game.main.player.position)
 			if not await Abc.give_kowalke(item, self):
 				await Game.say("kowalke", "Was soll ich damit?")
+			kowalke.turn_back()
 		["charger", "drill_battery"]:
 			await Game.main.flush_gesture()
 			Game.remove_item("drill_battery")

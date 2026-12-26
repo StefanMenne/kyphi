@@ -3,6 +3,14 @@
   "file": "abc_station-v1.glb",
   "sha256": "57bb6054cee72f8cbc1b6de2a7426a82b35054fcbdccf20b4e626c19e28e5ebb"
  },
+ "abc_store": {
+  "file": "abc_store-v1.glb",
+  "sha256": "25088faa3909d74a943759ab5a0a7c49080f73258ea37ea00d93b6ff6efe2870"
+ },
+ "abc_workshop": {
+  "file": "abc_workshop-v1.glb",
+  "sha256": "67232e924e9b5bad4c2eee14bc29ca5e9c8802a6baf7f3cb83fa9f739a4b4a17"
+ },
  "altar_room": {
   "file": "altar_room-v1.glb",
   "sha256": "9680a4dfb2db3994131e000ce2de959f351f65f366aa26ec2e38f8f49772204c"

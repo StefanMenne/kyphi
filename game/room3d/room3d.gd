@@ -24,6 +24,9 @@ var camera := Room3DCamera.new()
 ## Laufpunkte (x, z), wo der nächste Punkt der Lauffläche nicht passt: hid -> Vector2
 var walks := {}
 
+## Hotspots, in denen oder hinter denen andere liegen (Regal, Gitter): ein Klick meint zuerst das, was darin liegt
+var containers: Array[String] = []
+
 var _model: Node3D
 ## Am Boden gespiegeltes zweites Modell (mirror_in_floor) oder null
 var _mirror: Node3D
@@ -391,6 +394,17 @@ func _over_ground(p: Vector3) -> bool:
 
 ## through: Körper, durch die der Klick hindurchgeht
 func hotspot_at(mouse: Vector2, through: Array[RID] = []) -> Variant:
+	if not containers.is_empty():
+		var shells: Array[RID] = []
+		for hid in containers:
+			shells.append((_things[hid]["body"] as StaticBody3D).get_rid())
+		var inside = _hit(mouse, through + shells)
+		if inside:
+			return inside
+	return _hit(mouse, through)
+
+
+func _hit(mouse: Vector2, through: Array[RID]) -> Variant:
 	var from := camera.global_position
 	var q := PhysicsRayQueryParameters3D.create(from, from + camera.ray(mouse) * 30.0)
 	q.exclude = through

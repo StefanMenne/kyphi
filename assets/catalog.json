@@ -476,71 +476,6 @@
   }
  },
  "scenes": {
-  "abc_workshop": {
-   "name": "ABC GmbH: Werkstatt",
-   "background": "scenes/abc_workshop/background.png",
-   "size": [
-    2048,
-    768
-   ],
-   "layers": {
-    "battery_charging": {
-     "name": "Akku lädt",
-     "type": "state",
-     "file": "scenes/abc_workshop/sprites/battery_charging.png",
-     "x": 901,
-     "y": 284,
-     "w": 174,
-     "h": 141
-    },
-    "battery_ready": {
-     "name": "Akku geladen",
-     "type": "state",
-     "file": "scenes/abc_workshop/sprites/battery_ready.png",
-     "x": 901,
-     "y": 284,
-     "w": 174,
-     "h": 141
-    },
-    "tape_taken": {
-     "name": "Gewebeband weg",
-     "type": "state",
-     "file": "scenes/abc_workshop/sprites/tape_taken.png",
-     "x": 1474,
-     "y": 418,
-     "w": 126,
-     "h": 62
-    }
-   }
-  },
-  "abc_store": {
-   "name": "ABC GmbH: Materiallager",
-   "background": "scenes/abc_store/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "hose_taken": {
-     "name": "ein Schlauch weg",
-     "type": "state",
-     "file": "scenes/abc_store/sprites/hose_taken.png",
-     "x": 827,
-     "y": 260,
-     "w": 179,
-     "h": 206
-    },
-    "salt_taken": {
-     "name": "zwei Säcke weniger",
-     "type": "state",
-     "file": "scenes/abc_store/sprites/salt_taken.png",
-     "x": 1158,
-     "y": 347,
-     "w": 186,
-     "h": 277
-    }
-   }
-  },
   "abc_payroll_office": {
    "name": "ABC GmbH: Lohnbüro",
    "background": "scenes/abc_payroll_office/background.png",
@@ -4197,10 +4132,6 @@
      "file": "voices/martin/werkzeugkoffer_kisten_ein_ladegerat.wav",
      "text": "Werkzeugkoffer, Kisten, ein Ladegerät."
     },
-    "eine_grune_stahltur_in_der": {
-     "file": "voices/martin/eine_grune_stahltur_in_der.wav",
-     "text": "Eine grüne Stahltür in der Rückwand. Abgeschlossen."
-    },
     "schraubenschlussel_der_grosse_nach_hier": {
      "file": "voices/martin/schraubenschlussel_der_grosse_nach_hier.wav",
      "text": "Schraubenschlüssel, der Größe nach. Hier hat jemand Ordnung."
@@ -6119,10 +6050,6 @@
      "file": "voices/kowalke/aber_salz_ist_salz_streusalz.wav",
      "text": "Aber Salz ist Salz. Streusalz haben wir palettenweise!"
     },
-    "sie_lauft_der_meissel_ist": {
-     "file": "voices/kowalke/sie_lauft_der_meissel_ist.wav",
-     "text": "Sie läuft! Der Meißel ist frei! Das dauert jetzt noch, bis wir unten sind."
-    },
     "ich_gehe_an_die_anlage": {
      "file": "voices/kowalke/ich_gehe_an_die_anlage.wav",
      "text": "Ich gehe an die Anlage. Wenn Sie mich brauchen: am Bohrplatz."
@@ -6202,10 +6129,6 @@
     "schlauch_glykol_helm_arme_nach": {
      "file": "voices/kowalke/schlauch_glykol_helm_arme_nach.wav",
      "text": "Schlauch, Glykol, Helm. Arme nach oben. Und nicht an den Wänden festhalten."
-    },
-    "da_ist_nur_das_alte": {
-     "file": "voices/kowalke/da_ist_nur_das_alte.wav",
-     "text": "Da ist nur das alte Kabellager. Abgeschlossen, seit der Schlüssel weg ist."
     }
    }
   },
