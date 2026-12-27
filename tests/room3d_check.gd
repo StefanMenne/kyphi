@@ -45,7 +45,8 @@ func _run() -> void:
 		"inner_earth_kitchen": _check_inner_earth_kitchen, "inner_earth_canteen": _check_inner_earth_canteen,
 		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
-		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store, "workshop": _check_workshop}
+		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
+		"abc_payroll_office": _check_abc_payroll_office, "workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -874,6 +875,60 @@ func _check_abc_store() -> void:
 	room.camera.snap()
 	await get_tree().create_timer(0.3).timeout
 	await shot("abcs_taken")
+	Game.reset()
+	main.in_game = true
+
+
+func _check_abc_payroll_office() -> void:
+	main._load_room("abc_payroll_office", "abc_station")
+	var room: Room3D = main.room
+	for v in [["wide", -0.2, 3.9, 0.0, 6.0, 3.4], ["counter", -0.45, 2.9, 0.0, 10.0, 1.9], ["boss", 1.9, 1.6, 0.0, 6.0, 2.6],
+			["door", -1.4, 4.0, 80.0, 6.0, 2.8], ["front", 0.4, 3.4, 170.0, 8.0, 2.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("abcp_" + v[0])
+		await _measure("Lohnbüro " + v[0])
+	for hid in ["siebert", "typewriter", "binders", "board", "notice", "manager_door", "plant", "door"]:
+		await _check_clickable(hid)
+	expect(not room._node("tool_report").visible and room._node("manager_door").rotation.y == 0.0, "vor der Rettung: keine Anzeige, Tür zu")
+	for hid in ["board", "notice"]:
+		await room._look_near(hid)
+		await get_tree().create_timer(0.3).timeout
+		await shot("abcp_near_" + hid)
+		expect(room.in_close_up() and room.is_active(hid) and not room.is_active("siebert"), "Nahansicht " + hid)
+		room.leave_close_up()
+	# Siebert tippt, stempelt und legt den Schein in die Durchreiche
+	main.player.position = room.floor_point(Vector3(0.35, 0, 2.95))
+	room.camera.view(8.0, 6.0, 1.8)
+	room.camera.snap()
+	room._write_slip()
+	await get_tree().create_timer(2.0).timeout
+	await shot("abcp_typing")
+	expect(room._node("tool_slip").visible, "Schein in der Maschine")
+	while not room.siebert.parts["Siebert_Stamp"].visible:
+		await get_tree().process_frame
+	await get_tree().create_timer(0.8).timeout
+	await shot("abcp_stamp")
+	while not room._node("tool_slip_tray").visible:
+		await get_tree().process_frame
+	await shot("abcp_tray")
+	expect(not room._node("tool_slip_desk").visible and not room._node("tool_slip_stamped").visible and not room.siebert.parts["Siebert_Stamp"].visible, "Schein nur noch in der Durchreiche")
+	Game.set_flag("rescued")
+	room.refresh()
+	expect(room._node("tool_report").visible and room._node("manager_door").rotation.y < -1.0, "nach der Rettung: Anzeige liegt da, Tür offen")
+	await _check_clickable("tool_report")
+	await room._look_near("tool_report")
+	await get_tree().create_timer(0.3).timeout
+	await shot("abcp_near_report")
+	room.leave_close_up()
+	main.player.position = room.floor_point(Vector3(1.9, 0, 2.2))
+	room.camera.view(0.0, 6.0, 2.6)
+	room.camera.snap()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abcp_open")
 	Game.reset()
 	main.in_game = true
 

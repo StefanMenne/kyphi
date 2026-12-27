@@ -1,13 +1,15 @@
 class_name Npc3D
 extends Node3D
-## Figur, die in einem 3D-Raum an ihrem Platz steht (Pjotr, Frau Ackermann) oder sitzt (Gast der Kantine, set_sitting):
+## Figur, die in einem 3D-Raum an ihrem Platz steht (Pjotr, Frau Ackermann) oder sitzt (Gast der Kantine, Siebert, set_sitting):
 ## eigenes Modell an Martins Skelett, Bewegungen aus martin.glb. Beim Sprechen (talking) gestikuliert sie, turn_to()
 ## wendet sie jemandem zu, walk() lässt sie gehen. Anlegen mit Room3D.add_npc3d().
 ## Im GLB: Meshes <Name>, <Name>_Mouth (Mund-Aufkleber) und weitere Teile; freiwillig eine Animation, mit der der rechte
-## Arm etwas hält: Sekunde 0 Ruhe, Sekunde 1 angehoben (Pjotr trinkt, Frau Ackermann zündet das Feuerzeug an).
+## Arm etwas hält: Sekunde 0 Ruhe, Sekunde 1 angehoben (Pjotr trinkt, Frau Ackermann zündet das Feuerzeug an),
+## und die Animation „Type“: beide Hände arbeiten in Schleife (Siebert tippt, set_typing).
 
 const IDLE := "Idle_Subtle"
 const TALK := "Idle_Talking"
+const TYPE := "Type"
 const SIT_IDLE := "Sitting_Idle"
 const SIT_TALK := "Sitting_Talking"
 const SIT_DOWN := "Sitting_Enter"
@@ -34,6 +36,7 @@ var _room: Room3D
 var _anim: AnimationPlayer
 var _mouth: Mouth3D
 var _hold: ArmPose
+var _typing: ArmPose
 var _lift_in := 6.0
 var _lifting: Tween
 var _home := 0.0
@@ -62,9 +65,15 @@ func _init(glb: String, room: Room3D, size := 1.0) -> void:
 		else:
 			meshes.append(parts[n])
 	var own: AnimationPlayer = figure.find_child("AnimationPlayer", true, false)
-	if own and not own.get_animation_list().is_empty():
-		_hold = ArmPose.new(own.get_animation(own.get_animation_list()[0]))
-		skel.add_child(_hold)
+	for a in own.get_animation_list() if own else PackedStringArray():
+		var arm := ArmPose.new(own.get_animation(a))
+		skel.add_child(arm)
+		if a == TYPE:
+			arm.loop = true
+			arm.active = false
+			_typing = arm
+		else:
+			_hold = arm
 	figure.free()
 	add_child(SoftShadow.new(skel, func(_p: Vector2) -> float: return position.y))
 	for a in [IDLE, TALK, SIT_IDLE, SIT_TALK, Martin3D.WALK]:
@@ -157,16 +166,40 @@ func _process(dt: float) -> void:
 ## Hält die Figur etwas in der Hand? Sonst bewegt sich der Arm wie der übrige Körper.
 ## time: s, in denen der Arm weich in die andere Haltung übergeht
 func set_holding(on: bool, time := 0.0) -> void:
+	_lift_in = maxf(_lift_in, 4.0)
+	await _blend(_hold, on, time)
+
+
+## Mit beiden Händen tippen (Animation „Type“)
+func set_typing(on: bool, time := 0.5) -> void:
+	await _blend(_typing, on, time)
+
+
+func _blend(arm: ArmPose, on: bool, time: float) -> void:
 	if time > 0.0:
-		_hold.active = true
-		await create_tween().tween_property(_hold, "influence", 1.0 if on else 0.0, time).finished
-	_hold.influence = 1.0
-	_hold.active = on
+		if on:
+			arm.influence = 0.0
+		arm.active = true
+		await create_tween().tween_property(arm, "influence", 1.0 if on else 0.0, time).finished
+	arm.influence = 1.0
+	arm.active = on
 
 
 ## 0 Ruhe, 1 ganz angehoben
 func lifted() -> float:
 	return _hold.time
+
+
+## Einmal in die angehobene Haltung und zurück (s); at_top läuft an der Umkehr
+func lift_once(there: float, back: float, at_top: Callable) -> void:
+	if _lifting:
+		_lifting.kill()
+	_lifting = create_tween().set_trans(Tween.TRANS_SINE)
+	_lifting.tween_property(_hold, "time", 1.0, there)
+	_lifting.tween_callback(at_top)
+	_lifting.tween_interval(0.15)
+	_lifting.tween_property(_hold, "time", 0.0, back)
+	await _lifting.finished
 
 
 ## Ab und zu anheben, aber nicht beim Reden

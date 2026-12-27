@@ -476,25 +476,6 @@
   }
  },
  "scenes": {
-  "abc_payroll_office": {
-   "name": "ABC GmbH: Lohnbüro",
-   "background": "scenes/abc_payroll_office/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "desk": {
-     "name": "Schreibtisch",
-     "type": "foreground",
-     "file": "scenes/abc_payroll_office/sprites/desk.png",
-     "x": 391,
-     "y": 408,
-     "w": 502,
-     "h": 282
-    }
-   }
-  },
   "abc_manager_office": {
    "name": "ABC GmbH: Brenners Büro",
    "background": "scenes/abc_manager_office/background.png",
@@ -5539,6 +5520,14 @@
     "abc_sign_use": {
      "file": "voices/martin/abc_sign_use.wav",
      "text": "Da komme ich ohne Leiter nicht hinauf."
+    },
+    "abc_report": {
+     "file": "voices/martin/abc_report.wav",
+     "text": "Die Unfallanzeige. Am 21., Frühschicht, mit Zünderdrähten in der Firste. Jetzt ist es aktenkundig."
+    },
+    "abc_report_use": {
+     "file": "voices/martin/abc_report_use.wav",
+     "text": "Das Original bleibt bei Siebert."
     }
    }
   },

@@ -1,4 +1,8 @@
 {
+ "abc_payroll_office": {
+  "file": "abc_payroll_office-v1.glb",
+  "sha256": "d6172977d5f4eb43b46dbe76b9d7fcc61ec9fd1e01287a12a1a21ef08350b5d4"
+ },
  "abc_station": {
   "file": "abc_station-v1.glb",
   "sha256": "57bb6054cee72f8cbc1b6de2a7426a82b35054fcbdccf20b4e626c19e28e5ebb"

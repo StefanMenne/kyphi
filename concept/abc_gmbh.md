@@ -68,7 +68,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Werkstor (Bahnhof) | `abc_station` | 3D-Raum | – | – |
 | Werkstatt | `abc_workshop` | 3D-Raum | – | – |
 | Materiallager | `abc_store` | 3D-Raum | – | – |
-| Lohnbüro | `abc_payroll_office` | 1344×768 | 1 | normal |
+| Lohnbüro | `abc_payroll_office` | 3D-Raum | – | – |
 | Maschinenhalle | `abc_machine_hall` | 2944×768 | 2,2, scrollt | mittel, etwa 230 / 320 px |
 | Kammer in Stollen 7 | `abc_chamber` | 2048×768 | 1,5, scrollt | normal |
 | Brenners Büro | `abc_manager_office` | 1344×768 | 1 | normal |
@@ -149,17 +149,18 @@ die Bohrung, fehlen zwei Säcke. Das Fass ist beim Ansehen eine Nahansicht, auf 
 
 ### 4. Lohnbüro
 
-Ein Bildschirm, Eichenfurnier und brauner Teppich. Von links nach rechts: Tür zum Werkstor (linke Wand); an der
-Rückwand das Schwarze Brett mit der Beitragsliste und daneben der einzelne Aushang; in der Mitte Sieberts
-Schreibtisch, dem Betrachter zugewandt, dahinter das Regal mit den Ordnern; in der rechten Wand die gepolsterte
-Tür „Betriebsleitung“. Siebert sitzt hinter dem Schreibtisch.
+3D-Raum (Entwurf 73201): senfgelbe Tapete über Eichentäfelung, brauner Linoleumboden. Linke Wand: Tür zum Werkstor, Schwarzes
+Brett mit der Beitragsliste, daneben der einzelne Aushang. Hinten Sieberts Schalter: Eichentresen mit Glasscheibe, Sprechring und
+Durchreiche aus Messing; dahinter sitzt Siebert auf einem Podest am Schreibtisch vor dem Regal mit den Ordnern. Hinten rechts die
+gepolsterte Tür „Betriebsleitung“, davor der Gummibaum.
 
 | Objekt | Aktion |
 |---|---|
-| Siebert | Reden. Stellt den Materialschein aus, sobald Martin von Brenner weiß, dass er den Schlauch braucht. „Unterschrift Betriebsleiter. Vorschrift ist Vorschrift.“ |
-| Beitragsliste an der Wand | Ansehen: „666 – Rückstand 26 Monate“. Siebert will kassieren (Gag, offen). |
-| Aushang „Verschüttetsein: Arbeitszeit oder Bereitschaft?“ | Ansehen (Gag). |
-| Tür „Betriebsleitung“ | Zu. Nach der Rettung offen: Brenners Büro. |
+| Siebert | Reden. Stellt den Materialschein aus, sobald Martin von Brenner weiß, dass er den Schlauch braucht: Er tippt ihn, stempelt ihn und legt ihn in die Durchreiche. „Unterschrift Betriebsleiter. Vorschrift ist Vorschrift.“ |
+| Beitragsliste an der Wand | Ansehen (Nahansicht): „666 – Rückstand 26 Monate“. Siebert will kassieren (Gag, offen). |
+| Aushang „Verschüttetsein: Arbeitszeit oder Bereitschaft?“ | Ansehen (Nahansicht, Gag). |
+| Unfallanzeige | Liegt nach der Rettung auf Sieberts Schreibtisch. Ansehen (Nahansicht): am 21., Zünderdrähte in der Firste. Den Durchschlag gibt Siebert, sobald Brenner ihn erwähnt hat. |
+| Tür „Betriebsleitung“ | Zu. Nach der Rettung steht sie offen: Brenners Büro. |
 
 ### 5. Maschinenhalle (scrollend)
 

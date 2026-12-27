@@ -1,33 +1,121 @@
-extends Room
-## ABC GmbH: Lohnbüro (concept/abc_gmbh.md, „Lohnbüro“). Tür zum Werkstor links, Schwarzes Brett mit der
-## Beitragsliste und der einzelne Aushang, Sieberts Schreibtisch (Vordergrund vor Siebert), Regal mit Ordnern,
-## rechts die gepolsterte Tür „Betriebsleitung“ (erst nach der Rettung offen).
+extends Room3D
+## ABC GmbH: Lohnbüro (concept/abc_gmbh.md, „Lohnbüro“). Links die Tür zum Werkstor, das Schwarze Brett mit der Beitragsliste und
+## der einzelne Aushang (beide Nahansichten); hinten Sieberts Schalter: Siebert sitzt hinter der Scheibe, tippt und stempelt den
+## Materialschein und legt ihn in die Durchreiche. Hinten rechts die gepolsterte Tür „Betriebsleitung“, nach der Rettung offen;
+## dann liegt bei Siebert auch die Unfallanzeige (Nahansicht).
+## Maße wie in kyphi-assets/rooms3d/abc_payroll_office/scene.py.
 
-var siebert: Npc
+const SIEBERT := "res://assets/characters/siebert3d/siebert.glb"
+const TYPING := preload("res://assets/sounds/typewriter.ogg")
+const STAMP := preload("res://assets/sounds/rubber_stamp.ogg")
+## Höhe des Podests hinter dem Schalter, Sieberts Füße (x, z)
+const STEP := 0.24
+const SIEBERT_AT := Vector2(-0.6, 1.45)
+const COUNTER := AABB(Vector3(-3.0, 0, 0), Vector3(4.2, 2.75, 2.55))
+const GLASS_ALPHA := 0.10
+const MANAGER_DOOR_OPEN := -78.0
+## Nahansichten: Hotspot -> [Kamera, Blickpunkt]
+const VIEWS := {
+	"board": [Vector3(-1.72, 1.50, 3.45), Vector3(-3.0, 1.50, 3.45)],
+	"notice": [Vector3(-2.42, 1.52, 2.74), Vector3(-3.0, 1.52, 2.74)],
+	"tool_report": [Vector3(0.28, 1.40, 1.90), Vector3(0.28, 0.98, 1.72)],
+}
 
-
-func _init() -> void:
-	asset_dir = "abc_payroll_office"
+var siebert: Npc3D
+## Hotspot der offenen Nahansicht
+var _near := ""
+var _sound := AudioStreamPlayer.new()
 
 
 func build() -> void:
-	tint = Color(1.0, 0.95, 0.88)
-	siebert = add_npc("siebert")
-	layers["desk"].visible = true
-	hotspot("door", "Tür zum Werkstor", "none")
-	hotspot("board", "Beitragsliste")
-	hotspot("notice", "Aushang")
+	camera_box = AABB(Vector3(-2.8, 0.25, 0.3), Vector3(5.6, 2.3, 5.0))
+	camera.max_dist = 3.6
+	camera.solids = [COUNTER]
+	floor_poly = PackedVector2Array([Vector2(-2.7, 2.8), Vector2(1.5, 2.8), Vector2(1.5, 0.5), Vector2(2.3, 0.5), Vector2(2.3, 5.2),
+		Vector2(-2.7, 5.2)])
+	doors = {"door": -80.0}
+	entries = {
+		"": [Vector3(-0.4, 0, 3.7), 180.0, ""],
+		"abc_station": [Vector3(-2.55, 0, 4.45), 90.0, "door"],
+		"abc_manager_office": [Vector3(1.95, 0, 0.95), 0.0, ""],
+	}
+	# Bei Siebert steht Martin rechts, sonst verdeckt er Schreibmaschine und Schein
+	walks = {"door": Vector2(-2.65, 4.45), "board": Vector2(-2.25, 3.55), "notice": Vector2(-2.4, 2.85), "siebert": Vector2(0.35, 2.85),
+		"typewriter": Vector2(-0.6, 2.85), "tool_report": Vector2(0.28, 2.85), "binders": Vector2(0.7, 2.85), "manager_door": Vector2(1.95, 0.6),
+		"plant": Vector2(2.1, 1.9)}
+	martin_light(Vector3(-65, 20, 0), 0.5, Color(1.0, 0.92, 0.76))
+	martin_light(Vector3(-20, 165, 0), 0.25, Color(1.0, 0.90, 0.74))
+	martin_lamp(Vector3(-1.5, 1.35, 1.8), 0.4, 1.6, Color(1.0, 0.80, 0.52))
+	siebert = add_npc3d("siebert", SIEBERT, Vector3(SIEBERT_AT.x, STEP, SIEBERT_AT.y), 0.0)
+	siebert.set_sitting(true)
+	siebert.set_holding(false)
+	siebert.parts["Siebert_Stamp"].hide()
+	add_child(_sound)
+	hotspot("door", "Tür zum Werkstor", "hip")
+	hotspot("board", "Beitragsliste", "none")
+	hotspot("notice", "Aushang", "none")
 	hotspot("binders", "Ordner")
 	hotspot("typewriter", "Schreibmaschine")
+	hotspot("tool_report", "Unfallanzeige", "none")
 	hotspot("siebert", "Siebert", "none")
 	hotspot("manager_door", "Gepolsterte Tür „Betriebsleitung“", "none")
 	hotspot("plant", "Gummibaum")
 	set_verbs({"door": "go", "manager_door": "go", "siebert": "talk"})
+	var glass := _node("tool_glass").material_override as StandardMaterial3D
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.cull_mode = BaseMaterial3D.CULL_DISABLED
+	glass.albedo_color.a = GLASS_ALPHA
+	for part in ["tool_slip", "tool_slip_desk", "tool_slip_stamped", "tool_slip_tray"]:
+		show_part(part, false)
 
 
 func refresh() -> void:
-	var hs = find_hotspot("siebert")
-	hs["area"] = Rect2(siebert.position, Vector2(siebert.texture.get_width(), 120))
+	show_thing("tool_report", Abc.rescued())
+	_node("manager_door").rotation.y = deg_to_rad(MANAGER_DOOR_OPEN if Abc.rescued() else 0.0)
+
+
+func is_active(hid: String) -> bool:
+	if in_close_up():
+		return hid == _near
+	return (hid != "tool_report" or Abc.rescued()) and super(hid)
+
+
+## Nahansicht: Martin geht erst hin
+func _look_near(hid: String) -> void:
+	if in_close_up():
+		return
+	var player: Martin3D = Game.main.player
+	if not await player.walk_to(find_hotspot(hid)["walk"]):
+		return
+	await player.face(_things[hid]["center"])
+	_near = hid
+	enter_close_up(Transform3D(Basis.IDENTITY, VIEWS[hid][0]).looking_at(VIEWS[hid][1]))
+
+
+## Siebert tippt den Materialschein, stempelt ihn und legt ihn in die Durchreiche
+func _write_slip() -> void:
+	if Game.fast:
+		return
+	show_part("tool_slip", true)
+	await siebert.set_typing(true)
+	_sound.stream = TYPING
+	_sound.play()
+	await _sound.finished
+	await siebert.set_typing(false)
+	show_part("tool_slip", false)
+	show_part("tool_slip_desk", true)
+	siebert.parts["Siebert_Stamp"].show()
+	await siebert.set_holding(true, 0.5)
+	await siebert.lift_once(0.25, 0.4, func() -> void:
+		show_part("tool_slip_desk", false)
+		show_part("tool_slip_stamped", true)
+		_sound.stream = STAMP
+		_sound.play())
+	await siebert.set_holding(false, 0.5)
+	siebert.parts["Siebert_Stamp"].hide()
+	show_part("tool_slip_stamped", false)
+	show_part("tool_slip_tray", true)
+	await get_tree().create_timer(0.5).timeout
 
 
 func on_enter(_from: String) -> void:
@@ -43,7 +131,7 @@ func look(hid: String) -> void:
 		"door":
 			await say("Die Tür zum Werkstor.")
 		"board":
-			await Game.note("Beitragsliste\n\n…\n663 – bezahlt\n664 – bezahlt\n665 – bezahlt\n666 – Rückstand 26 Monate\n667 – bezahlt\n…")
+			await _look_near(hid)
 			await say("666. Das ist die Nummer auf meiner Karte.")
 			if not Game.flag("dues_gag"):
 				Game.set_flag("dues_gag")
@@ -51,10 +139,13 @@ func look(hid: String) -> void:
 				await say("Ich habe die Karte gefunden.")
 				await Game.say("siebert", "Wer die Karte hat, hat die Beiträge. So steht es in der Satzung.")
 		"notice":
-			await Game.note("Rundschreiben der Zentrale\n\nVerschüttetsein: Arbeitszeit oder Bereitschaft?\nDie Klärung ist eingeleitet.")
+			await _look_near(hid)
 			await say("Für Brenner und Mirko hoffe ich auf Arbeitszeit.")
 		"binders":
 			await say("Ordner, nach Jahren. Der älteste ist von 1974.")
+		"tool_report":
+			await _look_near(hid)
+			await say("Die Unfallanzeige. Am 21., Frühschicht, mit Zünderdrähten in der Firste. Jetzt ist es aktenkundig.")
 		"typewriter":
 			await say("Eine Schreibmaschine. Sie ist warm.")
 		"siebert":
@@ -73,7 +164,7 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"door":
-			await go("abc_station")
+			await go("abc_station", hid)
 		"manager_door":
 			if Abc.rescued():
 				await go("abc_manager_office")
@@ -86,6 +177,8 @@ func use(hid: String) -> void:
 			await talk_siebert()
 		"board", "notice":
 			await refuse("Das bleibt hängen.")
+		"tool_report":
+			await refuse("Das Original bleibt bei Siebert.")
 		"binders":
 			await refuse("Die sind Sieberts Heiligtum.")
 		"typewriter":
@@ -128,14 +221,15 @@ func talk_siebert() -> void:
 			"Ich brauche einen Materialschein.":
 				await Game.say("siebert", "Wofür?")
 				await say("Für einen Hydraulikschlauch. Für Brenner. Unten.")
-				await Game.main.flush_gesture()
+				await _write_slip()
+				await Game.main.player.gesture("hip", show_part.bind("tool_slip_tray", false))
 				Game.set_flag("slip_issued")
 				Game.add_item("material_slip")
 				await Game.say("siebert", "Bitte sehr. Unterschrift Betriebsleiter. Vorschrift ist Vorschrift.")
 				await say("Der Betriebsleiter liegt 58 Meter unter uns.")
 				await Game.say("siebert", "Dann wird er da unten ja wohl einen Stift haben.")
 			"Herr Brenner sagt, Sie schreiben eine Unfallanzeige.":
-				await Game.main.flush_gesture()
+				await Game.main.player.gesture("hip")
 				Game.set_flag("report_given")
 				Game.add_item("accident_report")
 				await Game.say("siebert", "Schon geschrieben. Die erste seit 4.012 Tagen. Sie als Retter, Herr Mirko als Zeuge.")
