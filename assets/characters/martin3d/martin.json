@@ -1,10 +1,10 @@
 {
  "Walk": {
   "loop": true,
-  "seconds": 1.625,
+  "seconds": 1.667,
   "origin": "Q",
   "file": "walk.glb",
-  "speed": 0.779
+  "speed": 0.783
  },
  "Walk_Relaxed": {
   "loop": true,

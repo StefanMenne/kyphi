@@ -3,7 +3,7 @@ extends Node
 ## Werkzeuge nehmen (mit Gesten, vierfaches Tempo), die Türen gehen auf und führen weiter, Speicherpunkt bleibt gleich.
 ## godot --path . res://tests/room3d_check.tscn   (Bilder nach $SHOTS, falls gesetzt; Rückgabewert 1 bei Fehler)
 ## ROOM=<raum>: nur diesen Raum prüfen, ROOM=gestures: Greifgesten nur, wenn Martin wirklich etwas tut,
-## ROOM=doors: Türen schwingen von Martin weg
+## ROOM=doors: Türen schwingen von Martin weg, ROOM=feet: Sohlen stehen auf dem Boden
 
 var main: Node
 var out := OS.get_environment("SHOTS")
@@ -48,7 +48,7 @@ func _run() -> void:
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
 		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_chamber": _check_abc_chamber, "workshop": _check_workshop,
-		"gestures": _check_gestures, "doors": _check_doors}
+		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -1190,3 +1190,106 @@ func _check_doors() -> void:
 			expect(open.dot(across) * martin < 0.0, "%s in %s schwingt zu Martin" % [door, rid])
 			room.place_player(from)
 			await shot("door_%s_%s" % [rid, door])
+
+
+## In jeder benutzten Bewegung steht der tiefere Fuß auf dem Boden: höchstens 1 cm darunter und 1,5 cm
+## darüber. Kälteanzug und andere Figuren haben eigene Schuhe: bis 2 cm darunter.
+func _check_feet() -> void:
+	var standing := ["Idle_Subtle", "Walk"]
+	var martin := standing + ["Idle_ShakeOff", "Rope_Pull"] + Player3D.GESTURES.values()
+	var seated := ["Sitting_Idle", "Sitting_Talking"]
+	var clips: AnimationPlayer = Martin3D.GLB.instantiate().find_child("AnimationPlayer", true, false)
+	var figures := {"martin3d/martin": martin, "martin3d/suit": martin}
+	for n in ["ackermann", "cook", "kowalke", "pjotr"]:
+		figures["%s3d/%s" % [n, n]] = ["Idle_Subtle", "Idle_Talking"]
+	for n in ["brenner", "guest", "siebert"]:
+		figures["%s3d/%s" % [n, n]] = seated
+	figures["guest3d/guest"] = standing + seated      # er und Kowalke gehen auch
+	figures["kowalke3d/kowalke"] += ["Walk"]
+	for a: String in ["Idle_ShakeOff", Npc3D.SIT_DOWN, Npc3D.STAND_UP] + Player3D.GESTURES.values():
+		await _check_end(a)
+	for figure: String in figures:
+		var body: Node3D = load("res://assets/characters/%s.glb" % figure).instantiate()
+		add_child(body)
+		var skel: Skeleton3D = body.find_children("*", "Skeleton3D", true, false)[0]
+		var anim := AnimationPlayer.new()
+		skel.get_parent().get_parent().add_child(anim)
+		anim.add_animation_library("", clips.get_animation_library(""))
+		for a: String in figures[figure]:
+			var low := []
+			for i in 16:
+				anim.play(a)
+				anim.seek(anim.get_animation(a).length * i / 16.0, true)
+				anim.pause()
+				await get_tree().process_frame
+				low.append(_sole(body) * 100.0)
+			print("Sohle %s %s: %.1f bis %.1f cm" % [figure, a, low.min(), low.max()])
+			expect(low.min() > (-1.0 if figure == "martin3d/martin" else -2.0) and low.max() < 1.5, "%s %s steht nicht auf dem Boden" % [figure, a])
+			if a == "Walk" and figure == "martin3d/martin":
+				await _check_steps(body, skel, anim)
+		body.queue_free()
+
+
+## Eine einmalige Bewegung läuft aus: Ihr letzter Schritt springt nicht zurück zur ersten Haltung.
+func _check_end(a: String) -> void:
+	var body: Node3D = Martin3D.GLB.instantiate()
+	add_child(body)
+	var skel: Skeleton3D = body.find_children("*", "Skeleton3D", true, false)[0]
+	var anim: AnimationPlayer = body.find_child("AnimationPlayer", true, false)
+	var length := anim.get_animation(a).length
+	var poses := []
+	for i in 5:
+		anim.play(a)
+		anim.seek(length - (4 - i) / 30.0 - 0.0005, true)
+		anim.pause()
+		await get_tree().process_frame
+		poses.append(range(skel.get_bone_count()).map(func(b: int) -> Vector3: return skel.get_bone_global_pose(b).origin))
+	var steps := []
+	for i in 4:
+		steps.append(range(poses[i].size()).map(func(b: int) -> float: return poses[i][b].distance_to(poses[i + 1][b])).max())
+	expect(maxf(steps[2], steps[3]) < maxf(steps[0], steps[1]) * 1.5 + 0.02, "%s springt am Ende: %s" % [a, steps])
+	body.queue_free()
+
+
+## Gang Bild für Bild, auch über die Naht der Schleife: Ein stehender Fuß wandert gleichmäßig mit dem Gehtempo nach
+## hinten (springt er, hinkt die Figur) und bleibt dabei am Boden, auch wenn der andere tiefer ist.
+func _check_steps(body: Node3D, skel: Skeleton3D, anim: AnimationPlayer) -> void:
+	var length := anim.get_animation("Walk").length
+	var n := roundi(length * 30.0)
+	var step := Martin3D.walk_speed() * length / n
+	var toes := [skel.find_bone("DEF-toe.L"), skel.find_bone("DEF-toe.R")]
+	var before := []
+	for i in n + 1:
+		anim.play("Walk")
+		anim.seek(length * (i % n) / n, true)
+		anim.pause()
+		await get_tree().process_frame
+		var now := toes.map(func(b: int) -> float: return skel.get_bone_global_pose(b).origin.z)
+		var soles := _soles(body)
+		for f in 2:
+			var back: float = (before[f] - now[f]) / step if i else 0.0
+			expect(back < 1.4, "Gang: Fuß %s springt in Bild %d (%.1f-facher Schritt)" % ["LR"[f], i, back])
+			expect(back < 0.7 or soles[f] < 0.015, "Gang: Fuß %s schwebt in Bild %d (%.1f cm)" % ["LR"[f], i, soles[f] * 100.0])
+		before = now
+
+
+## Höhe des tiefsten Punkts links und rechts
+func _soles(body: Node3D) -> Array:
+	var low := [INF, INF]
+	for mi: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		if mi.skin:
+			var mesh := mi.bake_mesh_from_current_skeleton_pose()
+			for k in mesh.get_surface_count():
+				for v: Vector3 in mi.global_transform * (mesh.surface_get_arrays(k)[Mesh.ARRAY_VERTEX] as PackedVector3Array):
+					var f := 0 if v.x > 0.0 else 1
+					low[f] = minf(low[f], v.y)
+	return low
+
+
+## Höhe des tiefsten Punkts einer Figur in ihrer jetzigen Haltung
+func _sole(body: Node3D) -> float:
+	var y := INF
+	for mi: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		if mi.skin:
+			y = minf(y, (mi.global_transform * mi.bake_mesh_from_current_skeleton_pose().get_aabb()).position.y)
+	return y

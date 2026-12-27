@@ -1,6 +1,6 @@
 # Martin 3D: Übergabe an das Spiel
 
-Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `9f1635f`, am 2026-12-24.
+Erzeugt im Repo `kyphi-3d` (git@github.com:StefanMenne/kyphi-3d.git), Commit `551f40a`, am 2026-12-27.
 Nicht von Hand ändern: neu erzeugen und mit `export.sh` übergeben. Wie alles entsteht, steht dort in
 `martin/rig/README.md` und `martin/model/README.md`.
 
@@ -32,7 +32,7 @@ Füße nicht rutschen.
 
 | Name | Art | Sekunden | Im Spiel benutzt | Quelle | Tempo |
 |---|---|---|---|---|---|
-| `Walk` | Schleife | 1.62 | Gehen (Tempo `speed` aus martin.json) | Quaternius (`walk.glb`) | 0.779 m/s |
+| `Walk` | Schleife | 1.67 | Gehen (Tempo `speed` aus martin.json) | Quaternius (`walk.glb`) | 0.783 m/s |
 | `Walk_Relaxed` | Schleife | 1.38 |  | Mesh2Motion (`walk-relaxed.glb`) | 0.914 m/s |
 | `Walk_Formal` | Schleife | 1.62 |  | Quaternius (`walk-formal.glb`) | 0.775 m/s |
 | `Walk_Cautious` | Schleife | 1.79 |  | Mesh2Motion (`walk-cautious.glb`) | 0.417 m/s |

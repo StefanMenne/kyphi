@@ -5,7 +5,7 @@ extends SkeletonModifier3D
 ## Beinebene). Auf ebenem Boden ändert sich nichts.
 
 const SIDES := ["L", "R"]
-const PLANTED := 0.035       # Zehenhöhe (m) in der Animation, bis zu der der Fuß steht
+const PLANTED := 0.055       # Zehenhöhe (m) in der Animation, bis zu der der Fuß steht
 const SWING_RATE := 22.0     # Angleichen der Höhe je Sekunde, Fuß in der Luft
 const PLANT_RATE := 30.0
 
@@ -52,7 +52,7 @@ func _process_modification_with_delta(dt: float) -> void:
 		var target := ankle + shift + Vector3(0, _height[i] - base.origin.y, 0)
 		if target.distance_to(ankle) > 0.003:
 			# in der Luft die Fußspitze anheben, sonst streift sie die nächste Kante
-			var flat := smoothstep(0.015, 0.07, toe.y) * clampf((1.0 - stride) * 2.0, 0.0, 0.85)
+			var flat := smoothstep(0.035, 0.09, toe.y) * clampf((1.0 - stride) * 2.0, 0.0, 0.85)
 			_solve(skel, b, target, flat)
 
 
