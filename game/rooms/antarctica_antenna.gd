@@ -115,7 +115,7 @@ func use(hid: String) -> void:
 			await say("Die nehme ich wieder mit.")
 		"tower":
 			if not Game.flag("antenna_ladder"):
-				await refuse("Ohne Leiter komme ich an die erste Sprosse nicht heran.")
+				await say("Ohne Leiter komme ich an die erste Sprosse nicht heran.")
 			else:
 				await climb()
 		_:
@@ -138,14 +138,14 @@ func use_item(hid: String, item: String) -> void:
 
 ## Aufstieg im Dunkeln; das Ergebnis berichtet Martin, wenn er wieder unten ist.
 func climb() -> void:
-	await Game.main.flush_gesture()
 	if Game.flag("medal_found"):
-		await refuse("Da oben war ich schon. Den Rest übernimmt die Station.")
+		await say("Da oben war ich schon. Den Rest übernimmt die Station.")
 		return
 	var lines: Array
 	if not Game.has("runner") and not Game.has("runner_broken"):
-		await refuse("Ohne Steigschutzläufer gehe ich da nicht rauf. Ich will nicht enden wie 412.")
+		await say("Ohne Steigschutzläufer gehe ich da nicht rauf. Ich will nicht enden wie 412.")
 		return
+	await Game.main.flush_gesture()
 	await Game.main.ui.fade_out(0.8)
 	await Game.wait(1.5)
 	if not Game.has("runner"):

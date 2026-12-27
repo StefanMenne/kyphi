@@ -16,7 +16,7 @@ func build() -> void:
 	hotspot("basins", "Becken im Fels")
 	hotspot("circle", "Kreis aus schwarzem Glas")
 	hotspot("beacon", "Kasten auf Dreibein")
-	hotspot("tide_pool", "Gezeitentümpel")
+	hotspot("tide_pool", "Gezeitentümpel", "none")
 	set_verbs({"stairs": "go", "tide_pool": "go"})
 
 
@@ -74,13 +74,13 @@ func use(hid: String) -> void:
 			await go("area_52_tide_pool")
 		"mound":
 			if Game.has("shell_shard"):
-				await refuse("Eine Scherbe reicht mir.")
+				await say("Eine Scherbe reicht mir.")
 			else:
 				await take("shell_shard", "Eine Scherbe. Dick, mit Knotenreihen, innen orangerot.")
 		"basins":
-			await refuse("Leer. Seit zweitausend Jahren.")
+			await say("Leer. Seit zweitausend Jahren.")
 		"circle":
-			await refuse("Glatt und kalt. Ich möchte nicht wissen, wie heiß es hier war.")
+			await say("Glatt und kalt. Ich möchte nicht wissen, wie heiß es hier war.")
 		"beacon":
 			Game.set_flag("beacon_known")
 			if not Game.flag("plan_read"):
@@ -101,9 +101,9 @@ func use_item(hid: String, item: String) -> void:
 			refresh()
 			await say("Zurück an ihren Platz.")
 		["tide_pool", _]:
-			await go("area_52_tide_pool")
+			await Game.main.change_room("area_52_tide_pool", id)      # ohne go(): ob er etwas tut, entscheidet der Tümpel
 			await Game.main.room.use_item("pool", item)
 		["basins", "sea_snail"]:
-			await refuse("Für eine Wanne voll Purpur bräuchte ich zehntausend davon.")
+			await say("Für eine Wanne voll Purpur bräuchte ich zehntausend davon.")
 		_:
 			await super(hid, item)

@@ -15,7 +15,7 @@ func build() -> void:
 	brenner = add_npc("brenner", [], "brenner_office")
 	layers["desk"].visible = true
 	hotspot("door", "Tür zum Lohnbüro", "none")
-	hotspot("photo", "Foto")
+	hotspot("photo", "Foto", "none")
 	hotspot("mine_map", "Grubenbild")
 	hotspot("phone", "Telefon")
 	hotspot("coat_rack", "Garderobe")
@@ -64,13 +64,13 @@ func use(hid: String) -> void:
 		"photo":
 			await look_photo()
 		"phone":
-			await refuse("Wen sollte ich anrufen?")
+			await say("Wen sollte ich anrufen?")
 		"sofa":
-			await refuse("Wenn ich mich jetzt hinsetze, stehe ich nicht mehr auf.")
+			await say("Wenn ich mich jetzt hinsetze, stehe ich nicht mehr auf.")
 		"coat_rack":
-			await refuse("Den Helm hat er sich verdient. Nicht ich.")
+			await say("Den Helm hat er sich verdient. Nicht ich.")
 		"mine_map":
-			await refuse("Das hängt hier gut.")
+			await say("Das hängt hier gut.")
 		_:
 			await super(hid)
 

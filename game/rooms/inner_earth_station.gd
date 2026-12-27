@@ -316,33 +316,33 @@ func use(hid: String) -> void:
 				await _lock.depart()
 			await go("train_cabin")
 		"train", "tube":
-			await refuse("Einsteigen geht nur durch die Tür.")
+			await say("Einsteigen geht nur durch die Tür.")
 		"kitchen_door":
 			if weather_alarm():
-				await refuse("Gesperrt. Die Leuchte ist rot.")
+				await say("Gesperrt. Die Leuchte ist rot.")
 			else:
 				await go("inner_earth_kitchen", "kitchen_door")
 		"hydro_door":
 			if weather_alarm():
-				await refuse("Gesperrt. Die Leuchte ist rot.")
+				await say("Gesperrt. Die Leuchte ist rot.")
 			elif Game.flag("hydroponics_door_unlocked"):
 				await go("inner_earth_hydroponics", "hydro_door")
 			else:
-				await refuse("Verschlossen. Von außen komme ich da nicht rein.")
+				await say("Verschlossen. Von außen komme ich da nicht rein.")
 		"canteen_door":
 			if weather_alarm():
-				await refuse("Gesperrt. Die Leuchte ist rot.")
+				await say("Gesperrt. Die Leuchte ist rot.")
 			else:
 				await go("inner_earth_canteen", "canteen_door")
 		"locked_door":
-			await refuse("Abgeschlossen.")
+			await say("Abgeschlossen.")
 		"machine_door":
 			if weather_alarm():
-				await refuse("Gesperrt. Die Leuchte ist rot.")
+				await say("Gesperrt. Die Leuchte ist rot.")
 			elif Game.flag("machine_door_unlocked"):
 				await go("inner_earth_machine_room", "machine_door")
 			else:
-				await refuse("Verschlossen. Und Hochspannung.")
+				await say("Verschlossen. Und Hochspannung.")
 		"grille":
 			await use_grille()
 		"control_box":
@@ -350,7 +350,7 @@ func use(hid: String) -> void:
 		"gate":
 			await use_gate()
 		"beacon":
-			await refuse("Zu hoch.")
+			await say("Zu hoch.")
 		_:
 			await super(hid)
 
@@ -360,7 +360,7 @@ func use_item(hid: String, item: String) -> void:
 		["gate", "ladder"]:
 			await place_ladder()
 		["control_box", "masking_tape"]:
-			await refuse("Die Taster festkleben? Die Steuerung lässt trotzdem nie beide Tore auf.")
+			await say("Die Taster festkleben? Die Steuerung lässt trotzdem nie beide Tore auf.")
 		_:
 			await super(hid, item)
 
@@ -377,7 +377,6 @@ func use_grille() -> void:
 
 func use_control_box() -> void:
 	var c := await Game.choose(["Taster „Tor 1“", "Taster „Tor 2“", "Nichts drücken"])
-	await Game.main.flush_gesture()
 	match c:
 		0:
 			await press_gate1()
@@ -389,6 +388,7 @@ func press_gate1() -> void:
 	if gate2_open():
 		await narrate("[Nichts. Solange Tor 2 offen ist, bewegt sich Tor 1 nicht.]")
 		return
+	await Game.main.flush_gesture()
 	match gate1():
 		"closed":
 			Game.set_flag("gate1", "open")
@@ -417,6 +417,7 @@ func press_gate2() -> void:
 	if gate1() == "open":
 		await narrate("[Nichts. Die Leuchte „Tor 1 geschlossen“ ist aus.]")
 		return
+	await Game.main.flush_gesture()
 	Game.set_flag("gate2_open", not gate2_open())
 	refresh()
 	if gate2_open():
@@ -433,16 +434,16 @@ func press_gate2() -> void:
 
 
 func place_ladder() -> void:
-	await Game.main.flush_gesture()
 	match gate1():
 		"closed":
-			await refuse("Erst muss das Tor auf.")
+			await say("Erst muss das Tor auf.")
 		"on_ladder":
-			await refuse("Die Leiter steht schon drin.")
+			await say("Die Leiter steht schon drin.")
 		_:
 			if Game.flag("ladder_in_gate"):
-				await refuse("Die Leiter steht schon drin.")
+				await say("Die Leiter steht schon drin.")
 				return
+			await Game.main.flush_gesture()
 			Game.remove_item("ladder")
 			Game.set_flag("ladder_in_gate")
 			refresh()
@@ -452,7 +453,7 @@ func place_ladder() -> void:
 func use_gate() -> void:
 	match gate1():
 		"closed":
-			await refuse("Das öffnet nur der Steuerkasten.")
+			await say("Das öffnet nur der Steuerkasten.")
 		"open":
 			if Game.flag("ladder_in_gate"):
 				await Game.main.flush_gesture()
@@ -461,11 +462,11 @@ func use_gate() -> void:
 				refresh()
 				await say("Die Leiter nehme ich wieder mit.")
 			else:
-				await refuse("Hinten ist nur Tor 2. Allein komme ich da nicht weiter.")
+				await say("Hinten ist nur Tor 2. Allein komme ich da nicht weiter.")
 		"on_ladder":
 			if gate2_open():
 				# Wetterkurzschluss: rechts neben der Leiter durch die Kammer und Tor 2 in die Anlage
 				await say("Rechts an der Leiter vorbei, durch die Kammer. Tor 2 steht offen.")
 				await go("inner_earth_disc_hall")
 			else:
-				await refuse("Die Leiter steckt unter dem Tor fest. Erst muss das Tor wieder hoch.")
+				await say("Die Leiter steckt unter dem Tor fest. Erst muss das Tor wieder hoch.")

@@ -102,21 +102,21 @@ func use(hid: String) -> void:
 			await go("abc_workshop", hid)
 		"fuses":
 			if Game.has("fuse") or Game.flag("gate_fuse_in"):
-				await refuse("Eine Sicherung reicht mir.")
+				await say("Eine Sicherung reicht mir.")
 			elif not Game.flag("fuse_measured"):
-				await refuse("Ich weiß nicht, welche. Ich müsste das Maß kennen.")
+				await say("Ich weiß nicht, welche. Ich müsste das Maß kennen.")
 			else:
 				await take("fuse", "Zehn mal achtunddreißig. Die passt in die Schleuse der Antarktis.")
 		"shelf":
-			await refuse("Kleinteile brauche ich gerade keine.")
+			await say("Kleinteile brauche ich gerade keine.")
 		"grille", "padlock":
-			await refuse("Abgeschlossen. Da komme ich nicht ran.")
+			await say("Abgeschlossen. Da komme ich nicht ran.")
 		"hoses":
-			await refuse("Dafür brauche ich einen Materialschein. Und jemanden mit Schlüssel.")
+			await say("Dafür brauche ich einen Materialschein. Und jemanden mit Schlüssel.")
 		"barrel":
-			await refuse("Leer. Und hinter dem Gitter.")
+			await say("Leer. Und hinter dem Gitter.")
 		"pallet":
-			await refuse("Da komme ich nicht ran.")
+			await say("Da komme ich nicht ran.")
 		_:
 			await super(hid)
 
@@ -124,10 +124,10 @@ func use(hid: String) -> void:
 func use_item(hid: String, item: String) -> void:
 	match [hid, item]:
 		["grille", "material_slip_signed"], ["padlock", "material_slip_signed"], ["hoses", "material_slip_signed"]:
-			await refuse("Den Schein muss ich Kowalke geben. Er hat den Schlüssel.")
+			await say("Den Schein muss ich Kowalke geben. Er hat den Schlüssel.")
 		["grille", "material_slip"], ["padlock", "material_slip"], ["hoses", "material_slip"]:
-			await refuse("Ohne Unterschrift ist der Schein nichts wert. Und den Schlüssel hat Kowalke.")
+			await say("Ohne Unterschrift ist der Schein nichts wert. Und den Schlüssel hat Kowalke.")
 		["fuses", "caliper"]:
-			await refuse("Ich weiß nicht, welche Größe ich suche. Messen muss ich die Sicherung, die fehlt.")
+			await say("Ich weiß nicht, welche Größe ich suche. Messen muss ich die Sicherung, die fehlt.")
 		_:
 			await super(hid, item)

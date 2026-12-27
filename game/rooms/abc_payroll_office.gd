@@ -169,22 +169,22 @@ func use(hid: String) -> void:
 			if Abc.rescued():
 				await go("abc_manager_office")
 			else:
-				await refuse("Abgeschlossen. Der Betriebsleiter ist nicht da.")
+				await say("Abgeschlossen. Der Betriebsleiter ist nicht da.")
 				if not Game.flag("manager_door_gag"):
 					Game.set_flag("manager_door_gag")
 					await Game.say("siebert", "Herr Brenner ist zur Zeit unter Tage. Ich notiere gern einen Termin.")
 		"siebert":
 			await talk_siebert()
 		"board", "notice":
-			await refuse("Das bleibt hängen.")
+			await say("Das bleibt hängen.")
 		"tool_report":
-			await refuse("Das Original bleibt bei Siebert.")
+			await say("Das Original bleibt bei Siebert.")
 		"binders":
-			await refuse("Die sind Sieberts Heiligtum.")
+			await say("Die sind Sieberts Heiligtum.")
 		"typewriter":
-			await refuse("Lieber nicht. Siebert sieht zu.")
+			await say("Lieber nicht. Siebert sieht zu.")
 		"plant":
-			await refuse("Der hat es schwer genug.")
+			await say("Der hat es schwer genug.")
 		_:
 			await super(hid)
 

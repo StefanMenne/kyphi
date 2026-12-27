@@ -47,7 +47,7 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"book":
-			await refuse("Aus dem Buch reißt Feddersen nichts heraus. Ich auch nicht.")
+			await say("Aus dem Buch reißt Feddersen nichts heraus. Ich auch nicht.")
 		"back":
 			await go("area_52_bird_station")
 		_:

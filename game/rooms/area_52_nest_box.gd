@@ -79,14 +79,14 @@ func use(hid: String) -> void:
 		"back":
 			await go("area_52_cliff_path")
 		"tin":
-			await refuse("Der bleibt, wo er ist. In meinem Zimmer wäre er ein Geständnis.")
+			await say("Der bleibt, wo er ist. In meinem Zimmer wäre er ein Geständnis.")
 		"egg", "nest":
-			await refuse("Finger weg vom Gelege.")
+			await say("Finger weg vom Gelege.")
 		"lid":
 			if closed():
-				await refuse("Der bleibt zu.")
+				await say("Der bleibt zu.")
 			else:
-				await refuse("Zumachen kann ich ihn, wenn ich hier fertig bin.")
+				await say("Zumachen kann ich ihn, wenn ich hier fertig bin.")
 		_:
 			await super(hid)
 
@@ -96,18 +96,18 @@ func use_item(hid: String, item: String) -> void:
 		["tin", "sea_snail"]:
 			await mark_tin()
 		["lid", "sea_snail"]:
-			await refuse("Außen auf den Deckel? In der Sonne wäre das sofort purpurn. Das sähe jeder.")
+			await say("Außen auf den Deckel? In der Sonne wäre das sofort purpurn. Das sähe jeder.")
 		["egg", _], ["nest", _]:
-			await refuse("Finger weg vom Gelege.")
+			await say("Finger weg vom Gelege.")
 		["tin", "tweezers"]:
-			await refuse("Herausnehmen will ich die Dose gerade nicht.")
+			await say("Herausnehmen will ich die Dose gerade nicht.")
 		_:
 			await super(hid, item)
 
 
 func mark_tin() -> void:
 	if Game.flag("tin_marked"):
-		await refuse("Die Dose ist schon eingestrichen.")
+		await say("Die Dose ist schon eingestrichen.")
 		return
 	await Game.main.flush_gesture()
 	await say("Mit der Pinzette ein paar milchige Tropfen auf die Dose. Den Zünder selbst lasse ich sauber.")

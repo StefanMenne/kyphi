@@ -16,7 +16,7 @@ func build() -> void:
 	hotspot("gate", "Tor im Fels")
 	hotspot("reader", "Kartenleser")
 	hotspot("wall", "Mauer mit Nistkästen")
-	hotspot("box12", "Kasten 12")
+	hotspot("box12", "Kasten 12", "none")
 	hotspot("colony", "Seeschwalben")
 	hotspot("hut", "Vogelwarte", "none")
 	hotspot("opening", "Runde Brüstung")
@@ -105,14 +105,13 @@ func use(hid: String) -> void:
 			await use_box12()
 		"gate", "reader":
 			if Game.flag("reader_green"):
-				await Game.main.flush_gesture()
 				await narrate("[Hinter diesem Tor beginnt Teil 3. Er ist noch nicht gebaut.]")
 			else:
-				await refuse("Hier besteht meine Karte nicht einmal die Sichtprüfung.")
+				await say("Hier besteht meine Karte nicht einmal die Sichtprüfung.")
 		"wall":
-			await refuse("Zwanzig Kästen auf Verdacht öffnen? Die Vögel würden sich bedanken.")
+			await say("Zwanzig Kästen auf Verdacht öffnen? Die Vögel würden sich bedanken.")
 		"colony":
-			await refuse("Die lasse ich in Ruhe.")
+			await say("Die lasse ich in Ruhe.")
 		"opening":
 			if Game.flag("beacon_placed"):
 				await Game.main.flush_gesture()
@@ -121,7 +120,7 @@ func use(hid: String) -> void:
 				refresh()
 				await say("Die Bake nehme ich wieder mit.")
 			else:
-				await refuse("Hinunterspringen? Ich nehme lieber die Treppe.")
+				await say("Hinunterspringen? Ich nehme lieber die Treppe.")
 		_:
 			await super(hid)
 
@@ -140,18 +139,18 @@ func use_item(hid: String, item: String) -> void:
 			refresh()
 			await narrate("[Der Kartenleser piept. Das Licht springt auf Grün, zum ersten Mal seit der Tür im Museum.]")
 		["reader", "id_card_black"], ["reader", "id_card"], ["gate", "id_card_black"], ["gate", "id_card"]:
-			await refuse("Der Leser blinkt rot. Hier zählt nur Purpur.")
+			await say("Der Leser blinkt rot. Hier zählt nur Purpur.")
 		["box12", "sea_snail"]:
 			await snail_on_lid()
 		["box12", _]:
-			await refuse("Das gehört nicht in einen Nistkasten.")
+			await say("Das gehört nicht in einen Nistkasten.")
 		_:
 			await super(hid, item)
 
 
 func use_box12() -> void:
 	if not Game.flag("box12_open"):
-		await refuse("Darin brütet etwas. Ohne den Vogelwart fasse ich den Kasten nicht an.")
+		await say("Darin brütet etwas. Ohne den Vogelwart fasse ich den Kasten nicht an.")
 		return
 	await go("area_52_nest_box")
 
@@ -159,7 +158,7 @@ func use_box12() -> void:
 ## Fehlversuch: Saft außen auf den Deckel; im Sonnenlicht sofort purpurn
 func snail_on_lid() -> void:
 	if Game.flag("lid_purple"):
-		await refuse("Der Deckel ist schon purpurn genug.")
+		await say("Der Deckel ist schon purpurn genug.")
 		return
 	await Game.main.flush_gesture()
 	Game.set_flag("lid_purple")

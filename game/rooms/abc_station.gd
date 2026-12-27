@@ -228,15 +228,15 @@ func use(hid: String) -> void:
 				await _lock.depart()
 			await go("train_cabin")
 		"train", "tube":
-			await refuse("Einsteigen geht nur durch die Tür.")
+			await say("Einsteigen geht nur durch die Tür.")
 		"carts":
-			await refuse("Die bleiben, wo sie sind.")
+			await say("Die bleiben, wo sie sind.")
 		"sign":
-			await refuse("Da komme ich ohne Leiter nicht hinauf.")
+			await say("Da komme ich ohne Leiter nicht hinauf.")
 		"bunker_door":
-			await refuse("Abgeschlossen. Zum Glück.")
+			await say("Abgeschlossen. Zum Glück.")
 		"hatch":
-			await refuse("Die Luke ist zu. Da sitzt heute niemand.")
+			await say("Die Luke ist zu. Da sitzt heute niemand.")
 		"ledger":
 			if in_close_up():
 				await read_ledger()
@@ -245,18 +245,18 @@ func use(hid: String) -> void:
 		"blast_plan":
 			await look_near(hid)
 		"face", "section":
-			await refuse("Den lasse ich hängen. Den brauchen die hier noch.")
+			await say("Den lasse ich hängen. Den brauchen die hier noch.")
 		"board":
 			if not in_close_up():
 				await look_near(hid)
 			elif Game.flag("board_zero"):
-				await refuse("Die bleibt jetzt so.")
+				await say("Die bleibt jetzt so.")
 			else:
-				await refuse("Die Ziffern zurückdrehen? Das ist nicht meine Aufgabe. Noch nicht.")
+				await say("Die Ziffern zurückdrehen? Das ist nicht meine Aufgabe. Noch nicht.")
 		"time_clock":
-			await refuse("Ich arbeite hier nicht. Noch nicht.")
+			await say("Ich arbeite hier nicht. Noch nicht.")
 		"card_racks":
-			await refuse("Fremde Stempelkarten fasse ich nicht an.")
+			await say("Fremde Stempelkarten fasse ich nicht an.")
 		"workshop_door":
 			await go("abc_workshop", hid)
 		"payroll_door":
@@ -276,9 +276,9 @@ func use_item(hid: String, item: String) -> void:
 			if not in_close_up():
 				await look_near("blast_plan")
 			Game.set_flag("stage0_not_in_plan")
-			await refuse("Stufe 0. Die kommt im ganzen Plan nicht vor. Die kleinste Stufe ist 1.")
+			await say("Stufe 0. Die kommt im ganzen Plan nicht vor. Die kleinste Stufe ist 1.")
 		["time_clock", _]:
-			await refuse("Die Stechuhr nimmt nur Stempelkarten.")
+			await say("Die Stechuhr nimmt nur Stempelkarten.")
 		_:
 			await super(hid, item)
 

@@ -52,11 +52,11 @@ func use(hid: String) -> void:
 		"bed":
 			await use_bed()
 		"wardrobe":
-			await refuse("Ich habe nichts zum Aufhängen.")
+			await say("Ich habe nichts zum Aufhängen.")
 		"table", "window":
-			await refuse("Das bringt mir nichts.")
+			await say("Das bringt mir nichts.")
 		"detector":
-			await refuse("Den lasse ich in Ruhe. Er soll ruhig zuhören.")
+			await say("Den lasse ich in Ruhe. Er soll ruhig zuhören.")
 		_:
 			await super(hid)
 
@@ -65,7 +65,7 @@ func use_item(hid: String, item: String) -> void:
 	match item:
 		"masking_tape":
 			if hid == "detector":
-				await refuse("Diesmal nicht. Wenn der verstummt, steht in zwei Minuten jemand in der Tür.")
+				await say("Diesmal nicht. Wenn der verstummt, steht in zwei Minuten jemand in der Tür.")
 				return
 		"dictaphone":
 			await dictate()
@@ -75,11 +75,11 @@ func use_item(hid: String, item: String) -> void:
 
 func use_bed() -> void:
 	if Game.flag("a52_night_done"):
-		await refuse("Geschlafen habe ich. Mehr oder weniger.")
+		await say("Geschlafen habe ich. Mehr oder weniger.")
 		return
 	var missing := A52.missing_for_night()
 	if missing != "":
-		await refuse(missing)
+		await say(missing)
 		return
 	await A52.night()
 
@@ -87,10 +87,10 @@ func use_bed() -> void:
 ## Der Köder: Restaurierungsnotizen ins Diktiergerät, laut genug für den Melder
 func dictate() -> void:
 	if not Game.flag("dictaphone_powered"):
-		await refuse("Die Batterien sind leer.")
+		await say("Die Batterien sind leer.")
 		return
 	if Game.flag("bait_set"):
-		await refuse("Das habe ich schon diktiert. Einmal reicht, sonst klingt es nach Absicht.")
+		await say("Das habe ich schon diktiert. Einmal reicht, sonst klingt es nach Absicht.")
 		return
 	await Game.main.flush_gesture()
 	if not A52.suspicion():

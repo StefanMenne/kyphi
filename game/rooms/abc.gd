@@ -189,7 +189,7 @@ static func give_kowalke(item: String, room: Room) -> bool:
 ## Lehrring benutzen: Martin passt hindurch (nur, wenn die Bohrung durch ist)
 static func use_ring() -> void:
 	if not rig_through():
-		await Game.main.room.refuse("Der Lehrring. Erst wenn das Loch fertig ist, muss ich wissen, ob ich hindurchpasse.")
+		await Game.main.room.say("Der Lehrring. Erst wenn das Loch fertig ist, muss ich wissen, ob ich hindurchpasse.")
 		return
 	await Game.main.flush_gesture()
 	Game.set_flag("ring_passed")

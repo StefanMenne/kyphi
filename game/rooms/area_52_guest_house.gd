@@ -20,7 +20,7 @@ func build() -> void:
 	cand_m = add_npc("candidate_m")
 	hotspot("door", "Haustür", "none")
 	hotspot("house_rules", "Hausordnung")
-	hotspot("noticeboard", "Schwarzes Brett")
+	hotspot("noticeboard", "Schwarzes Brett", "none")
 	hotspot("keys", "Schlüsselbrett")
 	hotspot("detector", "Rauchmelder")
 	hotspot("table", "Frühstückstisch")
@@ -101,14 +101,14 @@ func use(hid: String) -> void:
 			await go("area_52_summons")
 		"keys":
 			if Game.flag("took_key_room_6"):
-				await refuse("Die anderen Schlüssel gehören nicht mir.")
+				await say("Die anderen Schlüssel gehören nicht mir.")
 			else:
 				await take("key_room_6", "Zimmer 6 ist gerichtet, stand auf der Vorladung. Dann nehme ich den.")
 		"room_door":
 			if Game.has("key_room_6"):
 				await go("area_52_room_6")
 			else:
-				await refuse("Abgeschlossen.")
+				await say("Abgeschlossen.")
 		"voss":
 			await talk_voss()
 		"candidate_f":
@@ -116,9 +116,9 @@ func use(hid: String) -> void:
 		"candidate_m":
 			await talk_candidate_m()
 		"detector", "house_rules":
-			await refuse("Lieber nicht.")
+			await say("Lieber nicht.")
 		"table", "desk", "window":
-			await refuse("Das bringt mir nichts.")
+			await say("Das bringt mir nichts.")
 		_:
 			await super(hid)
 
@@ -128,9 +128,9 @@ func use_item(hid: String, item: String) -> void:
 		["room_door", "key_room_6"]:
 			await go("area_52_room_6")
 		["detector", "masking_tape"]:
-			await refuse("Diesmal nicht. Wenn der verstummt, steht in zwei Minuten jemand in der Tür.")
+			await say("Diesmal nicht. Wenn der verstummt, steht in zwei Minuten jemand in der Tür.")
 		["voss", "linen_strip_written"], ["voss", "logbook_copy"], ["voss", "detonator_wire"]:
-			await refuse("Das zeige ich ihr nicht jetzt. Morgen. Im Licht.")
+			await say("Das zeige ich ihr nicht jetzt. Morgen. Im Licht.")
 		["voss", _]:
 			await Game.say("voss", "Legen Sie das morgen auf den Stein, wenn es etwas taugt.")
 		["candidate_f", _], ["candidate_m", _]:

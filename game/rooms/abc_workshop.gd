@@ -193,15 +193,15 @@ func use(hid: String) -> void:
 		"cups":
 			await take_cup()
 		"coffee":
-			await refuse("Ich habe heute schon Kaffee gehabt. Glaube ich.")
+			await say("Ich habe heute schon Kaffee gehabt. Glaube ich.")
 		"sink":
-			await refuse("Meine Hände sind sauber genug.")
+			await say("Meine Hände sind sauber genug.")
 		"charger":
 			await use_charger()
 		"duct_tape":
 			await take("duct_tape", "Gewebeband. Kann man immer brauchen.")
 		"shelf", "bench", "pegboard":
-			await refuse("Das ist Kowalkes Werkzeug. Das lasse ich hier.")
+			await say("Das ist Kowalkes Werkzeug. Das lasse ich hier.")
 		_:
 			await super(hid)
 
@@ -220,10 +220,10 @@ func use_item(hid: String, item: String) -> void:
 			refresh()
 			await say("Passt. Die Leuchte ist rot. Das dauert.")
 		["charger", _]:
-			await refuse("Da passt nur ein Akku hinein.")
+			await say("Da passt nur ein Akku hinein.")
 		["sink", "cup"]:
 			if Game.has("cup_water"):
-				await refuse("Einen Becher Wasser habe ich schon.")
+				await say("Einen Becher Wasser habe ich schon.")
 				return
 			await Game.main.flush_gesture()
 			Game.swap_item("cup", "cup_water")
@@ -246,7 +246,7 @@ func use_item(hid: String, item: String) -> void:
 
 func take_cup() -> void:
 	if Game.has("cup"):
-		await refuse("Einen leeren Becher habe ich schon.")
+		await say("Einen leeren Becher habe ich schon.")
 		return
 	await Game.main.flush_gesture()
 	Game.add_item("cup")
@@ -256,7 +256,7 @@ func take_cup() -> void:
 func use_charger() -> void:
 	match Abc.battery_state():
 		"charging":
-			await refuse("Noch rot. Der braucht Zeit.")
+			await say("Noch rot. Der braucht Zeit.")
 		"ready":
 			await Game.main.flush_gesture()
 			Game.set_flag("battery_at", -1)
@@ -264,4 +264,4 @@ func use_charger() -> void:
 			refresh()
 			await say("Voll geladen.")
 		_:
-			await refuse("Ohne Akku lädt es nichts.")
+			await say("Ohne Akku lädt es nichts.")

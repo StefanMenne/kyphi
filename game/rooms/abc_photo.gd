@@ -27,7 +27,7 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"photo":
-			await refuse("Das Foto bleibt an der Wand. Es gehört Brenner.")
+			await say("Das Foto bleibt an der Wand. Es gehört Brenner.")
 		"back":
 			await go("abc_manager_office")
 		_:

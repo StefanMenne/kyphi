@@ -144,7 +144,7 @@ func use_item(hid: String, item: String) -> void:
 			"index_card_revealed":
 				await ask_key()
 			"evidence_bag_hair":
-				await refuse("Besser nicht. Noch nicht.")
+				await say("Besser nicht. Noch nicht.")
 			_:
 				await ack("Was soll ich damit, Herr Kessler?")
 		ackermann.turn_back()
@@ -154,7 +154,7 @@ func use_item(hid: String, item: String) -> void:
 
 func archive() -> void:
 	if not Game.flag("recording_heard"):
-		await refuse("Die Archivkartei. Gerade suche ich nichts.")
+		await say("Die Archivkartei. Gerade suche ich nichts.")
 	elif Game.flag("took_index_card"):
 		await say("Zwischen „Hofmann, Sammlung“ und „Holtz, Grafik“ fehlt immer noch Hollmann.")
 	else:
@@ -212,6 +212,7 @@ func ask_key() -> void:
 		return
 	await say("D-0912. Hollmann, Nachlass.")
 	await ack("D-0912. Eingetragen. Hier, der Schlüssel. Und Sie bringen ihn zurück, Herr Kessler.")
+	await Game.main.flush_gesture()
 	Game.add_item("depot_key")
 	if not Game.flag("asked_fingers"):
 		Game.set_flag("asked_fingers")
@@ -220,6 +221,7 @@ func ask_key() -> void:
 
 
 func return_key() -> void:
+	await Game.main.flush_gesture()
 	Game.remove_item("depot_key")
 	await ack("Ordnung muss sein.", "ackermann/key_return")
 
@@ -242,6 +244,7 @@ func give_cone() -> void:
 	if Game.has("lighter"):
 		await ack("Den hatten Sie mir schon gezeigt, Herr Kessler.")
 		return
+	await Game.main.flush_gesture()
 	Game.set_flag("ack_holds_cone")
 	await Game.wait(0.6)
 	await ack("Ein Räucherkegel … So einen hatte meine Mutter immer im Räuchermännchen. Weihnachten, die ganze Wohnung hat danach gerochen.", "ackermann/incense_memory")

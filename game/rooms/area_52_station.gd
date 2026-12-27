@@ -16,7 +16,7 @@ func build() -> void:
 	guard = add_npc("guard")
 	hotspot("tube", "Vakuumröhre")
 	hotspot("train_door", "Offene Zugtür", "none")
-	hotspot("board", "Fahrtenanzeige")
+	hotspot("board", "Fahrtenanzeige", "none")
 	hotspot("booth", "Glaskasten")
 	hotspot("guard", "Posten", "none")
 	hotspot("arch", "Felsbogen")
@@ -67,18 +67,17 @@ func use(hid: String) -> void:
 			await Game.main.flush_gesture()
 			await go("train_cabin")
 		"tube":
-			await refuse("Einsteigen geht nur durch die Tür.")
+			await say("Einsteigen geht nur durch die Tür.")
 		"board":
 			await go("area_52_trip_board")
 		"booth":
-			await refuse("Der Kasten gehört dem Posten.")
+			await say("Der Kasten gehört dem Posten.")
 		"guard":
 			await talk_guard()
 		"arch":
-			await refuse("Da geht es dreißig Meter hinunter. Nein.")
+			await say("Da geht es dreißig Meter hinunter. Nein.")
 		"stairs":
 			if not A52.has_card():
-				await Game.main.flush_gesture()
 				await Game.say("guard", "Moment. Karte.")
 				if Game.has("id_card"):
 					await Game.say("guard", "Grau? Hier oben kommt nur Schwarz durch. Fahren Sie wieder.")
@@ -103,7 +102,7 @@ func use_item(hid: String, item: String) -> void:
 		["guard", "guarantee"]:
 			await Game.say("guard", "Eine Bürgschaft. Ich lese keine Bürgschaften. Ich sehe auf Farben.")
 		["board", _]:
-			await refuse("Die Anzeige hängt zu hoch.")
+			await say("Die Anzeige hängt zu hoch.")
 		_:
 			await super(hid, item)
 

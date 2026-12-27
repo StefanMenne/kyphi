@@ -236,17 +236,17 @@ func use(hid: String) -> void:
 			await use_bomb()
 		"cores":
 			if Game.has("core_lump"):
-				await refuse("Einen Brocken habe ich schon.")
+				await say("Einen Brocken habe ich schon.")
 			else:
 				await take("core_lump", "Ein Brocken vom Ende des Kerns. Grauer Ton, schwer und speckig.")
 		"rig", "standpipe":
-			await refuse("Von Bohranlagen lasse ich die Finger. Das ist Kowalkes Sache.")
+			await say("Von Bohranlagen lasse ich die Finger. Das ist Kowalkes Sache.")
 		"tank":
-			await refuse("Da greife ich nicht hinein.")
+			await say("Da greife ich nicht hinein.")
 		"sacks":
-			await refuse("Leer.")
+			await say("Leer.")
 		"cutter":
-			await refuse("Neun Meter Stahl. Das lasse ich stehen.")
+			await say("Neun Meter Stahl. Das lasse ich stehen.")
 		"supply":
 			await use_winch()
 		"phone":
@@ -265,15 +265,15 @@ func use_item(hid: String, item: String) -> void:
 		["supply", "material_slip"], ["supply", "material_slip_signed"]:
 			await put_in_capsule(item)
 		["supply", "hydraulic_hose"]:
-			await refuse("Der Schlauch passt durch das Rohr. Aber unten kann ihn keiner einbauen. Den bringe ich selbst.")
+			await say("Der Schlauch passt durch das Rohr. Aber unten kann ihn keiner einbauen. Den bringe ich selbst.")
 		["supply", _]:
-			await refuse("Die Kapsel ist für Wasser und Brote. Und dafür ist sie schon zu klein.")
+			await say("Die Kapsel ist für Wasser und Brote. Und dafür ist sie schon zu klein.")
 		["tank", "cup"]:
-			await refuse("Den Schlamm will ich nicht im Becher.")
+			await say("Den Schlamm will ich nicht im Becher.")
 		["tank", _] when item.begins_with("cup"):
-			await refuse("Den Becher kippe ich da nicht hinein. Das muss Kowalke machen, mit mehr als einem Becher.")
+			await say("Den Becher kippe ich da nicht hinein. Das muss Kowalke machen, mit mehr als einem Becher.")
 		["bomb_hanging", "hydraulic_hose"], ["bomb_hanging", "glycol_canister"]:
-			await refuse("Erst muss ich selbst hinein. Das nehme ich dann mit.")
+			await say("Erst muss ich selbst hinein. Das nehme ich dann mit.")
 		["cores", "core_lump"]:
 			await Game.main.flush_gesture()
 			Game.remove_item("core_lump")
@@ -285,7 +285,7 @@ func use_item(hid: String, item: String) -> void:
 
 func put_in_capsule(item: String) -> void:
 	if Game.flag("supply_down"):
-		await refuse("Die Kapsel ist unten. Erst muss ich sie heraufholen.")
+		await say("Die Kapsel ist unten. Erst muss ich sie heraufholen.")
 		return
 	await Game.main.flush_gesture()
 	Game.remove_item(item)
@@ -316,10 +316,10 @@ func use_winch() -> void:
 
 
 func call_brenner() -> void:
-	await Game.main.flush_gesture()
 	if Abc.rescued():
-		await refuse("Unten ist niemand mehr.")
+		await say("Unten ist niemand mehr.")
 		return
+	await Game.main.flush_gesture()
 	if not Game.flag("brenner_called"):
 		Game.set_flag("brenner_called")
 		await narrate("[Es knackt in der Leitung.]")
@@ -365,17 +365,15 @@ func call_brenner() -> void:
 
 func use_bomb() -> void:
 	if Abc.rescued():
-		await refuse("Unten ist niemand mehr. Und zum Spaß fahre ich da nicht hinunter.")
+		await say("Unten ist niemand mehr. Und zum Spaß fahre ich da nicht hinunter.")
 		return
 	if not Abc.rig_through():
-		await refuse("Erst braucht die Bombe ein Loch.")
+		await say("Erst braucht die Bombe ein Loch.")
 		return
 	if not Game.flag("ring_passed"):
-		await Game.main.flush_gesture()
 		await Game.say("kowalke", "Halt! Erst durch den Lehrring. Wenn Sie in 30 Metern stecken bleiben, holt Sie keiner mehr raus.")
 		return
 	if not (Game.has("hydraulic_hose") and Game.has("glycol_canister")):
-		await Game.main.flush_gesture()
 		await Game.say("kowalke", "Ohne Schlauch und Hydraulikflüssigkeit fahren Sie mir nicht runter. Mit leeren Händen nützen Sie da unten keinem.")
 		if Game.has("hydraulic_hose") and Game.flag("hfc_explained"):
 			await Game.say("kowalke", "HFC ist Wasser mit Glykol. Ohne Glykol brauchen Sie es gar nicht erst zu versuchen.")

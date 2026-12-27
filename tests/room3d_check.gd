@@ -2,7 +2,7 @@ extends Node
 ## Prüflauf der 3D-Räume im echten Spiel: jeder Hotspot ist mit der Maus zu treffen; in der Werkstatt lassen sich alle
 ## Werkzeuge nehmen (mit Gesten, vierfaches Tempo), die Türen gehen auf und führen weiter, Speicherpunkt bleibt gleich.
 ## godot --path . res://tests/room3d_check.tscn   (Bilder nach $SHOTS, falls gesetzt; Rückgabewert 1 bei Fehler)
-## ROOM=<raum>: nur diesen Raum prüfen
+## ROOM=<raum>: nur diesen Raum prüfen, ROOM=gestures: Greifgesten nur, wenn Martin wirklich etwas tut
 
 var main: Node
 var out := OS.get_environment("SHOTS")
@@ -46,7 +46,8 @@ func _run() -> void:
 		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
-		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_chamber": _check_abc_chamber, "workshop": _check_workshop}
+		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_chamber": _check_abc_chamber, "workshop": _check_workshop,
+		"gestures": _check_gestures}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -1126,3 +1127,40 @@ func _visible_on_screen(hid: String) -> bool:
 			if hs and hs["id"] == hid:
 				return true
 	return false
+
+
+## Martin greift nur, wenn er etwas tut, nicht wenn er ablehnt oder nur redet.
+func _check_gestures() -> void:
+	Engine.time_scale = 4.0
+	Game.reset()
+	main._load_room("altar_room", "")
+	await _expect_gesture("detector", "", false, "Rauchmelder ohne Leiter")
+	Game.set_flag("ladder_up")
+	main.room.refresh()
+	await _expect_gesture("detector", "", false, "Rauchmelder zum ersten Mal ansehen")
+	Game.add_item("evidence_bag")
+	Game.add_item("tweezers")
+	await _expect_gesture("detector", "tweezers", true, "Haar sichern")
+	main._load_room("depot", "")
+	await _expect_gesture("shelf_d", "", false, "Regal im Dunkeln")
+	Game.set_flag("switch_taped")
+	main.room.refresh()
+	await _expect_gesture("shelf_d", "", false, "Regal ohne Inventarnummer")
+	Game.add_item("index_card_revealed")
+	await _expect_gesture("shelf_d", "", true, "Hollmanns Kiste nehmen")
+	Game.reset()
+	Engine.time_scale = 1.0
+
+
+func _expect_gesture(hid: String, item: String, wanted: bool, what: String) -> void:
+	var player: Martin3D = main.player
+	var seen := [false]
+	var watch := func():
+		if player._anim.current_animation in Player3D.GESTURES.values():
+			seen[0] = true
+	get_tree().process_frame.connect(watch)
+	main.selected = item
+	await main.act(main.room.find_hotspot(hid), "use")
+	get_tree().process_frame.disconnect(watch)
+	expect(seen[0] == wanted, "%s: Geste %s" % [what, "gespielt" if seen[0] else "fehlt"])
+	print("Geste %s: %s" % [what, seen[0]])

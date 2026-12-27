@@ -199,11 +199,11 @@ func use(hid: String) -> void:
 		"walnut_oil":
 			await take("walnut_oil", "Die braune Flasche nehme ich mit.")
 		"fridge":
-			await refuse("Der Koch sieht die Tür vom Herd aus. Und den Kühlschrank auch.")
+			await say("Der Koch sieht die Tür vom Herd aus. Und den Kühlschrank auch.")
 		"range", "pots", "hood":
-			await refuse("Da stehe ich dem Koch direkt auf den Füßen.")
+			await say("Da stehe ich dem Koch direkt auf den Füßen.")
 		"display", "board", "counter", "shelf", "duct", "plate_racks":
-			await refuse("Das bringt mir nichts.")
+			await say("Das bringt mir nichts.")
 		_:
 			await super(hid)
 
@@ -214,9 +214,9 @@ func use_item(hid: String, item: String) -> void:
 			if Lift.is_open(HERE) and Lift.at() == HERE:
 				await put_item(item)
 			elif hid == "hatch":
-				await refuse("Erst muss die Luke auf.")
+				await say("Erst muss die Luke auf.")
 			else:
-				await refuse("Da ist keine Kabine.")
+				await say("Da ist keine Kabine.")
 		"cook":
 			if item == "walnut_oil":
 				await say_cook("Das ist meins. Stell es zurück.")
@@ -229,7 +229,6 @@ func use_item(hid: String, item: String) -> void:
 func use_door() -> void:
 	# schon hinausgeschmuggeltes Öl bemerkt er nicht (die Flasche käme sonst nicht aufs Bord zurück)
 	if Game.has("walnut_oil") and not Game.flag("walnut_oil_out"):
-		await Game.main.flush_gesture()
 		cook.turn_to(Game.main.player.position)
 		await say_cook("Halt! Die Flasche bleibt hier. Das ist Küchenöl, kein Souvenir.")
 		await say("Schon gut. Zurück aufs Bord.")
@@ -273,16 +272,15 @@ func toggle_hatch() -> void:
 
 
 func press_buttons() -> void:
-	await Game.main.flush_gesture()
 	if not Lift.ready():
-		await refuse("Nichts. „Nicht betriebsbereit“.")
+		await say("Nichts. „Nicht betriebsbereit“.")
 		return
 	await say_cook("Finger weg vom Lift! Den bediene ich.")
 
 
 func put_item(item: String) -> void:
 	if item in Lift.TOO_BIG:
-		await refuse("Passt nicht in die Kabine.")
+		await say("Passt nicht in die Kabine.")
 		return
 	await Game.main.flush_gesture()
 	Game.remove_item(item)
@@ -294,11 +292,11 @@ func put_item(item: String) -> void:
 
 func take_contents() -> void:
 	if Lift.at() != HERE:
-		await refuse("Da ist keine Kabine.")
+		await say("Da ist keine Kabine.")
 		return
 	var c := Lift.clear()
 	if c.is_empty():
-		await refuse("Die Kabine ist leer.")
+		await say("Die Kabine ist leer.")
 		return
 	await Game.main.flush_gesture()
 	for item in c:

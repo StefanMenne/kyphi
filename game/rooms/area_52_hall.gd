@@ -28,7 +28,7 @@ func build() -> void:
 	hotspot("arch", "Torbogen", "none")
 	hotspot("benches", "Steinbänke")
 	hotspot("grille", "Sprechgitter")
-	hotspot("tablet", "Steintafel")
+	hotspot("tablet", "Steintafel", "none")
 	hotspot("stone", "Lichtstein")
 	set_verbs({"arch": "go"})
 
@@ -86,7 +86,7 @@ func use(hid: String) -> void:
 	match hid:
 		"arch":
 			if step() > 0:
-				await refuse("Jetzt gehe ich nirgendwohin.")
+				await say("Jetzt gehe ich nirgendwohin.")
 			else:
 				await go("area_52_cliff_path")
 		"tablet":
@@ -95,14 +95,14 @@ func use(hid: String) -> void:
 			if step() > 0:
 				await ask()
 			else:
-				await refuse("Die Hand lege ich erst morgen auf den Stein.")
+				await say("Die Hand lege ich erst morgen auf den Stein.")
 		"grille":
 			if step() > 0:
 				await ask()
 			else:
-				await refuse("Hallo? … Niemand.")
+				await say("Hallo? … Niemand.")
 		"benches":
-			await refuse("Ich bleibe lieber stehen.")
+			await say("Ich bleibe lieber stehen.")
 		_:
 			await super(hid)
 
@@ -112,7 +112,7 @@ func use_item(hid: String, item: String) -> void:
 		await present(item)
 		return
 	if hid == "stone":
-		await refuse("Erst zur Anhörung.")
+		await say("Erst zur Anhörung.")
 		return
 	await super(hid, item)
 
@@ -150,7 +150,6 @@ func present(item: String) -> void:
 		await final_choice()
 		return
 	if not NEEDS.has(s) or NEEDS[s] != item:
-		Game.main.pending_gesture = ""
 		await voice("Das gehört nicht hierher.")
 		return
 	await Game.main.flush_gesture()

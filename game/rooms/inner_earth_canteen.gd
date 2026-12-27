@@ -249,11 +249,11 @@ func use(hid: String) -> void:
 		"salt":
 			await take("salt", "Wer weiß, wofür man Salz noch braucht.")
 		"slot":
-			await refuse("Ohne Karte tut sich da nichts.")
+			await say("Ohne Karte tut sich da nichts.")
 		"display":
-			await refuse("Die ist hin. Da hilft auch Klopfen nicht.")
+			await say("Die ist hin. Da hilft auch Klopfen nicht.")
 		"small_table", "long_tables", "clock":
-			await refuse("Das bringt mir nichts.")
+			await say("Das bringt mir nichts.")
 		_:
 			await super(hid)
 
@@ -263,7 +263,7 @@ func use_item(hid: String, item: String) -> void:
 		["slot", "id_card"], ["slot", "id_card_black"]:
 			await order(item)
 		["slot", _]:
-			await refuse("Da passt nur eine Karte hinein.")
+			await say("Da passt nur eine Karte hinein.")
 		["guest", "id_card"], ["guest", "id_card_black"]:
 			await Game.say("guest", "Ihre Karte geht mich nichts an. Meine Sie übrigens auch nicht.")
 		_:
@@ -272,13 +272,13 @@ func use_item(hid: String, item: String) -> void:
 
 func order(card: String) -> void:
 	if Lift.pending():
-		await refuse("Der Automat ist beschäftigt.")
+		await say("Der Automat ist beschäftigt.")
 		return
 	if Game.value("canteen_tray", "") != "":
-		await refuse("Erst nehme ich, was schon in der Ausgabe liegt.")
+		await say("Erst nehme ich, was schon in der Ausgabe liegt.")
 		return
 	if card == "id_card_black" and Game.flag("black_rejected") and Game.value("weight_seen_black", "") == "":
-		await refuse("Noch einmal rate ich nicht. Ich muss wissen, was eine echte wiegt.")
+		await say("Noch einmal rate ich nicht. Ich muss wissen, was eine echte wiegt.")
 		return
 	await Game.main.flush_gesture()
 	Game.remove_item(card)
@@ -317,7 +317,7 @@ func shelf_text() -> String:
 func take_tray() -> void:
 	var tray: String = Game.value("canteen_tray", "")
 	if tray == "" and shelf().is_empty():
-		await refuse("Die Luke öffnet nur der Automat.")
+		await say("Die Luke öffnet nur der Automat.")
 		return
 	await Game.main.flush_gesture()
 	for item in shelf():

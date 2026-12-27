@@ -61,32 +61,31 @@ func use(hid: String) -> void:
 			await go("area_52_bay")
 		"pool", "limpets", "mussels", "periwinkles", "top_shells":
 			if not Game.flag("shard_known"):
-				await refuse("Ich weiß nicht, welche.")
+				await say("Ich weiß nicht, welche.")
 			else:
-				await refuse("Die färbt nicht. Ich brauche die mit den Knoten.")
+				await say("Die färbt nicht. Ich brauche die mit den Knoten.")
 		"murex":
 			if not Game.flag("shard_known"):
-				await refuse("Ich weiß nicht, welche.")
+				await say("Ich weiß nicht, welche.")
 			else:
-				await refuse("Mit bloßer Hand? Kontamination. Nein. Und die hier färbt.")
+				await say("Mit bloßer Hand? Kontamination. Nein. Und die hier färbt.")
 		_:
 			await super(hid)
 
 
 func use_item(hid: String, item: String) -> void:
 	if item == "shell_shard":
-		await Game.main.flush_gesture()
 		Game.set_flag("shard_known")
 		await say("Dicke Schale, Knotenreihen, die Mündung innen orangerot. Die da.")
 		await say("Der Hügel ist der Abfall der antiken Färber. Also liegt dort genau die Art, die färbt.")
 		return
 	if item == "tweezers":
 		if not Game.flag("shard_known"):
-			await refuse("Ich weiß nicht, welche.")
+			await say("Ich weiß nicht, welche.")
 		elif hid != "murex":
-			await refuse("Die färbt nicht. Ich brauche die mit den Knoten.")
+			await say("Die färbt nicht. Ich brauche die mit den Knoten.")
 		elif Game.has("sea_snail"):
-			await refuse("Eine reicht mir.")
+			await say("Eine reicht mir.")
 		else:
 			await Game.main.flush_gesture()
 			Game.add_item("sea_snail")

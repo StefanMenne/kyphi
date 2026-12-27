@@ -176,13 +176,13 @@ func use(hid: String) -> void:
 		"window":
 			await look_window()
 		"chamber_door":
-			await refuse("Verschlossen. Ohne Karte rührt sich da nichts.")
+			await say("Verschlossen. Ohne Karte rührt sich da nichts.")
 		"card_reader":
-			await refuse("Er will eine Karte.")
+			await say("Er will eine Karte.")
 		"discs", "sigil":
-			await refuse("Viel zu weit weg. Zum Glück.")
+			await say("Viel zu weit weg. Zum Glück.")
 		"pendulum", "dial", "display", "main_switch":
-			await refuse("Da komme ich nicht heran. Das Glas ist fingerdick.")
+			await say("Da komme ich nicht heran. Das Glas ist fingerdick.")
 		_:
 			await super(hid)
 
@@ -190,9 +190,9 @@ func use(hid: String) -> void:
 func use_item(hid: String, item: String) -> void:
 	match [hid, item]:
 		["card_reader", "id_card"], ["chamber_door", "id_card"]:
-			await refuse("Der Leser blinkt kurz und bleibt purpur. Grau ist hier zu wenig.")
+			await say("Der Leser blinkt kurz und bleibt purpur. Grau ist hier zu wenig.")
 		["card_reader", "id_card_black"], ["chamber_door", "id_card_black"]:
-			await refuse("Nichts. Selbst Schwarz reicht hier nicht. Das Licht ist purpur.")
+			await say("Nichts. Selbst Schwarz reicht hier nicht. Das Licht ist purpur.")
 		_:
 			await super(hid, item)
 

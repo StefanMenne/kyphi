@@ -148,11 +148,11 @@ func use(hid: String) -> void:
 			await heating_panel()
 		"fuse_box":
 			if Game.flag("gate_fuse_in"):
-				await refuse("Alles drin. Mehr Sicherungen hat der Kasten nicht.")
+				await say("Alles drin. Mehr Sicherungen hat der Kasten nicht.")
 			else:
-				await refuse("Ohne Ersatzsicherung kann ich da nichts machen.")
+				await say("Ohne Ersatzsicherung kann ich da nichts machen.")
 		"monitors":
-			await refuse("Ich drücke hier besser auf nichts.")
+			await say("Ich drücke hier besser auf nichts.")
 		_:
 			await super(hid)
 
@@ -169,7 +169,7 @@ func use_item(hid: String, item: String) -> void:
 			await say("Passt. 10 mal 38. Die Torheizung hat wieder Strom.")
 			await pj("Na sieh mal an. Und mein Kaffee läuft auch noch.")
 		["coffee", "fuse"]:
-			await refuse("Pjotrs Automat hat schon eine. Leider meine.")
+			await say("Pjotrs Automat hat schon eine. Leider meine.")
 		["pjotr", _]:
 			await pj("Danke, ich hab alles, was ich brauche. Kaffee.")
 		_:
@@ -253,7 +253,6 @@ func measure_fuse() -> void:
 # Schalttafel der Leiterheizung
 
 func heating_panel() -> void:
-	await Game.main.flush_gesture()
 	if Game.fast:
 		return
 	var close_up := HeatingCloseUp.new(board, heating(), set_heating)

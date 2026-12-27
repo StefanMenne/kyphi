@@ -438,6 +438,8 @@ func look_item(item: String) -> void:
 	_after_action()
 
 
+## Greifgeste der laufenden Aktion. Nur aufrufen, wenn Martin wirklich etwas tut (nehmen, geben, einsetzen, schalten):
+## Reden, Ansehen und Ablehnen bleiben ohne Geste. take() und go() spielen sie selbst.
 func flush_gesture() -> void:
 	if pending_gesture != "":
 		var g := pending_gesture
@@ -456,7 +458,6 @@ func _after_action() -> void:
 # Sprache
 
 func say(speaker: String, text: String, voice_id := "") -> void:
-	await flush_gesture()
 	if Game.fast:
 		print("%s: %s" % [speaker if speaker != "" else "*", text])
 		await get_tree().process_frame

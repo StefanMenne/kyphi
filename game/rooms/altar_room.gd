@@ -207,10 +207,10 @@ func use(hid: String) -> void:
 	match hid:
 		"workshop_door":
 			if Game.has("cone_saucer"):
-				await refuse("Mit dem brennenden Kegel? Nicht durchs Museum.")
+				await say("Mit dem brennenden Kegel? Nicht durchs Museum.")
 				return
 			if Game.flag("ladder_up") and Game.flag("dictaphone_hidden") and not Game.flag("night_done"):
-				await refuse("Und die Leiter bleibt unter dem Melder stehen? Die würde mich verraten. Die muss weg.")
+				await say("Und die Leiter bleibt unter dem Melder stehen? Die würde mich verraten. Die muss weg.")
 				return
 			await go("workshop", "workshop_door")
 		"cabinet":
@@ -219,13 +219,13 @@ func use(hid: String) -> void:
 			await on_ladder(detector)
 		"soot":
 			if not Game.flag("ladder_up"):
-				await refuse("Viel zu hoch.")
+				await say("Viel zu hoch.")
 			else:
-				await refuse("Mit bloßen Fingern? Dafür gibt es Werkzeug.")
+				await say("Mit bloßen Fingern? Dafür gibt es Werkzeug.")
 		"ladder":
 			await take_ladder()
 		"ash":
-			await refuse("Nicht anfassen. Das ist ein Befund.")
+			await say("Nicht anfassen. Das ist ein Befund.")
 		"steel_door":
 			if Game.flag("steel_door_open"):
 				await go("museum_station", "steel_door")
@@ -252,9 +252,9 @@ func use_item(hid: String, item: String) -> void:
 			await hide_dictaphone()
 		["ash", "spatula"], ["ash", "brush"]:
 			if Game.has("index_card"):
-				await refuse("Asche ist zu grob. Für feine Linien bräuchte ich etwas Feineres. Ruß zum Beispiel.")
+				await say("Asche ist zu grob. Für feine Linien bräuchte ich etwas Feineres. Ruß zum Beispiel.")
 			else:
-				await refuse("Nicht anfassen. Das ist ein Befund.")
+				await say("Nicht anfassen. Das ist ein Befund.")
 		["ash", "incense_cone"]:
 			await kyphi()
 		["steel_door", "id_card"], ["steel_door", "id_card_black"]:
@@ -291,14 +291,15 @@ func take_ladder() -> void:
 func on_ladder(action: Callable) -> void:
 	if not Game.flag("ladder_up"):
 		if Game.has("ladder"):
-			await refuse("Zu hoch. Erst die Leiter aufstellen.")
+			await say("Zu hoch. Erst die Leiter aufstellen.")
 		else:
-			await refuse("Viel zu hoch. Ich brauche die Leiter aus der Werkstatt.")
+			await say("Viel zu hoch. Ich brauche die Leiter aus der Werkstatt.")
 		return
 	await action.call()
 
 
 func scrape_soot() -> void:
+	await Game.main.flush_gesture()
 	Game.swap_item("spatula", "spatula_soot")
 	await say("Ein bisschen Ruß. Könnte nützlich sein.")
 
@@ -310,9 +311,10 @@ func detector() -> void:
 		Game.set_flag("detector_seen")
 		await say("Der Melder ist mit Klebeband abgedeckt. Und darunter klebt ein langes graues Haar.")
 	elif not Game.flag("hair_secured"):
-		await refuse("Mit bloßen Händen?")
+		await say("Mit bloßen Händen?")
 		await say("Kontamination. Nein.", "martin/contamination")
 	elif not Game.flag("tape_removed"):
+		await Game.main.flush_gesture()
 		Game.set_flag("tape_removed")
 		refresh()
 		await say("Und das Klebeband kommt ab. Brandschutz geht vor.")
@@ -329,6 +331,7 @@ func take_hair() -> void:
 	elif not Game.has("evidence_bag"):
 		await say("Und wohin damit? Ich brauche ein Fundtütchen.")
 	else:
+		await Game.main.flush_gesture()
 		Game.set_flag("hair_secured")
 		# Fundtütchen sind ein ganzer Stapel: die leeren bleiben (Kohlestaub in der Innenerde)
 		Game.add_item("evidence_bag_hair")
@@ -344,6 +347,7 @@ func retape() -> void:
 	elif not Game.flag("recording_heard"):
 		await say("Ich habe das Band gerade erst abgezogen. Brandschutz.")
 	else:
+		await Game.main.flush_gesture()
 		Game.set_flag("detector_retaped")
 		refresh()
 		await say("„VORSICHT – FRISCH RESTAURIERT“. Passt.")
@@ -359,6 +363,7 @@ func hide_dictaphone() -> void:
 	elif not Game.flag("vox"):
 		await say("Restkapazität: vier Stunden. Von 18 Uhr bis morgen früh reicht das nicht.")
 	else:
+		await Game.main.flush_gesture()
 		Game.remove_item("dictaphone")
 		Game.set_flag("dictaphone_hidden")
 		await say("Zwischen die Farbdosen. Da sucht keiner.")
@@ -368,8 +373,9 @@ func hide_dictaphone() -> void:
 
 func cabinet() -> void:
 	if Game.flag("dictaphone_hidden") and not Game.flag("night_done"):
-		await refuse("Das Diktiergerät liegt gut versteckt. Jetzt nach Hause.")
+		await say("Das Diktiergerät liegt gut versteckt. Jetzt nach Hause.")
 	elif Game.flag("night_done") and not Game.flag("dictaphone_retrieved"):
+		await Game.main.flush_gesture()
 		Game.set_flag("dictaphone_retrieved")
 		Game.add_item("dictaphone")
 		await say("Da ist es. Abhören am Laptop, zu Hause.")
@@ -425,6 +431,7 @@ func alarm() -> void:
 func panel(n: int, item: String) -> void:
 	match item:
 		"cone_saucer":
+			await Game.main.flush_gesture()
 			if n == 4:
 				Game.set_flag("panel4_found")
 				await say("Der Rauch … er wird in die Fuge gezogen.")
@@ -432,6 +439,7 @@ func panel(n: int, item: String) -> void:
 			else:
 				await say("Der Rauch steigt gerade nach oben.")
 		"uv_lamp":
+			await Game.main.flush_gesture()
 			await _uv_glow()
 			if n == 4:
 				Game.set_flag("plugs_found")
@@ -444,6 +452,7 @@ func panel(n: int, item: String) -> void:
 				if Game.flag("plugs_removed"):
 					await say("Die Zapfen sind schon draußen.")
 					return
+				await Game.main.flush_gesture()
 				Game.set_flag("plugs_removed")
 				Game.set_flag("screws_found")
 				await say("Raus mit euch …")
@@ -458,6 +467,7 @@ func panel(n: int, item: String) -> void:
 		"drill_bit":
 			if n == 4 and Game.flag("plugs_removed"):
 				await say("Hollmann, du alter Fuchs. Du hast es gewusst.", "martin/old_fox")
+				await Game.main.flush_gesture()
 				await say("Die Schrauben kommen raus. Und das Paneel … lässt sich abnehmen.")
 				Game.set_flag("panel_removed")
 				refresh()
@@ -496,6 +506,7 @@ func _uv_glow() -> void:
 
 func open_steel_door() -> void:
 	await say("Mal sehen, ob sie hier passt.")
+	await Game.main.flush_gesture()
 	await Game.wait(1.0)
 	await say("… Grün.")
 	await say("Hollmann hat ihnen die Karte abgenommen. Und dafür bezahlt.", "martin/black_card")

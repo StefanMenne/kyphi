@@ -239,22 +239,22 @@ func use(hid: String) -> void:
 			await narrate("[Über die Regalsprossen hinauf und durch die Klappe in den Kanal.]")
 			await go("inner_earth_air_shaft")
 		"duct", "duct_down":
-			await refuse("Zu hoch. Und von außen ist ein Kanal nur ein Kanal.")
+			await say("Zu hoch. Und von außen ist ein Kanal nur ein Kanal.")
 		"pool":
-			await refuse("Zum Baden zu flach. Und der Salat war zuerst da.")
+			await say("Zum Baden zu flach. Und der Salat war zuerst da.")
 		"hatch":
 			await toggle_hatch()
 		"cabin":
 			await take_contents()
 		"alarm_lamp":
-			await refuse("Eine Lampe zum Anschauen, nicht zum Drücken.")
+			await say("Eine Lampe zum Anschauen, nicht zum Drücken.")
 		"table":
 			if Game.flag("card_drying"):
 				await take_card()
 			else:
-				await refuse("Ein guter Arbeitsplatz. Mir fehlt nur noch, woran ich arbeiten soll.")
+				await say("Ein guter Arbeitsplatz. Mir fehlt nur noch, woran ich arbeiten soll.")
 		"lamp":
-			await refuse("Die bleibt an. Den Pflanzen zuliebe.")
+			await say("Die bleibt an. Den Pflanzen zuliebe.")
 		_:
 			if hid in BUTTONS:
 				await press(BUTTONS[hid])
@@ -272,9 +272,9 @@ func use_item(hid: String, item: String) -> void:
 			await mix_paint(item)
 		["hatch", _], ["cabin", _]:
 			if not Lift.is_open(HERE):
-				await refuse("Durch das Glas geht nichts. Erst die Luke auf.")
+				await say("Durch das Glas geht nichts. Erst die Luke auf.")
 			elif Lift.at() != HERE:
-				await refuse("Da ist keine Kabine. Nur der Schacht.")
+				await say("Da ist keine Kabine. Nur der Schacht.")
 			else:
 				await put_item(item)
 		_:
@@ -284,7 +284,6 @@ func use_item(hid: String, item: String) -> void:
 # Liftluke
 
 func enter_hatch_view() -> void:
-	await Game.main.flush_gesture()
 	enter_close_up(Transform3D(Basis(Vector3.RIGHT, deg_to_rad(HATCH_PITCH)), HATCH_AT))
 	refresh()
 
@@ -345,12 +344,12 @@ func press(target: String) -> void:
 	var from := Lift.at()
 	match Lift.send(target):
 		"locked":
-			await refuse("Nichts. Solange irgendwo eine Luke offen ist, fährt er nicht.")
+			await say("Nichts. Solange irgendwo eine Luke offen ist, fährt er nicht.")
 		"here":
 			if target == HERE:
-				await refuse("Die Kabine ist schon hier.")
+				await say("Die Kabine ist schon hier.")
 			else:
-				await refuse("Er steht schon da. Nichts passiert.")
+				await say("Er steht schon da. Nichts passiert.")
 		"passed":
 			await _ride(from, target, RIDE_SPEED, Lift.weight_text())
 			refresh()
@@ -448,7 +447,7 @@ func _show_contents() -> void:
 
 func put_item(item: String) -> void:
 	if item in Lift.TOO_BIG:
-		await refuse("Passt nicht in die Kabine.")
+		await say("Passt nicht in die Kabine.")
 		return
 	await Game.main.flush_gesture()
 	Game.remove_item(item)
@@ -459,11 +458,11 @@ func put_item(item: String) -> void:
 
 func take_contents() -> void:
 	if Lift.at() != HERE:
-		await refuse("Da ist keine Kabine. Nur der Schacht.")
+		await say("Da ist keine Kabine. Nur der Schacht.")
 		return
 	var c := Lift.clear()
 	if c.is_empty():
-		await refuse("Die Kabine ist leer.")
+		await say("Die Kabine ist leer.")
 		return
 	await Game.main.flush_gesture()
 	for item in c:
@@ -486,10 +485,10 @@ func mix_paint(item: String) -> void:
 	if item in ["spatula_soot", "brush_soot"] or (pigment == "" and (Game.has("spatula_soot") or Game.has("brush_soot"))):
 		pigment = "soot"
 	if not Game.has("walnut_oil"):
-		await refuse("Pigment habe ich. Mir fehlt ein Öl, das es bindet. Eins, das trocknet.")
+		await say("Pigment habe ich. Mir fehlt ein Öl, das es bindet. Eins, das trocknet.")
 		return
 	if pigment == "":
-		await refuse("Öl allein ist keine Farbe. Mir fehlt ein schwarzes Pigment.")
+		await say("Öl allein ist keine Farbe. Mir fehlt ein schwarzes Pigment.")
 		return
 	await Game.main.flush_gesture()
 	Game.set_flag("paint", pigment)
@@ -503,16 +502,16 @@ func mix_paint(item: String) -> void:
 ## Eine Schicht auf die Karte: die 666 mit Kreppband abkleben, streichen, unter die Lampe legen.
 func paint_card(item: String) -> void:
 	if Game.flag("card_drying"):
-		await refuse("Die Karte liegt schon unter der Lampe.")
+		await say("Die Karte liegt schon unter der Lampe.")
 		return
 	if Game.value("paint", "") == "":
-		await refuse("Erst brauche ich Farbe. Pigment und ein Öl, das trocknet.")
+		await say("Erst brauche ich Farbe. Pigment und ein Öl, das trocknet.")
 		return
 	if not (Game.has("brush") or Game.has("brush_soot")):
-		await refuse("Ohne Pinsel wird das nichts.")
+		await say("Ohne Pinsel wird das nichts.")
 		return
 	if not Game.has("masking_tape"):
-		await refuse("Dann ist die 666 auch schwarz. Erst muss ich sie abkleben.")
+		await say("Dann ist die 666 auch schwarz. Erst muss ich sie abkleben.")
 		return
 	await Game.main.flush_gesture()
 	Game.remove_item(item)
@@ -531,7 +530,7 @@ func paint_card(item: String) -> void:
 func take_card() -> void:
 	# erst wenn Martin den Raum verlassen hat und wiedergekommen ist
 	if int(Game.value("rooms_entered", 0)) <= int(Game.value("card_drying_since", 0)) + 1:
-		await refuse("Noch feucht. Ich lasse sie liegen und schaue später wieder nach.")
+		await say("Noch feucht. Ich lasse sie liegen und schaue später wieder nach.")
 		return
 	await Game.main.flush_gesture()
 	Game.set_flag("card_drying", false)
@@ -558,7 +557,7 @@ func take_card() -> void:
 
 func use_door() -> void:
 	if STATION.weather_alarm():
-		await refuse("Gesperrt. Über der Tür blinkt es rot.")
+		await say("Gesperrt. Über der Tür blinkt es rot.")
 		return
 	if not Game.flag("hydroponics_door_unlocked"):
 		await Game.main.flush_gesture()

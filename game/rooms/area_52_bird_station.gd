@@ -19,7 +19,7 @@ func build() -> void:
 	hotspot("bucket", "Eimer")
 	hotspot("door", "Grüne Tür")
 	hotspot("bench", "Bank")
-	hotspot("logbook", "Beobachtungsbuch")
+	hotspot("logbook", "Beobachtungsbuch", "none")
 	hotspot("line", "Wäscheleine")
 	hotspot("scope", "Spektiv")
 	hotspot("feddersen", "Vogelwart", "none")
@@ -78,17 +78,16 @@ func use(hid: String) -> void:
 		"logbook":
 			await go("area_52_logbook")
 		"scope":
-			await Game.main.flush_gesture()
 			await narrate("[Im Spektiv: Hunderte Seeschwalben, jede mit einem schwarzen Käppchen. Sie sitzen und warten.]")
 		"bucket":
-			await refuse("Der riecht mir zu sehr.")
+			await say("Der riecht mir zu sehr.")
 		"door":
-			await refuse("Abgeschlossen.")
+			await say("Abgeschlossen.")
 			await Game.say("feddersen", "Da drin ist nichts für Sie. Nur Vögel. Ausgestopfte.")
 		"bench":
-			await refuse("Das ist Feddersens Platz.")
+			await say("Das ist Feddersens Platz.")
 		"line":
-			await refuse("Fremde Wäsche lasse ich hängen.")
+			await say("Fremde Wäsche lasse ich hängen.")
 		_:
 			await super(hid)
 
@@ -101,9 +100,9 @@ func use_item(hid: String, item: String) -> void:
 		["line", "linen_strip"]:
 			await develop_strip()
 		["line", "linen_strip_written"]:
-			await refuse("Die Schrift ist schon da. Purpurn, und sie bleibt.")
+			await say("Die Schrift ist schon da. Purpurn, und sie bleibt.")
 		["bucket", "sea_snail"]:
-			await refuse("Den Eimer hat Feddersen schon genug parfümiert.")
+			await say("Den Eimer hat Feddersen schon genug parfümiert.")
 		_:
 			await super(hid, item)
 

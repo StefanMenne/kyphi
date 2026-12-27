@@ -18,7 +18,7 @@ func build() -> void:
 	hotspot("display", "Große Anzeige")
 	hotspot("desk", "Steuerpult")
 	hotspot("malin", "Schichtleiterin", "none")
-	hotspot("board", "Tafel")
+	hotspot("board", "Tafel", "none")
 	hotspot("plan", "Klemmbrett")
 	hotspot("curtain", "Vorhang")
 	hotspot("lens", "Leuchtfeuerlinse")
@@ -77,11 +77,11 @@ func use(hid: String) -> void:
 		"plan":
 			await look("plan")
 		"display", "desk":
-			await refuse("Finger weg von fremden Satelliten.")
+			await say("Finger weg von fremden Satelliten.")
 		"curtain":
-			await refuse("Ich will hier nichts abbrennen.")
+			await say("Ich will hier nichts abbrennen.")
 		"lens":
-			await refuse("Die ist schwerer als ein Auto.")
+			await say("Die ist schwerer als ein Auto.")
 		_:
 			await super(hid)
 

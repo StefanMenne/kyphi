@@ -242,7 +242,7 @@ func use(hid: String) -> void:
 		"lower_duct", "hood_grating":
 			await crawl_to("end" if spot() != "end" else "bottom")
 		"cook":
-			await refuse("Bloß nicht auf mich aufmerksam machen.")
+			await say("Bloß nicht auf mich aufmerksam machen.")
 		"end_grille":
 			await crawl_to("end")
 			if spot() != "end":
@@ -261,7 +261,7 @@ func crawl_to(to: String) -> void:
 		var i := ORDER.find(spot())
 		var next: String = ORDER[i + signi(ORDER.find(to) - i)]
 		if "end" in [spot(), next] and not haze():
-			await refuse("Über den offenen Rost, direkt über dem Herd? Da sieht mich der Koch.")
+			await say("Über den offenen Rost, direkt über dem Herd? Da sieht mich der Koch.")
 			return
 		var points := []
 		for p: Array in WAYS["%s %s" % [spot(), next]]:

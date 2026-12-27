@@ -128,9 +128,9 @@ func use(hid: String) -> void:
 	if hid.begins_with("st_"):
 		var sid := hid.substr(3)
 		if sid == current():
-			await refuse("Da bin ich ja schon.")
+			await say("Da bin ich ja schon.")
 		elif not reachable(sid):
-			await refuse("Das Ziel ist dunkel. Dahin fährt der Zug nicht.")
+			await say("Das Ziel ist dunkel. Dahin fährt der Zug nicht.")
 		else:
 			await travel(sid)
 		return
@@ -139,7 +139,7 @@ func use(hid: String) -> void:
 			await _open_door()
 			await go(STATIONS[current()][1])
 		"seats", "seats2":
-			await refuse("Sitzen kann ich auch später.")
+			await say("Sitzen kann ich auch später.")
 		_:
 			await super(hid)
 

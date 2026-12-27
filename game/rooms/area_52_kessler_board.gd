@@ -38,7 +38,7 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"counter":
-			await refuse("Das lasse ich lieber, wie es ist.")
+			await say("Das lasse ich lieber, wie es ist.")
 		"back":
 			await go("area_52_control_room")
 		_:

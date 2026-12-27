@@ -127,11 +127,11 @@ func use(hid: String) -> void:
 			if Game.flag("telescope_thawed"):
 				await view_telescope()
 			else:
-				await refuse("Durchs Eis sehe ich nur Milchglas. Das Okular muss erst auftauen.")
+				await say("Durchs Eis sehe ich nur Milchglas. Das Okular muss erst auftauen.")
 		"recorder":
-			await refuse("Den lasse ich schreiben. Viel Neues erzählt er nicht: Wind, Wind, Wind.")
+			await say("Den lasse ich schreiben. Viel Neues erzählt er nicht: Wind, Wind, Wind.")
 		"antennas":
-			await refuse("Zu weit weg. Von hier aus geht das nur mit dem Fernrohr.")
+			await say("Zu weit weg. Von hier aus geht das nur mit dem Fernrohr.")
 		_:
 			await super(hid)
 
@@ -139,22 +139,21 @@ func use(hid: String) -> void:
 func use_item(hid: String, item: String) -> void:
 	match [hid, item]:
 		["telescope", "thermos"]:
-			await Game.main.flush_gesture()
 			if Game.flag("telescope_thawed"):
-				await refuse("Das Okular ist schon frei. Den Rest Tee trinke ich lieber selbst.")
+				await say("Das Okular ist schon frei. Den Rest Tee trinke ich lieber selbst.")
 				return
+			await Game.main.flush_gesture()
 			await say("Ein Schluck heißer Tee aufs Okular …")
 			Game.set_flag("telescope_thawed")
 			refresh()
 			await say("Das Eis schmilzt. Schnell abwischen, bevor es wieder gefriert. Frei!")
 		["telescope", "salt"]:
-			await refuse("Salz auf eine Linse? Damit wäre sie hinüber.")
+			await say("Salz auf eine Linse? Damit wäre sie hinüber.")
 		_:
 			await super(hid, item)
 
 
 func view_telescope() -> void:
-	await Game.main.flush_gesture()
 	if Game.fast:
 		Game.set_flag("saw_412")
 		return

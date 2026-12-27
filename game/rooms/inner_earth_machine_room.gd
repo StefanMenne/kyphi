@@ -275,13 +275,13 @@ func use(hid: String) -> void:
 			await take_brush()
 		"emery_roll":
 			if Game.has("emery_cloth"):
-				await refuse("Ein Streifen reicht mir.")
+				await say("Ein Streifen reicht mir.")
 			else:
 				await cut_cloth()
 		"bin":
-			await refuse("Gebrauchtes Schleifleinen. Das nützt mir nichts mehr.")
+			await say("Gebrauchtes Schleifleinen. Das nützt mir nichts mehr.")
 		"left_drive", "right_drive":
-			await refuse("Verriegelt. Und das ist auch gut so.")
+			await say("Verriegelt. Und das ist auch gut so.")
 		"middle_drive":
 			if Game.flag("cover_closed"):
 				await open_cover()
@@ -296,13 +296,13 @@ func use(hid: String) -> void:
 				refresh()
 				await narrate("[Klack.]")
 		"tag":
-			await refuse("Den lasse ich hängen. Revision ist Revision.")
+			await say("Den lasse ich hängen. Revision ist Revision.")
 		"bench":
-			await refuse("Das bringt mir nichts.")
+			await say("Das bringt mir nichts.")
 		"switchgear":
-			await refuse("Hochspannung. Nichts für einen Restaurator.")
+			await say("Hochspannung. Nichts für einen Restaurator.")
 		"drum":
-			await refuse("Glattes Kupfer. Daran schleift sich nichts ab.")
+			await say("Glattes Kupfer. Daran schleift sich nichts ab.")
 		"holder":
 			if Game.flag("ring_brush"):
 				await Game.main.flush_gesture()
@@ -310,9 +310,9 @@ func use(hid: String) -> void:
 				Game.add_item("spare_brush")
 				refresh()
 			elif Game.flag("ring_brush_worn"):
-				await refuse("Von der Bürste ist nur noch ein Stummel übrig.")
+				await say("Von der Bürste ist nur noch ein Stummel übrig.")
 			else:
-				await refuse("Leer. Da gehört eine Bürste hinein.")
+				await say("Leer. Da gehört eine Bürste hinein.")
 		"grating":
 			await use_grating()
 		"button":
@@ -324,7 +324,7 @@ func use(hid: String) -> void:
 func use_item(hid: String, item: String) -> void:
 	match [hid, item]:
 		["left_drive", _], ["right_drive", _]:
-			await refuse("An einen laufenden Antrieb gehe ich nicht. Nicht mit Kupfer und Hochspannung.")
+			await say("An einen laufenden Antrieb gehe ich nicht. Nicht mit Kupfer und Hochspannung.")
 		["middle_drive", _], ["cover", _]:
 			if Game.flag("cover_closed"):
 				await open_cover()
@@ -335,10 +335,10 @@ func use_item(hid: String, item: String) -> void:
 			if Game.has("emery_cloth"):
 				await attach_cloth()
 			else:
-				await refuse("Klebeband auf blankes Kupfer? Was soll das bringen?")
+				await say("Klebeband auf blankes Kupfer? Was soll das bringen?")
 		["holder", "spare_brush"], ["drum", "spare_brush"]:
 			if Game.flag("ring_brush"):
-				await refuse("Da steckt schon eine.")
+				await say("Da steckt schon eine.")
 				return
 			Game.remove_item("spare_brush")
 			Game.set_flag("ring_brush")
@@ -347,15 +347,15 @@ func use_item(hid: String, item: String) -> void:
 			await say("Rein in den Halter. Die Feder drückt sie an den Ring.")
 		["grating", "evidence_bag"], ["holder", "evidence_bag"]:
 			if bag() != "":
-				await refuse("Da liegt schon eins.")
+				await say("Da liegt schon eins.")
 				return
 			Game.set_flag("ring_bag", "empty")
 			refresh()
 			await say("Offen auf den Rost, genau unter den Halter.")
 		["grating", "spatula"]:
-			await refuse("Der alte Staub ist fettig. Fett trocknet nicht.")
+			await say("Der alte Staub ist fettig. Fett trocknet nicht.")
 		["drum", "spatula"], ["holder", "spatula"]:
-			await refuse("Mit dem Spatel bekomme ich nur Krümel. So schleife ich bis morgen.")
+			await say("Mit dem Spatel bekomme ich nur Krümel. So schleife ich bis morgen.")
 		_:
 			await super(hid, item)
 
@@ -376,13 +376,14 @@ func cut_cloth() -> void:
 
 
 func take_brush() -> void:
-	await Game.main.flush_gesture()
 	if not Game.flag("drawer_open"):
+		await Game.main.flush_gesture()
 		Game.set_flag("drawer_open")
 		refresh()
 	if Game.has("spare_brush"):
-		await refuse("Eine habe ich schon. Ersatz gibt es hier genug.")
+		await say("Eine habe ich schon. Ersatz gibt es hier genug.")
 		return
+	await Game.main.flush_gesture()
 	Game.add_item("spare_brush")
 	await say("Eine Kohlebürste. Davon liegen hier Dutzende.")
 
@@ -393,7 +394,7 @@ func use_door() -> void:
 		Game.set_flag("machine_door_unlocked")
 		await say("Ein Dreh am Knauf. Entriegelt.")
 	if STATION.weather_alarm():
-		await refuse("Sie geht trotzdem nicht auf. Wetteralarm.")
+		await say("Sie geht trotzdem nicht auf. Wetteralarm.")
 		return
 	await go("inner_earth_station", "door")
 
@@ -401,7 +402,6 @@ func use_door() -> void:
 # Nahansicht des Schleifrings
 
 func enter_ring_view() -> void:
-	await Game.main.flush_gesture()
 	var turn_view := Basis(Vector3.UP, deg_to_rad(RING_YAW)) * Basis(Vector3.RIGHT, deg_to_rad(-RING_PITCH))
 	enter_close_up(Transform3D(turn_view, RING_AT + turn_view.z * RING_DIST))
 	refresh()
@@ -414,10 +414,10 @@ func leave_close_up() -> void:
 
 func attach_cloth() -> void:
 	if Game.flag("ring_cloth"):
-		await refuse("Das Leinen ist schon drauf.")
+		await say("Das Leinen ist schon drauf.")
 		return
 	if not Game.has("masking_tape"):
-		await refuse("Von allein hält das Leinen nicht auf dem Ring.")
+		await say("Von allein hält das Leinen nicht auf dem Ring.")
 		return
 	Game.remove_item("emery_cloth")
 	Game.set_flag("ring_cloth")
@@ -436,7 +436,7 @@ func use_grating() -> void:
 			Game.set_flag("ring_bag", "")
 			refresh()
 		_:
-			await refuse("Durch den Rost komme ich an die Wanne nicht heran. Und den fettigen Staub will ich auch nicht.")
+			await say("Durch den Rost komme ich an die Wanne nicht heran. Und den fettigen Staub will ich auch nicht.")
 
 
 func turn() -> void:

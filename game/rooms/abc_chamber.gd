@@ -313,14 +313,14 @@ func use(hid: String) -> void:
 		"rig_panel":
 			await open_panel()
 		"wagon":
-			await refuse("Fahren kann der nirgendwohin. Vorn Bruch, hinten Bruch.")
+			await say("Fahren kann der nirgendwohin. Vorn Bruch, hinten Bruch.")
 		"hose", "couplings":
 			if Game.flag("hose_replaced"):
-				await refuse("Der sitzt.")
+				await say("Der sitzt.")
 			else:
-				await refuse("Ohne neuen Schlauch nützt es nichts, den alten abzuziehen.")
+				await say("Ohne neuen Schlauch nützt es nichts, den alten abzuziehen.")
 		"tank":
-			await refuse("Da muss etwas hinein. Mit den Händen geht das schlecht.")
+			await say("Da muss etwas hinein. Mit den Händen geht das schlecht.")
 		"pump":
 			await pump()
 		"wires":
@@ -334,9 +334,9 @@ func use(hid: String) -> void:
 			await say("Kowalke? Ich bin unten. Beide leben.")
 			await Game.say("kowalke", "Gott sei Dank. Rufen Sie, wenn ich ziehen soll.")
 		"beam", "boom":
-			await refuse("Mit bloßen Händen? Der wiegt eine halbe Tonne.")
+			await say("Mit bloßen Händen? Der wiegt eine halbe Tonne.")
 		"drip", "pipe", "rubble_left", "rubble_right":
-			await refuse("Das bringt mir nichts.")
+			await say("Das bringt mir nichts.")
 		_:
 			await super(hid)
 
@@ -351,7 +351,7 @@ func use_item(hid: String, item: String) -> void:
 		["tank", _], ["hose", _], ["couplings", _]:
 			await _use_on_panel(hid, item)
 		["drip", "bucket_water"]:
-			await refuse("Der ist voll genug.")
+			await say("Der ist voll genug.")
 		["brenner", "hydraulic_hose"]:
 			await Game.say("brenner", "Mit einem Arm kriege ich die Kupplungen nicht zusammen. Die Klappe ist am Bohrwagen. Machen Sie das.")
 		["brenner", "glycol_canister"]:
@@ -359,7 +359,7 @@ func use_item(hid: String, item: String) -> void:
 		["brenner", "detonator_wire"]:
 			await Game.say("brenner", "Stufe 0. Momentzünder. Bei uns benutzt die keiner.")
 		["brenner", "timber"], ["mirko", "timber"]:
-			await refuse("Das Holz gehört unter den Träger.")
+			await say("Das Holz gehört unter den Träger.")
 		["mirko", "bucket_water"]:
 			await Game.say("mirko", "Danke. Aber Wasser hatten wir elf Tage lang. Mach lieber den Bohrwagen damit satt.")
 		_:
@@ -369,10 +369,10 @@ func use_item(hid: String, item: String) -> void:
 func take_timber() -> void:
 	var n := int(Game.value("timbers_taken", 0))
 	if n >= 3:
-		await refuse("Es sind keine mehr da.")
+		await say("Es sind keine mehr da.")
 		return
 	if Game.has("timber"):
-		await refuse("Eins nach dem anderen. Erst baue ich das hier ein.")
+		await say("Eins nach dem anderen. Erst baue ich das hier ein.")
 		return
 	Game.set_flag("timbers_taken", n + 1)
 	await take("timber", "Ein Kantholz.")
@@ -380,7 +380,7 @@ func take_timber() -> void:
 
 func take_wire() -> void:
 	if Game.flag("took_detonator_wire"):
-		await refuse("Einen habe ich. Die anderen lasse ich hängen.")
+		await say("Einen habe ich. Die anderen lasse ich hängen.")
 		return
 	Game.set_flag("wires_seen")
 	await take("detonator_wire")
@@ -391,19 +391,19 @@ func take_wire() -> void:
 
 func pump() -> void:
 	if not Game.flag("hose_replaced"):
-		await refuse("Mit dem gerissenen Schlauch? Dann pumpe ich alles auf die Sohle.")
+		await say("Mit dem gerissenen Schlauch? Dann pumpe ich alles auf die Sohle.")
 		return
 	if not Game.flag("tank_full"):
-		await refuse("Die Pumpe zieht Luft. Der Tank ist nicht voll.")
+		await say("Die Pumpe zieht Luft. Der Tank ist nicht voll.")
 		return
 	if Game.flag("mirko_free"):
-		await refuse("Mirko ist frei. Das Heben ist vorbei.")
+		await say("Mirko ist frei. Das Heben ist vorbei.")
 		return
 	if level() > cribbed():
-		await refuse("Wenn der Schlauch noch einmal reißt, liegt alles wieder auf seinem Bein. Erst unterbauen.")
+		await say("Wenn der Schlauch noch einmal reißt, liegt alles wieder auf seinem Bein. Erst unterbauen.")
 		return
 	if level() >= STEPS:
-		await refuse("Höher geht der Arm nicht.")
+		await say("Höher geht der Arm nicht.")
 		return
 	await Game.main.flush_gesture()
 	var from := level()
@@ -478,14 +478,14 @@ func _use_on_panel(hid: String, item: String) -> void:
 				return
 		"cup_water", "cup_salt_water":
 			if hid == "tank":
-				await refuse("Ein Becher. Damit stehe ich morgen noch hier.")
+				await say("Ein Becher. Damit stehe ich morgen noch hier.")
 				return
 	await super.use_item(hid, item)
 
 
 func _fill(flag: String, item: String, line: String) -> void:
 	if Game.flag(flag):
-		await refuse("Davon ist schon genug drin.")
+		await say("Davon ist schon genug drin.")
 		return
 	await Game.main.flush_gesture()
 	Game.remove_item(item)
@@ -500,10 +500,10 @@ func _fill(flag: String, item: String, line: String) -> void:
 
 func crib() -> void:
 	if Game.flag("mirko_free"):
-		await refuse("Der liegt sicher.")
+		await say("Der liegt sicher.")
 		return
 	if level() <= cribbed():
-		await refuse("Da ist kein Platz. Erst muss der Träger ein Stück hoch.")
+		await say("Da ist kein Platz. Erst muss der Träger ein Stück hoch.")
 		return
 	await Game.main.flush_gesture()
 	Game.remove_item("timber")
@@ -532,14 +532,14 @@ func crib() -> void:
 
 func ride_up() -> void:
 	if not Game.flag("mirko_free"):
-		await refuse("Ohne Mirko fahre ich nicht.")
+		await say("Ohne Mirko fahre ich nicht.")
 		return
 	if Abc.rescued():
 		await go("abc_machine_hall")
 		return
 	# Zurück kommt er nicht mehr, und in der Anhörung (Area 52) braucht er den Draht.
 	if not Game.flag("took_detonator_wire"):
-		await refuse("Moment. Die Drähte in der Firste. Einen nehme ich mit, bevor hier wieder jemand aufräumt.")
+		await say("Moment. Die Drähte in der Firste. Einen nehme ich mit, bevor hier wieder jemand aufräumt.")
 		return
 	await Game.main.flush_gesture()
 	await narrate("[Erst fährt Mirko aus, dann Martin. Brenner kommt zuletzt, wie es sich für den Betriebsleiter gehört.]")

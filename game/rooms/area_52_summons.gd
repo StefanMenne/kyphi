@@ -41,7 +41,7 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"sheet":
-			await refuse("Die bleibt hängen. Sie ist ja für alle gedacht.")
+			await say("Die bleibt hängen. Sie ist ja für alle gedacht.")
 		"back":
 			await go("area_52_guest_house")
 		_:

@@ -324,21 +324,15 @@ func look(_hid: String) -> void:
 
 
 func use(_hid: String) -> void:
-	await refuse(USE_FAIL.pick_random())
+	await say(USE_FAIL.pick_random())
 
 
 func use_item(_hid: String, _item: String) -> void:
-	await refuse(ITEM_FAIL.pick_random())
+	await say(ITEM_FAIL.pick_random())
 
 
 func say(text: String, voice := "") -> void:
 	await Game.say("martin", text, voice)
-
-
-## Martin lehnt ab, ohne etwas zu tun: ohne Benutzen-/Nehmen-Geste.
-func refuse(text: String, voice := "") -> void:
-	Game.main.pending_gesture = ""
-	await say(text, voice)
 
 
 func narrate(text: String) -> void:

@@ -106,15 +106,15 @@ func use(hid: String) -> void:
 			await take("glycol_canister", "Den nehme ich mal mit. Frostschutz kann man immer brauchen.")
 		"suit":
 			if Game.flag("suit_heated"):
-				await refuse("Den ziehe ich an, wenn ich rausgehe.")
+				await say("Den ziehe ich an, wenn ich rausgehe.")
 			else:
-				await refuse("Ohne Heizung ist der Anzug nur eine dicke Decke. Bei minus 68 reicht das nicht.")
+				await say("Ohne Heizung ist der Anzug nur eine dicke Decke. Bei minus 68 reicht das nicht.")
 		"raincoat":
-			await refuse("Die nützt hier niemandem.")
+			await say("Die nützt hier niemandem.")
 		"cabinet":
-			await refuse("Das Werkzeug lasse ich hier. Die Seile auch.")
+			await say("Das Werkzeug lasse ich hier. Die Seile auch.")
 		"locker":
-			await refuse("Zu.")
+			await say("Zu.")
 		_:
 			await super(hid)
 
@@ -122,46 +122,46 @@ func use(hid: String) -> void:
 func use_item(hid: String, item: String) -> void:
 	match [hid, item]:
 		["suit", "duct_tape"]:
-			await Game.main.flush_gesture()
 			if Game.flag("suit_taped"):
-				await refuse("Noch mehr Band, und ich komme gar nicht mehr hinein.")
+				await say("Noch mehr Band, und ich komme gar nicht mehr hinein.")
 				return
+			await Game.main.flush_gesture()
 			Game.set_flag("suit_taped")
 			refresh()
 			await say("Ärmel, Hüfte, Beine. Abgebunden wie ein Rollbraten.")
 			await say("Jetzt flattert da nichts mehr.")
 		["suit", "drill"], ["suit", "drill_bit"]:
-			await Game.main.flush_gesture()
 			if Game.flag("drill_battery_out"):
-				await refuse("Den Akku habe ich schon herausgenommen.")
+				await say("Den Akku habe ich schon herausgenommen.")
 				return
+			await Game.main.flush_gesture()
 			Game.set_flag("drill_battery_out")
 			Game.add_item("drill_battery")
 			await say("Die Anzugheizung hat ein Akkufach. Der Akku vom Akkuschrauber passt!")
 			await say("… und ist leer. Den muss ich irgendwo laden.")
 		["suit", "drill_battery"]:
-			await refuse("Leer. Damit wird nichts warm.")
+			await say("Leer. Damit wird nichts warm.")
 		["suit", "drill_battery_charged"]:
 			await Game.main.flush_gesture()
 			Game.remove_item("drill_battery_charged")
 			Game.set_flag("suit_heated")
 			await say("Klick. Die Heizung läuft. Jetzt kann ich raus.")
 		["gate", "salt"]:
-			await refuse("Salz taut Eis nur bis minus 21 Grad. Draußen sind es minus 68.")
+			await say("Salz taut Eis nur bis minus 21 Grad. Draußen sind es minus 68.")
 		["gate", "glycol_canister"]:
-			await refuse("Glykol bei minus 68? Das wird Gelee.")
+			await say("Glykol bei minus 68? Das wird Gelee.")
 		["gate", "thermos"]:
-			await refuse("Für ein ganzes Tor reicht der Tee nicht.")
+			await say("Für ein ganzes Tor reicht der Tee nicht.")
 		_:
 			await super(hid, item)
 
 
 func gate() -> void:
 	if not Game.flag("gate_fuse_in"):
-		await refuse("Festgefroren. Das Tor hat eine Heizung, aber die ist aus.")
+		await say("Festgefroren. Das Tor hat eine Heizung, aber die ist aus.")
 		return
 	await thaw()
 	if not Game.flag("suit_heated"):
-		await refuse("Das Eis ist weg. Aber ohne Heizung im Anzug halte ich da draußen keine fünf Minuten.")
+		await say("Das Eis ist weg. Aber ohne Heizung im Anzug halte ich da draußen keine fünf Minuten.")
 		return
 	await go("antarctica_antenna", "gate")

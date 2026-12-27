@@ -239,7 +239,7 @@ func use(hid: String) -> void:
 
 func use_item(hid: String, item: String) -> void:
 	if item == "uv_lamp" and (hid.begins_with("shelf_") or hid in ["box", "neon"]):
-		await refuse("Als Taschenlampe ist die UV-Lampe zu schwach. Ich brauche richtiges Licht.")
+		await say("Als Taschenlampe ist die UV-Lampe zu schwach. Ich brauche richtiges Licht.")
 		return
 	match [hid, item]:
 		["switch", "masking_tape"]:
@@ -252,7 +252,7 @@ func use_item(hid: String, item: String) -> void:
 		["box", "spatula"], ["box", "spatula_soot"]:
 			await open_bottom()
 		["box", "masking_tape"]:
-			await refuse("Die Kiste geht nicht noch einmal ins Regal. Noch nicht.")
+			await say("Die Kiste geht nicht noch einmal ins Regal. Noch nicht.")
 		_:
 			await super(hid, item)
 
@@ -272,6 +272,7 @@ func shelf(hid: String) -> void:
 	elif Game.flag("box_found"):
 		await say("Hollmanns Platz ist leer. Die Kiste steht vor mir.")
 	else:
+		await Game.main.flush_gesture()
 		Game.set_flag("box_found")
 		refresh()
 		await say("Regal D, Fach 09, Platz 12 … da. D-0912, Hollmann, Nachlass.")
@@ -281,7 +282,7 @@ func shelf(hid: String) -> void:
 func _too_dark() -> bool:
 	if lit():
 		return false
-	await refuse("Zu dunkel. Ich sehe nicht einmal, was in der Kiste liegt.")
+	await say("Zu dunkel. Ich sehe nicht einmal, was in der Kiste liegt.")
 	return true
 
 
@@ -289,7 +290,8 @@ func _too_dark() -> bool:
 func _at_box() -> bool:
 	if await _too_dark():
 		return false
-	await Game.main.flush_gesture()
+	if not Game.flag("box_opened"):
+		await Game.main.flush_gesture()
 	enter_close_up(_box.view())
 	if Game.flag("box_opened"):
 		return true

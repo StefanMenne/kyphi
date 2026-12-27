@@ -100,9 +100,9 @@ func use(hid: String) -> void:
 				await Game.wait(1.0)
 			await go("altar_room")
 		"side_door":
-			await refuse("Rührt sich keinen Millimeter.")
+			await say("Rührt sich keinen Millimeter.")
 		"train":
-			await refuse("Der Zug steht in einer Schleuse. Rein komme ich nur durch die offene Tür.")
+			await say("Der Zug steht in einer Schleuse. Rein komme ich nur durch die offene Tür.")
 		"train_door":
 			await board()
 		_:
