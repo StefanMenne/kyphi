@@ -1,6 +1,6 @@
 extends Node
 ## Mausbedienung der 3D-Räume mit simulierten Eingaben: Boden, Hervorheben, Aktionsmenü, Mausrad, Doppelklick auf
-## eine Tür. Das Spiel läuft in einem eigenen Viewport, damit die echte Maus nicht stört.
+## Boden (zügig), Objekt und Tür. Das Spiel läuft in einem eigenen Viewport, damit die echte Maus nicht stört.
 ## godot --headless --fixed-fps 30 --path . res://tests/room3d_mouse.tscn   (Rückgabewert 1 bei Fehler)
 
 var main: Node
@@ -65,15 +65,24 @@ func _ready() -> void:
 
 	await stand(Vector3(0, 0, 2.0), 0.0)
 	await mouse(Vector2(1000, 560), MOUSE_BUTTON_LEFT)
-	await get_tree().create_timer(1.5).timeout
-	expect(main.player.position.x > 0.3, "Klick auf den Boden: Martin geht nach rechts (%s)" % main.player.position)
+	await get_tree().create_timer(0.9).timeout
+	expect(main.player.position.x > 0.2, "Klick auf den Boden: Martin geht nach rechts (%s)" % main.player.position)
+
+	var slow: float = main.player.position.x
+	await stand(Vector3(0, 0, 2.0), 0.0)
+	await mouse(Vector2(1000, 560), MOUSE_BUTTON_LEFT)
+	await mouse(Vector2(1000, 560), MOUSE_BUTTON_LEFT, true)
+	await get_tree().create_timer(0.9).timeout
+	expect(main.player.position.x > slow * 1.2, "Doppelklick auf den Boden: Martin geht zügig (%.2f statt %.2f m)" % [main.player.position.x, slow])
 
 	await stand(Vector3(1.8, 0, 2.6), 0.0)
 	var p := find("drill")
 	await mouse(p)
 	expect(main.room._hover == "drill", "Akkuschrauber wird hervorgehoben (%s)" % main.room._hover)
 	await mouse(p, MOUSE_BUTTON_LEFT)
-	expect(main.ui.actions_open(), "Aktionsmenü am Akkuschrauber")
+	expect(main.ui.actions_open() and not main.ui.actions_hurry, "Aktionsmenü am Akkuschrauber")
+	await mouse(p, MOUSE_BUTTON_LEFT, true)
+	expect(main.ui.actions_open() and main.ui.actions_hurry, "Doppelklick lässt das Aktionsmenü offen, Martin geht zügig hin")
 	main.ui.hide_actions()
 	var dist: float = main.room.camera._dist
 	await mouse(Vector2(600, 700), MOUSE_BUTTON_WHEEL_DOWN)

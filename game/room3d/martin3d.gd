@@ -17,6 +17,9 @@ const TURN_SPEED := 10.0
 const LEFT_STANCE := 0.29
 ## Abwärts setzt der Fuß um so viele Stufentiefen weiter vorn auf, sonst streift die Ferse die Kante hinter ihr
 const DOWN_AHEAD := 0.12
+## Gehtempo als Vielfaches der Laufanimation (0,78 m/s): normal und zügig (Doppelklick). Die Schritte werden mit schneller.
+const NORMAL := 1.35
+const HURRY := 2.2
 ## Zeitpunkt des Zugreifens, Anteil der Geste
 const CONTACT := 0.45
 
@@ -36,6 +39,7 @@ var _want_yaw := 0.0
 ## restliche Wegpunkte (x, z)
 var _path := PackedVector2Array()
 var _walking := false
+var _hurry := false
 var _token := 0
 
 
@@ -79,14 +83,16 @@ func _process(dt: float) -> void:
 			_walking = not _path.is_empty()
 	else:
 		_anim.speed_scale = 1.0
+		_legs.tempo = 1.0
 		_legs.stride = move_toward(_legs.stride, 1.0, dt)
 	rotation.y = lerp_angle(rotation.y, _want_yaw, 1.0 - exp(-TURN_SPEED * dt))
 	_mouth.update(dt, talking)
 
 
-## Geht zu p; false, wenn ein neuer Weg oder stop() diesen abgelöst hat
-func walk_to(p: Vector3) -> bool:
+## Geht zu p, mit hurry zügig; false, wenn ein neuer Weg oder stop() diesen abgelöst hat
+func walk_to(p: Vector3, hurry := false) -> bool:
 	_token += 1
+	_hurry = hurry
 	var my := _token
 	var goal := room.floor_point(p)
 	if Game.fast:
@@ -112,7 +118,7 @@ func _climb(dir: Vector2, dt: float) -> void:
 	var s := room.steps(here)
 	var rate := (room.steps(here + dir * 0.02) - s) / 0.02    # Stufen je Meter Weg, abwärts negativ
 	var stride := 1.0
-	var tempo := 1.0
+	var tempo := HURRY if _hurry else NORMAL
 	if not is_nan(rate) and absf(rate) > 0.5:
 		var cycle := _speed * _anim.get_animation(WALK).length
 		stride = minf(1.0, 2.0 / (absf(rate) * cycle))
@@ -124,9 +130,10 @@ func _climb(dir: Vector2, dt: float) -> void:
 			off -= roundf(off)
 			# zu weit gegenüber der Animation: Schritte etwas kürzer, sonst länger
 			stride *= 1.0 - clampf(off * 1.2, -0.25, 0.25)
-			tempo = 1.1
-	_legs.stride = lerpf(_legs.stride, stride, 1.0 - exp(-10.0 * dt))
+			tempo *= 1.1
+	_legs.stride = lerpf(_legs.stride, stride, 1.0 - exp(-10.0 * _anim.speed_scale * dt))
 	_anim.speed_scale = lerpf(_anim.speed_scale, tempo, 1.0 - exp(-10.0 * dt))
+	_legs.tempo = _anim.speed_scale
 
 
 func _place(p: Vector2) -> void:

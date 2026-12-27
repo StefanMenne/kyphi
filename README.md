@@ -30,7 +30,7 @@ godot --headless --fixed-fps 30 --path . res://tests/room3d_mouse.tscn   # Mausb
 godot --headless --path . res://tests/save_slots.tscn    # Speichern und Laden
 ```
 
-Steuerung: Linksklick auf den Boden geht dorthin. Linksklick auf ein Objekt, eine Person oder einen Gegenstand im
+Steuerung: Linksklick auf den Boden geht dorthin, Doppelklick zügig (auch auf Objekte: danach Aktion wählen). Linksklick auf ein Objekt, eine Person oder einen Gegenstand im
 Inventar öffnet ein kleines Aktionsmenü (Ansehen, Benutzen, Nehmen, Sprechen), bei Türen geht Martin direkt hindurch (Doppelklick: ohne Laufen sofort); Rechtsklick sieht direkt
 an. „Benutzen“ im Inventar nimmt den Gegenstand in die Hand, ein Klick auf etwas anderes wendet ihn darauf an
 oder kombiniert; Rechtsklick legt ihn zurück. Esc öffnet das Menü

@@ -368,15 +368,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			act(hs, "use", true)
 		# Türen und Durchgänge ohne Menü: direkt gehen
 		elif hs and (selected != "" or hs["verb"] == "go"):
-			act(hs, "use")
+			act(hs, "use", false, event.double_click)
 		elif hs:
 			ui.show_actions(get_viewport().get_mouse_position(), room.display_name(hs), ["look", hs["verb"]],
-				func(v): act(hs, "look" if v == "look" else "use"))
+				func(v): act(hs, "look" if v == "look" else "use", false, ui.actions_hurry))
 		else:
 			select_item("")
 			var goal = room.walk_target(p)
 			if goal != null:
-				player.walk_to(goal)
+				player.walk_to(goal, event.double_click)
 
 
 func select_item(item: String) -> void:
@@ -385,10 +385,10 @@ func select_item(item: String) -> void:
 
 
 ## Zum Hotspot laufen und ansehen, benutzen oder den gewählten Gegenstand darauf anwenden. instant: ohne Drehung
-## (Doppelklick auf Türen, Martin steht schon dort).
-func act(hs: Dictionary, mode: String, instant := false) -> void:
+## (Doppelklick auf Türen, Martin steht schon dort). hurry: zügig hingehen.
+func act(hs: Dictionary, mode: String, instant := false, hurry := false) -> void:
 	var item := selected
-	if mode == "use" and not await player.walk_to(hs["walk"]):
+	if mode == "use" and not await player.walk_to(hs["walk"], hurry):
 		return
 	if mode == "use":
 		room.face_hotspot(hs, instant)

@@ -66,6 +66,7 @@ var _shadow_mat: StandardMaterial3D
 var _mouth: StandardMaterial3D
 var _info := {}
 var _speed := 1.2
+var _hurry := false
 ## Abbildung am Fußpunkt (Pixel je Meter Bodenweg nach rechts / zum Betrachter), jedes Bild neu
 var _jx := Vector2(100, 0)
 var _jz := Vector2(0, 30)
@@ -202,6 +203,8 @@ func _process(dt: float) -> void:
 	update_scale()
 	_update_view()
 	_update_mouth(dt)
+	var tempo := Martin3D.HURRY if _hurry else Martin3D.NORMAL
+	_anim.speed_scale = lerpf(_anim.speed_scale, tempo, 1.0 - exp(-10.0 * dt)) if _walking else 1.0
 	if _walking:
 		_walk_step(dt)
 	else:
@@ -233,7 +236,7 @@ func _walk_step(dt: float) -> void:
 	_want_yaw = yaw
 	# erst drehen, dann gehen
 	var facing_k := clampf(cos(angle_difference(deg_to_rad(yaw), deg_to_rad(want))), 0.2, 1.0)
-	var step_m := minf(_speed * facing_k * dt, g.length())
+	var step_m := minf(_speed * _anim.speed_scale * facing_k * dt, g.length())
 	var d := g.normalized() * step_m
 	var np := position + _jx * d.x + _jz * d.y
 	position = room.clamp_to_floor(np)
@@ -241,8 +244,10 @@ func _walk_step(dt: float) -> void:
 
 # Gehen (gerade Linie)
 
-func walk_to(goal: Vector2) -> bool:
+## mit hurry zügig
+func walk_to(goal: Vector2, hurry := false) -> bool:
 	_token += 1
+	_hurry = hurry
 	var my := _token
 	_target = room.clamp_to_floor(goal)
 	if Game.fast:

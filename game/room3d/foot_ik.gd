@@ -23,6 +23,8 @@ var ground: Callable
 var slope: Callable
 ## Schrittlänge gegenüber der Animation
 var stride := 1.0
+## Tempo, mit dem die Animation läuft
+var tempo := 1.0
 
 var _bones: Array[Dictionary] = []
 var _height: Array[float] = [0.0, 0.0]
@@ -40,6 +42,7 @@ func _process_modification_with_delta(dt: float) -> void:
 	if _bones.is_empty():
 		_find_bones(skel)
 	var base := skel.global_transform
+	dt *= tempo        # alles in der Zeit der Animation
 	for i in 2:
 		var b := _bones[i]
 		var foot := skel.get_bone_global_pose(b["foot"])

@@ -4,6 +4,8 @@ extends RefCounted
 
 const TREAD := 0.34
 const RISE := 0.17
+## So viele Stufentiefen vor der Treppe passt Martin seine Schritte an, sonst tritt er auf die erste Kante
+const APPROACH := 3.0
 
 ## z der untersten Stufenkante, Zahl der Stufen, Bereich in x, Höhe des Fußes
 var foot: float
@@ -51,6 +53,6 @@ func ground_step(p: Vector2) -> float:
 	return base + ceilf(_at(p)) * RISE if p.y < foot and p.y > top() else ground(p)
 
 
-## Zahl der Stufen ab dem Fuß (Kommazahl), NAN davor und dahinter
+## Zahl der Stufen ab dem Fuß (Kommazahl), auch kurz davor und dahinter (APPROACH), sonst NAN
 func steps(p: Vector2) -> float:
-	return _at(p) if p.y < foot + TREAD and p.y > top() else NAN
+	return _at(p) if p.y < foot + APPROACH * TREAD and p.y > top() - APPROACH * TREAD else NAN

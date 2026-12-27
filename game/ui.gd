@@ -39,6 +39,8 @@ var actions: PanelContainer
 var actions_row: HBoxContainer
 var actions_caption: Label
 var actions_closer: Control
+## Menü mit Doppelklick geöffnet: Martin geht zügig hin
+var actions_hurry := false
 var _actions_title := ""
 var _verb_icons := {}
 var hover_item := ""
@@ -167,7 +169,10 @@ func _ready() -> void:
 	actions_closer.visible = false
 	actions_closer.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.pressed:
-			hide_actions())
+			if e.double_click and e.button_index == MOUSE_BUTTON_LEFT:
+				actions_hurry = true
+			else:
+				hide_actions())
 	root.add_child(actions_closer)
 	actions = PanelContainer.new()
 	actions.add_theme_stylebox_override("panel", _box(Color(0.08, 0.07, 0.06, 0.92), Color(0.45, 0.38, 0.3), 6))
@@ -316,6 +321,7 @@ func show_actions(pos: Vector2, title: String, verbs: Array, on_pick: Callable) 
 		actions_row.add_child(b)
 	_actions_title = title
 	actions_caption.text = title
+	actions_hurry = false
 	actions_closer.visible = true
 	actions.visible = true
 	actions.reset_size()
