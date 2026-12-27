@@ -3549,6 +3549,14 @@
      "file": "voices/martin/die_tur_zur_betriebsleitung_brenner.wav",
      "text": "Die Tür zur Betriebsleitung. Brenner ist wieder da."
     },
+    "gesteinsproben_andere_leute_stellen_sich": {
+     "file": "voices/martin/gesteinsproben_andere_leute_stellen_sich.wav",
+     "text": "Gesteinsproben. Andere Leute stellen sich Familienfotos auf den Schreibtisch."
+    },
+    "die_lasse_ich_liegen": {
+     "file": "voices/martin/die_lasse_ich_liegen.wav",
+     "text": "Die lasse ich liegen."
+    },
     "die_betriebsleitung_gepolstert_damit_keiner": {
      "file": "voices/martin/die_betriebsleitung_gepolstert_damit_keiner.wav",
      "text": "Die Betriebsleitung. Gepolstert, damit keiner hört, was drinnen gesagt wird."

@@ -71,8 +71,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Lohnbüro | `abc_payroll_office` | 3D-Raum | – | – |
 | Maschinenhalle | `abc_machine_hall` | 3D-Raum | – | – |
 | Kammer in Stollen 7 | `abc_chamber` | 3D | 13 m breit | normal |
-| Brenners Büro | `abc_manager_office` | 1344×768 | 1 | normal |
-| Foto in Brenners Büro (Nahansicht) | `abc_photo` | 1344×768 | Vollbild | nicht zu sehen |
+| Brenners Büro, mit Foto als Nahansicht | `abc_manager_office` | 3D-Raum | – | – |
 
 Die englischen Raumbeschreibungen und Bildprompts mit allen Zuständen stehen in
 `concept/abc_gmbh_prompts.md` (kyphi-assets).
@@ -229,9 +228,10 @@ Mirkos Bein, zwischen Sohle und Bogen. Im Spiel drehen sich Bohrarm und Bogen al
 
 ### 7. Brenners Büro (nach der Rettung)
 
-Ein Bildschirm, dunkles Nussbaumfurnier. Gepolsterte Tür zum Lohnbüro in der linken Wand. In der Mitte Brenners
-Schreibtisch, dem Betrachter zugewandt; links daneben an der Rückwand das gerahmte Foto, hinter dem Schreibtisch
-ein großes Grubenbild (Kulisse), rechts Garderobe mit weißem Helm und ein Ledersofa.
+Nussbaumtäfelung unter einem Holzgewölbe mit genieteten Stahlbögen, die Rückwand ist roher Fels mit matten Erzadern. In der
+linken Wand die gepolsterte Tür zum Lohnbüro, daneben das gerahmte Foto. In der Mitte Brenners Schreibtisch mit Telefon,
+Grubenlampe und Gesteinsproben, dahinter an Stahlseilen das große Grubenbild (Stollen 7 rot schraffiert). Rechts Garderobe
+mit weißem Helm und Warnjacke und ein Ledersofa. Brenner sitzt ohne Helm im frischen Hemd, der rechte Arm in der Schlinge.
 
 | Objekt | Aktion |
 |---|---|

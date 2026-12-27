@@ -7,6 +7,10 @@
   "file": "abc_machine_hall-v1.glb",
   "sha256": "60f9cf5dd21a6d57dd054b70790a367ed27b207918edae263a2ad8ceec75ea2d"
  },
+ "abc_manager_office": {
+  "file": "abc_manager_office-v1.glb",
+  "sha256": "7d63b1d8c762e216758823ee9ad379b91eb9ddcd74f8ddd5ae44ae00271338a4"
+ },
  "abc_payroll_office": {
   "file": "abc_payroll_office-v1.glb",
   "sha256": "d6172977d5f4eb43b46dbe76b9d7fcc61ec9fd1e01287a12a1a21ef08350b5d4"

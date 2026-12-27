@@ -38,7 +38,6 @@ const PLACES := {
 	"abc_manager_office": "ABC GmbH, Brenners Büro",
 	"abc_machine_hall": "ABC GmbH, Maschinenhalle",
 	"abc_chamber": "ABC GmbH, Stollen 7",
-	"abc_photo": "ABC GmbH, Foto",
 	"area_52_station": "Area 52, Bahnhof",
 	"area_52_cliff_path": "Area 52, Klippenweg",
 	"area_52_bay": "Area 52, Purpurbucht",

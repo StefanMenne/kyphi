@@ -1,32 +1,55 @@
-extends Room
-## ABC GmbH: Brenners Büro (concept/abc_gmbh.md, „Brenners Büro“), erst nach der Rettung. Gepolsterte Tür zum
-## Lohnbüro links, Foto an der Wand (Nahansicht abc_photo), Grubenbild hinter dem Schreibtisch (Vordergrund vor Brenner), Garderobe mit
-## weißem Helm, Ledersofa. Brenner gibt die Bürgschaft und lässt Siebert die Unfallanzeige schreiben.
+extends Room3D
+## ABC GmbH: Brenners Büro (concept/abc_gmbh.md, „Brenners Büro“), erst nach der Rettung. Links die gepolsterte Tür zum Lohnbüro
+## und das Foto (Nahansicht), hinten der Fels mit dem Grubenbild, davor Brenner an seinem Schreibtisch, rechts Garderobe und
+## Ledersofa. Brenner gibt die Bürgschaft und lässt Siebert die Unfallanzeige schreiben.
+## Maße wie in kyphi-assets/rooms3d/abc_manager_office/scene.py.
 
-var brenner: Npc
+const BRENNER := "res://assets/characters/brenner3d/brenner_office.glb"
+## Brenners Füße (x, z)
+const BRENNER_AT := Vector3(0.0, 0, 1.20)
+const DESK := AABB(Vector3(-1.08, 0, 1.35), Vector3(2.16, 0.8, 0.9))
+## Nahansicht des Fotos: Kamera, Blickpunkt
+const PHOTO_VIEW := [Vector3(-2.44, 1.56, 1.45), Vector3(-3.0, 1.56, 1.45)]
 
-
-func _init() -> void:
-	asset_dir = "abc_manager_office"
+var brenner: Npc3D
 
 
 func build() -> void:
-	tint = Color(0.95, 0.9, 0.82)
-	brenner = add_npc("brenner", [], "brenner_office")
-	layers["desk"].visible = true
-	hotspot("door", "Tür zum Lohnbüro", "none")
+	camera_box = AABB(Vector3(-2.8, 0.25, 0.45), Vector3(5.6, 2.2, 4.95))
+	camera.max_dist = 3.6
+	camera.solids = [DESK]
+	floor_poly = PackedVector2Array([Vector2(-2.7, 0.8), Vector2(-1.4, 0.8), Vector2(-1.4, 2.6), Vector2(1.4, 2.6), Vector2(1.4, 1.4),
+		Vector2(2.1, 1.4), Vector2(2.1, 2.0), Vector2(1.75, 2.2), Vector2(1.75, 4.7), Vector2(-2.7, 4.7)])
+	doors = {"door": -80.0}
+	entries = {
+		"": [Vector3(-1.5, 0, 3.4), 150.0, ""],
+		"abc_payroll_office": [Vector3(-2.55, 0, 2.62), 90.0, "door"],
+	}
+	# Vor dem Schreibtisch steht Martin seitlich, sonst verdeckt er Brenner
+	walks = {"door": Vector2(-2.65, 2.62), "photo": Vector2(-2.35, 1.45), "mine_map": Vector2(-0.95, 2.7), "phone": Vector2(-0.8, 2.65),
+		"samples": Vector2(0.1, 2.65), "coat_rack": Vector2(2.0, 1.5), "sofa": Vector2(1.7, 3.0), "brenner": Vector2(-0.85, 2.75)}
+	_env.ambient_light_color = Color(1.0, 0.86, 0.68)
+	martin_light(Vector3(-65, 10, 0), 0.5, Color(1.0, 0.86, 0.66))
+	martin_light(Vector3(-20, 170, 0), 0.25, Color(1.0, 0.80, 0.56))
+	martin_lamp(Vector3(0.75, 1.0, 1.75), 0.4, 1.8, Color(1.0, 0.80, 0.50))
+	brenner = add_npc3d("brenner", BRENNER, BRENNER_AT, 0.0)
+	brenner.set_sitting(true)
+	hotspot("door", "Tür zum Lohnbüro", "hip")
 	hotspot("photo", "Foto", "none")
-	hotspot("mine_map", "Grubenbild")
+	hotspot("mine_map", "Grubenbild", "none")
 	hotspot("phone", "Telefon")
+	hotspot("samples", "Gesteinsproben")
 	hotspot("coat_rack", "Garderobe")
 	hotspot("sofa", "Ledersofa")
 	hotspot("brenner", "Brenner", "none")
 	set_verbs({"door": "go", "brenner": "talk"})
+	add_click_area(_node("work_jacket"), "coat_rack")
 
 
-func refresh() -> void:
-	var hs = find_hotspot("brenner")
-	hs["area"] = Rect2(brenner.position, Vector2(brenner.texture.get_width(), 130))
+func is_active(hid: String) -> bool:
+	if in_close_up():
+		return hid == "photo"
+	return super(hid)
 
 
 func on_enter(_from: String) -> void:
@@ -40,11 +63,16 @@ func look(hid: String) -> void:
 		"door":
 			await say("Die gepolsterte Tür zum Lohnbüro.")
 		"photo":
-			await look_photo()
+			if in_close_up():
+				await say("Hollmann, zwanzig Jahre alt. Er lacht. So habe ich ihn mir nie vorgestellt.")
+			else:
+				await look_photo()
 		"mine_map":
 			await say("Ein Grubenbild. Stollen in alle Richtungen, wie ein Spinnennetz. Stollen 7 ist rot schraffiert.")
 		"phone":
 			await say("Ein schwarzes Telefon mit Wählscheibe.")
+		"samples":
+			await say("Gesteinsproben. Andere Leute stellen sich Familienfotos auf den Schreibtisch.")
 		"coat_rack":
 			await say("Ein weißer Helm und eine Warnjacke. Weiß tragen die Steiger.")
 		"sofa":
@@ -58,11 +86,16 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"door":
-			await go("abc_payroll_office")
+			await go("abc_payroll_office", hid)
 		"brenner":
 			await talk_brenner()
 		"photo":
-			await look_photo()
+			if in_close_up():
+				await say("Das Foto bleibt an der Wand. Es gehört Brenner.")
+			else:
+				await look_photo()
+		"samples":
+			await say("Die lasse ich liegen.")
 		"phone":
 			await say("Wen sollte ich anrufen?")
 		"sofa":
@@ -89,8 +122,13 @@ func use_item(hid: String, item: String) -> void:
 			await super(hid, item)
 
 
+## Nahansicht: Martin geht erst hin
 func look_photo() -> void:
-	await go("abc_photo")
+	var player: Martin3D = Game.main.player
+	if not await player.walk_to(find_hotspot("photo")["walk"]):
+		return
+	await player.face(_things["photo"]["center"])
+	enter_close_up(Transform3D(Basis.IDENTITY, PHOTO_VIEW[0]).looking_at(PHOTO_VIEW[1]))
 	await say("Zwei junge Männer in Arbeitsuniform, an einem Fluss. Der linke ist Brenner.")
 	await say("Der rechte … ist Hollmann.")
 	if not Game.flag("photo_told"):

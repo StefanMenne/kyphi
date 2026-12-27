@@ -48,7 +48,8 @@ func _run() -> void:
 		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
-		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_chamber": _check_abc_chamber, "workshop": _check_workshop,
+		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_manager_office": _check_abc_manager_office,
+		"abc_chamber": _check_abc_chamber, "workshop": _check_workshop,
 		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -1022,6 +1023,39 @@ func _check_abc_payroll_office() -> void:
 	room.camera.snap()
 	await get_tree().create_timer(0.3).timeout
 	await shot("abcp_open")
+	Game.reset()
+	main.in_game = true
+
+
+func _check_abc_manager_office() -> void:
+	Game.set_flag("rescued")
+	Game.set_flag("manager_office_seen")
+	main._load_room("abc_manager_office", "abc_payroll_office")
+	var room: Room3D = main.room
+	for v in [["wide", 0.0, 4.0, 0.0, 7.0, 3.6], ["talk", -0.85, 2.75, 8.0, 8.0, 2.0], ["door", -1.0, 3.0, 78.0, 6.0, 2.8],
+			["right", 1.2, 3.0, -50.0, 8.0, 2.8], ["front", 0.3, 3.2, 172.0, 8.0, 2.2]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("abcb_" + v[0])
+		await _measure("Brenners Büro " + v[0])
+	room.brenner.talking = true
+	main.player.position = room.floor_point(Vector3(-0.85, 0, 2.75))
+	room.camera.view(8.0, 6.0, 1.6)
+	room.camera.snap()
+	for i in 3:
+		await get_tree().create_timer(0.9).timeout
+		await shot("abcb_speech_%d" % i)
+	room.brenner.talking = false
+	for hid in ["brenner", "photo", "mine_map", "phone", "samples", "coat_rack", "sofa", "door"]:
+		await _check_clickable(hid)
+	room.enter_close_up(Transform3D(Basis.IDENTITY, room.PHOTO_VIEW[0]).looking_at(room.PHOTO_VIEW[1]))
+	await get_tree().create_timer(0.3).timeout
+	await shot("abcb_photo")
+	expect(room.is_active("photo") and not room.is_active("brenner"), "Nahansicht des Fotos")
+	room.leave_close_up()
 	Game.reset()
 	main.in_game = true
 
