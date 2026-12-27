@@ -3,7 +3,8 @@ extends Node
 ## Werkzeuge nehmen (mit Gesten, vierfaches Tempo), die Türen gehen auf und führen weiter, Speicherpunkt bleibt gleich.
 ## godot --path . res://tests/room3d_check.tscn   (Bilder nach $SHOTS, falls gesetzt; Rückgabewert 1 bei Fehler)
 ## ROOM=<raum>: nur diesen Raum prüfen, ROOM=gestures: Greifgesten nur, wenn Martin wirklich etwas tut,
-## ROOM=doors: Türen schwingen von Martin weg, ROOM=feet: Sohlen stehen auf dem Boden
+## ROOM=doors: Türen schwingen von Martin weg, ROOM=feet: Sohlen stehen auf dem Boden,
+## ROOM=stairs: Füße gehen gleichmäßig über die Stufen
 
 var main: Node
 var out := OS.get_environment("SHOTS")
@@ -48,7 +49,7 @@ func _run() -> void:
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
 		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_chamber": _check_abc_chamber, "workshop": _check_workshop,
-		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet}
+		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -1293,3 +1294,50 @@ func _sole(body: Node3D) -> float:
 		if mi.skin:
 			y = minf(y, (mi.global_transform * mi.bake_mesh_from_current_skeleton_pose().get_aabb()).position.y)
 	return y
+
+
+## Treppe im Altarraum hinauf und hinunter: aufwärts je Schritt nur ein Zug des Fußes (kein zweiter Hüpfer an der
+## nächsten Kante), und die Schuhe bleiben über den Stufen.
+func _check_stairs() -> void:
+	main._load_room("altar_room", "")
+	main.room.set_process(false)
+	var p: Martin3D = main.player
+	for path in [["hinauf", Vector3(0, 0, 14.0), Vector3(0, 0, 4.6)], ["hinunter", Vector3(0, 0, 5.6), Vector3(0, 0, 13.0)]]:
+		p.stop()
+		p.position = path[1]
+		await get_tree().create_timer(0.5).timeout
+		var heights := [[], []]
+		var deep := [0.0]
+		var record := func() -> void:
+			for i in 2:
+				var foot := p._skel.global_transform * p._skel.get_bone_global_pose(p._legs._bones[i]["foot"])
+				var toe := p._skel.global_transform * p._skel.get_bone_global_pose(p._legs._bones[i]["toe"])
+				heights[i].append(foot.origin.y)
+				for q: Vector3 in [foot * p._legs._bones[i]["heel"], toe * p._legs._bones[i]["tip"]]:
+					deep[0] = maxf(deep[0], main.room.ground_step(Vector2(q.x, q.z)) - q.y)
+		p._legs.modification_processed.connect(record)
+		await p.walk_to(path[2])
+		p._legs.modification_processed.disconnect(record)
+		var tops := heights.map(_count_tops)
+		print("Treppe %s: Züge L/R %s, Schuh bis %.1f cm in der Stufe" % [path[0], tops, deep[0] * 100.0])
+		expect(deep[0] < 0.1, "Treppe %s: Schuh steckt %.1f cm in der Stufe" % [path[0], deep[0] * 100.0])
+		if path[0] == "hinauf":
+			expect(tops.max() <= 10, "Treppe hinauf: Füße hüpfen, %s Züge auf 14 Stufen" % [tops])
+
+
+## Zahl der Hochpunkte, nach denen es mindestens 1,5 cm hinuntergeht
+func _count_tops(heights: Array) -> int:
+	var tops := 0
+	var rising := true
+	var last: float = heights[0]
+	for y: float in heights:
+		if rising and y < last - 0.015:
+			tops += 1
+			rising = false
+			last = y
+		elif not rising and y > last + 0.015:
+			rising = true
+			last = y
+		else:
+			last = maxf(last, y) if rising else minf(last, y)
+	return tops

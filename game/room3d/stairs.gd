@@ -37,9 +37,14 @@ func _at(p: Vector2) -> float:
 	return (foot - p.y) / TREAD
 
 
-## Rampe durch die Mitten der Stufen, etwas tiefer: gebeugte Knie, sonst reicht das hintere Bein nicht hinunter
+## Rampe für den Körper, etwas unter slope(): gebeugte Knie, sonst reicht das hintere Bein nicht hinunter
 func ground(p: Vector2) -> float:
 	return base + clampf((_at(p) + 0.5) * RISE - 0.06, 0.0, height())
+
+
+## Schräge durch die Mitten der Stufen, für Füße in der Luft
+func slope(p: Vector2) -> float:
+	return base + clampf((_at(p) + 0.5) * RISE, 0.0, height())
 
 
 func ground_step(p: Vector2) -> float:

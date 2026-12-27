@@ -15,6 +15,8 @@ const TURN_SPEED := 10.0
 ## Anteil des Laufzyklus, bei dem der Körper auf der Treppe über der Stufenmitte ist, wenn der linke Fuß mitten auf
 ## ihr steht (gemessen: die Fußmitte liegt bei 0.22 rund 5 cm vor dem Körper)
 const LEFT_STANCE := 0.29
+## Abwärts setzt der Fuß um so viele Stufentiefen weiter vorn auf, sonst streift die Ferse die Kante hinter ihr
+const DOWN_AHEAD := 0.12
 ## Zeitpunkt des Zugreifens, Anteil der Geste
 const CONTACT := 0.45
 
@@ -53,7 +55,8 @@ func _init() -> void:
 		_anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	_anim.play(IDLE)
 	var step := func(p: Vector2) -> float: return room.ground_step(p) if room else 0.0
-	_legs = FootIK.new(step)
+	var slope := func(p: Vector2) -> float: return room.ground_slope(p) if room else 0.0
+	_legs = FootIK.new(step, slope)
 	_skel.add_child(_legs)
 	add_child(SoftShadow.new(_skel, step))
 
@@ -116,6 +119,8 @@ func _climb(dir: Vector2, dt: float) -> void:
 		if stride < 1.0 and _anim.current_animation == WALK:
 			var phase := _anim.current_animation_position / _anim.current_animation_length
 			var off := (s - 0.5) * signf(rate) - 2.0 * (phase - LEFT_STANCE)
+			if rate < 0.0:
+				off -= DOWN_AHEAD
 			off -= roundf(off)
 			# zu weit gegenüber der Animation: Schritte etwas kürzer, sonst länger
 			stride *= 1.0 - clampf(off * 1.2, -0.25, 0.25)

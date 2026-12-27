@@ -64,6 +64,10 @@ func ground_step(p: Vector2) -> float:
 	return _stairs.ground_step(p) if _stairs.covers(p) else ground(p)
 
 
+func ground_slope(p: Vector2) -> float:
+	return _stairs.slope(p) if _stairs.covers(p) else ground(p)
+
+
 func steps(p: Vector2) -> float:
 	return _stairs.steps(p) if _stairs.covers(p) else NAN
 

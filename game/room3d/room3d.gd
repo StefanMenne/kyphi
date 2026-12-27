@@ -327,6 +327,11 @@ func ground_step(p: Vector2) -> float:
 	return ground(p)
 
 
+## Höhe, der Martins Füße in der Luft folgen: auf Treppen die Schräge durch die Stufenmitten
+func ground_slope(p: Vector2) -> float:
+	return ground(p)
+
+
 ## Weg auf der Lauffläche von a nach b (beide darauf) um ihre Ecken herum: Sichtbarkeitsgraph und A*
 func way(a: Vector2, b: Vector2) -> PackedVector2Array:
 	# etwas größer, damit Punkte und Kanten auf dem Rand als innen gelten

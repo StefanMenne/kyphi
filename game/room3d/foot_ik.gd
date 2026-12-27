@@ -2,58 +2,87 @@ class_name FootIK
 extends SkeletonModifier3D
 ## Setzt Martins Füße auf Treppen auf die Stufen. Die Laufanimation ist für ebenen Boden gemacht: Hier bekommt jeder
 ## Fuß die Höhe der Stufe unter ihm, kürzere Schritte (stride) und ein Bein, das dazu passt (Zwei-Knochen-IK in der
-## Beinebene). Auf ebenem Boden ändert sich nichts.
+## Beinebene). In der Luft folgt der Fuß statt den Stufen der Schräge durch ihre Mitten, das ist ein gleichmäßiger Zug
+## ohne Sprung an den Kanten, dazu ein Bogen (ARC) über die Kanten. Auf ebenem Boden ändert sich nichts.
 
 const SIDES := ["L", "R"]
-const PLANTED := 0.055       # Zehenhöhe (m) in der Animation, bis zu der der Fuß steht
-const SWING_RATE := 22.0     # Angleichen der Höhe je Sekunde, Fuß in der Luft
-const PLANT_RATE := 30.0
+const HEEL := -0.05          # Enden der Sohle vor Knöchel und Zehengelenk (m)
+const TIP := 0.08
+const IN_AIR := 0.9          # m/s: Ab diesem Tempo nach vorn (gegenüber dem Körper) ist der Fuß ganz in der Luft
+const BACK := -0.40          # Knöchel gegenüber dem Körper (m) beim Abheben und Aufsetzen in der Laufanimation
+const FRONT := 0.22
+const FLAT := 0.7            # Anteil des Schwungs, bis zu dem sich die Fußspitze zur Waagerechten hebt
+const RATE := 40.0           # Angleichen der Höhe je Sekunde
+# Bogen über der Schräge: Höhe in Stufenhöhen, Anteil des Schwungs, bis zu dem er steigt und ab dem er fällt.
+# Aufwärts muss die Spitze gleich über die Kante vor ihr, abwärts die Ferse zuletzt über die Kante hinter ihr.
+const ARC_UP := [0.8, 0.12, 0.12]
+const ARC_DOWN := [0.5, 0.9, 0.9]
 
-## Höhe der Stufe an (x, z) im Raum
+## Höhe der Stufe und der Schräge an (x, z) im Raum
 var ground: Callable
+var slope: Callable
 ## Schrittlänge gegenüber der Animation
 var stride := 1.0
 
 var _bones: Array[Dictionary] = []
 var _height: Array[float] = [0.0, 0.0]
+var _ankle: Array[float] = [0.0, 0.0]      # vor dem Körper, im Bild davor
+var _air: Array[float] = [0.0, 0.0]
 
 
-func _init(ground_step: Callable) -> void:
+func _init(ground_step: Callable, ground_slope: Callable) -> void:
 	ground = ground_step
+	slope = ground_slope
 
 
 func _process_modification_with_delta(dt: float) -> void:
 	var skel := get_skeleton()
 	if _bones.is_empty():
-		for s in SIDES:
-			var b := {}
-			for n in ["thigh", "shin", "foot", "toe"]:
-				b[n] = skel.find_bone("DEF-%s.%s" % [n, s])
-			_bones.append(b)
+		_find_bones(skel)
 	var base := skel.global_transform
 	for i in 2:
 		var b := _bones[i]
-		var ankle := skel.get_bone_global_pose(b["foot"]).origin
-		var toe := skel.get_bone_global_pose(b["toe"]).origin
-		var planted := toe.y < PLANTED
+		var foot := skel.get_bone_global_pose(b["foot"])
+		var toe := skel.get_bone_global_pose(b["toe"])
+		var ankle := foot.origin
 		var shift := Vector3(0, 0, ankle.z * (stride - 1.0))
-		var heel_at := base * (ankle + shift)
-		var toe_at := base * (toe + shift)
-		var mid := (heel_at + toe_at) / 2.0
-		var want: float = ground.call(Vector2(mid.x, mid.z))
-		if not planted:
-			# in der Luft rechtzeitig über die nächste Stufenkante
-			var ahead := toe_at + (toe_at - heel_at) * 0.5
-			for p: Vector3 in [heel_at, ahead]:
-				want = maxf(want, ground.call(Vector2(p.x, p.z)))
+		if dt > 0.0:
+			_air[i] = smoothstep(0.0, IN_AIR, (ankle.z - _ankle[i]) / dt)
+		_ankle[i] = ankle.z
+		var air := _air[i]
+		var swing := clampf(inverse_lerp(BACK, FRONT, ankle.z), 0.0, 1.0)
+		var want := _want(base * (ankle + shift), base * (toe.origin + shift), air, swing)
 		if absf(_height[i] - want) > 0.5:      # Raumwechsel, Sprung zu einer Tür
 			_height[i] = want
-		_height[i] = lerpf(_height[i], want, 1.0 - exp(-(PLANT_RATE if planted else SWING_RATE) * dt))
+		_height[i] = lerpf(_height[i], want, 1.0 - exp(-RATE * dt))
 		var target := ankle + shift + Vector3(0, _height[i] - base.origin.y, 0)
 		if target.distance_to(ankle) > 0.003:
 			# in der Luft die Fußspitze anheben, sonst streift sie die nächste Kante
-			var flat := smoothstep(0.035, 0.09, toe.y) * clampf((1.0 - stride) * 2.0, 0.0, 0.85)
-			_solve(skel, b, target, flat)
+			_solve(skel, b, target, air * smoothstep(0.0, FLAT, swing) * clampf((1.0 - stride) * 2.0, 0.0, 0.85))
+
+
+## Höhe unter einem Fuß. air: wie weit er in der Luft ist, swing: wie weit er nach vorn geschwungen ist (beides 0 bis 1).
+func _want(heel: Vector3, toe: Vector3, air: float, swing: float) -> float:
+	var mid := Vector2(heel.x + toe.x, heel.z + toe.z) / 2.0
+	var ahead := Vector2(toe.x - heel.x, toe.z - heel.z).normalized() * Stairs.TREAD / 2.0
+	var line: float = slope.call(mid)
+	var rise: float = slope.call(mid + ahead) - slope.call(mid - ahead)
+	var arc: Array = ARC_UP if rise > 0.0 else ARC_DOWN
+	var over: float = arc[0] * absf(rise) * smoothstep(0.0, arc[1], swing) * (1.0 - smoothstep(arc[2], 1.0, swing))
+	return lerpf(ground.call(mid), line + over, air)
+
+
+func _find_bones(skel: Skeleton3D) -> void:
+	for s: String in SIDES:
+		var b := {}
+		for n in ["thigh", "shin", "foot", "toe"]:
+			b[n] = skel.find_bone("DEF-%s.%s" % [n, s])
+		# Enden der Sohle im Raum ihrer Knochen
+		var foot := skel.get_bone_global_rest(b["foot"])
+		var toe := skel.get_bone_global_rest(b["toe"])
+		b["heel"] = foot.affine_inverse() * Vector3(foot.origin.x, 0, foot.origin.z + HEEL)
+		b["tip"] = toe.affine_inverse() * Vector3(toe.origin.x, 0, toe.origin.z + TIP)
+		_bones.append(b)
 
 
 ## Beugt das Knie auf den nötigen Abstand und dreht das Bein zum Ziel. flat: wie weit der Fuß waagerecht steht (0 wie

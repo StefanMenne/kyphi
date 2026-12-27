@@ -171,6 +171,10 @@ func ground_step(p: Vector2) -> float:
 	return _flight(p).ground_step(p) if _flight_1.covers(p) else ground(p)
 
 
+func ground_slope(p: Vector2) -> float:
+	return _flight(p).slope(p) if _flight_1.covers(p) else ground(p)
+
+
 func steps(p: Vector2) -> float:
 	return _flight(p).steps(p) if _flight_1.covers(p) else NAN
 
