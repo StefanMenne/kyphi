@@ -1,14 +1,21 @@
 extends Room3D
-## Martins Wohnung unter dem Dach: Prolog, Diktiergerät, Batterien, Nacht und Abhören der Aufnahme.
+## Martins Wohnung unter dem Dach: Prolog, Diktiergerät, Fernbedienung (Batterien: ItemLogic), Nacht und Abhören der Aufnahme.
 ## Maße wie in kyphi-assets/rooms3d/apartment/scene.py.
 
 ## Leuchtdiode des Anrufbeantworters: Lage auf dem Gerät (m), Blinken bis zum Abhören der Nachricht (s je Wechsel)
 const LED := Vector3(0.078, 0.050, -0.030)
 const BLINK := 0.5
+## Kamera beim Abhören der Nachricht: Ort und Blickpunkt (m), Fahrzeit (s)
+const PHONE_VIEW := [Vector3(-1.52, 1.2, 1.0), Vector3(-1.64, 0.84, 0.47)]
+const PHONE_TIME := 1.1
+## Näher kommt die Kamera Martin auf der Fahrt nicht, ohne dass er ausgeblendet wird (m, waagerecht)
+const PHONE_CLEAR := 0.7
 
 var _led := MeshInstance3D.new()
 ## Nachricht im Prolog noch nicht abgehört
 var _new_message := false
+## Kamera ist am Telefon oder auf dem Weg dorthin oder zurück
+var _phone_shot := false
 
 
 func build() -> void:
@@ -51,11 +58,17 @@ func build() -> void:
 	hotspot("dictaphone", "Diktiergerät")
 	hotspot("remote", "Fernbedienung")
 	hotspot("door", "Wohnungstür", "hip")
-	set_verbs({"door": "go", "dictaphone": "take"})
+	set_verbs({"door": "go", "dictaphone": "take", "remote": "take"})
 
 
 func refresh() -> void:
 	show_thing("dictaphone", not Game.flag("took_dictaphone"))
+	show_thing("remote", _remote_here())
+
+
+## In älteren Spielständen kamen die Batterien direkt vom Sofa ins Inventar, ohne die Fernbedienung
+func _remote_here() -> bool:
+	return not Game.flag("took_remote") and not Game.flag("took_batteries")
 
 
 ## Die Fernbedienung liegt in der Klickfläche des Sofas
@@ -83,6 +96,9 @@ func _add_led() -> void:
 
 func _process(dt: float) -> void:
 	super(dt)
+	if _phone_shot:
+		var d: Vector3 = camera.global_position - Game.main.player.position
+		Game.main.player.visible = Vector2(d.x, d.z).length() > PHONE_CLEAR
 	_led.visible = _new_message and fmod(Time.get_ticks_msec() / 1000.0, 2.0 * BLINK) < BLINK
 
 
@@ -92,8 +108,7 @@ func on_enter(_from: String) -> void:
 		_new_message = true
 		Game.main.ui.show_hint("Linksklick: gehen, Aktionsmenü  ·  Rechtsklick: ansehen  ·  Pfeiltasten: umsehen  ·  Gegenstand benutzen, dann auf etwas anderes klicken: kombinieren")
 		await Game.wait(0.8)
-		await narrate("[Der Anrufbeantworter blinkt. Eine neue Nachricht.]")
-		await message()
+		await message(true)
 		await say("Dreck. An meinem Altar. Das sehe ich mir an.")
 	elif Game.flag("dictaphone_hidden") and not Game.flag("night_done"):
 		Game.set_flag("night_done")
@@ -101,9 +116,28 @@ func on_enter(_from: String) -> void:
 		await say("Mal sehen, ob das Diktiergerät etwas gehört hat.")
 
 
-func message() -> void:
+## Nachricht von Frau Ackermann; die Kamera zeigt dabei das Telefon, damit klar ist, woher die Stimme kommt
+func message(announce := false) -> void:
+	var back := camera.global_transform
+	camera.target = null      # folgt Martin so lange nicht
+	_phone_shot = true
+	await _move_camera(Transform3D(Basis.IDENTITY, PHONE_VIEW[0]).looking_at(PHONE_VIEW[1]))
+	if announce:
+		await narrate("[Der Anrufbeantworter blinkt. Eine neue Nachricht.]")
 	await Game.say("ackermann", "Herr Kessler, Ackermann hier. Im Altarraum … da ist Dreck. Auf Ihrem Altar. Asche oder so was. Ich hab nichts angefasst. Kommen Sie bitte. Ordnung muss sein.", "ackermann/answering_machine_phone")
 	_new_message = false
+	await _move_camera(back)
+	_phone_shot = false
+	Game.main.player.show()
+	camera.target = Game.main.player
+
+
+func _move_camera(to: Transform3D) -> void:
+	if Game.fast:
+		return
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(camera, "global_transform", to, PHONE_TIME)
+	await t.finished
 
 
 func look(hid: String) -> void:
@@ -117,7 +151,7 @@ func look(hid: String) -> void:
 		"plant":
 			await say("Sie lebt. Das ist mehr, als man von meinen anderen Projekten sagen kann.")
 		"sofa":
-			await say("Mein Sofa. Die Fernbedienung liegt darauf.")
+			await say("Mein Sofa. Die Fernbedienung liegt darauf." if _remote_here() else "Keine Zeit. Der Altar wartet.")
 		"tv":
 			await say("Fernsehen wird ohnehin überschätzt.", "martin/tv_overrated")
 		"desk":
@@ -149,11 +183,8 @@ func use(hid: String) -> void:
 				return
 			await say("Die Batterien sind leer.")
 		"remote":
-			if Game.flag("took_batteries"):
-				await say("Ohne Batterien ist sie nur noch Deko.")
-			else:
-				await take("batteries")
-				await say("Fernsehen wird ohnehin überschätzt.", "martin/tv_overrated")
+			await take("remote")
+			await say("Fernsehen wird ohnehin überschätzt.", "martin/tv_overrated")
 		"door":
 			await go("lobby", "door")
 		"sofa":
@@ -165,8 +196,6 @@ func use(hid: String) -> void:
 func use_item(hid: String, item: String) -> void:
 	if hid == "laptop" and item == "dictaphone":
 		await laptop()
-	elif hid == "remote" and item == "batteries":
-		await say("Die bleiben jetzt im Diktiergerät. Fernsehen wird ohnehin überschätzt.")
 	else:
 		await super(hid, item)
 

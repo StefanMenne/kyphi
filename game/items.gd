@@ -22,7 +22,6 @@ const LOOK := {
 	"cone_saucer": "Der Kegel glimmt. Feiner Rauch steigt auf.",
 	"drill": "Ein Akkuschrauber. Für Spezialschrauben habe ich keinen Bit.",
 	"drill_bit": "Akkuschrauber mit Dreikant-Bit.",
-	"remote": "Die Fernbedienung.",
 	"drill_battery": "Ein Akku für Akkuwerkzeug. Leer.",
 	"drill_battery_charged": "Der Akku, frisch geladen.",
 	"fuse": "Eine Sicherung, 10 mal 38 Millimeter.",
@@ -87,6 +86,12 @@ func look(id: String) -> void:
 				if i == 0:
 					Game.set_flag("vox")
 					await say("VOX ist an. Jetzt nimmt es nur auf, wenn es etwas hört.")
+		"remote":
+			await say("Die Fernbedienung. Da stecken zwei AA-Batterien drin.")
+			if await Game.choose(["Batterien herausnehmen", "Lieber nicht"]) == 0:
+				Game.swap_item("remote", "batteries")
+				Game.set_flag("took_batteries")
+				await say("Ohne Batterien ist sie nur noch Deko.")
 		"index_card":
 			await Game.note("Holtz, Gustav – Grafik\n2 Mappen Radierungen, 19. Jh.\nB-0317")
 			await say("Belanglos. Aber Hollmanns Karte stand direkt davor.")
@@ -121,6 +126,8 @@ func combine(a: String, b: String) -> void:
 			Game.remove_item("batteries")
 			Game.set_flag("dictaphone_powered")
 			await say("Das Diktiergerät läuft wieder.")
+		["dictaphone", "remote"]:
+			await say("Die Fernbedienung. Da stecken zwei AA-Batterien drin.")
 		["brush", "spatula_soot"]:
 			Game.swap_item("brush", "brush_soot")
 			Game.swap_item("spatula_soot", "spatula")

@@ -98,6 +98,9 @@ func run() -> void:
 	in_room("apartment")
 	# Kapitel 0
 	await act("remote")
+	Game.choice_script = ["Batterien"]
+	await look_item("remote")
+	check(Game.has("batteries") and not Game.has("remote"), "Batterien aus der Fernbedienung")
 	await act("dictaphone")
 	await combine("batteries", "dictaphone")
 	Game.choice_script = ["VOX"]

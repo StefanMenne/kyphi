@@ -34,7 +34,7 @@ Die Wohnung besteht aus **einem einzigen Raum**, einem Wohnzimmer mit Arbeitseck
 
 - **Schreibtisch** mit **Laptop** (zum Abhören der Aufnahme) und **Anrufbeantworter**
 - **Diktiergerät** auf dem Schreibtisch, das Martin sonst für Restaurierungsnotizen nutzt; anfangs sind die Batterien leer
-- **Sofa** mit **Fernbedienung**, in der zwei AA-Batterien stecken
+- **Sofa** mit **Fernbedienung**, in der zwei AA-Batterien stecken: Martin nimmt sie mit, im Inventar ansehen und die Batterien herausnehmen; die leere Fernbedienung verschwindet
 
 ### Lobby
 
