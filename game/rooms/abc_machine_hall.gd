@@ -190,14 +190,14 @@ func look(hid: String) -> void:
 		"rig":
 			match Abc.rig():
 				"stuck":
-					await say("Die Rettungsbohranlage. Steht. Bei 41 Metern sitzt der Meißel fest.")
+					await say("Die Bohranlage. Sie steht. Laut Steuerpult bei 41 Metern.")
 				_:
 					if Abc.rig_through():
 						await say("Die Bohrung ist durch. Das Gestänge ist gezogen.")
 					else:
 						await say("Sie läuft! Die Leuchte ist grün, und das Gestänge dreht sich.")
 		"standpipe":
-			await say("Das Standrohr. Darunter geht es 58 Meter in die Tiefe.")
+			await say("Das Standrohr. Darunter geht es tief hinunter.")
 		"tank":
 			if Abc.rig() == "stuck":
 				await say("Der Spültank. Grauer Schlamm, dick wie Pudding.")
@@ -328,6 +328,7 @@ func call_brenner() -> void:
 		await Game.say("brenner", "Dann hören Sie zu. Mirkos Bein liegt unter einem Stahlträger. Ich wollte ihn mit dem Bohrwagen anheben.")
 		await Game.say("brenner", "Dabei ist der Hydraulikschlauch gerissen. Die ganze Flüssigkeit ist ausgelaufen, und der Arm ist wieder abgesackt.")
 		await Game.say("brenner", "Ich habe nur einen Arm. Wir brauchen einen neuen Schlauch, Hydraulikflüssigkeit und jemanden, der hier runterkommt.")
+		Game.set_flag("accident_known")
 		Game.set_flag("need_hose")
 		return
 	while true:

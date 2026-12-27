@@ -38,7 +38,7 @@ func look(hid: String) -> void:
 		"wardrobe":
 			await say("Ein leerer Schrank. Bis auf drei Bügel.")
 		"detector":
-			Game.set_flag("detector_seen")
+			Game.set_flag("mic_known")
 			await say("Ein Rauchmelder. Der hat ein Loch zu viel.")
 			await say("Das ist kein Melder. Das ist ein Mikrofon.")
 		_:
@@ -101,7 +101,7 @@ func dictate() -> void:
 		await say("Notiz. Kalkputz über blaugrauer Vertäfelung. Nichts Besonderes.")
 		await say("Wenn ich das mit Kasten 12 jetzt ausplaudere, ist der Zünder morgen weg, und ich habe nichts.")
 		return
-	if not Game.flag("detector_seen"):
+	if not Game.flag("mic_known"):
 		await say("Notiz. Eisenbett, Anfang des Jahrhunderts. Rost an den Füßen.")
 		await say("Wer soll mir hier eigentlich zuhören?")
 		return

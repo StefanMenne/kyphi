@@ -156,7 +156,8 @@ func look(hid: String) -> void:
 		"discs":
 			await say("Stahlscheiben auf einer Welle, dicht an dicht, einmal rundherum. Die Ränder flimmern blau.")
 			await say("Ein Kreisel. Ein sehr großer Kreisel.")
-			await say("Nur eine steht still. Das muss Scheibe 3 sein.")
+			if Game.flag("machine_room_seen"):
+				await say("Nur eine steht still. Das muss Scheibe 3 sein.")
 		"pendulum":
 			await say("Ein Foucault-Pendel. Es zeigt, wie sich die Erde unter ihm dreht.")
 		"dial":

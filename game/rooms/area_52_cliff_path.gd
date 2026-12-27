@@ -132,7 +132,7 @@ func use_item(hid: String, item: String) -> void:
 			Game.remove_item("target_beacon")
 			Game.set_flag("beacon_placed")
 			refresh()
-			await say("Direkt an die Öffnung. Zweihundert Spiegel. Hell wie ein Vormittag, sagt Malin. Hoffentlich hat sie richtig gezählt.")
+			await say("Direkt an die Öffnung. Zweihundert Spiegel. Hoffentlich wird es damit unten hell genug.")
 		["reader", "purple_card"], ["gate", "purple_card"]:
 			await Game.main.flush_gesture()
 			Game.set_flag("reader_green")

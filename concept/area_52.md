@@ -463,7 +463,7 @@ Dass schwaches Licht nicht reicht, weiß der Spieler von der UV-Lampe. Feddersen
    gerechnet, dass man sie umstellt.“
 4. **Klippenweg:** die Zielbake an die **Lichtöffnung** des Saals stellen.
 
-> Martin: „Zweihundert Spiegel. Hell wie ein Vormittag, sagt Malin. Hoffentlich hat sie richtig gezählt.“
+> Martin: „Zweihundert Spiegel. Hoffentlich wird es damit unten hell genug.“
 
 ### Die Nacht
 

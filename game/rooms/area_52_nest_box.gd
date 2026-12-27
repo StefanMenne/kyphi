@@ -48,7 +48,10 @@ func on_enter(_from: String) -> void:
 	elif not Game.flag("nest_box_seen"):
 		Game.set_flag("nest_box_seen")
 		await say("Ein Ei, Nistmaterial und eine flache Blechdose. „Vogelringe 2,8 mm“.")
-		await say("Darin ein Zünder mit Schild: Stufe 0, Los 2291. Dieselbe Nummer wie am Draht aus Stollen 7.")
+		if Game.has("detonator_wire"):
+			await say("Darin ein Zünder mit Schild: Stufe 0, Los 2291. Dieselbe Nummer wie am Draht aus Stollen 7.")
+		else:
+			await say("Darin ein Zünder mit Schild: Stufe 0, Los 2291.")
 		await say("Der bleibt, wo er ist. In meinem Zimmer wäre er ein Geständnis.")
 
 

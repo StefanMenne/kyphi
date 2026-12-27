@@ -10,7 +10,7 @@ extends RefCounted
 ## box12_open: Feddersen hat Kasten 12 geöffnet; tin_marked: Saft auf der Ringdose, Deckel wieder zu; lid_purple:
 ##   Saft auf den Deckel (Fehlversuch)
 ## shard_known: mit der Scherbe die richtige Schnecke erkannt
-## detector_seen: Rauchmelder als Mikrofon erkannt; bait_set: Köder diktiert
+## mic_known: Rauchmelder als Mikrofon erkannt; bait_set: Köder diktiert
 ## plan_read: Lichtplan gelesen; beacon_placed: Zielbake an der Lichtöffnung
 ## a52_night_done: die Nacht ist vorbei (Dose weg); hearing: Schritt der Anhörung (0 = keine); hearing_done
 ## reader_green: Kartenleser am Hangartor hat die purpurne Karte angenommen
@@ -131,7 +131,8 @@ static func scare_question() -> void:
 			await Game.main.flush_gesture()
 			Game.add_item("logbook_copy")
 			await Game.say("", "[Feddersen schreibt mit einem kurzen Bleistift vier Zeilen auf einen Zettel.]")
-			await martin("Ein Vogelbuch und ein Fetzen Leinen. Damit überführt man keine Revisorin.")
+			if Game.flag("strip_developed") and Game.flag("summons_read"):
+				await martin("Ein Vogelbuch und ein Fetzen Leinen. Damit überführt man keine Revisorin.")
 
 
 static func show_strip() -> void:

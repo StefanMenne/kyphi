@@ -143,7 +143,7 @@ func climb() -> void:
 		return
 	var lines: Array
 	if not Game.has("runner") and not Game.has("runner_broken"):
-		await say("Ohne Steigschutzläufer gehe ich da nicht rauf. Ich will nicht enden wie 412.")
+		await say("Ohne Steigschutzläufer gehe ich da nicht rauf. Ich will auch heil wieder herunterkommen.")
 		return
 	await Game.main.flush_gesture()
 	await Game.main.ui.fade_out(0.8)

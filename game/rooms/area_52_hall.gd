@@ -75,7 +75,7 @@ func look(hid: String) -> void:
 			await go("area_52_hall_rules")
 		"stone":
 			await say("Der Lichtstein. Zwei Mulden für die Hand: eine für den Ankläger, eine für den Angeklagten.")
-			if not Game.flag("light_worry") and step() == 0:
+			if Game.flag("summons_read") and not Game.flag("light_worry") and step() == 0:
 				Game.set_flag("light_worry")
 				await say("Bei erstem Licht kommt durch das Loch gerade genug, um die eigene Hand zu sehen. Purpur wird da nichts.")
 		_:
@@ -95,7 +95,7 @@ func use(hid: String) -> void:
 			if step() > 0:
 				await ask()
 			else:
-				await say("Die Hand lege ich erst morgen auf den Stein.")
+				await say("Die Hand lege ich erst morgen auf den Stein." if Game.flag("summons_read") else "Lieber nicht.")
 		"grille":
 			if step() > 0:
 				await ask()
@@ -112,7 +112,7 @@ func use_item(hid: String, item: String) -> void:
 		await present(item)
 		return
 	if hid == "stone":
-		await say("Erst zur Anhörung.")
+		await say("Erst zur Anhörung." if Game.flag("summons_read") else "Lieber nicht.")
 		return
 	await super(hid, item)
 

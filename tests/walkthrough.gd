@@ -779,7 +779,7 @@ func area_52() -> void:
 	await act("room_door")
 	in_room("area_52_room_6")
 	await act("detector", "", "look")
-	check(Game.flag("detector_seen"), "Melder erkannt")
+	check(Game.flag("mic_known"), "Melder erkannt")
 	await act("bed")
 	check(not Game.flag("a52_night_done"), "noch nicht schlafen")
 	await act("door")

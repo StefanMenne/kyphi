@@ -1837,14 +1837,6 @@
      "file": "voices/martin/p2_ant_observation_13.wav",
      "text": "Salz auf eine Linse? Damit wäre sie hinüber."
     },
-    "p2_ant_observation_14": {
-     "file": "voices/martin/p2_ant_observation_14.wav",
-     "text": "Da oben liegt jemand. Das muss 412 sein."
-    },
-    "p2_ant_observation_15": {
-     "file": "voices/martin/p2_ant_observation_15.wav",
-     "text": "Seine Medaille hat er bestimmt noch bei sich."
-    },
     "p2_ant_airlock_01": {
      "file": "voices/martin/p2_ant_airlock_01.wav",
      "text": "Die Schleuse nach draußen. Hier ist es schon so kalt, dass mir die Nase zufriert."
@@ -2001,10 +1993,6 @@
      "file": "voices/martin/p2_ant_antenna_10.wav",
      "text": "Da oben war ich schon. Den Rest übernimmt die Station."
     },
-    "p2_ant_antenna_11": {
-     "file": "voices/martin/p2_ant_antenna_11.wav",
-     "text": "Ohne Steigschutzläufer gehe ich da nicht rauf. Ich will nicht enden wie 412."
-    },
     "p2_ant_antenna_12": {
      "file": "voices/martin/p2_ant_antenna_12.wav",
      "text": "Der Läufer greift nicht. Bei jedem Schritt rutscht er durch."
@@ -2084,10 +2072,6 @@
     "p2_look_salt": {
      "file": "voices/martin/p2_look_salt.wav",
      "text": "Salz aus der Kantine."
-    },
-    "p2_look_runner_broken": {
-     "file": "voices/martin/p2_look_runner_broken.wav",
-     "text": "412s Steigschutzläufer. Die Feder ist gebrochen."
     },
     "p2_look_runner": {
      "file": "voices/martin/p2_look_runner.wav",
@@ -3333,10 +3317,6 @@
      "file": "voices/martin/bohrkerne_aus_der_rettungsbohrung_meter.wav",
      "text": "Bohrkerne aus der Rettungsbohrung, Meter für Meter. Bei 41 Metern endet der Kern in grauem Bruch."
     },
-    "die_rettungsbohranlage_steht_bei_41": {
-     "file": "voices/martin/die_rettungsbohranlage_steht_bei_41.wav",
-     "text": "Die Rettungsbohranlage. Steht. Bei 41 Metern sitzt der Meißel fest."
-    },
     "die_bohrung_ist_durch_das": {
      "file": "voices/martin/die_bohrung_ist_durch_das.wav",
      "text": "Die Bohrung ist durch. Das Gestänge ist gezogen."
@@ -3344,10 +3324,6 @@
     "sie_lauft_die_leuchte_ist": {
      "file": "voices/martin/sie_lauft_die_leuchte_ist.wav",
      "text": "Sie läuft! Die Leuchte ist grün, und das Gestänge dreht sich."
-    },
-    "das_standrohr_darunter_geht_es": {
-     "file": "voices/martin/das_standrohr_darunter_geht_es.wav",
-     "text": "Das Standrohr. Darunter geht es 58 Meter in die Tiefe."
     },
     "der_spultank_grauer_schlamm_dick": {
      "file": "voices/martin/der_spultank_grauer_schlamm_dick.wav",
@@ -3692,10 +3668,6 @@
     "null": {
      "file": "voices/martin/null.wav",
      "text": "Null."
-    },
-    "4_012_ein_zahlwerk_mit": {
-     "file": "voices/martin/4_012_ein_zahlwerk_mit.wav",
-     "text": "4.012. Ein Zählwerk mit Klappziffern. Offiziell war es ja kein Unfall, sondern ein Ereignis."
     },
     "die_bleibt_jetzt_so": {
      "file": "voices/martin/die_bleibt_jetzt_so.wav",
@@ -4328,10 +4300,6 @@
     "die_bake_nehme_ich_wieder": {
      "file": "voices/martin/die_bake_nehme_ich_wieder.wav",
      "text": "Die Bake nehme ich wieder mit."
-    },
-    "direkt_an_die_offnung_zweihundert": {
-     "file": "voices/martin/direkt_an_die_offnung_zweihundert.wav",
-     "text": "Direkt an die Öffnung. Zweihundert Spiegel. Hell wie ein Vormittag, sagt Malin. Hoffentlich hat sie richtig gezählt."
     },
     "ein_paar_tropfen_auf_den": {
      "file": "voices/martin/ein_paar_tropfen_auf_den.wav",
@@ -5372,6 +5340,54 @@
     "cliff_wall_nest_boxes": {
      "file": "voices/martin/cliff_wall_nest_boxes.wav",
      "text": "Eine Trockenmauer mit gut zwanzig Nistkästen. Sturmschwalben, sagt das Schild."
+    },
+    "abc_board_respect": {
+     "file": "voices/martin/abc_board_respect.wav",
+     "text": "„Unfallfrei seit 4.012 Tagen.“ Elf Jahre. Respekt."
+    },
+    "abc_board_counter": {
+     "file": "voices/martin/abc_board_counter.wav",
+     "text": "4.012. Ein Zählwerk mit Klappziffern."
+    },
+    "abc_board_event": {
+     "file": "voices/martin/abc_board_event.wav",
+     "text": "Offiziell war es ja kein Unfall, sondern ein Ereignis."
+    },
+    "abc_time_clock_minute": {
+     "file": "voices/martin/abc_time_clock_minute.wav",
+     "text": "Eine Stechuhr. Hier zählt offenbar jede Minute."
+    },
+    "abc_rig_stands": {
+     "file": "voices/martin/abc_rig_stands.wav",
+     "text": "Die Bohranlage. Sie steht. Laut Steuerpult bei 41 Metern."
+    },
+    "abc_standpipe_deep": {
+     "file": "voices/martin/abc_standpipe_deep.wav",
+     "text": "Das Standrohr. Darunter geht es tief hinunter."
+    },
+    "telescope_someone_lies": {
+     "file": "voices/martin/telescope_someone_lies.wav",
+     "text": "Da oben liegt jemand. Er rührt sich nicht."
+    },
+    "antenna_needs_runner": {
+     "file": "voices/martin/antenna_needs_runner.wav",
+     "text": "Ohne Steigschutzläufer gehe ich da nicht rauf. Ich will auch heil wieder herunterkommen."
+    },
+    "look_runner_broken": {
+     "file": "voices/martin/look_runner_broken.wav",
+     "text": "Ein Steigschutzläufer. Die Feder ist gebrochen."
+    },
+    "beacon_at_opening": {
+     "file": "voices/martin/beacon_at_opening.wav",
+     "text": "Direkt an die Öffnung. Zweihundert Spiegel. Hoffentlich wird es damit unten hell genug."
+    },
+    "nest_box_detonator": {
+     "file": "voices/martin/nest_box_detonator.wav",
+     "text": "Darin ein Zünder mit Schild: Stufe 0, Los 2291."
+    },
+    "telescope_something_on_him": {
+     "file": "voices/martin/telescope_something_on_him.wav",
+     "text": "Vielleicht hat er noch etwas bei sich, das mir weiterhilft."
     }
    }
   },

@@ -279,6 +279,6 @@ void fragment() {
 		await tw.finished
 		if level == TOP and not Game.flag("saw_412"):
 			Game.set_flag("saw_412")
-			await Game.say("martin", "Da oben liegt jemand. Das muss 412 sein.")
-			await Game.say("martin", "Seine Medaille hat er bestimmt noch bei sich.")
+			await Game.say("martin", "Da oben liegt jemand. Er rührt sich nicht.")
+			await Game.say("martin", "Vielleicht hat er noch etwas bei sich, das mir weiterhilft.")
 		_busy = false

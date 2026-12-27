@@ -98,7 +98,7 @@ Tafel, Sprengplan und Sprengstoffbuch sind Nahansichten im selben Raum.
 | Objekt | Aktion |
 |---|---|
 | Zug in der Schleuse | Ein- und Aussteigen |
-| Tafel „Unfallfrei seit 4.012 Tagen“ | Ansehen (Nahansicht). Am Ende springt sie auf 0. |
+| Tafel „Unfallfrei seit 4.012 Tagen“ | Ansehen (Nahansicht). Solange Martin nichts vom Einsturz weiß: „Elf Jahre. Respekt.“ Am Ende springt sie auf 0. |
 | Stechuhr mit Kartenregal | Ansehen: Die Karten von Brenner und Mirko sind bis heute gestempelt (Kowalke stempelt für sie). Nur Kulisse. |
 | Aushang „Sprengplan Stollen 7“ | Ansehen (Nahansicht): links die Ortsbrust von vorn mit den Bohrlöchern, rechts der Stollen im Längsschnitt. Bohrlöcher nur in der Ortsbrust, keine in der Firste. Jedes Loch trägt seine Zündstufe, 1 bis 6; eine Stufe 0 kommt im Plan nicht vor. |
 | Sprengstofflager: Stahltür, Ausgabeluke zu | Nicht zu öffnen. |
@@ -183,7 +183,7 @@ Ist die Bohrung durch, ist das Gestänge gezogen, und die Bombe hängt am Seil d
 | Objekt | Aktion |
 |---|---|
 | Schneidrad einer Tunnelbohrmaschine, 9 m | Ansehen. Kulisse. |
-| Rettungsbohranlage | Ansehen: „Steht. Bei 41 Metern sitzt der Meißel fest.“ Läuft später (Leuchte grün); ist durch, sobald Martin den Ort einmal verlassen hat. |
+| Rettungsbohranlage | Ansehen: „Sie steht. Laut Steuerpult bei 41 Metern.“ Läuft später (Leuchte grün); ist durch, sobald Martin den Ort einmal verlassen hat. |
 | Bohrkernkisten | Ansehen: Der Kern endet bei 41 m in grauem Bruch. Bohrkernbrocken nehmen (beliebig oft). |
 | Spültank | Ansehen: grauer Schlamm, dick wie Pudding. Läuft die Bohrung: dünne braune Brühe. |
 | Leere Säcke am Spültank | Ansehen: „Spülungszusatz KCl – Toninhibitor“. Kowalke dazu: „Ist alle. Kommt in KW 47.“ |

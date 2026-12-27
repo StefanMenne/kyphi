@@ -28,7 +28,7 @@ const LOOK := {
 	"glycol_canister": "Frostschutz, Glykol. „Pistenraupe“ steht drauf.",
 	"thermos": "Eine Thermoskanne mit heißem Tee.",
 	"salt": "Salz aus der Kantine.",
-	"runner_broken": "412s Steigschutzläufer. Die Feder ist gebrochen.",
+	"runner_broken": "Ein Steigschutzläufer. Die Feder ist gebrochen.",
 	"runner": "Ein neuer Steigschutzläufer.",
 	"duct_tape": "Gewebeband. Hält alles, was nicht halten will.",
 	"medal": "Die Medaille von 412. Gesprungen. Und durch den Sprung riecht es nicht nach Kyphi. Eher nach Knoblauch.",

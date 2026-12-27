@@ -37,8 +37,8 @@ func display_name(hs: Dictionary) -> String:
 
 
 func on_enter(_from: String) -> void:
-	if not Game.flag("control_room_seen"):
-		Game.set_flag("control_room_seen")
+	if not Game.flag("a52_control_room_seen"):
+		Game.set_flag("a52_control_room_seen")
 		await say("Oben im Leuchtturm, wo früher die Lampe stand. Jetzt stehen hier Bildschirme.")
 
 

@@ -8,6 +8,7 @@ extends RefCounted
 ## rig: "stuck" (Meißel sitzt bei 41 m fest), "running"; durch ist sie, sobald Martin die Halle bei laufender
 ##   Bohrung einmal verlassen hat (rig_seen_at: rooms_entered beim Betreten der Halle mit laufender Bohrung)
 ## clay_seen: Martin hat den Bohrkern in klarem Wasser quellen sehen (erst dann versteht Kowalke den Becher)
+## accident_known: Martin weiß vom Einsturz und den beiden Verschütteten (von Kowalke oder Brenner)
 ## need_hose: Brenner hat am Grubentelefon gesagt, was unten fehlt
 ## supply_down, slip_in_capsule, slip_signed: Versorgungskapsel und Materialschein
 ## ring_passed: Martin hat sich durch den Lehrring gezwängt
@@ -83,6 +84,7 @@ static func talk_kowalke() -> void:
 				if rescued():
 					await kowalke("Sie haben die beiden rausgeholt. Das ist passiert. Den Rest schreibt Siebert auf.")
 				else:
+					Game.set_flag("accident_known")
 					await kowalke("Vor elf Tagen ist Stollen 7 eingebrochen. Brenner, unser Betriebsleiter, ist rein, um Mirko zu holen.")
 					await kowalke("Dann kam der zweite Bruch. Jetzt sitzen beide unten, 58 Meter unter der Halle.")
 					await kowalke("Wir versorgen sie durch ein Rohr, so dick wie ein Arm. Offiziell ist das übrigens kein Unfall. Sondern ein Ereignis.")
