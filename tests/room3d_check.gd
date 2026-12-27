@@ -46,7 +46,7 @@ func _run() -> void:
 		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
-		"abc_payroll_office": _check_abc_payroll_office, "workshop": _check_workshop}
+		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -875,6 +875,96 @@ func _check_abc_store() -> void:
 	room.camera.snap()
 	await get_tree().create_timer(0.3).timeout
 	await shot("abcs_taken")
+	Game.reset()
+	main.in_game = true
+
+
+func _check_abc_machine_hall() -> void:
+	main._load_room("abc_machine_hall", "abc_station")
+	var room: Room3D = main.room
+	for v in [["enter", -6.4, 16.0, -32.0, 6.0, 3.3], ["wide", -3.0, 18.0, -20.0, 8.0, 7.0], ["rig", -1.5, 14.9, -40.0, 4.0, 5.0],
+			["wheel", 0.5, 2.0, 0.0, -8.0, 7.0], ["gate", -5.0, 14.5, 70.0, 8.0, 5.0], ["supply", 4.6, 18.6, -40.0, 8.0, 3.6],
+			["tank", 5.6, 15.4, -10.0, 16.0, 3.0], ["back", 0.0, 5.0, 175.0, 8.0, 5.0], ["roof", -2.0, 12.0, -30.0, -25.0, 5.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(150.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("abch_" + v[0])
+		await _measure("Maschinenhalle " + v[0])
+	for hid in ["ring", "bomb", "cutter", "cores", "rig", "standpipe", "tank", "sacks", "supply", "phone"]:
+		await _check_clickable(hid)
+	expect(room._node("tool_lamp_red").visible and room._node("tool_mud_thick").visible and not room.kowalke.visible, "Bohrung steht: rot, dicker Schlamm")
+	await room.look_cores()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abch_near_cores")
+	expect(room.in_close_up() and room.is_active("cores") and not room.is_active("gate"), "Nahansicht der Bohrkerne")
+	room.leave_close_up()
+	# Winde
+	main.player.position = room.find_hotspot("supply")["walk"]
+	main.player.face(room._things["supply"]["center"], true)
+	room.camera.view(-60.0, 8.0, 3.2)
+	room.camera.snap()
+	room._wind(room.CAPSULE_DOWN)
+	for i in 3:
+		await get_tree().create_timer(1.1).timeout
+		await shot("abch_winch_%d" % i)
+	await get_tree().create_timer(2.5).timeout
+	expect(is_equal_approx(room._node("tool_capsule").position.y, room.CAPSULE_DOWN), "Kapsel ist unten")
+	# Bohrung läuft
+	Game.set_flag("rig", "running")
+	Game.set_flag("abc_hall_seen")
+	await room.on_enter("abc_station")
+	room.refresh()
+	expect(room._node("tool_lamp_green").visible and room._node("tool_mud_thin").visible and room.kowalke.visible, "Bohrung läuft: grün, dünner Schlamm, Kowalke")
+	var turned: float = room._node("tool_rod").rotation.y
+	await get_tree().create_timer(0.3).timeout
+	expect(room._node("tool_rod").rotation.y != turned, "Gestänge dreht sich")
+	main.player.position = room.find_hotspot("kowalke")["walk"]
+	main.player.face(room.kowalke.position, true)
+	room.camera.view(-35.0, 8.0, 3.4)
+	room.camera.snap()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abch_kowalke")
+	await _measure("Maschinenhalle Kowalke")
+	for hid in ["kowalke", "standpipe", "rig"]:
+		await _check_clickable(hid)
+	# Bohrung durch: Bombe am Seil, Lehrring, Einfahrt
+	Game.set_flag("rooms_entered", int(Game.value("rooms_entered", 0)) + 1)
+	room.refresh()
+	expect(room._node("tool_bomb_hanging").visible and not room._node("tool_bomb").visible and not room._node("tool_rod").visible, "Bombe hängt über dem Rohr")
+	main.player.position = room.find_hotspot("bomb_hanging")["walk"]
+	main.player.face(room._things["bomb_hanging"]["center"], true)
+	room.camera.view(-25.0, 4.0, 4.5)
+	room.camera.snap()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abch_through")
+	await _check_clickable("bomb_hanging")
+	main.player.position = room.find_hotspot("ring")["walk"]
+	room.camera.view(60.0, 8.0, 3.0)
+	room.camera.snap()
+	var done := [false]
+	(func(): await room.through_ring("[Martin zwängt sich durch den Ring.]"); done[0] = true).call()
+	await get_tree().create_timer(0.5).timeout
+	await shot("abch_ring_text")
+	while main.ui.fade.color.a < 1.0:      # hängt es hier, greift das Zeitlimit
+		await get_tree().process_frame
+	while main.ui.fade.color.a > 0.0:
+		await get_tree().process_frame
+	await get_tree().create_timer(1.2).timeout
+	await shot("abch_shake_off")
+	while not done[0]:
+		await get_tree().process_frame
+	done[0] = false
+	(func(): await room._sink(); done[0] = true).call()
+	var i := 0
+	while not done[0]:
+		await get_tree().create_timer(1.3).timeout
+		await shot("abch_sink_%02d" % i)
+		i += 1
+	expect(main.ui.fade.color.a == 1.0 and room.camera.current, "Einfahrt endet schwarz")
+	main.ui.fade.color.a = 0.0
+	main.player.show()
 	Game.reset()
 	main.in_game = true
 

@@ -193,6 +193,6 @@ static func use_ring() -> void:
 		return
 	await Game.main.flush_gesture()
 	Game.set_flag("ring_passed")
-	await Game.say("", "[Martin zwängt sich durch den Ring. Schultern schräg, Arme voraus.]")
+	await Game.main.room.call("through_ring", "[Martin zwängt sich durch den Ring. Schultern schräg, Arme voraus.]")
 	await martin("Passt. Knapp, aber es passt.")
 	await kowalke("Dann sind Sie unser Mann. Ich komme da nicht mal mit einem Arm durch.")

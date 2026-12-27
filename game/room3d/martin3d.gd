@@ -166,6 +166,18 @@ func gesture(kind: String, at_contact := Callable()) -> void:
 	_anim.play(IDLE, 0.4)
 
 
+## Spielt eine Bewegung aus martin.glb, mit seconds so lange in Schleife. Endet im Idle.
+func act(a: String, seconds := 0.0) -> void:
+	if Game.fast:
+		return
+	var anim := _anim.get_animation(a)
+	anim.loop_mode = Animation.LOOP_LINEAR if seconds > 0.0 else Animation.LOOP_NONE
+	_anim.play(a, 0.3)
+	await get_tree().create_timer(seconds if seconds > 0.0 else anim.length).timeout
+	if _anim.current_animation in [a, ""]:
+		_anim.play(IDLE, 0.4)
+
+
 ## Kälteanzug an oder aus; mit Gewebeband, sobald er abgebunden ist. Der Körper darunter ist ausgeblendet.
 func set_suit(on: bool) -> void:
 	suit = on

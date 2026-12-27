@@ -78,7 +78,7 @@ func movable(sid: String, s: Sprite2D) -> void:
 
 ## Einfache Figur npc_id (Npc) hinter alle Ebenen außer dem Hintergrund legen, im Layout-Editor verschiebbar;
 ## Untertitel-Punkt und Sprechen übernimmt der Raum (speaker_anchor, set_talking). npc_id ist zugleich der
-## Sprecher; dir: Bildverzeichnis, wenn die Figur hier in anderer Größe oder Kleidung steht (kowalke_hall).
+## Sprecher; dir: Bildverzeichnis, wenn die Figur hier in anderer Größe oder Kleidung steht.
 func add_npc(npc_id: String, extra: Array = [], dir := "") -> Npc:
 	var n := Npc.new(dir if dir != "" else npc_id, extra)
 	n.name = npc_id

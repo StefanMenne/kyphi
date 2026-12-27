@@ -535,14 +535,12 @@ func ending() -> void:
 	Game.save_game()
 
 
-## Einfahrt in Stollen 7 (ABC GmbH): Martin sitzt in der Bombe. Clip in der Halle (erstes Bild = Ausschnitt der
-## Kamera), Schwarzblende, Clip in der Kammer (letztes Bild = Ausschnitt beim Ankommen), dann harter Schnitt in den
-## Raum.
+## Einfahrt in Stollen 7 (ABC GmbH): Martin sitzt in der Bombe. Das Sinken ins Rohr zeigt die Maschinenhalle (_sink) und
+## endet schwarz, dann der Clip in der Kammer (letztes Bild = Ausschnitt beim Ankommen) und harter Schnitt in den Raum.
 func descent() -> void:
 	ui.show_hint("")
 	ui.set_hover("")
 	player.visible = false
-	await ui.play_video("res://assets/videos/abc_descent_hall.ogv")
 	await ui.big_text("58 Meter tiefer", 1.4)
 	await ui.play_video("res://assets/videos/abc_descent_chamber.ogv")
 	Game.set_flag("rooms_entered", int(Game.value("rooms_entered", 0)) + 1)

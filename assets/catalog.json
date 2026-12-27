@@ -495,52 +495,6 @@
     }
    }
   },
-  "abc_machine_hall": {
-   "name": "ABC GmbH: Maschinenhalle",
-   "background": "scenes/abc_machine_hall/background.png",
-   "size": [
-    2944,
-    768
-   ],
-   "layers": {
-    "rig_running": {
-     "name": "Bohrung läuft",
-     "type": "state",
-     "file": "scenes/abc_machine_hall/sprites/rig_running.png",
-     "x": 2027,
-     "y": 350,
-     "w": 630,
-     "h": 390
-    },
-    "bore_through": {
-     "name": "Kapsel am Mast",
-     "type": "state",
-     "file": "scenes/abc_machine_hall/sprites/bore_through.png",
-     "x": 1728,
-     "y": 190,
-     "w": 189,
-     "h": 543
-    },
-    "trestles_empty": {
-     "name": "Böcke leer",
-     "type": "state",
-     "file": "scenes/abc_machine_hall/sprites/trestles_empty.png",
-     "x": 367,
-     "y": 524,
-     "w": 445,
-     "h": 185
-    },
-    "supply_down": {
-     "name": "Versorgungskapsel unten",
-     "type": "state",
-     "file": "scenes/abc_machine_hall/sprites/supply_down.png",
-     "x": 2706,
-     "y": 308,
-     "w": 127,
-     "h": 370
-    }
-   }
-  },
   "abc_chamber": {
    "name": "ABC GmbH: Kammer in Stollen 7",
    "background": "scenes/abc_chamber/background.png",
@@ -5528,6 +5482,10 @@
     "abc_report_use": {
      "file": "voices/martin/abc_report_use.wav",
      "text": "Das Original bleibt bei Siebert."
+    },
+    "abc_hose_through_pipe": {
+     "file": "voices/martin/abc_hose_through_pipe.wav",
+     "text": "Der Schlauch passt durch das Rohr. Aber unten kann ihn keiner einbauen. Den bringe ich selbst."
     }
    }
   },
@@ -6118,6 +6076,10 @@
     "schlauch_glykol_helm_arme_nach": {
      "file": "voices/kowalke/schlauch_glykol_helm_arme_nach.wav",
      "text": "Schlauch, Glykol, Helm. Arme nach oben. Und nicht an den Wänden festhalten."
+    },
+    "damit_haben_wir_die_scheibenhalle": {
+     "file": "voices/kowalke/damit_haben_wir_die_scheibenhalle.wav",
+     "text": "Damit haben wir die Scheibenhalle gegraben. Und keiner hat gesagt, wofür."
     }
    }
   },

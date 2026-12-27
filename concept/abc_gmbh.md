@@ -69,7 +69,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Werkstatt | `abc_workshop` | 3D-Raum | – | – |
 | Materiallager | `abc_store` | 3D-Raum | – | – |
 | Lohnbüro | `abc_payroll_office` | 3D-Raum | – | – |
-| Maschinenhalle | `abc_machine_hall` | 2944×768 | 2,2, scrollt | mittel, etwa 230 / 320 px |
+| Maschinenhalle | `abc_machine_hall` | 3D-Raum | – | – |
 | Kammer in Stollen 7 | `abc_chamber` | 2048×768 | 1,5, scrollt | normal |
 | Brenners Büro | `abc_manager_office` | 1344×768 | 1 | normal |
 | Bohrwagen, Wartungsklappe (Nahansicht) | `abc_rig_panel` | 1344×768 | Vollbild | nicht zu sehen |
@@ -162,22 +162,20 @@ gepolsterte Tür „Betriebsleitung“, davor der Gummibaum.
 | Unfallanzeige | Liegt nach der Rettung auf Sieberts Schreibtisch. Ansehen (Nahansicht): am 21., Zünderdrähte in der Firste. Den Durchschlag gibt Siebert, sobald Brenner ihn erwähnt hat. |
 | Tür „Betriebsleitung“ | Zu. Nach der Rettung steht sie offen: Brenners Büro. |
 
-### 5. Maschinenhalle (scrollend)
+### 5. Maschinenhalle
 
-Zwei Bildschirme. Die Halle ist höher als das Bild; Martin ist mittelgroß, damit die kleinen Dinge am Bohrplatz
-noch zu erkennen sind. Linker Bildschirm Kulisse und Kapsel, rechter Bildschirm der **Bohrplatz**. Von links nach
-rechts:
+Eine rohe Felshalle mit Laufstegen und Scheinwerfern im Dunst; an der linken Seite steht eine rote Klinkerwand.
 
-- Tor zum Werkstor (linke Wand).
-- **Dahlbusch-Bombe und Lehrring:** Die Bombe liegt von Anfang an fertig auf zwei Böcken an der Rückwand, der
-  rote Lehrring hängt darüber an einem Haken. So sieht der Spieler früh, worauf alles hinausläuft (Kowalke: „Die
+- Tor zum Werkstor (in der Klinkerwand), davor eine Drehplatte im Gleis.
+- **Dahlbusch-Bombe und Lehrring:** Die Bombe liegt von Anfang an fertig auf zwei Böcken vor der
+  Klinkerwand, der rote Lehrring hängt daneben an einem Haken. So sieht der Spieler früh, worauf alles hinausläuft (Kowalke: „Die
   Bombe ist fertig. Fehlt nur das Loch.“).
-- **Schneidrad:** eine runde Tunnelbucht in der Rückwand, darin eine Tunnelbohrmaschine, das Schneidrad zum
-  Betrachter.
-- **Bohrkernkisten** auf einem Bocktisch.
-- **Rettungsbohranlage:** dunkelgrün, auf Kufen, mit Steuerpult und Meldeleuchte; der Gittermast ragt oben aus
-  dem Bild, das Gestänge führt in das Standrohr im Boden. Kowalkes Platz, sobald die Bohrung läuft.
-- **Spültank** rechts daneben, an ihm lehnen die leeren Säcke.
+- **Schneidrad:** hinten im Tunnel, 9 m hoch, mit Rollenmeißeln. Man kommt bis davor. Kowalke: Damit wurde die
+  Scheibenhalle gegraben.
+- **Bohrkernkisten** auf einem Tisch neben dem Tor (Nahansicht): In der Rinne ab 40 m bricht der Kern grau ab.
+- **Rettungsbohranlage:** dunkelgrün, auf Rädern, mit Steuerpult und Meldeleuchte; das Gestänge
+  dreht sich in das Standrohr im Boden. Kowalkes Platz, sobald die Bohrung läuft.
+- **Spültank** rechts daneben, davor liegen die leeren Säcke.
 - **Versorgungsbohrung:** ein armdickes Rohr, kniehoch aus dem Boden, darüber ein kleines Dreibein mit Handwinde
   und der Kapsel am Seil. Daneben auf einem Pfosten das **Grubentelefon**; sein Kabel führt in das Rohr.
 
@@ -190,10 +188,10 @@ Ist die Bohrung durch, ist das Gestänge gezogen, und die Bombe hängt am Seil d
 | Bohrkernkisten | Ansehen: Der Kern endet bei 41 m in grauem Bruch. Bohrkernbrocken nehmen (beliebig oft). |
 | Spültank | Ansehen: grauer Schlamm, dick wie Pudding. Läuft die Bohrung: dünne braune Brühe. |
 | Leere Säcke am Spültank | Ansehen: „Spülungszusatz KCl – Toninhibitor“. Kowalke dazu: „Ist alle. Kommt in KW 47.“ |
-| Versorgungsbohrung mit Winde und Kapsel | Materialschein in die Kapsel legen, Winde benutzen (hinunter, herauf). |
+| Versorgungsbohrung mit Winde und Kapsel | Materialschein in die Kapsel legen, Winde benutzen (hinunter, herauf). Schlauch: „Den bringe ich selbst.“ |
 | Grubentelefon | Mit Brenner reden. |
-| Lehrring an der Wand (38,5 cm) | Benutzen, wenn die Bohrung durch ist: Martin passt hindurch, Kowalke nicht. |
-| Dahlbusch-Bombe | Auf den Böcken: nur ansehen. Am Seil der Bohranlage (Bohrung durch): Benutzen: Einfahrt in die Kammer (Video). Kowalke lässt Martin nur mit Schlauch und Glykol einfahren. |
+| Lehrring an der Wand (38,5 cm) | Benutzen, wenn die Bohrung durch ist: Martin passt hindurch (Schwarzblende mit Geräusch), Kowalke nicht. |
+| Dahlbusch-Bombe | Auf den Böcken: nur ansehen. Am Seil der Bohranlage (Bohrung durch): Benutzen: Einfahrt in die Kammer. Kowalke lässt Martin nur mit Schlauch und Glykol einfahren. |
 
 ### 6. Kammer in Stollen 7
 
@@ -318,7 +316,7 @@ Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der 
 ## Umstellung auf 3D (beschlossen am 25.12.2026)
 
 Der Stil bleibt der deutsche Betrieb der Siebzigerjahre, als Kontrast zur Innenerde; nur Röhre und Zug sind von der
-Sekte. Fertig: Werkstor, Werkstatt mit Materiallager (Kowalke). Danach: Lohnbüro (Siebert), Maschinenhalle, Kammer mit
+Sekte. Fertig: Werkstor, Werkstatt mit Materiallager (Kowalke), Lohnbüro (Siebert), Maschinenhalle. Danach: Kammer mit
 Einfahrt (Brenner, Mirko), Brenners Büro. Dabei ändert sich:
 
 - **Schlauch und Versorgungsrohr:** Der Schlauch passt durch das Rohr, aber unten kann ihn keiner einbauen. Martin:
@@ -339,13 +337,13 @@ Einfahrt (Brenner, Mirko), Brenners Büro. Dabei ändert sich:
 
 ## Im Spiel (game/rooms/abc_*.gd, gemeinsamer Zustand in game/rooms/abc.gd)
 
-- Einfahrt: zwei Videos mit Schwarzblende („58 Meter tiefer“) dazwischen. `abc_descent_hall` beginnt mit dem
-  Hallenausschnitt der Kamera (Martin schon in der Bombe), die Bombe sinkt ins Standrohr; `abc_descent_chamber`
-  zeigt die Kapsel aus der Firste kommen und Martin aussteigen und endet genau auf dem Kammerausschnitt beim
-  Ankommen (Schlüsselbilder aus kyphi-assets scripts/abc_descent_keys.py). Die Ausfahrt ist eine Blende mit Text.
+- Einfahrt: Die Halle zeigt aus Martins Sicht durch den Sehschlitz der Bombe, wie sie ins Standrohr sinkt; dann „58 Meter
+  tiefer“ und, bis die Kammer in 3D fertig ist, das Video `abc_descent_chamber`. Es zeigt die Kapsel aus der Firste kommen und
+  Martin aussteigen und endet genau auf dem Kammerausschnitt beim Ankommen (Schlüsselbilder aus kyphi-assets
+  scripts/abc_descent_keys.py). Die Ausfahrt ist eine Blende mit Text.
 - Der Akku ist geladen, sobald Martin einmal mit dem Zug weg und wieder da war.
 - Die Bohrung ist durch, sobald Martin die Halle bei laufender Bohrung einmal verlassen hat. Kowalke steht ab
-  dem Anspringen am Bohrplatz (kleinere Figur `kowalke_hall`).
+  dem Anspringen am Bohrplatz.
 - Der Tonversuch braucht zwei Becher nacheinander; Becher lassen sich an der Spüle ausleeren.
 - Ohne Brenners Unterschrift kommt der Schein leer wieder herauf. Kowalke lässt Martin erst nach dem Lehrring und
   nur mit Schlauch und Glykol einfahren.
