@@ -2,7 +2,8 @@ extends Node
 ## Prüflauf der 3D-Räume im echten Spiel: jeder Hotspot ist mit der Maus zu treffen; in der Werkstatt lassen sich alle
 ## Werkzeuge nehmen (mit Gesten, vierfaches Tempo), die Türen gehen auf und führen weiter, Speicherpunkt bleibt gleich.
 ## godot --path . res://tests/room3d_check.tscn   (Bilder nach $SHOTS, falls gesetzt; Rückgabewert 1 bei Fehler)
-## ROOM=<raum>: nur diesen Raum prüfen, ROOM=gestures: Greifgesten nur, wenn Martin wirklich etwas tut
+## ROOM=<raum>: nur diesen Raum prüfen, ROOM=gestures: Greifgesten nur, wenn Martin wirklich etwas tut,
+## ROOM=doors: Türen schwingen von Martin weg
 
 var main: Node
 var out := OS.get_environment("SHOTS")
@@ -47,7 +48,7 @@ func _run() -> void:
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
 		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_chamber": _check_abc_chamber, "workshop": _check_workshop,
-		"gestures": _check_gestures}
+		"gestures": _check_gestures, "doors": _check_doors}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -1164,3 +1165,28 @@ func _expect_gesture(hid: String, item: String, wanted: bool, what: String) -> v
 	get_tree().process_frame.disconnect(watch)
 	expect(seen[0] == wanted, "%s: Geste %s" % [what, "gespielt" if seen[0] else "fehlt"])
 	print("Geste %s: %s" % [what, seen[0]])
+
+
+## Jede Tür schwingt aus dem Raum hinaus, weg von der Stelle, an der Martin hereinkommt.
+func _check_doors() -> void:
+	Game.reset()
+	for rid: String in main.ROOMS:
+		if main.ROOMS[rid].get_base_script() != Room3D:
+			continue
+		main._load_room(rid, "")
+		var room: Room3D = main.room
+		for from: String in room.entries:
+			var door: String = room.entries[from][2]
+			if door == "":
+				continue
+			var leaf := room._door_leaf(door) as MeshInstance3D
+			var box := leaf.get_aabb()
+			# Kante gegenüber der Angel, geschlossen und offen, von der Angel aus
+			var edge := box.get_center() * 2.0
+			var shut := leaf.transform.basis * Vector3(edge.x, 0, edge.z)
+			var open := shut.rotated(Vector3.UP, deg_to_rad(room.doors[door]))
+			var across := shut.cross(Vector3.UP).normalized()
+			var martin: float = (room.entries[from][0] - leaf.position).dot(across)
+			expect(open.dot(across) * martin < 0.0, "%s in %s schwingt zu Martin" % [door, rid])
+			room.place_player(from)
+			await shot("door_%s_%s" % [rid, door])

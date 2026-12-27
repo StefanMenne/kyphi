@@ -39,7 +39,7 @@ func build() -> void:
 		Vector2(9.0, 11.6), Vector2(10.4, 11.6), Vector2(10.4, 15.3), Vector2(-8.2, 15.3),
 		_lock.floor_at(-2.2, 0.8), _lock.floor_at(-2.2, -0.85), _lock.floor_at(2.2, -0.85), _lock.floor_at(2.2, 0.8),
 		Vector2(-5.0, 8.4), Vector2(-5.0, 1.8), Vector2(-3.2, 1.8)])
-	doors = {"workshop_door": -80.0, "payroll_door": -80.0, "gate": 80.0}
+	doors = {"workshop_door": 80.0, "payroll_door": 80.0, "gate": -80.0}
 	entries = {
 		"": [Vector3(0.5, 0, 6.0), 180.0, ""],
 		"train_cabin": [_lock.point(0.0, 3.6), 150.0, ""],

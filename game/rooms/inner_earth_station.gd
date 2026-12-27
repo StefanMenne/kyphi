@@ -74,7 +74,7 @@ func build() -> void:
 		Vector2(-6.5, 15.1), Vector2(-6.5, 0.5), Vector2(6.8, 0.5), Vector2(6.8, 3.7), Vector2(-4.6, 3.7),
 		Vector2(-4.6, 1.3), Vector2(-5.5, 1.3), Vector2(-5.5, 7.4), Vector2(-4.6, 7.4), Vector2(-4.6, 4.9), Vector2(6.8, 4.9),
 		Vector2(6.8, 8.1), Vector2(-5.5, 8.1), Vector2(-5.5, 15.1), Vector2(-4.6, 15.1)])
-	doors = {"kitchen_door": -80.0, "hydro_door": -80.0, "canteen_door": -80.0, "machine_door": -80.0}
+	doors = {"kitchen_door": 80.0, "hydro_door": 80.0, "canteen_door": 80.0, "machine_door": 80.0}
 	entries = {
 		"": [Vector3(-3.0, 0, 16.0), 160.0, ""],
 		# schon ein Stück vor der Schleuse, sonst passt die Kamera nicht hinter Martin

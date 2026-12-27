@@ -18,7 +18,7 @@ func build() -> void:
 	mirror_in_floor(["floor"], 0.72, ["outside"])
 	# vor Portal und Spinden, neben den Schneewehen
 	floor_poly = PackedVector2Array([Vector2(-2.3, 1.35), Vector2(1.95, 1.35), Vector2(1.95, 6.6), Vector2(-2.3, 6.6)])
-	doors = {"platform_door": 75.0, "gate": 78.0}
+	doors = {"platform_door": -75.0, "gate": 78.0}
 	entries = {
 		"": [Vector3(0, 0, 3.2), 180.0, ""],
 		"antarctica_platform": [Vector3(-2.1, 0, DOOR_Z), 75.0, "platform_door"],

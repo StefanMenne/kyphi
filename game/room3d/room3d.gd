@@ -18,7 +18,8 @@ const HIGHLIGHT := Color(1.0, 0.9, 0.5, 0.22)
 
 ## Bereich der Kamera (m), vom Raum in build() gesetzt
 var camera_box := AABB(Vector3(-2, 0.2, 0.2), Vector3(4, 2, 6))
-## Türen: hid -> Winkel des offenen Türblatts in Grad
+## Türen: hid -> Winkel des offenen Türblatts in Grad. Immer aus dem Raum hinaus, also von Martin weg (von beiden Seiten),
+## sonst schwingt das Blatt durch ihn hindurch.
 var doors := {}
 var camera := Room3DCamera.new()
 ## Laufpunkte (x, z), wo der nächste Punkt der Lauffläche nicht passt: hid -> Vector2

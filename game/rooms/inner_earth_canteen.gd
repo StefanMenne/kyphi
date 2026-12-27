@@ -45,7 +45,7 @@ func build() -> void:
 		Vector2(-0.1, 0.6), Vector2(2.4, 0.6), Vector2(2.4, 1.9), Vector2(0.85, 1.9), Vector2(0.85, 7.9), Vector2(-0.8, 7.9),
 		Vector2(-0.8, 4.75), Vector2(-2.5, 4.4), Vector2(-3.95, 4.4), Vector2(-3.95, 1.6), Vector2(-2.6, 1.6), Vector2(-2.6, 2.75),
 		Vector2(-1.7, 2.75), Vector2(-1.7, 3.65), Vector2(0.2, 3.65), Vector2(0.2, 2.2), Vector2(-0.1, 1.9)])
-	doors = {"door": -80.0}
+	doors = {"door": 80.0}
 	entries = {
 		"": [Vector3(0.4, 0, 4.6), 200.0, ""],
 		"inner_earth_station": [Vector3(0.6, 0, 0.9), 0.0, "door"],

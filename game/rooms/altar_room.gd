@@ -31,7 +31,7 @@ func build() -> void:
 	_camera_solids()
 	for i in 12:
 		clear_from_inside("pillar_%d" % (i + 1))
-	doors = {"workshop_door": -80.0, "steel_door": -80.0}
+	doors = {"workshop_door": -80.0, "steel_door": 80.0}
 	entries = {
 		"": [Vector3(0, 0, 14.5), 180.0, ""],
 		"workshop": [Vector3(-9.0, 0, 14.33), 90.0, "workshop_door"],

@@ -30,7 +30,7 @@ func build() -> void:
 		Vector2(2.6, 12.6), Vector2(-2.6, 12.6), Vector2(-2.6, 8.9), Vector2(-5.9, 8.9),
 		_lock.floor_at(-2.2, 0.8), _lock.floor_at(-2.2, -0.85), _lock.floor_at(2.2, -0.85), _lock.floor_at(2.2, 0.8),
 		Vector2(-5.9, 3.1), Vector2(-2.6, 3.1)])
-	doors = {"control_door": -75.0, "airlock_door": 75.0}
+	doors = {"control_door": 75.0, "airlock_door": -60.0}
 	var train := _lock.point(TrainLock.DOOR_X, 0.9)
 	entries = {
 		"": [Vector3(0, 0, 8.0), 180.0, ""],

@@ -31,7 +31,7 @@ func build() -> void:
 	floor_poly = PackedVector2Array([
 		Vector2(-4.3, 0.55), Vector2(4.3, 0.55), Vector2(4.3, 0.95), Vector2(4.85, 0.95), Vector2(4.85, 3.9), Vector2(-4.85, 3.9),
 		Vector2(-4.85, 0.95), Vector2(-4.3, 0.95)])
-	doors = {"exit_door": 80.0}
+	doors = {"exit_door": -80.0}
 	entries = {
 		"": [Vector3(1.6, 0, 2.6), -30.0, ""],
 		"inner_earth_station": [Vector3(3.0, 0, 0.9), 0.0, "exit_door"],

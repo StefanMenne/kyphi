@@ -48,7 +48,7 @@ func build() -> void:
 	camera.min_pitch = -30.0
 	camera.view(-32.0, 6.0, 3.3)
 	floor_poly = FLOOR
-	doors = {"gate": -80.0}
+	doors = {"gate": 80.0}
 	entries = {
 		"": [Vector3(-3.0, 0, 16.5), 150.0, ""],
 		"abc_station": [Vector3(-6.4, 0, 16.0), 90.0, "gate"],

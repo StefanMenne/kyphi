@@ -65,7 +65,7 @@ func build() -> void:
 		Vector2(-2.0, 2.5), Vector2(-0.15, 2.5), Vector2(-0.15, 1.85), Vector2(-0.75, 1.85), Vector2(-0.75, 1.75),
 		Vector2(0.0, 1.75), Vector2(0.0, 2.65), Vector2(1.9, 2.65), Vector2(2.35, 4.1), Vector2(2.9, 4.8), Vector2(2.9, 6.6),
 		Vector2(-2.4, 6.6), Vector2(-2.4, 5.0), Vector2(-2.2, 4.7), Vector2(-2.2, 3.5), Vector2(-2.0, 3.4)])
-	doors = {"door": -75.0}
+	doors = {"door": 75.0}
 	entries = {
 		"": [Vector3(0.3, 0, 5.0), 180.0, ""],
 		"antarctica_platform": [Vector3(1.4, 0, 5.2), -130.0, "door"],
