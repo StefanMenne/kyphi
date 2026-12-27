@@ -63,7 +63,7 @@ func build() -> void:
 	martin_light(Vector3(-50, -60, 0), 0.4, Color(1.0, 0.90, 0.74))
 	martin_lamp(Vector3(-7.4, 3.4, 11.3), 0.7, 4.5, Color(1.0, 0.78, 0.5))
 	martin_lamp(Vector3(-7.4, 3.4, 18.6), 0.7, 4.5, Color(1.0, 0.78, 0.5))
-	_add_haze()
+	add_haze(HAZE, HAZE_DENSITY, FLOODS)
 	kowalke = add_npc3d("kowalke", KOWALKE, KOWALKE_AT, 90.0)
 	kowalke.set_holding(false)
 	kowalke.parts["Kowalke_Hose"].hide()
@@ -91,30 +91,6 @@ func build() -> void:
 	add_click_area(_node("big_gate"), "gate")
 	for part in ["rig_boom", "rig_mast", "rig_drive"]:
 		add_click_area(_node(part), "rig")
-
-
-## Dunst in der Tiefe der Halle und Lichthöfe um die Scheinwerfer
-func _add_haze() -> void:
-	_env.fog_enabled = true
-	_env.fog_light_color = HAZE
-	_env.fog_density = HAZE_DENSITY
-	_env.fog_sky_affect = 0.0
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	m.disable_fog = true
-	m.albedo_color = Color(1.0, 0.86, 0.62, 0.5)
-	m.albedo_texture = SoftShadow._blob_texture()
-	var quad := QuadMesh.new()
-	quad.size = Vector2(2.4, 2.4)
-	quad.material = m
-	for p in FLOODS:
-		var halo := MeshInstance3D.new()
-		halo.mesh = quad
-		halo.position = p
-		add_child(halo)
 
 
 func refresh() -> void:
@@ -455,51 +431,17 @@ func through_ring(line: String) -> void:
 	await Game.main.player.act("Idle_ShakeOff")
 
 
-## Einfahrt aus Martins Sicht: durch den Sehschlitz der Bombe in die Halle, dann sinkt sie ins Rohr. Endet schwarz.
+## Einfahrt aus Martins Sicht: die Bombe sinkt ins Rohr. Endet schwarz.
 func _sink() -> void:
 	if Game.fast:
 		return
-	var ui: Node = Game.main.ui
-	await ui.fade_out(0.6)
+	await Game.main.ui.fade_out(0.6)
 	Game.main.player.hide()
 	show_thing("bomb_hanging", false)
-	var eyes := Room3DCamera.new()
-	add_child(eyes)
-	eyes.global_transform = Transform3D(Basis.IDENTITY, SINK_FROM).looking_at(SINK_LOOK)
-	eyes.make_current()
-	var slit := _slit()
-	add_child(slit)
 	_sound.stream = HOIST_SOUND
 	_sound.volume_db = 0.0
 	_sound.play()
-	await ui.fade_in(0.8)
-	await Game.wait(0.8)
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	t.tween_property(eyes, "position:y", SINK_TO_Y, SINK_TIME)
-	t.tween_property(ui.fade, "color:a", 1.0, 2.0).set_delay(SINK_TIME - 2.0)
-	await t.finished
-	slit.queue_free()
-	camera.make_current()
-	eyes.queue_free()
-
-
-## Rand des Sehschlitzes, dicht vor den Augen
-func _slit() -> CanvasLayer:
-	var layer := CanvasLayer.new()
-	layer.layer = 0      # unter der Oberfläche und ihrer Schwarzblende
-	var frame := StyleBoxFlat.new()
-	frame.draw_center = false
-	frame.border_color = Color(0.035, 0.037, 0.04)
-	frame.set_border_width_all(400)
-	frame.set_corner_radius_all(470)
-	frame.border_blend = false
-	var panel := Panel.new()
-	panel.add_theme_stylebox_override("panel", frame)
-	panel.position = Vector2(70.0, 150.0) - Vector2(400, 400)
-	panel.size = Vector2(bg_size.x - 140.0, 380.0) + Vector2(800, 800)
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(panel)
-	return layer
+	await BombRide.play(self, SINK_FROM, SINK_LOOK, SINK_TO_Y, SINK_TIME, true)
 
 
 ## Kowalke holt den Schlauch aus dem Materiallager und zeigt ihn her

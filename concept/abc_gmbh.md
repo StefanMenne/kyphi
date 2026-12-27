@@ -70,9 +70,8 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Materiallager | `abc_store` | 3D-Raum | – | – |
 | Lohnbüro | `abc_payroll_office` | 3D-Raum | – | – |
 | Maschinenhalle | `abc_machine_hall` | 3D-Raum | – | – |
-| Kammer in Stollen 7 | `abc_chamber` | 2048×768 | 1,5, scrollt | normal |
+| Kammer in Stollen 7 | `abc_chamber` | 3D | 13 m breit | normal |
 | Brenners Büro | `abc_manager_office` | 1344×768 | 1 | normal |
-| Bohrwagen, Wartungsklappe (Nahansicht) | `abc_rig_panel` | 1344×768 | Vollbild | nicht zu sehen |
 | Foto in Brenners Büro (Nahansicht) | `abc_photo` | 1344×768 | Vollbild | nicht zu sehen |
 
 Die englischen Raumbeschreibungen und Bildprompts mit allen Zuständen stehen in
@@ -197,8 +196,8 @@ Ist die Bohrung durch, ist das Gestänge gezogen, und die Bombe hängt am Seil d
 
 Martin kommt mit Hydraulikschlauch und Glykol-Kanister an.
 
-Anderthalb Bildschirme: ein kurzes Stück Stollen, von der Seite gesehen, an beiden Enden vom Bruch verschlossen.
-Die Rückwand ist der Stoß mit Stahlbögen und Verzugsmatten, oben die Firste. Von links nach rechts:
+Ein kurzes Stück Stollen, 13 m lang, an beiden Enden vom Bruch verschlossen, mit Stahlbögen und Verzugsmatten. Alles steht am
+hinteren Stoß, davor bleibt ein breiter Weg mit dem Feldbahngleis frei. Von links nach rechts:
 
 - **Erster Bruch**, daneben das Bohrloch der Rettungsbohrung in der Firste. Darunter steht die Dahlbusch-Bombe am
   Seil.
@@ -208,13 +207,13 @@ Die Rückwand ist der Stoß mit Stahlbögen und Verzugsmatten, oben die Firste. 
   (die Notpumpe der Hydraulik), an der Seite die Wartungsklappe (Nahansicht: Tank mit Schauglas, gerissener
   Schlauch zwischen zwei Steckkupplungen).
 - **Zweiter Bruch** ganz rechts. Ein **Stahlbogen** des Ausbaus ist herabgebrochen: Ein Ende steckt im Bruch, das
-  andere liegt auf der Spitze des Bohrarms, darunter Mirkos Unterschenkel. Brenner hat versucht, den Bogen mit dem
+  andere liegt oben auf der Lafette des Bohrarms, darunter Mirkos Unterschenkel. Brenner hat versucht, den Bogen mit dem
   Bohrarm anzuheben; dabei ist der Schlauch gerissen, und der Arm ist wieder abgesackt.
 - **Zünderdrähte:** Über dem zweiten Bruch hängen fünf dünne gelbe und rote Drähte aus kurzen Bohrlöchern in der
   Firste, jeder mit einem kleinen Stufenschild.
 
 Das Heben: Die Handpumpe hebt den Bohrarm und damit das freie Ende des Bogens um eine Stufe. Unterbaut wird neben
-Mirkos Bein, zwischen Sohle und Bogen. Im Spiel drehen sich Bohrarm und Bogen als eigene Ebenen um ihre Gelenke.
+Mirkos Bein, zwischen Sohle und Bogen. Im Spiel drehen sich Bohrarm und Bogen als eigene Teile um ihre Gelenke.
 
 | Objekt | Aktion |
 |---|---|
@@ -316,8 +315,8 @@ Sprengplan trägt jedes Bohrloch die Zeitstufe seines Zünders; Stufe 0 ist der 
 ## Umstellung auf 3D (beschlossen am 25.12.2026)
 
 Der Stil bleibt der deutsche Betrieb der Siebzigerjahre, als Kontrast zur Innenerde; nur Röhre und Zug sind von der
-Sekte. Fertig: Werkstor, Werkstatt mit Materiallager (Kowalke), Lohnbüro (Siebert), Maschinenhalle. Danach: Kammer mit
-Einfahrt (Brenner, Mirko), Brenners Büro. Dabei ändert sich:
+Sekte. Fertig: Werkstor, Werkstatt mit Materiallager (Kowalke), Lohnbüro (Siebert), Maschinenhalle, Kammer mit
+Einfahrt (Brenner, Mirko). Danach: Brenners Büro. Dabei ändert sich:
 
 - **Schlauch und Versorgungsrohr:** Der Schlauch passt durch das Rohr, aber unten kann ihn keiner einbauen. Martin:
   „Den bringe ich selbst.“
@@ -337,16 +336,14 @@ Einfahrt (Brenner, Mirko), Brenners Büro. Dabei ändert sich:
 
 ## Im Spiel (game/rooms/abc_*.gd, gemeinsamer Zustand in game/rooms/abc.gd)
 
-- Einfahrt: Die Halle zeigt aus Martins Sicht durch den Sehschlitz der Bombe, wie sie ins Standrohr sinkt; dann „58 Meter
-  tiefer“ und, bis die Kammer in 3D fertig ist, das Video `abc_descent_chamber`. Es zeigt die Kapsel aus der Firste kommen und
-  Martin aussteigen und endet genau auf dem Kammerausschnitt beim Ankommen (Schlüsselbilder aus kyphi-assets
-  scripts/abc_descent_keys.py). Die Ausfahrt ist eine Blende mit Text.
+- Einfahrt aus Martins Sicht durch den Sehschlitz der Bombe (`game/room3d/bomb_ride.gd`): Sie sinkt in der Halle ins Standrohr, dann
+  „58 Meter tiefer“, dann kommt sie in der Kammer aus der Firste (`arrive()`). Die Ausfahrt ist eine Blende mit Text.
 - Der Akku ist geladen, sobald Martin einmal mit dem Zug weg und wieder da war.
 - Die Bohrung ist durch, sobald Martin die Halle bei laufender Bohrung einmal verlassen hat. Kowalke steht ab
   dem Anspringen am Bohrplatz.
 - Der Tonversuch braucht zwei Becher nacheinander; Becher lassen sich an der Spüle ausleeren.
 - Ohne Brenners Unterschrift kommt der Schein leer wieder herauf. Kowalke lässt Martin erst nach dem Lehrring und
   nur mit Schlauch und Glykol einfahren.
-- In der Kammer sind Bohrarm und Stahlträger eigene Ebenen (`boom`, `beam` über der Platte `plate`, Ausschnitte
-  aus kyphi-assets scripts/chamber_parts.py); jeder Hub dreht sie eine Stufe weiter. Kanthölzer nimmt Martin einzeln.
+- In der Kammer dreht jeder Hub der Handpumpe Bohrarm und Stahlträger eine Stufe weiter (`_pose()`; Winkel aus kyphi-assets
+  `rooms3d/abc_chamber/scene.py`, `lifts()`). Die Wartungsklappe ist eine Nahansicht im Raum. Kanthölzer nimmt Martin einzeln.
   Ohne Zünderdraht fährt er nicht aus, sondern erinnert sich an die Drähte (er braucht ihn in der Anhörung).

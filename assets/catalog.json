@@ -495,152 +495,6 @@
     }
    }
   },
-  "abc_chamber": {
-   "name": "ABC GmbH: Kammer in Stollen 7",
-   "background": "scenes/abc_chamber/background.png",
-   "size": [
-    2048,
-    768
-   ],
-   "layers": {
-    "timbers_2": {
-     "name": "zwei Kanthölzer",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/timbers_2.png",
-     "x": 1159,
-     "y": 479,
-     "w": 65,
-     "h": 182
-    },
-    "timbers_1": {
-     "name": "ein Kantholz",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/timbers_1.png",
-     "x": 1138,
-     "y": 463,
-     "w": 86,
-     "h": 200
-    },
-    "timbers_0": {
-     "name": "keine Kanthölzer",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/timbers_0.png",
-     "x": 1083,
-     "y": 463,
-     "w": 141,
-     "h": 204
-    },
-    "bucket_taken": {
-     "name": "Eimer weg",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/bucket_taken.png",
-     "x": 548,
-     "y": 470,
-     "w": 192,
-     "h": 218
-    },
-    "wire_taken": {
-     "name": "ein Draht weniger",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/wire_taken.png",
-     "x": 1232,
-     "y": 84,
-     "w": 96,
-     "h": 254
-    },
-    "clean": {
-     "name": "ohne Bohrarm und Träger",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/clean.png",
-     "x": 1390,
-     "y": 294,
-     "w": 566,
-     "h": 371
-    },
-    "capsule_gone": {
-     "name": "Kapsel weg",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/capsule_gone.png",
-     "x": 425,
-     "y": 106,
-     "w": 101,
-     "h": 577
-    },
-    "capsule": {
-     "name": "Rettungskapsel",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/capsule.png",
-     "x": 432,
-     "y": 114,
-     "w": 87,
-     "h": 561
-    },
-    "plate": {
-     "name": "Platte unter Bohrarm und Träger",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/plate.png",
-     "x": 1431,
-     "y": 403,
-     "w": 505,
-     "h": 230
-    },
-    "beam": {
-     "name": "Stahlträger (dreht sich)",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/beam.png",
-     "x": 1720,
-     "y": 408,
-     "w": 200,
-     "h": 220
-    },
-    "boom": {
-     "name": "Bohrarm (dreht sich)",
-     "type": "state",
-     "file": "scenes/abc_chamber/sprites/boom.png",
-     "x": 1436,
-     "y": 450,
-     "w": 495,
-     "h": 165
-    }
-   }
-  },
-  "abc_rig_panel": {
-   "name": "ABC GmbH: Wartungsklappe",
-   "background": "scenes/abc_rig_panel/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "hose_new": {
-     "name": "neuer Schlauch",
-     "type": "state",
-     "file": "scenes/abc_rig_panel/sprites/hose_new.png",
-     "x": 650,
-     "y": 101,
-     "w": 345,
-     "h": 588
-    },
-    "tank_half": {
-     "name": "Schauglas halb",
-     "type": "state",
-     "file": "scenes/abc_rig_panel/sprites/tank_half.png",
-     "x": 395,
-     "y": 261,
-     "w": 97,
-     "h": 237
-    },
-    "tank_full": {
-     "name": "Schauglas voll",
-     "type": "state",
-     "file": "scenes/abc_rig_panel/sprites/tank_full.png",
-     "x": 395,
-     "y": 261,
-     "w": 97,
-     "h": 237
-    }
-   }
-  },
   "abc_photo": {
    "name": "ABC GmbH: Foto in Brenners Büro",
    "background": "scenes/abc_photo/background.png",
@@ -5486,6 +5340,14 @@
     "abc_hose_through_pipe": {
      "file": "voices/martin/abc_hose_through_pipe.wav",
      "text": "Der Schlauch passt durch das Rohr. Aber unten kann ihn keiner einbauen. Den bringe ich selbst."
+    },
+    "abc_drill_wagon": {
+     "file": "voices/martin/abc_drill_wagon.wav",
+     "text": "Ein Bohrwagen. Flach gebaut, damit er unter jede Firste passt."
+    },
+    "abc_drill_wagon_stuck": {
+     "file": "voices/martin/abc_drill_wagon_stuck.wav",
+     "text": "Fahren kann der nirgendwohin. Vorn Bruch, hinten Bruch."
     }
    }
   },
@@ -6213,10 +6075,6 @@
      "file": "voices/brenner/der_trager_hat_mirko_erwischt.wav",
      "text": "Der Träger hat Mirko erwischt. Ich wollte ihn mit dem Bohrarm anheben, da ist der Schlauch geplatzt."
     },
-    "zwei_bruche_in_einer_woche": {
-     "file": "voices/brenner/zwei_bruche_in_einer_woche.wav",
-     "text": "Zwei Brüche in einer Woche. In dreißig Jahren habe ich so etwas nicht gesehen."
-    },
     "mit_einem_arm_die_kupplungen": {
      "file": "voices/brenner/mit_einem_arm_die_kupplungen.wav",
      "text": "Mit einem Arm? Die Kupplungen gehen schwer. Machen Sie das, Sie haben zwei."
@@ -6360,6 +6218,10 @@
     "hollmann_und_ich_bei_den": {
      "file": "voices/brenner/hollmann_und_ich_bei_den.wav",
      "text": "Hollmann und ich, bei den Pionieren. Brücken bauen, Bunker bauen. Danach haben wir uns aus den Augen verloren."
+    },
+    "zwei_bruche_an_einem_tag": {
+     "file": "voices/brenner/zwei_bruche_an_einem_tag.wav",
+     "text": "Zwei Brüche an einem Tag. In dreißig Jahren habe ich so etwas nicht gesehen."
     }
    }
   },

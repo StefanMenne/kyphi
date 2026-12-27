@@ -46,7 +46,7 @@ func _run() -> void:
 		"inner_earth_hydroponics": _check_inner_earth_hydroponics, "inner_earth_machine_room": _check_inner_earth_machine_room,
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
-		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "workshop": _check_workshop}
+		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_chamber": _check_abc_chamber, "workshop": _check_workshop}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -1047,3 +1047,82 @@ func _check_preload() -> void:
 	main._load_room("workshop", "lobby")
 	print("Betreten nach dem Vorladen: %d ms" % (Time.get_ticks_msec() - t0))
 	expect(Time.get_ticks_msec() - t0 < 500, "Betreten nach dem Vorladen dauert zu lange")
+
+
+func _check_abc_chamber() -> void:
+	main._load_room("abc_chamber", "abc_machine_hall")
+	var room: Room3D = main.room
+	Game.set_flag("chamber_seen")
+	for v in [["enter", -3.4, 5.4, 60.0, 8.0, 3.4], ["wide", 0.0, 7.0, 5.0, 8.0, 5.0], ["bomb", -3.6, 4.6, 40.0, 0.0, 3.0], ["rig", 1.6, 4.6, 15.0, 8.0, 3.6],
+			["mirko", 4.3, 5.2, -30.0, 10.0, 3.2], ["along", -3.0, 6.0, -75.0, 6.0, 4.0], ["back", 1.5, 3.8, 170.0, 8.0, 4.0], ["roof", 3.0, 5.0, -20.0, -22.0, 4.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(150.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("abck_" + v[0])
+		await _measure("Kammer " + v[0])
+	for hid in ["rubble_left", "bomb", "drip", "bucket_water", "pipe", "phone", "brenner", "timbers", "wires", "wagon", "rig_panel", "pump", "mirko", "boom", "beam", "rubble_right"]:
+		await _check_clickable(hid)
+	# Wartungsklappe
+	await room.open_panel()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abck_near_panel")
+	expect(room.in_close_up() and room.is_active("tank") and not room.is_active("pump"), "Nahansicht der Wartungsklappe")
+	for hid in room.PANEL_PARTS:
+		expect(_visible_on_screen(hid), "%s in der Nahansicht anklickbar" % hid)
+	Game.set_flag("hose_replaced")
+	Game.set_flag("tank_glycol")
+	Game.set_flag("tank_water")
+	Game.set_flag("tank_full")
+	room.refresh()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abck_near_panel_full")
+	room.leave_close_up()
+	# Heben und unterbauen: der Bohrarm berührt den Träger in jeder Stufe, das Kantholz passt darunter
+	for k in room.STEPS:
+		main.player.position = room.find_hotspot("pump")["walk"]
+		main.player.face(room._things["pump"]["center"], true)
+		room.camera.view(-60.0, 10.0, 3.0)
+		room.camera.snap()
+		Game.set_flag("lift_level", k + 1)
+		room._pump_up(k)
+		await get_tree().create_timer(1.5).timeout
+		if k == 0:
+			await shot("abck_pump")
+		await get_tree().create_timer(3.4).timeout
+		Game.set_flag("cribbed", k + 1)
+		room.refresh()
+		main.player.position = room.floor_point(Vector3(5.5, 0, 5.0))
+		room.camera.view(35.0, 12.0, 3.0)
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("abck_lift_%d" % (k + 1))
+	Game.set_flag("mirko_free")
+	room.refresh()
+	main.player.position = room.floor_point(Vector3(-1.0, 0, 4.4))
+	main.player.face(room.MIRKO_FREE_AT, true)
+	room.camera.view(20.0, 8.0, 3.2)
+	room.camera.snap()
+	await get_tree().create_timer(0.3).timeout
+	await shot("abck_free")
+	await _check_clickable("mirko")
+	await _check_clickable("brenner")
+	# Einfahrt aus Martins Sicht
+	main.ui.fade.color.a = 1.0
+	room.arrive()
+	for i in 4:
+		await get_tree().create_timer(2.2).timeout
+		await shot("abck_arrive_%d" % i)
+	await get_tree().create_timer(3.0).timeout
+	expect(main.player.visible and room._node("tool_bomb").visible and main.ui.fade.color.a < 0.1, "Einfahrt endet sichtbar neben der Bombe")
+
+
+## Liegt der Hotspot in der jetzigen Ansicht irgendwo unter der Maus?
+func _visible_on_screen(hid: String) -> bool:
+	for py in range(4, 768, 8):
+		for px in range(4, 1344, 8):
+			var hs = main.room.hotspot_at(Vector2(px, py))
+			if hs and hs["id"] == hid:
+				return true
+	return false

@@ -172,6 +172,30 @@ func martin_lamp(pos: Vector3, energy: float, reach: float, color: Color) -> Lig
 	return l
 
 
+## Dunst in der Tiefe des Raums und Lichthöfe (Breite halo in m) um die Lampen
+func add_haze(color: Color, density: float, lamps: Array[Vector3], halo := 2.4) -> void:
+	_env.fog_enabled = true
+	_env.fog_light_color = color
+	_env.fog_density = density
+	_env.fog_sky_affect = 0.0
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.disable_fog = true
+	m.albedo_color = Color(1.0, 0.86, 0.62, 0.5)
+	m.albedo_texture = SoftShadow._blob_texture()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(halo, halo)
+	quad.material = m
+	for p in lamps:
+		var mi := MeshInstance3D.new()
+		mi.mesh = quad
+		mi.position = p
+		add_child(mi)
+
+
 ## Figur an ihrem Platz (Npc3D); ein Hotspot npc_id gehört zu ihr, npc_id ist zugleich der Sprecher. size: siehe Npc3D
 func add_npc3d(npc_id: String, glb: String, p: Vector3, yaw: float, size := 1.0) -> Npc3D:
 	var n := Npc3D.new(glb, self, size)

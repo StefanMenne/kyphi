@@ -1,4 +1,8 @@
 {
+ "abc_chamber": {
+  "file": "abc_chamber-v1.glb",
+  "sha256": "fdbd9351ff2dbde0062c809706ec229162849458aeff3c72839d1815ddaa8536"
+ },
  "abc_machine_hall": {
   "file": "abc_machine_hall-v1.glb",
   "sha256": "60f9cf5dd21a6d57dd054b70790a367ed27b207918edae263a2ad8ceec75ea2d"

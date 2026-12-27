@@ -29,7 +29,6 @@ const ROOMS := {
 	"abc_manager_office": preload("res://game/rooms/abc_manager_office.gd"),
 	"abc_machine_hall": preload("res://game/rooms/abc_machine_hall.gd"),
 	"abc_chamber": preload("res://game/rooms/abc_chamber.gd"),
-	"abc_rig_panel": preload("res://game/rooms/abc_rig_panel.gd"),
 	"abc_photo": preload("res://game/rooms/abc_photo.gd"),
 	"area_52_station": preload("res://game/rooms/area_52_station.gd"),
 	"area_52_cliff_path": preload("res://game/rooms/area_52_cliff_path.gd"),
@@ -49,7 +48,7 @@ const ROOMS := {
 	"area_52_trip_board": preload("res://game/rooms/area_52_trip_board.gd"),
 }
 ## Räume, die es nur noch in alten Spielständen gibt: Sie gehören jetzt zu einem anderen
-const MERGED_ROOMS := {"inner_earth_lift_hatch": "inner_earth_hydroponics", "inner_earth_slip_ring": "inner_earth_machine_room",
+const MERGED_ROOMS := {"abc_rig_panel": "abc_chamber", "inner_earth_lift_hatch": "inner_earth_hydroponics", "inner_earth_slip_ring": "inner_earth_machine_room",
 	"inner_earth_time_chamber": "inner_earth_disc_hall",
 	"abc_safety_board": "abc_station", "abc_blast_plan": "abc_station", "abc_ledger": "abc_station"}
 const SPEAKER_COLORS := {
@@ -536,17 +535,18 @@ func ending() -> void:
 
 
 ## Einfahrt in Stollen 7 (ABC GmbH): Martin sitzt in der Bombe. Das Sinken ins Rohr zeigt die Maschinenhalle (_sink) und
-## endet schwarz, dann der Clip in der Kammer (letztes Bild = Ausschnitt beim Ankommen) und harter Schnitt in den Raum.
+## endet schwarz, das Ankommen die Kammer (arrive).
 func descent() -> void:
 	ui.show_hint("")
 	ui.set_hover("")
 	player.visible = false
 	await ui.big_text("58 Meter tiefer", 1.4)
-	await ui.play_video("res://assets/videos/abc_descent_chamber.ogv")
+	ui.fade.color.a = 1.0
+	await _wait_for_model("abc_chamber")
 	Game.set_flag("rooms_entered", int(Game.value("rooms_entered", 0)) + 1)
 	var from := room.id
 	_load_room("abc_chamber", from)
-	ui.fade.color.a = 0.0
+	await room.arrive()
 	await room.on_enter(from)
 	room.refresh()
 	Game.save_game()

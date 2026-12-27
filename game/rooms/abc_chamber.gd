@@ -1,58 +1,110 @@
-extends Room
-## ABC GmbH: Kammer in Stollen 7 (concept/abc_gmbh.md, „Kammer in Stollen 7“), 58 m unter der Halle. Links der
-## erste Bruch und die Dahlbusch-Bombe am Seil, Tropfstelle mit Eimer, Brenner auf seiner Kiste, Versorgungsrohr
-## mit Grubentelefon, Kanthölzer, Zünderdrähte in der Firste, der gelbe Bohrwagen mit Wartungsklappe (Nahansicht
-## abc_rig_panel) und Handpumpe, rechts der zweite Bruch mit dem Stahlträger auf dem Bohrarm, darunter Mirko.
+extends Room3D
+## ABC GmbH: Kammer in Stollen 7 (concept/abc_gmbh.md, „Kammer in Stollen 7“), 58 m unter der Halle. Hinten von links die
+## Dahlbusch-Bombe unter dem Bohrloch, Versorgungsrohr mit Grubentelefon, Lager mit Brenner auf seiner Kiste, Kanthölzer,
+## Tropfstelle mit Eimer und der Bohrwagen mit Handpumpe und Wartungsklappe (Nahansicht), rechts der Bogen des Ausbaus auf
+## dem Bohrarm, darunter Mirkos Bein, darüber die Zünderdrähte; an beiden Enden der Bruch. Vorn ist der Weg frei. Maße wie in
+## kyphi-assets/rooms3d/abc_chamber/scene.py.
 ##
-## Heben: Jeder Hub der Handpumpe dreht Bohrarm (boom) und Träger (beam) eine Stufe weiter um ihre Gelenke
+## Heben: Jeder Hub der Handpumpe dreht Bohrarm (tool_boom) und Träger (tool_beam) eine Stufe weiter um ihre Gelenke
 ## (lift_level); unterbaut wird mit je einem Kantholz (cribbed). Zweimal heben ohne zu unterbauen lässt Martin
 ## nicht zu. Nach der dritten Stufe und dem dritten Kantholz zieht Brenner Mirko heraus (mirko_free).
 
-## Gelenke im Bild und Drehung je Stufe (Grad; negativ = gegen den Uhrzeigersinn, Spitze nach oben)
-const BOOM_PIVOT := Vector2(1452, 512)
-const BEAM_PIVOT := Vector2(1890, 600)
-const BOOM_STEP := -1.5
-const BEAM_STEP := 5.4
+const BRENNER := "res://assets/characters/brenner3d/brenner.glb"
+const MIRKO := "res://assets/characters/mirko3d/mirko.glb"
+const DRIP_SOUND := preload("res://assets/sounds/water_drip.ogg")
+const PUMP_SOUND := preload("res://assets/sounds/hand_pump.ogg")
+const LIFT_SOUND := preload("res://assets/sounds/steel_groan.ogg")
+const HOIST_SOUND := preload("res://assets/sounds/capsule_hoist.ogg")
+const FLOOR: PackedVector2Array = [Vector2(-5.5, 3.5), Vector2(-4.3, 3.5), Vector2(-4.3, 1.75), Vector2(-3.55, 1.75), Vector2(-3.55, 3.7),
+	Vector2(-1.4, 3.7), Vector2(-1.4, 1.75), Vector2(0.05, 1.75), Vector2(0.05, 3.4), Vector2(3.6, 3.4), Vector2(3.9, 4.65),
+	Vector2(5.6, 4.65), Vector2(5.5, 7.6), Vector2(-5.5, 7.6)]
+const WAGON := AABB(Vector3(0.4, 0.0, 1.3), Vector3(2.95, 2.1, 1.55))
+## Drehung je Stufe (Grad), gerechnet in scene.py (lifts)
+const BEAM_STEP := 2.78
+const BOOM_STEP := 1.476
 const STEPS := 3
-## Mirko nach der Befreiung: vor der Decke beim Lager
-const MIRKO_FREE_POS := Vector2(960, 590)
+const LEVER_DOWN := 0.75             # rad
+const STROKES := 3
+const PUMP_TIME := 4.5               # s
+const BRENNER_AT := Vector3(-2.71, 0, 2.92)
+const MIRKO_AT := Vector3(5.03, 0, 3.66)
+## nach der Befreiung: beim Lager
+const MIRKO_FREE_AT := Vector3(-1.95, 0, 2.62)
+const PANEL_VIEW := [Vector3(1.10, 1.06, 3.80), Vector3(1.10, 1.03, 2.80)]      # Kamera, Blickpunkt
+const PANEL_PARTS: Array[String] = ["tank", "hose", "couplings"]
+const DRIP_FROM := Vector3(-0.95, 4.35, 2.55)
+const DRIP_TO := 0.17
+const DRIP_EVERY := 2.6              # s
+## Einfahrt aus Martins Sicht: aus dem Bohrloch in der Firste herunter
+const ARRIVE_FROM := Vector3(-4.95, 4.75, 2.75)
+const ARRIVE_LOOK := Vector3(2.5, 2.7, 4.4)
+const ARRIVE_EYES := 2.05
+const ARRIVE_TIME := 7.0
+const LAMPS: Array[Vector3] = [Vector3(-3.45, 3.65, 3.2), Vector3(0.75, 3.75, 5.2), Vector3(3.40, 0.80, 2.58), Vector3(2.85, 2.14, 2.55)]
+const HAZE := Color(0.15, 0.14, 0.125)
+const HAZE_DENSITY := 0.022
 
-var brenner: Npc
-var mirko: Npc
-var _rest := {}
-
-
-func _init() -> void:
-	asset_dir = "abc_chamber"
+var brenner: Npc3D
+var mirko: Npc3D
+var _sound := AudioStreamPlayer.new()
+var _drop := MeshInstance3D.new()
+var _drip_in := 1.0
 
 
 func build() -> void:
-	tint = Color(0.88, 0.86, 0.8)
-	shadow_alpha = 0.45
-	brenner = add_npc("brenner")
-	mirko = add_npc("mirko")
-	# Reihenfolge: Platte, Mirko, Träger, Bohrarm (Mirkos Bein liegt unter dem Träger)
-	for lid in ["plate", "beam", "boom"]:
-		layers[lid].visible = true
-		_rest[lid] = layers[lid].position
-	move_child(mirko, layers["plate"].get_index())
+	camera_box = AABB(Vector3(-5.9, 0.3, 0.8), Vector3(11.8, 3.8, 7.3))
+	camera.solids = [WAGON]
+	# Gewölbe vorn und hinten
+	camera.slopes = [Plane(Vector3(0, 0.678, 0.735), 7.64), Plane(Vector3(0, 0.678, -0.735), 1.32)]
+	camera.max_dist = 6.0
+	camera.min_pitch = -25.0
+	camera.view(22.0, 8.0, 3.4)
+	floor_poly = FLOOR
+	entries = {
+		"": [Vector3(-3.0, 0, 5.2), 60.0, ""],
+		"abc_machine_hall": [Vector3(-4.4, 0, 4.1), 70.0, ""],
+	}
+	walks = {"rubble_left": Vector2(-5.5, 5.0), "bomb": Vector2(-4.6, 3.6), "pipe": Vector2(-4.3, 1.75), "phone": Vector2(-3.6, 1.85),
+		"brenner": Vector2(-2.2, 3.9), "timbers": Vector2(-0.35, 1.75), "drip": Vector2(-0.7, 3.5), "bucket_water": Vector2(-0.95, 3.4),
+		"pump": Vector2(-0.10, 2.75), "wagon": Vector2(2.2, 3.5), "rig_panel": Vector2(1.1, 3.5), "tank": Vector2(1.1, 3.5), "hose": Vector2(1.1, 3.5),
+		"couplings": Vector2(1.1, 3.5), "boom": Vector2(3.7, 3.6), "mirko": Vector2(4.3, 4.65), "beam": Vector2(5.5, 4.65), "wires": Vector2(5.0, 4.95),
+		"rubble_right": Vector2(5.5, 6.3)}
+	containers = ["wagon"]
+	mirror_in_floor(["puddles"], 0.62, ["floor_left", "floor_mid", "floor_right", "rails", "gravel"])
+	martin_light(Vector3(-35, 70, 0), 0.45, Color(1.0, 0.86, 0.66))
+	martin_light(Vector3(-50, -60, 0), 0.3, Color(0.75, 0.85, 1.0))
+	martin_lamp(Vector3(-2.2, 0.9, 1.9), 1.1, 3.2, Color(1.0, 0.62, 0.32))
+	martin_lamp(Vector3(3.6, 1.3, 3.4), 1.0, 3.6, Color(1.0, 0.9, 0.74))
+	add_haze(HAZE, HAZE_DENSITY, LAMPS, 1.3)
+	brenner = add_npc3d("brenner", BRENNER, BRENNER_AT, 35.0)
+	brenner.set_sitting(true)
+	mirko = add_npc3d("mirko", MIRKO, MIRKO_AT, 90.0)
+	mirko.set_resting("Sit_Ground_Idle")
+	add_child(_sound)
+	_add_drop()
 	hotspot("rubble_left", "Bruch")
 	hotspot("bomb", "Dahlbusch-Bombe")
 	hotspot("drip", "Tropfstelle")
-	hotspot("bucket", "Eimer")
+	hotspot("bucket_water", "Eimer")
 	hotspot("pipe", "Versorgungsrohr")
 	hotspot("phone", "Grubentelefon")
 	hotspot("brenner", "Brenner", "none")
-	hotspot("timbers", "Kanthölzer")
-	hotspot("wires", "Drähte in der Firste")
+	hotspot("timbers", "Kanthölzer", "low")
+	hotspot("wires", "Drähte in der Firste", "high")
+	hotspot("wagon", "Bohrwagen")
 	hotspot("rig_panel", "Wartungsklappe")
+	hotspot("tank", "Hydrauliktank", "none")
+	hotspot("hose", "Gerissener Schlauch", "none")
+	hotspot("couplings", "Steckkupplungen", "none")
 	hotspot("pump", "Handpumpe")
 	hotspot("mirko", "Mirko", "none")
 	hotspot("boom", "Bohrarm")
 	hotspot("beam", "Stahlträger")
 	hotspot("rubble_right", "Bruch")
-	set_verbs({"brenner": "talk", "mirko": "talk", "bucket": "take", "timbers": "take", "bomb": "go",
-		"rig_panel": "go"})
+	set_verbs({"brenner": "talk", "mirko": "talk", "phone": "talk", "bucket_water": "take", "timbers": "take", "bomb": "go", "rig_panel": "go"})
+	for part: Array in [["tool_timber_1", "timbers"], ["tool_timber_2", "timbers"], ["tool_timber_3", "timbers"], ["tool_wire", "wires"],
+			["rig_door", "rig_panel"], ["tool_pump_lever", "pump"]]:
+		add_click_area(_node(part[0]), part[1])
 
 
 func level() -> int:
@@ -65,43 +117,110 @@ func cribbed() -> int:
 
 func refresh() -> void:
 	var n := int(Game.value("timbers_taken", 0))
-	layers["timbers_2"].visible = n == 1
-	layers["timbers_1"].visible = n == 2
-	layers["timbers_0"].visible = n >= 3
-	layers["bucket_taken"].visible = Game.flag("took_bucket_water")
-	layers["wire_taken"].visible = Game.flag("took_detonator_wire")
+	for i in STEPS:
+		show_part("tool_timber_%d" % (i + 1), i < STEPS - n)
+		show_part("tool_crib_%d" % (i + 1), i < cribbed())
+	show_thing("bucket_water", not Game.flag("took_bucket_water"))
+	show_part("tool_wire", not Game.flag("took_detonator_wire"))
+	show_part("tool_hose", not Game.flag("hose_replaced"))
+	show_part("tool_hose_new", Game.flag("hose_replaced"))
+	var filled := int(Game.flag("tank_glycol")) + int(Game.flag("tank_water"))
+	show_part("tool_level_half", filled == 1)
+	show_part("tool_level_full", filled == 2)
 	_pose(level())
-	var present := not Abc.rescued()
-	brenner.visible = present
-	mirko.visible = present
+	for npc: Npc3D in [brenner, mirko]:
+		npc.visible = not Abc.rescued()
+		npc.body.collision_layer = 0 if Abc.rescued() else 1
+	mirko.set_holding(not Game.flag("mirko_free"))      # Animation „Trapped“: ein Bein unter dem Träger
 	if Game.flag("mirko_free"):
-		mirko.position = MIRKO_FREE_POS
-	for who in ["brenner", "mirko"]:
-		var hs = find_hotspot(who)
-		hs["area"] = Rect2(npcs[who].position, npcs[who].texture.get_size())
+		mirko.place(MIRKO_FREE_AT, 12.0)
+		_things["mirko"]["center"] = MIRKO_FREE_AT + Vector3(0, 0.7, 0)
+		find_hotspot("mirko")["walk"] = Vector3(-1.7, 0, 3.9)
+	else:
+		_things["mirko"]["center"] = MIRKO_AT + Vector3(0, 0.7, 0)
+	_only_panel_parts(in_close_up())
+
+
+## In der Nahansicht der Wartungsklappe zählen ihre Teile, sonst die Klappe als Ganzes
+func _only_panel_parts(on: bool) -> void:
+	for hid: String in PANEL_PARTS:
+		(_things[hid]["body"] as StaticBody3D).collision_layer = 1 if on else 0
+	(_things["rig_panel"]["body"] as StaticBody3D).collision_layer = 0 if on else 1
 
 
 ## Bohrarm und Träger in Stufe k (auch Zwischenwerte beim Anheben)
 func _pose(k: float) -> void:
-	_rotate("boom", BOOM_PIVOT, deg_to_rad(BOOM_STEP * k))
-	_rotate("beam", BEAM_PIVOT, deg_to_rad(BEAM_STEP * k))
+	for node in _with_mirror("tool_boom"):
+		node.rotation.z = deg_to_rad(BOOM_STEP * k)
+	for node in _with_mirror("tool_beam"):
+		node.rotation.x = deg_to_rad(-BEAM_STEP * k)
 
 
-func _rotate(lid: String, pivot: Vector2, a: float) -> void:
-	var s: Sprite2D = layers[lid]
-	s.rotation = a
-	s.position = pivot + (_rest[lid] - pivot).rotated(a)
+func _add_drop() -> void:
+	var ball := SphereMesh.new()
+	ball.radius = 0.008
+	ball.height = 0.03
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(0.75, 0.8, 0.82)
+	ball.material = m
+	_drop.mesh = ball
+	_drop.hide()
+	add_child(_drop)
+	var sound := AudioStreamPlayer3D.new()
+	sound.name = "sound"
+	sound.stream = DRIP_SOUND
+	sound.volume_db = -8.0
+	sound.unit_size = 3.0
+	_drop.add_child(sound)
+
+
+func _process(dt: float) -> void:
+	super(dt)
+	_drip_in -= dt
+	if _drip_in > 0.0:
+		return
+	_drip_in = DRIP_EVERY * randf_range(0.8, 1.2)
+	var end := 0.0 if Game.flag("took_bucket_water") else DRIP_TO
+	_drop.position = DRIP_FROM
+	_drop.show()
+	var t := create_tween()
+	t.tween_property(_drop, "position:y", end, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_callback(_drop.hide)
+	t.tween_callback((_drop.get_node("sound") as AudioStreamPlayer3D).play)
+
+
+func display_name(hs: Dictionary) -> String:
+	if hs["id"] == "hose" and Game.flag("hose_replaced"):
+		return "Neuer Schlauch"
+	return hs["name"]
 
 
 func is_active(hid: String) -> bool:
+	if in_close_up():
+		return hid in PANEL_PARTS
 	match hid:
 		"brenner":
 			return brenner.visible
 		"mirko":
 			return mirko.visible
-		"bucket":
+		"bucket_water":
 			return not Game.flag("took_bucket_water")
-	return true
+	return hid not in PANEL_PARTS
+
+
+## Ankunft: die Bombe kommt aus der Firste herunter. Beginnt schwarz, endet sichtbar neben der Bombe.
+func arrive() -> void:
+	if not Game.fast:
+		Game.main.player.hide()
+		show_thing("bomb", false)
+		_sound.stream = HOIST_SOUND
+		_sound.volume_db = 0.0
+		_sound.play()
+		await BombRide.play(self, ARRIVE_FROM, ARRIVE_LOOK, ARRIVE_EYES, ARRIVE_TIME, false)
+		show_thing("bomb", true)
+	Game.main.player.show()
+	await Game.main.ui.fade_in(0.5)
 
 
 func on_enter(from: String) -> void:
@@ -121,7 +240,7 @@ func look(hid: String) -> void:
 			await say("Die Dahlbusch-Bombe. Mein Rückweg.")
 		"drip":
 			await say("Von der Firste tropft Wasser. Seit elf Tagen, schätze ich.")
-		"bucket":
+		"bucket_water":
 			await say("Ein Eimer unter der Tropfstelle, halb voll mit klarem Wasser.")
 		"pipe":
 			await say("Das Rohr der Versorgungsbohrung. Darüber kommen Wasser und Brote. Und Materialscheine.")
@@ -141,8 +260,24 @@ func look(hid: String) -> void:
 			Game.set_flag("wires_seen")
 			await say("Dünne Drähte, gelb und rot, aus kurzen Bohrlöchern in der Firste. Jeder mit einem kleinen Stufenschild.")
 			await say("Zünderdrähte. Über dem Bruch.")
+		"wagon":
+			await say("Ein Bohrwagen. Flach gebaut, damit er unter jede Firste passt.")
 		"rig_panel":
-			await say("Die Wartungsklappe des Bohrwagens. Sie steht offen.")
+			await open_panel()
+		"tank":
+			if Game.flag("tank_full"):
+				await say("Das Schauglas ist voll. Wasser und Glykol, wie es sich gehört.")
+			elif Game.flag("tank_glycol"):
+				await say("Halb voll, nur Glykol. HFC ist zur Hälfte Wasser.")
+			elif Game.flag("tank_water"):
+				await say("Halb voll, nur Wasser. Ohne Glykol ist das keine HFC.")
+			else:
+				await say("Der Hydrauliktank. Das Schauglas ist leer.")
+		"hose", "couplings":
+			if Game.flag("hose_replaced"):
+				await say("Der neue Schlauch sitzt. Die Kupplungen sind eingerastet.")
+			else:
+				await say("Der Schlauch ist geplatzt, zwischen zwei Steckkupplungen aus Messing.")
 		"pump":
 			await say("Die Handpumpe der Hydraulik. Für den Notbetrieb, mit langem Hebel.")
 		"boom":
@@ -171,12 +306,21 @@ func use(hid: String) -> void:
 	match hid:
 		"bomb":
 			await ride_up()
-		"bucket":
+		"bucket_water":
 			await take("bucket_water", "Tropfwasser. Klar und kalt.")
 		"timbers":
 			await take_timber()
 		"rig_panel":
-			await go("abc_rig_panel")
+			await open_panel()
+		"wagon":
+			await refuse("Fahren kann der nirgendwohin. Vorn Bruch, hinten Bruch.")
+		"hose", "couplings":
+			if Game.flag("hose_replaced"):
+				await refuse("Der sitzt.")
+			else:
+				await refuse("Ohne neuen Schlauch nützt es nichts, den alten abzuziehen.")
+		"tank":
+			await refuse("Da muss etwas hinein. Mit den Händen geht das schlecht.")
 		"pump":
 			await pump()
 		"wires":
@@ -202,8 +346,10 @@ func use_item(hid: String, item: String) -> void:
 		["beam", "timber"]:
 			await crib()
 		["rig_panel", _]:
-			await go("abc_rig_panel")
-			await Game.main.room.use_item("panel", item)
+			await open_panel()
+			await _use_on_panel("hose" if item == "hydraulic_hose" else "tank", item)
+		["tank", _], ["hose", _], ["couplings", _]:
+			await _use_on_panel(hid, item)
 		["drip", "bucket_water"]:
 			await refuse("Der ist voll genug.")
 		["brenner", "hydraulic_hose"]:
@@ -260,20 +406,96 @@ func pump() -> void:
 		await refuse("Höher geht der Arm nicht.")
 		return
 	await Game.main.flush_gesture()
-	await narrate("[Martin pumpt. Der Bohrarm ächzt und hebt sich, und mit ihm der Träger.]")
 	var from := level()
 	Game.set_flag("lift_level", from + 1)
-	if Game.fast:
-		_pose(from + 1)
-	else:
-		var t := create_tween()
-		t.tween_method(_pose, float(from), float(from + 1), 1.2).set_trans(Tween.TRANS_SINE)
-		await t.finished
+	await _pump_up(from)
+	await narrate("[Martin pumpt. Der Bohrarm ächzt und hebt sich, und mit ihm der Träger.]")
 	if from == 0:
 		await Game.say("mirko", "Aah! Er bewegt sich!")
 		await Game.say("brenner", "Einen Zoll heben, einen Zoll unterbauen. Holz drunter, schnell!")
 	else:
 		await say("Noch ein Stück. Jetzt wieder Holz drunter.")
+
+
+## Martin pumpt am Hebel, dabei hebt sich der Arm von Stufe from um eine
+func _pump_up(from: int) -> void:
+	if Game.fast:
+		_pose(from + 1)
+		return
+	var lever := _node("tool_pump_lever")
+	_sound.stream = PUMP_SOUND
+	_sound.volume_db = -2.0
+	_sound.play()
+	Game.main.player.act("Rope_Pull", PUMP_TIME)
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	for i in STROKES:
+		t.tween_property(lever, "rotation:z", LEVER_DOWN, PUMP_TIME / STROKES * 0.55)
+		t.tween_property(lever, "rotation:z", 0.0, PUMP_TIME / STROKES * 0.45)
+	var lift := create_tween()
+	lift.tween_method(_pose, float(from), float(from + 1), PUMP_TIME * 0.9).set_trans(Tween.TRANS_SINE).set_delay(PUMP_TIME * 0.1)
+	await t.finished
+	_sound.stream = LIFT_SOUND
+	_sound.play()
+
+
+## Nahansicht der Wartungsklappe: Martin geht erst hin
+func open_panel() -> void:
+	if in_close_up():
+		return
+	var player: Martin3D = Game.main.player
+	if not await player.walk_to(find_hotspot("rig_panel")["walk"]):
+		return
+	await player.face(_things["rig_panel"]["center"])
+	enter_close_up(Transform3D(Basis.IDENTITY, PANEL_VIEW[0]).looking_at(PANEL_VIEW[1]))
+	_only_panel_parts(true)
+	if not Game.flag("rig_panel_seen"):
+		Game.set_flag("rig_panel_seen")
+		await say("Der Tank ist leer, der Schlauch zerfetzt. Alles, was drin war, liegt als Pfütze auf der Sohle.")
+
+
+func leave_close_up() -> void:
+	super()
+	_only_panel_parts(false)
+
+
+func _use_on_panel(hid: String, item: String) -> void:
+	match item:
+		"hydraulic_hose":
+			if hid in ["hose", "couplings"]:
+				await Game.main.flush_gesture()
+				Game.remove_item("hydraulic_hose")
+				Game.set_flag("hose_replaced")
+				refresh()
+				await say("Alten Schlauch ab, neuen auf. Klick, klick. Ohne Werkzeug.")
+				return
+		"glycol_canister":
+			if hid == "tank":
+				await _fill("tank_glycol", "glycol_canister", "Der ganze Kanister. Das Schauglas steht bei der Hälfte.")
+				return
+		"bucket_water":
+			if hid == "tank":
+				await _fill("tank_water", "bucket_water", "Tropfwasser hinterher. Das Schauglas steigt.")
+				return
+		"cup_water", "cup_salt_water":
+			if hid == "tank":
+				await refuse("Ein Becher. Damit stehe ich morgen noch hier.")
+				return
+	await super.use_item(hid, item)
+
+
+func _fill(flag: String, item: String, line: String) -> void:
+	if Game.flag(flag):
+		await refuse("Davon ist schon genug drin.")
+		return
+	await Game.main.flush_gesture()
+	Game.remove_item(item)
+	Game.set_flag(flag)
+	if Game.flag("tank_glycol") and Game.flag("tank_water"):
+		Game.set_flag("tank_full")
+	refresh()
+	await say(line)
+	if Game.flag("tank_full"):
+		await say("Voll. Halb Glykol, halb Wasser. HFC, wie im Lehrbuch.")
 
 
 func crib() -> void:
@@ -286,6 +508,7 @@ func crib() -> void:
 	await Game.main.flush_gesture()
 	Game.remove_item("timber")
 	Game.set_flag("cribbed", cribbed() + 1)
+	refresh()
 	if cribbed() < STEPS:
 		await narrate("[Martin schiebt das Kantholz neben Mirkos Bein unter den Träger.]")
 		await say("Unterbaut. Hält.")
@@ -294,8 +517,14 @@ func crib() -> void:
 	await Game.say("brenner", "Jetzt! Mirko, auf drei. Eins, zwei …")
 	await Game.say("mirko", "Drei! Aaah!")
 	await narrate("[Brenner packt Mirko mit dem gesunden Arm unter der Schulter und zieht ihn unter dem Träger hervor.]")
+	await Game.main.ui.fade_out(0.5)
 	Game.set_flag("mirko_free")
 	refresh()
+	Game.main.player.position = Vector3(-1.0, 0, 4.3)
+	Game.main.player.face(MIRKO_FREE_AT, true)
+	camera.snap()
+	await Game.wait(0.6)
+	await Game.main.ui.fade_in(0.5)
 	await Game.say("mirko", "Draußen. Ich bin draußen! Chef, ich bin draußen!")
 	await Game.say("brenner", "Ja. Ja, das bist du.")
 	await Game.say("brenner", "Kessler. Ich weiß nicht, wer Sie sind. Aber jetzt fahren wir hier raus. Mirko zuerst.")
@@ -314,6 +543,11 @@ func ride_up() -> void:
 		return
 	await Game.main.flush_gesture()
 	await narrate("[Erst fährt Mirko aus, dann Martin. Brenner kommt zuletzt, wie es sich für den Betriebsleiter gehört.]")
+	await Game.main.ui.fade_out(0.5)
+	if not Game.fast:
+		_sound.stream = HOIST_SOUND
+		_sound.play()
+		await Game.wait(3.0)
 	Game.set_flag("rescued")
 	await go("abc_machine_hall")
 
@@ -332,7 +566,7 @@ func talk_brenner() -> void:
 			"Was ist passiert?":
 				await Game.say("brenner", "Erster Bruch, Mirko dahinter. Ich bin rein, ihn holen. Dann kam der zweite Bruch, genau über uns.")
 				await Game.say("brenner", "Der Träger hat Mirko erwischt. Ich wollte ihn mit dem Bohrarm anheben, da ist der Schlauch geplatzt.")
-				await Game.say("brenner", "Zwei Brüche in einer Woche. In dreißig Jahren habe ich so etwas nicht gesehen.")
+				await Game.say("brenner", "Zwei Brüche an einem Tag. In dreißig Jahren habe ich so etwas nicht gesehen.")
 			"Können Sie den Schlauch tauschen?":
 				await Game.say("brenner", "Mit einem Arm? Die Kupplungen gehen schwer. Machen Sie das, Sie haben zwei.")
 			"Was sind das für Drähte in der Firste?":

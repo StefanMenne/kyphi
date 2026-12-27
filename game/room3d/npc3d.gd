@@ -19,6 +19,7 @@ const SIT_TIMES := {SIT_DOWN: 1.3, STAND_UP: 1.04}
 const TURN_SPEED := 4.0
 const BODY := Vector3(0.62, 1.8, 0.62)     # Klickfläche (m)
 const SIT_BODY := Vector3(0.62, 1.4, 0.75)
+const REST_BODY := Vector3(0.75, 0.95, 1.25)   # am Boden sitzend
 const SIT_BACK := 0.22                      # m, der sitzende Körper ist hinter den Füßen
 const LIFT_PAUSE := Vector2(9.0, 20.0)      # s zwischen zweimal Anheben
 
@@ -27,6 +28,8 @@ var talking := false
 var talk_hold := 0.0
 var lift_pause := LIFT_PAUSE
 var sitting := false
+## Animation, in der die Figur am Boden ruht, auch beim Reden (Mirko); leer: steht oder sitzt
+var resting := ""
 var meshes: Array[MeshInstance3D] = []
 ## Alle Teile des GLB: Name -> MeshInstance3D
 var parts := {}
@@ -96,7 +99,7 @@ func place(p: Vector3, yaw: float) -> void:
 
 
 func _fit_body() -> void:
-	var size := SIT_BODY if sitting else BODY
+	var size := REST_BODY if resting != "" else (SIT_BODY if sitting else BODY)
 	(_shape.shape as BoxShape3D).size = size
 	_shape.position = Vector3(0, size.y / 2.0, -SIT_BACK if sitting else 0.0)
 
@@ -112,6 +115,14 @@ func set_sitting(on: bool, animated := false) -> void:
 	_anim.play(SIT_DOWN if on else STAND_UP, 0.25)
 	await _anim.animation_finished
 	_acting = false
+
+
+## Am Boden ruhen: Animation anim statt Stehen und Reden
+func set_resting(anim: String) -> void:
+	resting = anim
+	_anim.get_animation(anim).loop_mode = Animation.LOOP_LINEAR
+	_anim.play(anim)
+	_fit_body()
 
 
 ## Geht über die Punkte (x, z), bleibt dort mit Blickrichtung yaw (Grad) stehen; der neue Platz der Figur
@@ -137,7 +148,7 @@ func walk(points: PackedVector2Array, yaw: float) -> void:
 
 ## Im Sitzen bleibt die Figur, wie sie sitzt
 func turn_to(p: Vector3) -> void:
-	if not sitting:
+	if not sitting and resting == "":
 		_want = atan2(p.x - position.x, p.z - position.z)
 
 
@@ -155,6 +166,8 @@ func _process(dt: float) -> void:
 	rotation.y = lerp_angle(rotation.y, _want, 1.0 - exp(-TURN_SPEED * dt))
 	if not _acting:
 		var a := (SIT_TALK if talking else SIT_IDLE) if sitting else (TALK if talking else IDLE)
+		if resting != "":
+			a = resting
 		if _anim.current_animation != a:
 			_anim.play(a, 0.4)
 	if _mouth:

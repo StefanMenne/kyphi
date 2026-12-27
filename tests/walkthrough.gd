@@ -692,14 +692,14 @@ func abc_gmbh() -> void:
 	in_room("abc_chamber")
 	# Kammer
 	await act("pump")
-	await act("bucket")
+	await act("bucket_water")
 	await act("rig_panel")
-	in_room("abc_rig_panel")
+	check(main.room.in_close_up(), "Wartungsklappe")
 	await act("hose", "hydraulic_hose")
 	await act("tank", "glycol_canister")
 	await act("tank", "bucket_water")
 	check(Game.flag("hose_replaced") and Game.flag("tank_full"), "Schlauch neu, Tank voll")
-	await act("back")
+	main.room.leave_close_up()
 	in_room("abc_chamber")
 	await act("beam", "", "look")
 	for i in 3:
