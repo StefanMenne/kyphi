@@ -40,6 +40,8 @@ static func voss_here() -> bool:
 
 ## Was zum Schlafengehen noch fehlt ("" = alles bereit)
 static func missing_for_night() -> String:
+	if not Game.flag("summons_read"):
+		return "Zum Schlafen ist es zu früh. Unten am Schwarzen Brett hängt etwas. Das lese ich vorher."
 	if not Game.has("guarantee"):
 		return "Morgen darf ich dort nicht einmal den Mund aufmachen."
 	if not Game.has("accident_report"):

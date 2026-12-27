@@ -772,7 +772,7 @@ func _check_abc_station() -> void:
 		await get_tree().create_timer(0.3).timeout
 		await shot("abc_" + v[0])
 		await _measure("Werkstor " + v[0])
-	for flag in ["board_seen", "blast_plan_seen", "board_zero_seen"]:
+	for flag in ["blast_plan_seen", "board_zero_seen"]:
 		Game.set_flag(flag)
 	for hid: String in room.VIEWS:
 		await room.look_near(hid)

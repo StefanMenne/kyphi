@@ -106,6 +106,6 @@ func dictate() -> void:
 		await say("Wer soll mir hier eigentlich zuhören?")
 		return
 	Game.set_flag("bait_set")
-	await say("Notiz. 412 hat einen sechsten Zünder versteckt. Vogelwarte, Nistkasten 12. Hole ihn morgen vor der Anhörung.")
+	await say("Notiz. 412 hat einen sechsten Zünder versteckt. Vogelwarte, Nistkasten 12. Hole ihn morgen früh.")
 	await narrate("[Am Rauchmelder blinkt das rote Licht. Einmal.]")
 	await say("Jetzt hat es jemand gehört. Hoffentlich der Richtige.")

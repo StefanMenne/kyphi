@@ -328,7 +328,6 @@ func call_brenner() -> void:
 		await Game.say("brenner", "Dann hören Sie zu. Mirkos Bein liegt unter einem Stahlträger. Ich wollte ihn mit dem Bohrwagen anheben.")
 		await Game.say("brenner", "Dabei ist der Hydraulikschlauch gerissen. Die ganze Flüssigkeit ist ausgelaufen, und der Arm ist wieder abgesackt.")
 		await Game.say("brenner", "Ich habe nur einen Arm. Wir brauchen einen neuen Schlauch, Hydraulikflüssigkeit und jemanden, der hier runterkommt.")
-		Game.set_flag("accident_known")
 		Game.set_flag("need_hose")
 		return
 	while true:

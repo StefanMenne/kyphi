@@ -467,10 +467,11 @@ Dass schwaches Licht nicht reicht, weiß der Spieler von der UV-Lampe. Feddersen
 
 ### Die Nacht
 
-Bett in Zimmer 6 benutzen. Martin legt sich erst hin, wenn alles steht, und nennt sonst, was fehlt:
+Bett in Zimmer 6 benutzen. Martin legt sich erst hin, wenn er die Vorladung kennt und alles steht, und nennt sonst, was fehlt:
 
 | Fehlt | Martin |
 |---|---|
+| Vorladung gelesen | „Zum Schlafen ist es zu früh. Unten am Schwarzen Brett hängt etwas. Das lese ich vorher.“ |
 | Bürgschaft von Brenner | „Morgen darf ich dort nicht einmal den Mund aufmachen.“ |
 | Unfallanzeige | „Morgen wird man fragen, was ich in Stollen 7 wollte. Mir fehlt Sieberts Unfallanzeige.“ |
 | Zünderdraht | „Ohne den Zünderdraht aus Stollen 7 glaubt mir morgen keiner die Sprengung.“ |

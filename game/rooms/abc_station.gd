@@ -161,7 +161,7 @@ func look_near(hid: String) -> void:
 				if not Game.flag("board_zero_seen"):
 					Game.set_flag("board_zero_seen")
 					await say("Unfallfrei seit null Tagen. Ehrlicher war die Tafel nie.")
-			elif not Game.flag("accident_known"):
+			elif not Abc.knows_accident():
 				await say("„Unfallfrei seit 4.012 Tagen.“ Elf Jahre. Respekt.")
 			elif not Abc.rescued():
 				await say("„Unfallfrei seit 4.012 Tagen.“ Seit elf Tagen liegen zwei Leute im Berg, und die Tafel zählt weiter.")
@@ -191,7 +191,7 @@ func look(hid: String) -> void:
 			else:
 				await say("Das Sprengstoffbuch, an einer Kette. Damit es niemand mitnimmt. Oder umschreibt.")
 		"time_clock":
-			if not Game.flag("accident_known"):
+			if not Abc.knows_accident():
 				await say("Eine Stechuhr. Hier zählt offenbar jede Minute.")
 				return
 			await say("Eine Stechuhr. Die Karten von Brenner und Mirko sind bis heute gestempelt.")
@@ -218,7 +218,7 @@ func look(hid: String) -> void:
 				await say("Null.")
 			else:
 				await say("4.012. Ein Zählwerk mit Klappziffern.")
-				if Game.flag("accident_known"):
+				if Abc.knows_accident():
 					await say("Offiziell war es ja kein Unfall, sondern ein Ereignis.")
 		"gate":
 			await say("Das Werkstor. Doppelt so hoch wie eine Tür, mit einer Schlupftür. Dahinter dröhnt es.")

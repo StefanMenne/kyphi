@@ -8,7 +8,7 @@ extends RefCounted
 ## rig: "stuck" (Meißel sitzt bei 41 m fest), "running"; durch ist sie, sobald Martin die Halle bei laufender
 ##   Bohrung einmal verlassen hat (rig_seen_at: rooms_entered beim Betreten der Halle mit laufender Bohrung)
 ## clay_seen: Martin hat den Bohrkern in klarem Wasser quellen sehen (erst dann versteht Kowalke den Becher)
-## accident_known: Martin weiß vom Einsturz und den beiden Verschütteten (von Kowalke oder Brenner)
+## accident_known: Kowalke hat vom Einsturz erzählt (siehe knows_accident)
 ## need_hose: Brenner hat am Grubentelefon gesagt, was unten fehlt
 ## supply_down, slip_in_capsule, slip_signed: Versorgungskapsel und Materialschein
 ## ring_passed: Martin hat sich durch den Lehrring gezwängt
@@ -40,6 +40,11 @@ static func battery_state() -> String:
 
 static func rescued() -> bool:
 	return Game.flag("rescued")
+
+
+## Martin weiß vom Einsturz und den beiden Verschütteten: von Kowalke, von Brenner am Grubentelefon oder weil er sie gerettet hat
+static func knows_accident() -> bool:
+	return Game.flag("accident_known") or Game.flag("need_hose") or rescued()
 
 
 static func kowalke(text: String) -> void:

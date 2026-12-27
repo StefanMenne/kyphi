@@ -140,7 +140,7 @@ func look(hid: String) -> void:
 				await Game.say("siebert", "Wer die Karte hat, hat die Beiträge. So steht es in der Satzung.")
 		"notice":
 			await _look_near(hid)
-			if Game.flag("accident_known"):
+			if Abc.knows_accident():
 				await say("Für Brenner und Mirko hoffe ich auf Arbeitszeit.")
 		"binders":
 			await say("Ordner, nach Jahren. Der älteste ist von 1974.")
@@ -211,7 +211,7 @@ func talk_siebert() -> void:
 			opts.append("Ich brauche einen Materialschein.")
 		if Game.flag("report_ordered") and not Game.flag("report_given"):
 			opts.append("Herr Brenner sagt, Sie schreiben eine Unfallanzeige.")
-		if Game.flag("accident_known") and not Abc.rescued():
+		if Abc.knows_accident() and not Abc.rescued():
 			opts.append("Was ist mit Brenner und Mirko?")
 		opts.append_array(["Wofür steht eigentlich ABC?", "Auf Wiedersehen."])
 		var c: String = opts[await Game.choose(opts)]

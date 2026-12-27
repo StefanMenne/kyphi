@@ -476,34 +476,6 @@
   }
  },
  "scenes": {
-  "abc_manager_office": {
-   "name": "ABC GmbH: Brenners Büro",
-   "background": "scenes/abc_manager_office/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "desk": {
-     "name": "Schreibtisch",
-     "type": "foreground",
-     "file": "scenes/abc_manager_office/sprites/desk.png",
-     "x": 393,
-     "y": 300,
-     "w": 506,
-     "h": 328
-    }
-   }
-  },
-  "abc_photo": {
-   "name": "ABC GmbH: Foto in Brenners Büro",
-   "background": "scenes/abc_photo/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {}
-  },
   "area_52_cliff_path": {
    "name": "Area 52: Klippenweg",
    "background": "scenes/area_52_cliff_path/background.png",
@@ -4793,9 +4765,13 @@
      "file": "voices/martin/wer_soll_mir_hier_eigentlich.wav",
      "text": "Wer soll mir hier eigentlich zuhören?"
     },
+    "a52_bed_read_summons": {
+     "file": "voices/martin/a52_bed_read_summons.wav",
+     "text": "Zum Schlafen ist es zu früh. Unten am Schwarzen Brett hängt etwas. Das lese ich vorher."
+    },
     "notiz_412_hat_einen_sechsten": {
      "file": "voices/martin/notiz_412_hat_einen_sechsten.wav",
-     "text": "Notiz. 412 hat einen sechsten Zünder versteckt. Vogelwarte, Nistkasten 12. Hole ihn morgen vor der Anhörung."
+     "text": "Notiz. 412 hat einen sechsten Zünder versteckt. Vogelwarte, Nistkasten 12. Hole ihn morgen früh."
     },
     "jetzt_hat_es_jemand_gehort": {
      "file": "voices/martin/jetzt_hat_es_jemand_gehort.wav",
