@@ -209,3 +209,7 @@ func look_window() -> void:
 func look_display() -> void:
 	await say("„Tageslänge heute: 86.400,0064 Sekunden. Summe seit Beginn: plus siebenundvierzig Sekunden.“")
 	await say("Plus? Seit wann werden Tage länger?")
+	if not Game.flag("braking_known"):
+		Game.set_flag("braking_known")
+		await say("Die Scheiben. Ein Kreisel, so groß, dass er die Erde bremst.")
+		await say("Sechs Millisekunden am Tag. Das merkt oben keiner. Noch nicht.")

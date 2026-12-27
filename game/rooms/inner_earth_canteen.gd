@@ -371,6 +371,10 @@ func talk_guest() -> void:
 		await Game.say("guest", "Die Würstchen könnten heißer sein. Aber es ist Linseneintopf.")
 	elif c.begins_with("Warum"):
 		await Game.say("guest", "Die meisten sind nach Area 52 verlegt. Für den großen Tag. Heißt es. Geschrieben hat noch keiner.")
+		await say("Was für ein großer Tag?")
+		await Game.say("guest", "Eines Tages endet die Nacht, und dann bleibt es hell. So bringt man es uns bei Schwarz bei.")
+		await say("Und wie soll das gehen?")
+		await Game.say("guest", "Mit den Scheiben, nehme ich an. Fragen Sie jemanden in Purpur. Ich bin nur zum Essen hier.")
 	elif c.begins_with("Was ist"):
 		await Game.say("guest", "Schwarz. Höhere Stufe. Damit gibt es das bessere Menü, mit Tee. Und in Area 52 lässt einen der Posten vorbei.")
 		if Game.has("id_card"):

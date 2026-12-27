@@ -327,16 +327,14 @@ func toggle_hatch() -> void:
 	if Lift.is_open(HERE):
 		Lift.close_hatch(HERE)
 		refresh()
-		await narrate("[Klack.]")
 		await watch_order()
 		return
 	var warn := Lift.open_hatch(HERE)
 	refresh()
-	if warn:
+	if warn and not Game.flag("lift_alarm_heard"):
+		Game.set_flag("lift_alarm_heard")
 		await narrate("[Ein leiser, anhaltender Warnton. Die Kontrolllampe blinkt.]")
-		if not Game.flag("lift_alarm_heard"):
-			Game.set_flag("lift_alarm_heard")
-			await say("Hier unten hört das keiner. Hoffe ich.")
+		await say("Hier unten hört das keiner. Hoffe ich.")
 
 
 func press(target: String) -> void:
@@ -350,17 +348,9 @@ func press(target: String) -> void:
 				await say("Die Kabine ist schon hier.")
 			else:
 				await say("Er steht schon da. Nichts passiert.")
-		"passed":
+		"passed", "moved":
 			await _ride(from, target, RIDE_SPEED, Lift.weight_text())
 			refresh()
-			await narrate("[Surren im Schacht. Die Kabine gleitet am Fenster vorbei.]")
-		"moved":
-			await _ride(from, target, RIDE_SPEED, Lift.weight_text())
-			refresh()
-			if target == HERE:
-				await narrate("[Surren im Schacht. Die Kabine hält hinter dem Fenster.]")
-			else:
-				await narrate("[Die Kabine fährt davon.]")
 
 
 ## Eine wartende Bestellung läuft los: Die Kabine fährt zur Kantine und mit Tablett und Karte am Fenster vorbei
@@ -372,22 +362,12 @@ func watch_order() -> void:
 		return
 	if from != "canteen":
 		await _ride(from, "canteen", RIDE_SPEED, display.text)
-		await narrate("[Surren. Die Kabine fährt hinauf zur Kantine.]")
 	_show_contents()
 	if not r["cleared"].is_empty():
 		await narrate("[Oben klappert es. Der Automat räumt sie aus.]")
 	var card := "tool_card_grey" if r["card"] == "id_card" else "tool_card_painted"
 	_show_load(["tool_tray", card])
 	await _ride("canteen", "kitchen", ORDER_SPEED, r["down"])
-	await narrate("[Die Kabine gleitet am Fenster vorbei hinunter: ein Tablett, darauf eine Karte. Die Anzeige: %s.]" % r["down"])
-	if r["result"] == "rejected":
-		await _ride("kitchen", "canteen", RIDE_SPEED, r["down"])
-		await narrate("[Kurz darauf fährt sie wieder hinauf. Auf dem Tablett liegt nur die Karte.]")
-	else:
-		_show_load(["tool_tray", card, "tool_meal"] + (["tool_thermos"] if r["result"] == "better" else []))
-		await _ride("kitchen", "canteen", RIDE_SPEED, "")
-		await narrate("[Wenig später fährt sie beladen wieder hinauf.]")
-	refresh()
 	var key: String = "weight_seen_black" if r["card"] == "guest_card" else "weight_seen_" + r["card"]
 	Game.set_flag(key, r["down"])
 	match r["card"]:
@@ -397,6 +377,13 @@ func watch_order() -> void:
 			await say("Tablett und meine graue Karte: %s." % r["down"])
 		"id_card_black":
 			await say("Tablett und meine Karte: %s." % r["down"])
+	if r["result"] == "rejected":
+		await _ride("kitchen", "canteen", RIDE_SPEED, r["down"])
+		await narrate("[Auf dem Rückweg liegt auf dem Tablett nur die Karte.]")
+	else:
+		_show_load(["tool_tray", card, "tool_meal"] + (["tool_thermos"] if r["result"] == "better" else []))
+		await _ride("kitchen", "canteen", RIDE_SPEED, "")
+	refresh()
 
 
 ## Kabine von einer Station zur anderen, soweit sie hinter dem Fenster zu sehen ist; shown: Text der Anzeige
@@ -471,7 +458,7 @@ func take_contents() -> void:
 	if "walnut_oil" in c and not Game.flag("walnut_oil_out"):
 		# aus der Küche hinausgeschmuggelt: das Bord bleibt leer
 		Game.set_flag("walnut_oil_out")
-		await say("Walnussöl. Ohne dass der Koch es gemerkt hat.")
+		await say("Da bist du ja.")
 
 
 # Karte umarbeiten
@@ -542,7 +529,7 @@ func take_card() -> void:
 			refresh()
 		Game.add_item("id_card" if layers == 0 else "id_card_black")
 		await say("Klebt immer noch. Lampenschwarz trocknet in Öl wochenlang. Das weiß jeder Maler.")
-		await say("Abwischen. Diese Farbe trocknet nicht.")
+		await say("Also wieder herunter damit.")
 		if not Game.flag("soot_failed"):
 			Game.set_flag("soot_failed")
 		return

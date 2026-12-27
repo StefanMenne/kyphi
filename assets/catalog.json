@@ -2345,10 +2345,6 @@
      "file": "voices/martin/klebt_immer_noch_lampenschwarz_trocknet.wav",
      "text": "Klebt immer noch. Lampenschwarz trocknet in Öl wochenlang. Das weiß jeder Maler."
     },
-    "abwischen_diese_farbe_trocknet_nicht": {
-     "file": "voices/martin/abwischen_diese_farbe_trocknet_nicht.wav",
-     "text": "Abwischen. Diese Farbe trocknet nicht."
-    },
     "trocken_kreppband_ab_die_rote": {
      "file": "voices/martin/trocken_kreppband_ab_die_rote.wav",
      "text": "Trocken. Kreppband ab: die rote 666 auf Schwarz."
@@ -2477,25 +2473,13 @@
      "file": "voices/martin/schon_gut_zuruck_aufs_bord.wav",
      "text": "Schon gut. Zurück aufs Bord."
     },
-    "durch_die_tur_bekomme_ich": {
-     "file": "voices/martin/durch_die_tur_bekomme_ich.wav",
-     "text": "Durch die Tür bekomme ich sie nicht. Er sieht die Tür vom Herd aus."
-    },
     "bin_schon_weg": {
      "file": "voices/martin/bin_schon_weg.wav",
      "text": "Bin schon weg."
     },
-    "solange_der_lift_betriebsbereit_ist": {
-     "file": "voices/martin/solange_der_lift_betriebsbereit_ist.wav",
-     "text": "Solange der Lift betriebsbereit ist, piept die Luke. Und er hört es."
-    },
     "kein_piepen_weil_oben_schon": {
      "file": "voices/martin/kein_piepen_weil_oben_schon.wav",
      "text": "Kein Piepen. Weil oben schon eine Luke offen ist."
-    },
-    "das_ol_reist_allein_ich": {
-     "file": "voices/martin/das_ol_reist_allein_ich.wav",
-     "text": "Das Öl reist allein. Ich hole es oben ab."
     },
     "was_gibt_es_heute": {
      "file": "voices/martin/was_gibt_es_heute.wav",
@@ -2577,10 +2561,6 @@
      "file": "voices/martin/hier_unten_hort_das_keiner.wav",
      "text": "Hier unten hört das keiner. Hoffe ich."
     },
-    "walnussol_ohne_dass_der_koch": {
-     "file": "voices/martin/walnussol_ohne_dass_der_koch.wav",
-     "text": "Walnussöl. Ohne dass der Koch es gemerkt hat."
-    },
     "eine_lampe_zum_anschauen_nicht": {
      "file": "voices/martin/eine_lampe_zum_anschauen_nicht.wav",
      "text": "Eine Lampe zum Anschauen, nicht zum Drücken."
@@ -2600,10 +2580,6 @@
     "er_steht_schon_da_nichts": {
      "file": "voices/martin/er_steht_schon_da_nichts.wav",
      "text": "Er steht schon da. Nichts passiert."
-    },
-    "hier_also_drehen_sich_die": {
-     "file": "voices/martin/hier_also_drehen_sich_die.wav",
-     "text": "Hier also drehen sich die Scheiben. Zumindest zwei davon."
     },
     "die_tur_zum_bahnhof_innen_2": {
      "file": "voices/martin/die_tur_zum_bahnhof_innen_2.wav",
@@ -3565,10 +3541,6 @@
      "file": "voices/martin/erholen_sie_sich.wav",
      "text": "Erholen Sie sich."
     },
-    "ich_bin_auch_nicht_auf": {
-     "file": "voices/martin/ich_bin_auch_nicht_auf.wav",
-     "text": "Ich bin auch nicht auf Ihrer Lohnliste."
-    },
     "die_tur_zum_werkstor": {
      "file": "voices/martin/die_tur_zum_werkstor.wav",
      "text": "Die Tür zum Werkstor."
@@ -4308,10 +4280,6 @@
     "ein_kartenleser_das_rote_licht": {
      "file": "voices/martin/ein_kartenleser_das_rote_licht.wav",
      "text": "Ein Kartenleser. Das rote Licht wartet auf eine Karte, die ich nicht habe."
-    },
-    "eine_trockenmauer_mit_zwanzig_und": {
-     "file": "voices/martin/eine_trockenmauer_mit_zwanzig_und.wav",
-     "text": "Eine Trockenmauer mit zwanzig und ein paar Nistkästen. Sturmschwalben, sagt das Schild."
     },
     "kasten_12_die_sturmschwalbe_ist": {
      "file": "voices/martin/kasten_12_die_sturmschwalbe_ist.wav",
@@ -5261,10 +5229,6 @@
      "file": "voices/martin/machine_relief.wav",
      "text": "Drei Ringe um eine Sonne. Wie ein Kreisel, der sich nicht umwerfen lässt."
     },
-    "machine_switchgear": {
-     "file": "voices/martin/machine_switchgear.wav",
-     "text": "Ein Schaltschrank. Die Zeiger stehen ganz schön weit rechts."
-    },
     "machine_switchgear_use": {
      "file": "voices/martin/machine_switchgear_use.wav",
      "text": "Hochspannung. Nichts für einen Restaurator."
@@ -5348,6 +5312,66 @@
     "abc_drill_wagon_stuck": {
      "file": "voices/martin/abc_drill_wagon_stuck.wav",
      "text": "Fahren kann der nirgendwohin. Vorn Bruch, hinten Bruch."
+    },
+    "p2_pjotr_ask_antennas": {
+     "file": "voices/martin/p2_pjotr_ask_antennas.wav",
+     "text": "Wofür sind die vielen Antennen da draußen?"
+    },
+    "p2_pjotr_ask_discs": {
+     "file": "voices/martin/p2_pjotr_ask_discs.wav",
+     "text": "Und was machen die Scheiben?"
+    },
+    "kitchen_not_past_him": {
+     "file": "voices/martin/kitchen_not_past_him.wav",
+     "text": "An ihm kommt nichts vorbei. Jedenfalls nicht durch die Tür."
+    },
+    "kitchen_hatch_beeps": {
+     "file": "voices/martin/kitchen_hatch_beeps.wav",
+     "text": "Die Luke piept. So wird das nichts."
+    },
+    "oil_good_trip": {
+     "file": "voices/martin/oil_good_trip.wav",
+     "text": "Gute Reise. Wir sehen uns oben."
+    },
+    "oil_there_you_are": {
+     "file": "voices/martin/oil_there_you_are.wav",
+     "text": "Da bist du ja."
+    },
+    "soot_off_again": {
+     "file": "voices/martin/soot_off_again.wav",
+     "text": "Also wieder herunter damit."
+    },
+    "canteen_which_big_day": {
+     "file": "voices/martin/canteen_which_big_day.wav",
+     "text": "Was für ein großer Tag?"
+    },
+    "canteen_how": {
+     "file": "voices/martin/canteen_how.wav",
+     "text": "Und wie soll das gehen?"
+    },
+    "machine_room_three_drives": {
+     "file": "voices/martin/machine_room_three_drives.wav",
+     "text": "Drei Antriebe, zwei davon laufen. Und hinter der Wand dreht sich etwas, das noch viel größer ist."
+    },
+    "machine_room_switchgear_city": {
+     "file": "voices/martin/machine_room_switchgear_city.wav",
+     "text": "Ein Schaltschrank. Die Zeiger stehen weit rechts. Das ist Strom für eine ganze Stadt."
+    },
+    "disc_hall_braking": {
+     "file": "voices/martin/disc_hall_braking.wav",
+     "text": "Die Scheiben. Ein Kreisel, so groß, dass er die Erde bremst."
+    },
+    "disc_hall_milliseconds": {
+     "file": "voices/martin/disc_hall_milliseconds.wav",
+     "text": "Sechs Millisekunden am Tag. Das merkt oben keiner. Noch nicht."
+    },
+    "payroll_not_working_here": {
+     "file": "voices/martin/payroll_not_working_here.wav",
+     "text": "Ich arbeite hier auch nicht."
+    },
+    "cliff_wall_nest_boxes": {
+     "file": "voices/martin/cliff_wall_nest_boxes.wav",
+     "text": "Eine Trockenmauer mit gut zwanzig Nistkästen. Sturmschwalben, sagt das Schild."
     }
    }
   },
@@ -5363,7 +5387,7 @@
     },
     "glass_door": {
      "file": "voices/ackermann/glass_door.wav",
-     "text": "Da drüben ist Publikumsverkehr, Herr Kessler. Sie mit Ihrem Staubkittel? Nein."
+     "text": "Da drüben ist Publikumsverkehr, Herr Kessler. Und Sie werden am Altar gebraucht."
     },
     "home_at_five": {
      "file": "voices/ackermann/home_at_five.wav",
@@ -5563,59 +5587,71 @@
    "lines": {
     "visitor": {
      "file": "voices/pjotr/visitor.wav",
-     "text": "Besuch! Bei minus achtundsechzig kommt sonst nur der Postsack."
+     "text": "Oh, Besuch! Bei minus achtundsechzig Grad kommt hier sonst nur der Postsack. Komm rein, hier ist es warm."
     },
     "intro": {
      "file": "voices/pjotr/intro.wav",
-     "text": "Pjotr. Technik, Heizung, Kaffee. Das Letzte ist das Wichtigste."
+     "text": "Ich bin Pjotr. Ich kümmere mich hier um die Technik, die Heizung und den Kaffee. Der Kaffee ist das Wichtigste."
     },
     "heating_off": {
      "file": "voices/pjotr/heating_off.wav",
-     "text": "Seit dem Unfall ist die Leiterheizung aus. Die Leiter ist ein einziger Eiszapfen."
+     "text": "Vor ein paar Wochen ist da oben ein Novize verunglückt. Er hatte die Nummer 412. Seitdem ist die Leiterheizung aus und die ganze Leiter vereist."
     },
     "still_up": {
      "file": "voices/pjotr/still_up.wav",
-     "text": "412 liegt noch oben. Bei dem Wetter holt den keiner runter. Erst wenn die Heizung wieder läuft."
+     "text": "Der arme Kerl liegt immer noch oben. Wir können ihn erst holen, wenn die Heizung wieder läuft."
     },
     "nobody_knows": {
      "file": "voices/pjotr/nobody_knows.wav",
-     "text": "Weil keiner weiß, wie man sie einstellt. Zu viel auf einmal, und die Sicherung fliegt raus."
+     "text": "Weil hier keiner weiß, wie man sie richtig einstellt. Wenn ich überall voll aufdrehe, fliegt sofort die Sicherung raus."
     },
     "wind_hint": {
      "file": "voices/pjotr/wind_hint.wav",
-     "text": "Wie viel Heizung eine Ebene braucht, hängt vom Wind ab. Den sieht man nur von oben, im Fernrohr."
+     "text": "Die Leiter hat sechs Ebenen, und auf jeder ist der Wind anders. Danach richtet sich, wie viel Heizung sie braucht. Oben in der Kuppel steht ein Fernrohr, damit kannst du es dir ansehen."
     },
     "f7_missing": {
      "file": "voices/pjotr/f7_missing.wav",
-     "text": "Sicherung F7 fehlt. Keine Ahnung, wo die hin ist."
-    },
-    "bail_again": {
-     "file": "voices/pjotr/bail_again.wav",
-     "text": "Hab ich doch schon gesagt: klar!"
+     "text": "Ja, ich weiß. Im Sicherungskasten fehlt die Sicherung F7. Wo die geblieben ist? Keine Ahnung."
     },
     "bail": {
      "file": "voices/pjotr/bail.wav",
-     "text": "Klar bürge ich! Wofür auch immer."
+     "text": "Klar bürge ich für dich! Aber meine Karte ist nur schwarz. Ich fürchte, auf mich hört da keiner."
     },
     "bye": {
      "file": "voices/pjotr/bye.wav",
-     "text": "Mach die Tür zu, wenn du gehst. Wegen der Wärme."
+     "text": "Bis später! Und mach bitte die Tür zu, wenn du gehst. Sonst wird mein Kaffee kalt."
     },
     "hands_off": {
      "file": "voices/pjotr/hands_off.wav",
-     "text": "Finger weg! Ohne die läuft der Automat nicht. Und ohne Kaffee laufe ich nicht."
+     "text": "He, Finger weg! Ohne die Sicherung läuft der Kaffeeautomat nicht. Und ohne Kaffee laufe ich auch nicht."
     },
     "measure": {
      "file": "voices/pjotr/measure.wav",
-     "text": "Messen darfst du. Mitnehmen nicht."
+     "text": "Messen darfst du sie gern. Aber mitnehmen darfst du sie nicht."
     },
     "coffee_still": {
      "file": "voices/pjotr/coffee_still.wav",
-     "text": "Na sieh mal an. Und mein Kaffee läuft auch noch."
+     "text": "Na sieh mal an, die Torheizung läuft wieder. Und mein Kaffee läuft auch noch."
     },
     "no_thanks": {
      "file": "voices/pjotr/no_thanks.wav",
-     "text": "Danke, ich hab alles, was ich brauche. Kaffee."
+     "text": "Danke, aber das brauche ich nicht. Ich habe ja meinen Kaffee."
+    },
+    "power_from_sky": {
+     "file": "voices/pjotr/power_from_sky.wav",
+     "text": "Damit holen wir Strom aus dem Himmel. Dieselbe Kraft, die oben das Polarlicht macht."
+    },
+    "power_to_discs": {
+     "file": "voices/pjotr/power_to_discs.wav",
+     "text": "Es ist mehr Strom, als eine Großstadt braucht. Und fast alles geht in die Innenerde, zu den großen Scheiben."
+    },
+    "discs_turn": {
+     "file": "voices/pjotr/discs_turn.wav",
+     "text": "Sie drehen sich. Mehr hat mir nie jemand gesagt. Und irgendwann habe ich aufgehört zu fragen."
+    },
+    "brought_down": {
+     "file": "voices/pjotr/brought_down.wav",
+     "text": "Wir haben den Jungen heruntergeholt. Danke, dass du da hochgeklettert bist. Das hätte hier sonst keiner gemacht."
     }
    }
   },
@@ -5740,6 +5776,14 @@
     "canteen_taste": {
      "file": "voices/guest/canteen_taste.wav",
      "text": "Die Würstchen könnten heißer sein. Aber es ist Linseneintopf."
+    },
+    "night_ends": {
+     "file": "voices/guest/night_ends.wav",
+     "text": "Eines Tages endet die Nacht, und dann bleibt es hell. So bringt man es uns bei Schwarz bei."
+    },
+    "ask_purple": {
+     "file": "voices/guest/ask_purple.wav",
+     "text": "Mit den Scheiben, nehme ich an. Fragen Sie jemanden in Purpur. Ich bin nur zum Essen hier."
     }
    }
   },
@@ -5911,10 +5955,6 @@
      "file": "voices/kowalke/gott_sei_dank_rufen_sie.wav",
      "text": "Gott sei Dank. Rufen Sie, wenn ich ziehen soll."
     },
-    "sie_haben_die_beiden_rausgeholt_2": {
-     "file": "voices/kowalke/sie_haben_die_beiden_rausgeholt_2.wav",
-     "text": "Sie haben die beiden rausgeholt. Ich stemple heute nicht mehr für sie. Das war das Schönste, was ich je nicht getan habe."
-    },
     "die_bombe_ist_fertig_fehlt": {
      "file": "voices/kowalke/die_bombe_ist_fertig_fehlt.wav",
      "text": "Die Bombe ist fertig. Fehlt nur das Loch."
@@ -5942,6 +5982,10 @@
     "damit_haben_wir_die_scheibenhalle": {
      "file": "voices/kowalke/damit_haben_wir_die_scheibenhalle.wav",
      "text": "Damit haben wir die Scheibenhalle gegraben. Und keiner hat gesagt, wofür."
+    },
+    "stamp_themselves": {
+     "file": "voices/kowalke/stamp_themselves.wav",
+     "text": "Sie haben die beiden rausgeholt. Ab morgen stempeln sie wieder selbst. Danke, Kessler."
     }
    }
   },
@@ -6265,9 +6309,9 @@
      "file": "voices/mirko/ausbau_bohren_chaos_sagt_kowalke.wav",
      "text": "Ausbau, Bohren, Chaos. Sagt Kowalke immer."
     },
-    "hallo_oben_mein_bein_ist": {
-     "file": "voices/mirko/hallo_oben_mein_bein_ist.wav",
-     "text": "Hallo, oben! Mein Bein ist eingeschlafen. Das ist das gute Zeichen, sagt der Chef."
+    "leg_asleep": {
+     "file": "voices/mirko/leg_asleep.wav",
+     "text": "Hallo, oben! Mein Bein ist eingeschlafen. Das ist ein gutes Zeichen, sagt der Chef."
     }
    }
   },
@@ -6356,10 +6400,6 @@
     "unten_in_den_tumpeln_ich": {
      "file": "voices/feddersen/unten_in_den_tumpeln_ich.wav",
      "text": "Unten in den Tümpeln. Ich melke sie und setze sie zurück. Welche? Die, die stinkt."
-    },
-    "was_die_anfasst_bleibt_purpurn": {
-     "file": "voices/feddersen/was_die_anfasst_bleibt_purpurn.wav",
-     "text": "Was die anfasst, bleibt purpurn. Für immer. Erst im Licht, dann für immer."
     },
     "fragen_sie_den_posten_der": {
      "file": "voices/feddersen/fragen_sie_den_posten_der.wav",
@@ -6460,6 +6500,10 @@
     "und_kasten_12_ist_heute": {
      "file": "voices/feddersen/und_kasten_12_ist_heute.wav",
      "text": "Und Kasten 12 ist heute Nacht verlassen worden. Eine Sturmschwalbe lässt ihr Ei nicht ohne Grund allein."
+    },
+    "juice_turns_purple": {
+     "file": "voices/feddersen/juice_turns_purple.wav",
+     "text": "Was der Saft berührt, wird in der Sonne purpurn. Und das bleibt es dann, für immer."
     }
    }
   },

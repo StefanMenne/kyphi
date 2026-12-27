@@ -122,7 +122,7 @@ func on_enter(_from: String) -> void:
 	if not Game.flag("payroll_seen"):
 		Game.set_flag("payroll_seen")
 		await Game.say("siebert", "Sie sind nicht auf meiner Liste.")
-		await say("Ich bin auch nicht auf Ihrer Lohnliste.")
+		await say("Ich arbeite hier auch nicht.")
 		await Game.say("siebert", "Dann sind Sie mir ein Rätsel. Siebert, Lohnbuchhaltung. Was wollen Sie?")
 
 

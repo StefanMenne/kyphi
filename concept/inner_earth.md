@@ -212,7 +212,8 @@ Ihre Ränder flimmern blau. Nur **Scheibe 3** steht dunkel dazwischen (Revision,
   purpurnem Licht. Nur mit purpurner Karte zu öffnen (Teil 3). Der Blick durchs Fenster ist eine Nahansicht.
 - In der Zeitkammer: ein **Foucault-Pendel** über einem Zifferblatt, der **Hauptschalter** der Scheiben (Epilog von Teil 3) und die
   **Anzeige**: „Tageslänge heute 86.400,0064 s, Summe seit Beginn +00:00:47“. Der Tag ist also erst um 6,4 Millisekunden länger, das fällt oben
-  niemandem auf; in rund 20 Jahren sind so 47 Sekunden zusammengekommen.
+  niemandem auf; in rund 20 Jahren sind so 47 Sekunden zusammengekommen. Martin schließt beim ersten Blick daraus:
+  Die Scheiben bremsen die Erde.
 
 ## Essenslift
 
@@ -303,6 +304,8 @@ Martin liest in der Küche an der Tafel, was gekocht wird, und sagt es ihm. Das 
 - Gast, wenn Martin es ihm sagt: steht auf und steckt seine Karte in den Automaten.
 - Sagt Martin es ihm, ohne die Tafel gelesen zu haben, fragt er nach („Woher wollen Sie das wissen?“) und bleibt
   sitzen, ebenso beim falschen Gericht.
+- Haupthandlung: Fragt Martin, warum so wenig los ist, erzählt der Gast vom „großen Tag“: Eines Tages endet die Nacht, dann
+  bleibt es hell. So lernt man es bei Schwarz; mehr weiß nur Purpur.
 
 ### Dunst in der Küche
 

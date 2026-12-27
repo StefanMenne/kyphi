@@ -237,7 +237,7 @@ func use_door() -> void:
 		cook.turn_back()
 		if not Game.flag("oil_blocked"):
 			Game.set_flag("oil_blocked")
-			await say("Durch die Tür bekomme ich sie nicht. Er sieht die Tür vom Herd aus.")
+			await say("An ihm kommt nichts vorbei. Jedenfalls nicht durch die Tür.")
 		return
 	await go("inner_earth_station", "door")
 
@@ -247,11 +247,10 @@ func toggle_hatch() -> void:
 	if Lift.is_open(HERE):
 		Lift.close_hatch(HERE)
 		refresh()
-		await narrate("[Klack.]")
 		var r := Lift.run_order()
 		if not r.is_empty():
 			refresh()
-			await narrate("[Der Lift kommt mit Tablett und Karte. Der Koch wirft einen Blick auf die Karte und auf die Waage, kocht und schickt ihn wieder hinauf.]")
+			await narrate("[Der Lift kommt mit Tablett und Karte. Der Koch prüft beides, kocht und schickt ihn wieder hinauf.]")
 		return
 	var warn := Lift.open_hatch(HERE)
 	refresh()
@@ -265,7 +264,7 @@ func toggle_hatch() -> void:
 		cook.turn_back()
 		if not Game.flag("kitchen_hatch_hint"):
 			Game.set_flag("kitchen_hatch_hint")
-			await say("Solange der Lift betriebsbereit ist, piept die Luke. Und er hört es.")
+			await say("Die Luke piept. So wird das nichts.")
 	elif not Game.flag("kitchen_hatch_silent"):
 		Game.set_flag("kitchen_hatch_silent")
 		await say("Kein Piepen. Weil oben schon eine Luke offen ist.")
@@ -287,7 +286,7 @@ func put_item(item: String) -> void:
 	Lift.put(item)
 	refresh()
 	if item == "walnut_oil":
-		await say("Das Öl reist allein. Ich hole es oben ab.")
+		await say("Gute Reise. Wir sehen uns oben.")
 
 
 func take_contents() -> void:

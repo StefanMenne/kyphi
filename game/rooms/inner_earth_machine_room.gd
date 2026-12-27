@@ -199,7 +199,7 @@ func on_enter(from: String) -> void:
 		refresh()
 	if not Game.flag("machine_room_seen"):
 		Game.set_flag("machine_room_seen")
-		await say("Hier also drehen sich die Scheiben. Zumindest zwei davon.")
+		await say("Drei Antriebe, zwei davon laufen. Und hinter der Wand dreht sich etwas, das noch viel größer ist.")
 
 
 func look(hid: String) -> void:
@@ -234,7 +234,7 @@ func look(hid: String) -> void:
 		"relief":
 			await say("Drei Ringe um eine Sonne. Wie ein Kreisel, der sich nicht umwerfen lässt.")
 		"switchgear":
-			await say("Ein Schaltschrank. Die Zeiger stehen ganz schön weit rechts.")
+			await say("Ein Schaltschrank. Die Zeiger stehen weit rechts. Das ist Strom für eine ganze Stadt.")
 		"drum":
 			if Game.flag("ring_cloth"):
 				await say("Schleifleinen um den Ring, Körnung nach außen, mit Kreppband festgeklebt.")

@@ -105,7 +105,7 @@ static func talk_feddersen() -> void:
 			"Welche Schnecke färbt?":
 				Game.set_flag("snail_hint")
 				await fed("Unten in den Tümpeln. Ich melke sie und setze sie zurück. Welche? Die, die stinkt.")
-				await fed("Was die anfasst, bleibt purpurn. Für immer. Erst im Licht, dann für immer.")
+				await fed("Was der Saft berührt, wird in der Sonne purpurn. Und das bleibt es dann, für immer.")
 			"Warum heißt das hier 52?":
 				await fed("Fragen Sie den Posten. Der hat einen Witz dafür. Einen.")
 

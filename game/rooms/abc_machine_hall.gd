@@ -157,7 +157,7 @@ func on_enter(from: String) -> void:
 	if from == "abc_chamber" and Game.flag("rescued") and not Game.flag("rescue_told"):
 		Game.set_flag("rescue_told")
 		await narrate("[Oben warten Sanitäter. Sie tragen Mirko hinaus. Brenner schüttelt Kowalke die Hand, lange, und geht in sein Büro.]")
-		await Game.say("kowalke", "Sie haben die beiden rausgeholt. Ich stemple heute nicht mehr für sie. Das war das Schönste, was ich je nicht getan habe.")
+		await Game.say("kowalke", "Sie haben die beiden rausgeholt. Ab morgen stempeln sie wieder selbst. Danke, Kessler.")
 		return
 	if not Game.flag("abc_hall_seen"):
 		Game.set_flag("abc_hall_seen")
@@ -354,7 +354,7 @@ func call_brenner() -> void:
 				await Game.say("brenner", "Einen Hydraulikschlauch, Sechzehner, und Hydraulikflüssigkeit. HFC. Kein Öl, Öl brennt.")
 				await Game.say("brenner", "Und jemanden, der zwei Hände hat. Durch das Rohr hier passt nur ein Butterbrot.")
 			"Wie geht es Mirko?":
-				await Game.say("mirko", "Hallo, oben! Mein Bein ist eingeschlafen. Das ist das gute Zeichen, sagt der Chef.")
+				await Game.say("mirko", "Hallo, oben! Mein Bein ist eingeschlafen. Das ist ein gutes Zeichen, sagt der Chef.")
 				await Game.say("brenner", "Er flucht noch. Solange er flucht, ist alles in Ordnung.")
 			"Die Bohrung läuft wieder!":
 				Game.set_flag("told_brenner_rig")

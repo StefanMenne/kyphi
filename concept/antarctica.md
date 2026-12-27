@@ -19,9 +19,12 @@ Sabotage.
 
 ## Figur
 
-**Pjotr**, Techniker: „Technik, Heizung, Kaffee. Das Letzte ist das Wichtigste.“ Erklärt, dass 412 noch oben
-liegt, weil seit dem Unfall die Leiterheizung aus ist und niemand weiß, wie man sie einstellt. Bürgt sofort für
-Martin („Klar bürge ich!“), hat aber nur eine schwarze Karte; in Area 52 zählt das nicht.
+**Pjotr**, Techniker: kümmert sich um „die Technik, die Heizung und den Kaffee. Der Kaffee ist das Wichtigste.“ Er
+redet gern und in ganzen Sätzen. Er erklärt, dass der Novize 412 noch oben liegt, weil seit dem Unfall die Leiterheizung
+aus ist und niemand weiß, wie man sie einstellt. Von ihm erfährt der Spieler auch, wozu die Station da ist: Die Antennen
+holen Strom aus dem Himmel, und fast alles geht in die Innenerde, zu den Scheiben. Er bürgt sofort für Martin, hat aber
+nur eine schwarze Karte und ahnt, dass sie in Area 52 nicht zählt. Fragen kann Martin ihn danach erst, wenn er dort die
+Saalordnung gelesen hat.
 
 ## Rätsel
 

@@ -113,7 +113,7 @@ func use(hid: String) -> void:
 		"archive":
 			await archive()
 		"glass_door":
-			await ack("Da drüben ist Publikumsverkehr, Herr Kessler. Sie mit Ihrem Staubkittel? Nein.", "ackermann/glass_door")
+			await ack("Da drüben ist Publikumsverkehr, Herr Kessler. Und Sie werden am Altar gebraucht.", "ackermann/glass_door")
 		"workshop_door":
 			await go("workshop", "workshop_door")
 		"portal":

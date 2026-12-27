@@ -233,7 +233,7 @@ func run() -> void:
 	in_room("antarctica_platform")
 	await act("control_door")
 	in_room("antarctica_control_room")
-	Game.choice_script = ["Antenne", "bürgen", "Bis später"]
+	Game.choice_script = ["Antenne?", "Antennen", "Bis später"]
 	await act("pjotr")
 	await act("coffee")
 	await act("coffee", "caliper")

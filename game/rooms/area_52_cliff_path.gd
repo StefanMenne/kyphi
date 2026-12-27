@@ -58,7 +58,7 @@ func look(hid: String) -> void:
 		"reader":
 			await say("Ein Kartenleser. Das rote Licht wartet auf eine Karte, die ich nicht habe.")
 		"wall":
-			await say("Eine Trockenmauer mit zwanzig und ein paar Nistkästen. Sturmschwalben, sagt das Schild.")
+			await say("Eine Trockenmauer mit gut zwanzig Nistkästen. Sturmschwalben, sagt das Schild.")
 		"box12":
 			if Game.flag("a52_night_done"):
 				await say("Kasten 12. Die Sturmschwalbe ist nicht zurückgekommen.")

@@ -107,7 +107,7 @@ func place_player(from: String, pos = null) -> void:
 func on_enter(_from: String) -> void:
 	if not Game.flag("control_room_seen"):
 		Game.set_flag("control_room_seen")
-		await pj("Besuch! Bei minus achtundsechzig kommt sonst nur der Postsack.")
+		await pj("Oh, Besuch! Bei minus achtundsechzig Grad kommt hier sonst nur der Postsack. Komm rein, hier ist es warm.")
 
 
 func look(hid: String) -> void:
@@ -167,11 +167,11 @@ func use_item(hid: String, item: String) -> void:
 			Game.set_flag("gate_fuse_in")
 			refresh()
 			await say("Passt. 10 mal 38. Die Torheizung hat wieder Strom.")
-			await pj("Na sieh mal an. Und mein Kaffee läuft auch noch.")
+			await pj("Na sieh mal an, die Torheizung läuft wieder. Und mein Kaffee läuft auch noch.")
 		["coffee", "fuse"]:
 			await say("Pjotrs Automat hat schon eine. Leider meine.")
 		["pjotr", _]:
-			await pj("Danke, ich hab alles, was ich brauche. Kaffee.")
+			await pj("Danke, aber das brauche ich nicht. Ich habe ja meinen Kaffee.")
 		_:
 			await super(hid, item)
 
@@ -181,31 +181,44 @@ func use_item(hid: String, item: String) -> void:
 func talk() -> void:
 	if not Game.flag("pjotr_met"):
 		Game.set_flag("pjotr_met")
-		await pj("Pjotr. Technik, Heizung, Kaffee. Das Letzte ist das Wichtigste.")
+		await pj("Ich bin Pjotr. Ich kümmere mich hier um die Technik, die Heizung und den Kaffee. Der Kaffee ist das Wichtigste.")
 	while true:
-		var opts := ["Was ist mit der Antenne?", "Die Torheizung in der Schleuse geht nicht.",
-			"Würden Sie für mich bürgen?", "Bis später."]
-		var i := await Game.choose(opts)
-		await say(opts[i])
-		match i:
-			0:
-				await pj("Seit dem Unfall ist die Leiterheizung aus. Die Leiter ist ein einziger Eiszapfen.")
-				await pj("412 liegt noch oben. Bei dem Wetter holt den keiner runter. Erst wenn die Heizung wieder läuft.")
-				await say("Und warum läuft sie nicht?")
-				await pj("Weil keiner weiß, wie man sie einstellt. Zu viel auf einmal, und die Sicherung fliegt raus.")
-				await pj("Wie viel Heizung eine Ebene braucht, hängt vom Wind ab. Den sieht man nur von oben, im Fernrohr.")
-			1:
-				await pj("Sicherung F7 fehlt. Keine Ahnung, wo die hin ist.")
+		var opts := ["Was ist mit der Antenne?", "Wofür sind die vielen Antennen da draußen?"]
+		if not Game.flag("gate_fuse_in"):
+			opts.append("Die Torheizung in der Schleuse geht nicht.")
+		# erst die Saalordnung in Area 52 erklärt, wozu Martin einen Bürgen braucht
+		if Game.flag("hall_rules_read"):
+			opts.append("Würden Sie für mich bürgen?")
+		opts.append("Bis später.")
+		var c: String = opts[await Game.choose(opts)]
+		await say(c)
+		match c:
+			"Was ist mit der Antenne?":
+				await _tell_antenna()
+			"Wofür sind die vielen Antennen da draußen?":
+				await pj("Damit holen wir Strom aus dem Himmel. Dieselbe Kraft, die oben das Polarlicht macht.")
+				await pj("Es ist mehr Strom, als eine Großstadt braucht. Und fast alles geht in die Innenerde, zu den großen Scheiben.")
+				await say("Und was machen die Scheiben?")
+				await pj("Sie drehen sich. Mehr hat mir nie jemand gesagt. Und irgendwann habe ich aufgehört zu fragen.")
+			"Die Torheizung in der Schleuse geht nicht.":
+				await pj("Ja, ich weiß. Im Sicherungskasten fehlt die Sicherung F7. Wo die geblieben ist? Keine Ahnung.")
 				await say("Keine Ahnung. Aha.")
-			2:
-				if Game.flag("pjotr_bail"):
-					await pj("Hab ich doch schon gesagt: klar!")
-				else:
-					Game.set_flag("pjotr_bail")
-					await pj("Klar bürge ich! Wofür auch immer.")
+			"Würden Sie für mich bürgen?":
+				await pj("Klar bürge ich für dich! Aber meine Karte ist nur schwarz. Ich fürchte, auf mich hört da keiner.")
 			_:
-				await pj("Mach die Tür zu, wenn du gehst. Wegen der Wärme.")
+				await pj("Bis später! Und mach bitte die Tür zu, wenn du gehst. Sonst wird mein Kaffee kalt.")
 				return
+
+
+func _tell_antenna() -> void:
+	if Game.flag("medal_found"):
+		await pj("Wir haben den Jungen heruntergeholt. Danke, dass du da hochgeklettert bist. Das hätte hier sonst keiner gemacht.")
+		return
+	await pj("Vor ein paar Wochen ist da oben ein Novize verunglückt. Er hatte die Nummer 412. Seitdem ist die Leiterheizung aus und die ganze Leiter vereist.")
+	await pj("Der arme Kerl liegt immer noch oben. Wir können ihn erst holen, wenn die Heizung wieder läuft.")
+	await say("Und warum läuft sie nicht?")
+	await pj("Weil hier keiner weiß, wie man sie richtig einstellt. Wenn ich überall voll aufdrehe, fliegt sofort die Sicherung raus.")
+	await pj("Die Leiter hat sechs Ebenen, und auf jeder ist der Wind anders. Danach richtet sich, wie viel Heizung sie braucht. Oben in der Kuppel steht ein Fernrohr, damit kannst du es dir ansehen.")
 
 
 # Kaffeeautomat und Sicherung
@@ -233,7 +246,7 @@ func coffee() -> void:
 		await say("Hinter der Wartungsklappe … eine Sicherung. Beschriftet: F7.")
 		await say("Das ist die Sicherung der Torheizung!")
 	await say("Dann nehme ich die mal.")
-	await pj("Finger weg! Ohne die läuft der Automat nicht. Und ohne Kaffee laufe ich nicht.")
+	await pj("He, Finger weg! Ohne die Sicherung läuft der Kaffeeautomat nicht. Und ohne Kaffee laufe ich auch nicht.")
 	await narrate("[Pjotr steckt die Sicherung zurück und klappt den Automaten zu.]")
 	open_flap(false)
 
@@ -245,7 +258,7 @@ func measure_fuse() -> void:
 		Game.set_flag("fuse_seen")
 		await say("Hinter der Wartungsklappe steckt eine Sicherung. F7, die von der Torheizung.")
 	Game.set_flag("fuse_measured")
-	await pj("Messen darfst du. Mitnehmen nicht.")
+	await pj("Messen darfst du sie gern. Aber mitnehmen darfst du sie nicht.")
 	await say("10 Millimeter Durchmesser, 38 lang. Das merke ich mir.")
 	open_flap(false)
 

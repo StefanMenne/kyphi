@@ -55,7 +55,7 @@ Das Museum hat zwei Bereiche, die sich gegenseitig ausschließen:
 - **Öffentlicher Bereich** (hinter der Glastür): für Besucher geöffnet, für Martin als Angestellten tabu.
 - **Gesperrter Flügel** (Werkstatt, Altarraum, Keller mit Depot): für Besucher geschlossen, Martins Arbeitsbereich. Der Altarraum gehört sonst zur Ausstellung und ist nur wegen der Restaurierung gesperrt.
 
-Klickt der Spieler auf die Glastür, hält Frau Ackermann Martin auf: *„Da drüben ist Publikumsverkehr, Herr Kessler. Sie mit Ihrem Staubkittel? Nein.“*
+Klickt der Spieler auf die Glastür, hält Frau Ackermann Martin auf: *„Da drüben ist Publikumsverkehr, Herr Kessler. Und Sie werden am Altar gebraucht.“*
 
 ### Altarraum
 
