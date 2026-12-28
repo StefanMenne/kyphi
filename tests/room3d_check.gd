@@ -50,7 +50,7 @@ func _run() -> void:
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
 		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_manager_office": _check_abc_manager_office,
 		"abc_chamber": _check_abc_chamber, "area_52_station": _check_area_52_station, "area_52_cliff_path": _check_area_52_cliff_path,
-		"area_52_bird_station": _check_area_52_bird_station, "area_52_bay": _check_area_52_bay, "area_52_guest_house": _check_area_52_guest_house, "area_52_room_6": _check_area_52_room_6,
+		"area_52_bird_station": _check_area_52_bird_station, "area_52_bay": _check_area_52_bay, "area_52_guest_house": _check_area_52_guest_house, "area_52_room_6": _check_area_52_room_6, "area_52_control_room": _check_area_52_control_room,
 		 "workshop": _check_workshop,
 		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
 	for rid: String in checks:
@@ -1264,6 +1264,41 @@ func _check_area_52_guest_house() -> void:
 	room.refresh()
 	expect(not room._node("tool_key_room_6").visible, "Haken der 6 ist leer")
 	expect(room.voss.visible == A52.voss_here() and room.is_active("voss") == A52.voss_here(), "Voss nur vor der Anhörung")
+	Game.reset()
+	main.in_game = true
+
+
+func _check_area_52_control_room() -> void:
+	Game.set_flag("a52_control_room_seen")
+	main._load_room("area_52_control_room", "area_52_cliff_path")
+	var room: Room3D = main.room
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52c_arrive")
+	for v in [["wide", 0.0, 6.2, 0.0, 4.0, 4.0], ["display", -1.75, 4.6, 30.0, 4.0, 3.2], ["malin", 1.4, 5.9, -50.0, 6.0, 3.0], ["desk", 0.6, 7.0, -65.0, 8.0, 3.6],
+			["stairs", -0.9, 6.0, 70.0, 14.0, 3.4], ["front", 0.2, 6.4, 178.0, 6.0, 3.0], ["up", 0.0, 6.2, 0.0, -16.0, 4.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("a52c_" + v[0])
+		await _measure("Leitstand " + v[0])
+	for hid in ["stairs", "display", "desk", "malin", "board", "plan", "curtain", "lens"]:
+		await _check_clickable(hid)
+	main.player.position = room.floor_point(Vector3(1.55, 0, 5.75))
+	await room._face(-60.0, false)
+	await shot("a52c_turned")
+	await room._face(room.DESK_YAW, true)
+	Game.set_flag("kessler_board_seen")
+	await room._read_board()
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52c_near_board")
+	expect(room.in_close_up() and room.is_active("board") and not room.is_active("desk"), "Nahansicht der Tafel")
+	expect(room._node("tool_days").visible and not room._node("tool_days_zero").visible, "Tafel zählt 1.204 Tage")
+	Game.set_flag("kessler_zero")
+	room.refresh()
+	expect(not room._node("tool_days").visible and room._node("tool_days_zero").visible, "Tafel steht auf 0")
+	room.leave_close_up()
 	Game.reset()
 	main.in_game = true
 

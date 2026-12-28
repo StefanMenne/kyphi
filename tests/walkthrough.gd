@@ -865,9 +865,9 @@ func area_52() -> void:
 	await act("plan", "", "look")
 	Game.choice_script = ["Kessler", "Probe", "Bis später"]
 	await act("malin")
-	await act("board")
-	in_room("area_52_kessler_board")
-	await act("back")
+	await act("board", "", "look")
+	check(main.room.in_close_up() and Game.flag("kessler_board_seen"), "Tafel von nahem")
+	main.room.leave_close_up()
 	await act("stairs")
 	await act("hall_steps")
 	in_room("area_52_hall")

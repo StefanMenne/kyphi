@@ -67,6 +67,10 @@
   "file": "area_52_cliff_path-v3.glb",
   "sha256": "d9c9a858f6cb8b63f7bca2f46dbf520e0971012c209deefbd2afb0f30a4310fe"
  },
+ "area_52_control_room": {
+  "file": "area_52_control_room-v1.glb",
+  "sha256": "25d3a82f95a008aa99332fae3e4269a0613e741ada63861e5019c708929bff73"
+ },
  "area_52_guest_house": {
   "file": "area_52_guest_house-v1.glb",
   "sha256": "89752f15b97486803709b5fb760b7d30a396d82a87d1578cf829b7c4b586939f"

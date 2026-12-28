@@ -168,8 +168,9 @@ Fahrtenanzeige als Nahansicht darüber. Auch der Klippenweg ist in 3D: ein Aussc
 sitzenden Kolonie, Kasten 12 als Nahansicht mit aufklappbarem Deckel. Die Vogelwarte ist in 3D der Hof an der Hütte auf derselben
 Insel, Buch und Leinenstreifen sind Nahansichten, Feddersen sitzt auf der Bank und führt Martin zu Kasten 12. Die
 Purpurbucht ist in 3D eine Bucht aus Basaltsäulen am Fuß derselben Klippe, der Gezeitentümpel darin eine Nahansicht. Gästehaus und Zimmer 6
-sind das Haus des Leuchtturmwärters, die Vorladung ist eine Nahansicht am Schwarzen Brett. Die übrigen Räume
-sind noch gemalt; die im Freien bekommen Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets).
+sind das Haus des Leuchtturmwärters, die Vorladung ist eine Nahansicht am Schwarzen Brett. Der Leitstand ist die
+alte Lampenstube oben im Leuchtturm mit Blick über die ganze Insel, die Tafel darin eine Nahansicht. Nur der Saal ist noch gemalt; er
+bekommt Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets).
 
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
@@ -180,9 +181,8 @@ sind noch gemalt; die im Freien bekommen Ausschnitte derselben Insel (`rooms3d/b
 | Gästehaus | `area_52_guest_house` | 3D | – | – |
 | Zimmer 6 | `area_52_room_6` | 3D | – | – |
 | Saal des Lichts | `area_52_hall` | 1344×768 | 1 | mittel |
-| Leitstand | `area_52_control_room` | 2048×768 | 1,5, scrollt | normal |
+| Leitstand | `area_52_control_room` | 3D | – | – |
 | Saalordnung (Vollbild) | `area_52_hall_rules` | 1344×768 | Vollbild | nicht zu sehen |
-| Tafel „Kessler-Ereignis“ (Nahansicht) | `area_52_kessler_board` | 1344×768 | Vollbild | nicht zu sehen |
 
 Die englischen Raumbeschreibungen und Bildprompts mit allen Zuständen stehen in
 `concept/area_52_prompts.md` (kyphi-assets), die Prüfliste für die Bilder in `concept/area_52_image_check.md` (kyphi-assets).
@@ -318,11 +318,11 @@ hinauf zum Klippenweg. Bei der Anhörung stehen Voss links und Martin rechts am 
 
 Oben im Leuchtturm, wo früher die Lampe stand.
 
-Anderthalb Bildschirme: ein runder Raum mit einem Band hoher Fenster rundum, dahinter Himmel und Meer. Von links
-nach rechts: die Öffnung im Boden mit Geländer, durch die die Wendeltreppe heraufkommt; die große Anzeige vor
-den Fenstern; das lange Steuerpult mit Malins Stuhl, darüber zwischen zwei Fenstern die Tafel und daneben das
-Klemmbrett mit dem Lichtplan; rechts die alte Leuchtfeuerlinse auf ihrem Sockel, der schwere Vorhang zwischen
-Linse und Fenstern zugezogen.
+Die alte Lampenstube: ein runder Raum, rundum verglast bis fast zum Boden, dahinter die ganze Insel, Himmel und Meer. In der Mitte
+steht noch die Leuchtfeuerlinse auf ihrem Sockel, der schwere Vorhang zwischen Linse und Sonne ist zugezogen. Links vorn die
+Öffnung im Boden, durch die die Wendeltreppe heraufkommt, links hinten die große Anzeige, rechts das gebogene Steuerpult. Dort sitzt
+Malin und tippt; beim Reden dreht sie sich mit dem Stuhl zu Martin. Über dem Pult die Tafel, auf dem Pult das Klemmbrett mit dem
+Lichtplan.
 
 | Objekt | Aktion |
 |---|---|
