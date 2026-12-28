@@ -51,7 +51,7 @@ func on_enter(_from: String) -> void:
 		Game.set_flag("hearing_opened")
 		Game.main.player.position = find_hotspot("stone")["walk"]
 		Game.main.player.face("left", true)
-		await narrate("[Der Saal ist voll und fast dunkel. Auf den Bänken: Feddersen, Malin, der Posten, die beiden Anwärter.]")
+		await narrate("[Der Saal ist voll und fast dunkel. Auf den Bänken: Feddersen, Malin, der Posten, der Anwärter.]")
 		await narrate("[Dr. Voss und Martin stehen am Lichtstein, jeder mit der Hand in seiner Mulde.]")
 		await ask()
 		return

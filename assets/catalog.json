@@ -6490,40 +6490,10 @@
     }
    }
   },
-  "candidate_f": {
-   "name": "Anwärterin",
-   "reference": "voices/candidate_f/reference.wav",
-   "lines": {
-    "sie_sind_666_der_mit": {
-     "file": "voices/candidate_f/sie_sind_666_der_mit.wav",
-     "text": "Sie sind 666? Der mit der Vorladung? Wir kennen Sie nicht."
-    },
-    "regel_drei_kennt_jeder_durchgefallen": {
-     "file": "voices/candidate_f/regel_drei_kennt_jeder_durchgefallen.wav",
-     "text": "Regel drei kennt jeder. Durchgefallen wird an Regel vier."
-    },
-    "wer_anklagt_und_nichts_in": {
-     "file": "voices/candidate_f/wer_anklagt_und_nichts_in.wav",
-     "text": "Wer anklagt und nichts in der Hand hat, geht ohne Karte nach Hause."
-    },
-    "pst_der_melder": {
-     "file": "voices/candidate_f/pst_der_melder.wav",
-     "text": "Pst. Der Melder."
-    }
-   }
-  },
   "candidate_m": {
    "name": "Anwärter",
    "reference": "voices/candidate_m/reference.wav",
    "lines": {
-    "wir_nehmen_nichts_von_ihnen": {
-     "file": "voices/candidate_m/wir_nehmen_nichts_von_ihnen.wav",
-     "text": "Wir nehmen nichts von Ihnen an. Nichts für ungut."
-    },
-    "wir_warten_seit_tagen_auf": {
-     "file": "voices/candidate_m/wir_warten_seit_tagen_auf.wav",
-     "text": "Wir warten seit Tagen auf die Prüfung zum schwarzen Grad. Die nimmt die Revision ab. Und die hat gerade anderes zu tun."
-    },
     "im_kollegium_ist_seit_einem": {
      "file": "voices/candidate_m/im_kollegium_ist_seit_einem.wav",
      "text": "Im Kollegium ist seit einem halben Jahr ein Sitz frei. Er geht an den, der einen großen Fall löst."
@@ -6535,6 +6505,30 @@
     "ich_sage_ja_nichts_ich": {
      "file": "voices/candidate_m/ich_sage_ja_nichts_ich.wav",
      "text": "Ich sage ja nichts. Ich sage nur, dass sie noch nie einen Fall verloren hat."
+    },
+    "sie_sind_666_der_mit": {
+     "file": "voices/candidate_m/sie_sind_666_der_mit.wav",
+     "text": "Sie sind 666? Der mit der Vorladung? Ich kenne Sie nicht."
+    },
+    "ich_warte_seit_tagen_auf": {
+     "file": "voices/candidate_m/ich_warte_seit_tagen_auf.wav",
+     "text": "Ich warte seit Tagen auf die Prüfung zum schwarzen Grad. Die nimmt die Revision ab. Und die hat gerade anderes zu tun."
+    },
+    "ich_nehme_nichts_von_ihnen": {
+     "file": "voices/candidate_m/ich_nehme_nichts_von_ihnen.wav",
+     "text": "Ich nehme nichts von Ihnen an. Nichts für ungut."
+    },
+    "regel_drei_kennt_jeder_durchgefallen": {
+     "file": "voices/candidate_m/regel_drei_kennt_jeder_durchgefallen.wav",
+     "text": "Regel drei kennt jeder. Durchgefallen wird an Regel vier."
+    },
+    "wer_anklagt_und_nichts_in": {
+     "file": "voices/candidate_m/wer_anklagt_und_nichts_in.wav",
+     "text": "Wer anklagt und nichts in der Hand hat, geht ohne Karte nach Hause."
+    },
+    "nicht_so_laut_der_melder": {
+     "file": "voices/candidate_m/nicht_so_laut_der_melder.wav",
+     "text": "Nicht so laut. Der Melder."
     }
    }
   }

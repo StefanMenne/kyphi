@@ -15,6 +15,8 @@ const RAYS := 8                          # Strahlen je Kreis
 const SMALL := 44.0                      # Bildpunkte; darunter ist ein Ding klein
 const GLASS := 0.5                       # Deckkraft, darunter ist ein Teil Glas
 
+static var _lock := Mutex.new()          # schützt die Suchbäume an den Netzen
+
 ## Netz -> seine Hotspots (hid)
 var _owners := {}
 var _parts: Array[MeshInstance3D] = []
@@ -46,17 +48,32 @@ func add(mi: MeshInstance3D, hid: String, own := false) -> void:
 	_owners[mi].insert(0 if own else _owners[mi].size(), hid)
 
 
-## Suchbaum eines Netzes bauen; er bleibt am Netz
+## Suchbaum eines Netzes bauen; er bleibt am Netz. Der RoomPreloader tut das in einem anderen Thread, vielleicht während der
+## Raum dasselbe Netz schon benutzt: Der erste Baum bleibt, sonst würde er beim Lesen freigegeben.
 static func prepare(mesh: Mesh, faces: PackedVector3Array) -> void:
+	if _tree_of(mesh):
+		return
 	var t := TriangleMesh.new()
 	t.create_from_faces(faces)
-	mesh.set_meta("triangles", t)
+	_lock.lock()
+	if not mesh.has_meta("triangles"):
+		mesh.set_meta("triangles", t)
+	_lock.unlock()
+
+
+static func _tree_of(mesh: Mesh) -> TriangleMesh:
+	_lock.lock()
+	var t: TriangleMesh = mesh.get_meta("triangles") if mesh.has_meta("triangles") else null
+	_lock.unlock()
+	return t
 
 
 static func _triangles(mi: MeshInstance3D) -> TriangleMesh:
-	if not mi.mesh.has_meta("triangles"):
+	var t := _tree_of(mi.mesh)
+	if t == null:
 		prepare(mi.mesh, mi.get_meta("faces") if mi.has_meta("faces") else mi.mesh.get_faces())
-	return mi.mesh.get_meta("triangles")
+		t = _tree_of(mi.mesh)
+	return t
 
 
 func add_niche(mi: MeshInstance3D, hid: String) -> void:

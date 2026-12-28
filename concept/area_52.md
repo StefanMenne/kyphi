@@ -88,23 +88,22 @@ Gitter klingt sie blechern, und sie spricht für das ganze Kollegium. Martin erk
 mit ihm allein redet. Sie weiß als Einzige, dass 666 der Restaurator Martin Kessler ist; das übrige Kollegium hält
 ihn für den Novizen. Wer sie ist, zeigt Teil 3.
 
-**Zwei Anwärter** (grau) im Gästehaus. Sie warten seit Tagen auf ihre Prüfung zum schwarzen Grad; die nimmt die
-Revision ab, und die hat gerade anderes zu tun. Die eine lernt die Saalordnung auswendig, der andere weiß allen
-Klatsch der Insel. Von 666 rücken sie ab, sobald sie die Nummer hören („Der mit der Vorladung? Wir kennen Sie
-nicht.“).
+**Der Anwärter** (grau) im Gästehaus. Er wartet seit Tagen auf seine Prüfung zum schwarzen Grad; die nimmt die
+Revision ab, und die hat gerade anderes zu tun. Vor Langeweile redet er zu viel und weiß allen Klatsch der Insel.
+Von 666 rückt er erst ab, sobald er die Nummer hört („Der mit der Vorladung? Ich kenne Sie nicht.“).
 
 > Anwärter: „Im Kollegium ist seit einem halben Jahr ein Sitz frei. Er geht an den, der einen großen Fall löst.
 > Raten Sie, wer seit einem halben Jahr keinen kleinen mehr anfasst.“  
-> Anwärterin: „Pst. Der Melder.“  
+> Anwärter: „Nicht so laut. Der Melder.“  
 > Anwärter: „Ich sage ja nichts. Ich sage nur, dass sie noch nie einen Fall verloren hat.“
 
-> Anwärterin: „Regel drei kennt jeder. Durchgefallen wird an Regel vier. Wer anklagt und nichts in der Hand hat,
+> Anwärter: „Regel drei kennt jeder. Durchgefallen wird an Regel vier. Wer anklagt und nichts in der Hand hat,
 > geht ohne Karte nach Hause.“
 
 So erfährt der Spieler vor der Anhörung, was Voss antreibt, dass im Gästehaus mitgehört wird und dass eine
 Anklage ohne Beweis gefährlicher ist als Schweigen.
 
-**Zuhörer** bei der Anhörung: Feddersen, Malin, der Posten, die beiden Anwärter.
+**Zuhörer** bei der Anhörung: Feddersen, Malin, der Posten, der Anwärter.
 
 ## Die Saalordnung
 
@@ -168,7 +167,8 @@ Der Bahnhof ist in 3D gebaut: ägyptische Halle im Fels mit breitem Tor aufs Mee
 Fahrtenanzeige als Nahansicht darüber. Auch der Klippenweg ist in 3D: ein Ausschnitt der Insel mit Gras im Wind, Meer und der
 sitzenden Kolonie, Kasten 12 als Nahansicht mit aufklappbarem Deckel. Die Vogelwarte ist in 3D der Hof an der Hütte auf derselben
 Insel, Buch und Leinenstreifen sind Nahansichten, Feddersen sitzt auf der Bank und führt Martin zu Kasten 12. Die
-Purpurbucht ist in 3D eine Bucht aus Basaltsäulen am Fuß derselben Klippe, der Gezeitentümpel darin eine Nahansicht. Die übrigen Räume
+Purpurbucht ist in 3D eine Bucht aus Basaltsäulen am Fuß derselben Klippe, der Gezeitentümpel darin eine Nahansicht. Gästehaus und Zimmer 6
+sind das Haus des Leuchtturmwärters, die Vorladung ist eine Nahansicht am Schwarzen Brett. Die übrigen Räume
 sind noch gemalt; die im Freien bekommen Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets).
 
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
@@ -177,11 +177,10 @@ sind noch gemalt; die im Freien bekommen Ausschnitte derselben Insel (`rooms3d/b
 | Klippenweg | `area_52_cliff_path` | 3D | – | – |
 | Purpurbucht | `area_52_bay` | 3D | – | – |
 | Vogelwarte | `area_52_bird_station` | 3D | – | – |
-| Gästehaus | `area_52_guest_house` | 2048×768 | 1,5, scrollt | normal |
-| Zimmer 6 | `area_52_room_6` | 1344×768 | 1 | normal |
+| Gästehaus | `area_52_guest_house` | 3D | – | – |
+| Zimmer 6 | `area_52_room_6` | 3D | – | – |
 | Saal des Lichts | `area_52_hall` | 1344×768 | 1 | mittel |
 | Leitstand | `area_52_control_room` | 2048×768 | 1,5, scrollt | normal |
-| Vorladung (Vollbild) | `area_52_summons` | 1344×768 | Vollbild | nicht zu sehen |
 | Saalordnung (Vollbild) | `area_52_hall_rules` | 1344×768 | Vollbild | nicht zu sehen |
 | Tafel „Kessler-Ereignis“ (Nahansicht) | `area_52_kessler_board` | 1344×768 | Vollbild | nicht zu sehen |
 
@@ -268,16 +267,16 @@ Das alte Haus des Leuchtturmwärters.
 
 Anderthalb Bildschirme: die Stube, weiß gekalkt über blaugrauer Holzvertäfelung, Dielenboden. Von links nach
 rechts: Haustür (linke Wand); Schwarzes Brett mit dem Aushang, daneben das Schlüsselbrett; der Frühstückstisch
-mit zwei Stühlen, von der Seite gesehen (die Anwärter), darüber die Hausordnung, an der Decke ein Rauchmelder;
+mit einem Stuhl, von der Seite gesehen (der Anwärter), darüber die Hausordnung und ein Rauchmelder;
 unter dem Fenster mit Blick auf den Leuchtturm der lange Tisch der Revisorin, dem Betrachter zugewandt; Tür zu
 Zimmer 6 (rechte Wand).
 
 | Objekt | Aktion |
 |---|---|
-| Aushang | Vollbild: die Vorladung (siehe unten). |
+| Aushang | Nahansicht: die Vorladung (siehe unten). |
 | Schlüsselbrett | Schlüssel zu Zimmer 6 nehmen. |
 | Dr. Voss am Tisch, Akten, Teetasse | Reden. |
-| Zwei Anwärter am Frühstückstisch | Reden: der freie Sitz im Kollegium, die Regeln, der Melder (siehe Figuren). |
+| Anwärter am Frühstückstisch | Reden: der freie Sitz im Kollegium, die Regeln, der Melder (siehe Figuren). |
 | Hausordnung | Ansehen: „Rauchen verboten. Die Melder sind sehr empfindlich.“ |
 | Tür | Zimmer 6 |
 
@@ -290,7 +289,7 @@ Die Vorladung:
 
 Ein Bildschirm, dieselben Wände wie die Stube. Tür in der linken Wand, Bett links an der Rückwand, in der Mitte
 das Fenster mit dem Leuchtturm, darunter Tisch und Stuhl, rechts ein Schrank. Der Rauchmelder sitzt gut sichtbar
-mitten an der Decke.
+hoch an der Rückwand über dem Bett.
 
 | Objekt | Aktion |
 |---|---|
@@ -540,7 +539,7 @@ Danach auf der Insel:
   stehen; Martin kann sie dort wieder nehmen.
 - Posten, beim Blick auf die Karte: „Purpur. Die Revision. Dann stehen Sie ab heute nicht mehr auf meiner
   Anzeige.“ Mit der Karte hat Martin nach Regel 3 auch den Rang der Revisorin.
-- Die Anwärter: „Wir haben immer an Sie geglaubt.“
+- Der Anwärter: „Ich habe immer an Sie geglaubt.“
 
 ## Ablauf mit allen Kombinationen
 
@@ -679,7 +678,7 @@ Die früher offenen Punkte sind so entschieden:
   fehlt, klärt Teil 3.
 - **Die schwarze Karte** behält Martin. Oben fällt sie niemandem auf: Der Posten sieht nur auf die Farbe, und nach
   der Anhörung zeigt Martin Purpur. Was aus ihr wird, klärt Teil 3.
-- **Die Anwärter** im Gästehaus sind zwei Figuren mit Klatsch über Voss und den freien Sitz (siehe Figuren).
+- **Der Anwärter** im Gästehaus ist eine Figur mit Klatsch über Voss und den freien Sitz (siehe Figuren).
 - **Stollen 7:** Brenner hat auf einen zweiten Zugang unter die Insel zugehalten. Wer ihn bestellt hat und wer
   ihn verhindern wollte, klärt Teil 3.
 

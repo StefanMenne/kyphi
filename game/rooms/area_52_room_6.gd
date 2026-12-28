@@ -1,22 +1,46 @@
-extends Room
-## Area 52: Zimmer 6 im Gästehaus (concept/area_52.md, „Zimmer 6“, „Der Köder“, „Die Nacht“). Ein Bildschirm: Tür
-## links, Bett, Fenster mit dem Leuchtturm, Tisch, Schrank, der Rauchmelder mitten an der Decke (ein Mikrofon der
-## Revision). Mit dem Diktiergerät legt Martin den Köder; im Bett beginnt die Nacht, sobald alles vorbereitet ist.
+extends Room3D
+## Area 52: Zimmer 6 im Gästehaus (concept/area_52.md, „Zimmer 6“, „Der Köder“, „Die Nacht“). Links die Tür zur Stube und das
+## Eisenbett, hinten das Fenster mit dem Leuchtturm, davor Tisch und Stuhl, rechts der Schrank, hoch über dem Bett der Rauchmelder
+## (ein Mikrofon der Revision). Mit dem Diktiergerät legt Martin den Köder; im Bett beginnt die Nacht, sobald alles vorbereitet ist.
+## Maße wie in kyphi-assets/rooms3d/area_52_room_6/scene.py.
 
-
-func _init() -> void:
-	asset_dir = "area_52_room_6"
+const BED := AABB(Vector3(-1.8, 0, 0), Vector3(0.98, 0.85, 2.1))
 
 
 func build() -> void:
-	tint = Color(1.0, 0.99, 0.97)
-	hotspot("door", "Tür", "none")
+	camera_box = AABB(Vector3(-1.75, 0.25, 0.35), Vector3(3.5, 1.95, 3.7))
+	camera.max_dist = 3.0
+	camera.solids = [BED]
+	floor_poly = PackedVector2Array([Vector2(-1.6, 2.4), Vector2(-0.5, 2.4), Vector2(-0.5, 0.5), Vector2(-0.2, 0.5), Vector2(-0.2, 1.4),
+		Vector2(1.05, 1.4), Vector2(1.05, 1.0), Vector2(1.6, 1.0), Vector2(1.6, 3.85), Vector2(-1.6, 3.85)])
+	doors = {"door": -80.0}
+	entries = {
+		"": [Vector3(0.3, 0, 2.9), 180.0, ""],
+		"area_52_guest_house": [Vector3(-1.5, 0, 3.10), 90.0, "door"],
+	}
+	walks = {"door": Vector2(-1.55, 3.10), "bed": Vector2(-0.5, 1.7), "window": Vector2(-0.2, 0.7), "table": Vector2(-0.2, 1.1),
+		"wardrobe": Vector2(1.4, 1.0), "detector": Vector2(-0.45, 0.6)}
+	_env.ambient_light_color = Color(0.92, 0.95, 1.0)
+	martin_light(Vector3(-40, 180, 0), 0.45, Color(0.88, 0.94, 1.0))
+	martin_light(Vector3(-40, -10, 0), 0.5, Color(1.0, 0.95, 0.87))
+	hotspot("door", "Tür", "hip")
 	hotspot("bed", "Bett")
-	hotspot("window", "Fenster")
+	hotspot("window", "Fenster", "none")
 	hotspot("table", "Tisch")
 	hotspot("wardrobe", "Schrank")
 	hotspot("detector", "Rauchmelder", "high")
 	set_verbs({"door": "go"})
+	add_parts("table", ["chair"])
+	show_part("tool_detector_led", false)
+
+
+## Am Rauchmelder blinkt das rote Licht, einmal
+func _blink() -> void:
+	if Game.fast:
+		return
+	show_part("tool_detector_led", true)
+	await get_tree().create_timer(0.6).timeout
+	show_part("tool_detector_led", false)
 
 
 func on_enter(_from: String) -> void:
@@ -48,7 +72,7 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"door":
-			await go("area_52_guest_house")
+			await go("area_52_guest_house", hid)
 		"bed":
 			await use_bed()
 		"wardrobe":
@@ -107,5 +131,6 @@ func dictate() -> void:
 		return
 	Game.set_flag("bait_set")
 	await say("Notiz. 412 hat einen sechsten Zünder versteckt. Vogelwarte, Nistkasten 12. Hole ihn morgen früh.")
+	_blink()
 	await narrate("[Am Rauchmelder blinkt das rote Licht. Einmal.]")
 	await say("Jetzt hat es jemand gehört. Hoffentlich der Richtige.")
