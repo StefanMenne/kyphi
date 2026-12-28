@@ -53,7 +53,6 @@ const PLACES := {
 	"area_52_hall_rules": "Area 52, Saalordnung",
 	"area_52_control_room": "Area 52, Leitstand",
 	"area_52_kessler_board": "Area 52, Kessler-Tafel",
-	"area_52_trip_board": "Area 52, Fahrtenanzeige",
 }
 
 var main: Node

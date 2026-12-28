@@ -1,28 +1,45 @@
 extends Node
 ## Spielt Teil 1 ohne Wartezeiten vom Prolog bis zum Ende durch, dann den Anfang von Teil 2: Zug in die Antarktis und zurück ins Museum, dann Innenerde: Bahnhof, Hydroponik mit Lift, Wetterschleuse mit der Leiter, dann die ABC GmbH und Area 52.
 ## godot --headless --path . res://tests/walkthrough.tscn
+## PART=area_52: nur Area 52, mit den Gegenständen, die Martin nach der ABC GmbH dafür dabeihat (schnelle Probe; ersetzt den
+## ganzen Durchlauf nicht)
 
 var main: Node
 var failed := false
 ## Blickrichtungen passen nicht (bricht den Durchlauf nicht ab, das Ergebnis ist trotzdem FEHLER)
 var facing_failed := false
 var last := ""
+var actions := 0
 
 
 func _ready() -> void:
 	Game.fast = true
-	# Hängt eine Aktion (wartet auf etwas, das nie kommt), bricht der Test ab.
-	get_tree().create_timer(480.0).timeout.connect(func():
-		print("!! FEHLER: hängt nach '%s' im Raum %s" % [last, Game.room_id])
-		get_tree().quit(1))
+	_watch()
 	main = load("res://game/main.tscn").instantiate()
 	add_child(main)
 	await get_tree().process_frame
 	check_facing()
+	if OS.get_environment("PART") == "area_52":
+		await only_area_52()
+		var done: bool = not failed and not facing_failed and Game.flag("reader_green")
+		print("\nERGEBNIS: ", "OK – nur Area 52" if done else "FEHLER")
+		get_tree().quit(0 if done else 1)
+		return
 	await run()
 	var ok: bool = not failed and not facing_failed and Game.flag("medal_found") and Game.flag("ledger_412") and Game.flag("reader_green")
 	print("\nERGEBNIS: ", "OK – Ende von Teil 1 erreicht, in Teil 2 Antarktis bis zur Medaille und zurück, Lift, Wetterschleuse, Kohlestaub, Walnussöl, umgearbeitete Karte und besseres Menü der Innenerde, ABC GmbH von der Bohrung bis zum Eintrag 412, Area 52 bis zur purpurnen Karte" if ok else "FEHLER")
 	get_tree().quit(0 if ok else 1)
+
+
+## Hängt eine Aktion (wartet auf etwas, das nie kommt), bricht der Test ab. Die Zeit zählt je Aktion: Der ganze Durchlauf
+## dauert je nach Rechner und Zahl der Räume verschieden lange.
+func _watch() -> void:
+	var seen := -1
+	while seen != actions:
+		seen = actions
+		await get_tree().create_timer(120.0).timeout
+	print("!! FEHLER: hängt nach '%s' im Raum %s" % [last, Game.room_id])
+	get_tree().quit(1)
 
 
 func check(cond: bool, what: String) -> void:
@@ -38,12 +55,14 @@ func check(cond: bool, what: String) -> void:
 func check_facing() -> void:
 	var rooms: Dictionary = main.ROOMS
 	for rid in rooms:
+		if rooms[rid].get_base_script() == Room3D:  # dort dreht er sich zum Gegenstand selbst; Aufbauen kostet je etwa 3 s
+			continue
 		var room: Room = rooms[rid].new()
 		room.id = rid
 		room.process_mode = Node.PROCESS_MODE_DISABLED
 		add_child(room)
 		room.setup()
-		if room.show_player and not room is Room3D:  # dort dreht er sich zum Gegenstand selbst
+		if room.show_player:
 			for hs in room.hotspots:
 				var r: Rect2 = hs["area"]
 				var w: Vector2 = hs["walk"]
@@ -68,6 +87,7 @@ func act(hid: String, item := "", mode := "use") -> void:
 		return
 	if item != "":
 		check(Game.has(item), "Gegenstand %s im Inventar" % item)
+	actions += 1
 	last = "%s %s%s" % [mode, hid, (" mit " + item) if item != "" else ""]
 	print("\n>> " + last)
 	main.selected = item
@@ -78,6 +98,7 @@ func combine(a: String, b: String) -> void:
 	if failed:
 		return
 	check(Game.has(a) and Game.has(b), "Kombinieren %s + %s" % [a, b])
+	actions += 1
 	last = "kombiniere %s + %s" % [a, b]
 	print("\n>> " + last)
 	main.selected = a
@@ -749,6 +770,18 @@ func abc_gmbh() -> void:
 	check(Game.has("drill_battery_charged"), "Akku geladen")
 
 
+func only_area_52() -> void:
+	Game.saving = false
+	await main.new_game()
+	for item in ["id_card_black", "medal", "spatula", "tweezers", "dictaphone", "accident_report", "detonator_wire", "guarantee"]:
+		if not Game.has(item):
+			Game.add_item(item)
+	for flag in ["vox", "dictaphone_powered", "medal_found", "rescued", "ledger_412"]:
+		Game.set_flag(flag)
+	main._load_room("abc_workshop", "abc_station")
+	await area_52()
+
+
 ## Area 52: Ankunft, Vorladung, Leinenstreifen in der Sonne, Kasten 12, Störungen und Abschrift, Purpurschnecke,
 ## Falle, Köder, Bake, Nacht und Anhörung bis zur purpurnen Karte.
 func area_52() -> void:
@@ -758,9 +791,8 @@ func area_52() -> void:
 	in_room("area_52_station")
 	check(Game.has("id_card_black"), "schwarze Karte dabei")
 	await act("board")
-	in_room("area_52_trip_board")
-	check(Game.flag("trips_seen"), "Fahrtenanzeige gelesen")
-	await act("back")
+	check(Game.flag("trips_seen") and main.room.in_close_up(), "Fahrtenanzeige gelesen")
+	main.room.leave_close_up()
 	Game.choice_script = ["nachts", "Schönen"]
 	await act("guard")
 	check(Game.flag("revision_unbooked"), "Revision bucht nicht")

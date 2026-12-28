@@ -158,15 +158,18 @@ Feste Regeln, damit die Bilder zueinander passen:
 - **Leuchtturm:** weiß mit einem roten Band und schwarzer Laterne, auf dem Klippenweg und in den Fenstern von
   Gästehaus und Zimmer 6 derselbe.
 - **Lichtöffnung:** auf dem Klippenweg eine runde gemauerte Brüstung, im Saal dieselbe runde Öffnung in der Decke.
-- **Schrift:** Alle Vollbilder mit Text (Fahrtenanzeige, Beobachtungsbuch, Vorladung, Saalordnung,
+- **Schrift:** Alle Vollbilder mit Text (Beobachtungsbuch, Vorladung, Saalordnung,
   Leinenstreifen) sind leere Flächen; die Schrift setzt das Spiel. Im Bild stehen nur die „12“ am Nistkasten und
   die Tafel im Leitstand.
 
 ## Räume
 
+Der Bahnhof ist in 3D gebaut: ägyptische Halle im Fels mit breitem Tor aufs Meer, der Posten als 3D-Figur im Glaskasten, die
+Fahrtenanzeige als Nahansicht darüber. Die übrigen Räume sind noch gemalt.
+
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
-| Bahnhof im Fels | `area_52_station` | 2688×768 | 2, scrollt | klein, etwa 150 / 190 px |
+| Bahnhof im Fels | `area_52_station` | 3D | – | – |
 | Klippenweg | `area_52_cliff_path` | 2688×768 | 2, scrollt | mittel, etwa 230 / 320 px |
 | Purpurbucht | `area_52_bay` | 2048×768 | 1,5, scrollt | mittel |
 | Vogelwarte | `area_52_bird_station` | 2048×768 | 1,5, scrollt | normal, etwa 300 / 500 px |
@@ -174,7 +177,6 @@ Feste Regeln, damit die Bilder zueinander passen:
 | Zimmer 6 | `area_52_room_6` | 1344×768 | 1 | normal |
 | Saal des Lichts | `area_52_hall` | 1344×768 | 1 | mittel |
 | Leitstand | `area_52_control_room` | 2048×768 | 1,5, scrollt | normal |
-| Fahrtenanzeige (Vollbild) | `area_52_trip_board` | 1344×768 | Vollbild | nicht zu sehen |
 | Nistkasten 12 (Nahansicht) | `area_52_nest_box` | 1344×768 | Vollbild | nicht zu sehen |
 | Gezeitentümpel (Nahansicht) | `area_52_tide_pool` | 1344×768 | Vollbild | nicht zu sehen |
 | Beobachtungsbuch (Vollbild) | `area_52_logbook` | 1344×768 | Vollbild | nicht zu sehen |
@@ -625,7 +627,8 @@ Einzige Freiheit: dass der Saft auf der Dose im feuchten Kasten stundenlang abf�
 
 ## Sequenzen und Vollbilder
 
-- Videos: Ankunft (Seeschwalben fliegen auf), die Nacht, das Licht fällt in den Saal, die Hand wird purpurn.
+- Ankunft: Die Seeschwalben fliegen vor dem Tor auf (in 3D, kein Video mehr).
+- Videos: die Nacht, das Licht fällt in den Saal, die Hand wird purpurn.
 - Vollbilder: Fahrtenanzeige, Beobachtungsbuch, Vorladung, Saalordnung, Leinenstreifen (Schrift erscheint).
 - Alle Außenräume gibt es nur bei Tag. Die Nacht ist eine Sequenz, die Anhörung spielt im Saal.
 
@@ -691,7 +694,7 @@ Die früher offenen Punkte sind so entschieden:
 - Anhörung im Saal: Gegenstände auf den Lichtstein (Bürgschaft, Unfallanzeige, Zünderdraht, Leinenstreifen,
   Abschrift); das Licht kommt nach dem Zünderdraht. Danach „Ende von Teil 2“; der Kartenleser am Hangartor nimmt die
   purpurne Karte an, dahinter beginnt Teil 3 (noch nicht gebaut).
-- Videos: Ankunft (Schnitt auf den Felsbogen, die Seeschwalben fliegen auf), die Nacht an den Nistkästen (zwischen
+- Ankunft: Die Kamera schwenkt auf das Tor, die Seeschwalben fliegen auf (in 3D). Videos: die Nacht an den Nistkästen (zwischen
   den Zwischentiteln), das Licht im Saal (erstes und letztes Bild: Saal dunkel und hell mit Martin am Stein), die
   Hand wird purpurn (Nahaufnahme). Schlüsselbilder aus kyphi-assets scripts/a52_video_keys.py.
 - Noch ohne eigenes Bild: Voss stehend am Stein und die Zuhörer auf den Bänken (Erzähltext).

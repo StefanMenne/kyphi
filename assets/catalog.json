@@ -4813,6 +4813,10 @@
      "file": "voices/martin/ein_felsbogen_uber_dem_meer.wav",
      "text": "Ein Felsbogen über dem Meer. Wind, Salz und Vögel."
     },
+    "ein_tor_uber_dem_meer": {
+     "file": "voices/martin/ein_tor_uber_dem_meer.wav",
+     "text": "Ein Tor über dem Meer. Wind, Salz und Vögel."
+    },
     "eine_felstreppe_nach_oben": {
      "file": "voices/martin/eine_felstreppe_nach_oben.wav",
      "text": "Eine Felstreppe nach oben."

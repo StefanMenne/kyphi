@@ -44,12 +44,12 @@ const ROOMS := {
 	"area_52_hall_rules": preload("res://game/rooms/area_52_hall_rules.gd"),
 	"area_52_control_room": preload("res://game/rooms/area_52_control_room.gd"),
 	"area_52_kessler_board": preload("res://game/rooms/area_52_kessler_board.gd"),
-	"area_52_trip_board": preload("res://game/rooms/area_52_trip_board.gd"),
 }
 ## Räume, die es nur noch in alten Spielständen gibt: Sie gehören jetzt zu einem anderen
 const MERGED_ROOMS := {"abc_rig_panel": "abc_chamber", "inner_earth_lift_hatch": "inner_earth_hydroponics", "inner_earth_slip_ring": "inner_earth_machine_room",
 	"inner_earth_time_chamber": "inner_earth_disc_hall",
-	"abc_safety_board": "abc_station", "abc_blast_plan": "abc_station", "abc_ledger": "abc_station", "abc_photo": "abc_manager_office"}
+	"abc_safety_board": "abc_station", "abc_blast_plan": "abc_station", "abc_ledger": "abc_station", "abc_photo": "abc_manager_office",
+	"area_52_trip_board": "area_52_station"}
 const SPEAKER_COLORS := {
 	"martin": Color("f4e8c8"),
 	"ackermann": Color("ffb59a"),

@@ -49,7 +49,7 @@ func _run() -> void:
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
 		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_manager_office": _check_abc_manager_office,
-		"abc_chamber": _check_abc_chamber, "workshop": _check_workshop,
+		"abc_chamber": _check_abc_chamber, "area_52_station": _check_area_52_station, "workshop": _check_workshop,
 		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -1056,6 +1056,45 @@ func _check_abc_manager_office() -> void:
 	await shot("abcb_photo")
 	expect(room.is_active("photo") and not room.is_active("brenner"), "Nahansicht des Fotos")
 	room.leave_close_up()
+	Game.reset()
+	main.in_game = true
+
+
+## Bahnhof von Area 52: Ansichten, Klickflächen, Nahansicht der Anzeige, Treppe, Kolonie fliegt auf und ist danach wieder weg
+func _check_area_52_station() -> void:
+	Game.set_flag("a52_arrived")
+	main._load_room("area_52_station", "train_cabin")
+	var room: Room3D = main.room
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52s_arrive")
+	for v in [["wide", 0.8, 7.0, -6.0, 0.0, 6.0], ["booth", -0.55, 3.1, 12.0, 4.0, 3.0], ["gate", 2.2, -1.1, -5.0, 6.0, 4.0],
+			["lock", -5.0, 6.2, 75.0, 0.0, 6.0], ["stairs", 6.3, 5.5, -10.0, 5.0, 5.0], ["down", 6.3, 5.0, 160.0, 12.0, 3.5],
+			["front", 0.0, 4.0, 175.0, 8.0, 6.0], ["high", 0.8, 6.0, 20.0, 40.0, 8.0], ["up", 2.2, 3.0, 0.0, -16.0, 4.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("a52s_" + v[0])
+		await _measure("Bahnhof Area 52 " + v[0])
+	for hid in ["train", "train_door", "board", "booth", "guard", "railing", "stairs"]:
+		await _check_clickable(hid)
+	await room.look_board()
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52s_near_board")
+	expect(room.in_close_up() and room.is_active("board") and not room.is_active("guard"), "Nahansicht der Fahrtenanzeige")
+	expect(Game.flag("trips_seen"), "Fahrtenanzeige gelesen")
+	room.leave_close_up()
+	main.player.position = room.floor_point(Vector3(0.8, 0, 7.0))
+	room.camera.view(-4.0, -6.0, 6.0)
+	room.camera.snap()
+	room._birds.rise()
+	expect(room._birds.multimesh.visible_instance_count == Seabirds.CIRCLING + Seabirds.COLONY, "Kolonie fliegt auf")
+	await get_tree().create_timer(3.5).timeout
+	await shot("a52s_birds")
+	await _measure("Bahnhof Area 52, Kolonie")
+	await get_tree().create_timer(Seabirds.RISE_TIME - 2.0).timeout
+	expect(room._birds.multimesh.visible_instance_count == Seabirds.CIRCLING, "Kolonie ist weg")
 	Game.reset()
 	main.in_game = true
 
