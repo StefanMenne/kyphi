@@ -495,25 +495,6 @@
     }
    }
   },
-  "area_52_bird_station": {
-   "name": "Area 52: Vogelwarte",
-   "background": "scenes/area_52_bird_station/background.png",
-   "size": [
-    2048,
-    768
-   ],
-   "layers": {
-    "strip_hanging": {
-     "name": "Leinenstreifen an der Leine",
-     "type": "state",
-     "file": "scenes/area_52_bird_station/sprites/strip_hanging.png",
-     "x": 1428,
-     "y": 298,
-     "w": 65,
-     "h": 180
-    }
-   }
-  },
   "area_52_guest_house": {
    "name": "Area 52: Gästehaus",
    "background": "scenes/area_52_guest_house/background.png",
@@ -567,24 +548,6 @@
   "area_52_tide_pool": {
    "name": "Area 52: Gezeitentümpel",
    "background": "scenes/area_52_tide_pool/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {}
-  },
-  "area_52_logbook": {
-   "name": "Area 52: Beobachtungsbuch",
-   "background": "scenes/area_52_logbook/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {}
-  },
-  "area_52_linen_strip": {
-   "name": "Area 52: Leinenstreifen",
-   "background": "scenes/area_52_linen_strip/background.png",
    "size": [
     1344,
     768
