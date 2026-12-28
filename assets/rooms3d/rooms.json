@@ -55,6 +55,10 @@
   "file": "apartment-v1.glb",
   "sha256": "9934a03cae7058ac20883a3fedcc5381fa1041f59f2ff59b45ebe192b3dd65f2"
  },
+ "area_52_cliff_path": {
+  "file": "area_52_cliff_path-v1.glb",
+  "sha256": "527e7079bdc1ea4c50c89c091a710adc0efd9733719365c8075c620abada007a"
+ },
  "area_52_station": {
   "file": "area_52_station-v1.glb",
   "sha256": "bf265cb371da61fb31f5db435792cb414a1df5a31e99ef11db81436212af19cf"

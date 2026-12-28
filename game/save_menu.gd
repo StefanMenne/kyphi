@@ -48,7 +48,6 @@ const PLACES := {
 	"area_52_guest_house": "Area 52, Gästehaus",
 	"area_52_summons": "Area 52, Vorladung",
 	"area_52_room_6": "Area 52, Zimmer 6",
-	"area_52_nest_box": "Area 52, Nistkasten",
 	"area_52_hall": "Area 52, Saal des Lichts",
 	"area_52_hall_rules": "Area 52, Saalordnung",
 	"area_52_control_room": "Area 52, Leitstand",

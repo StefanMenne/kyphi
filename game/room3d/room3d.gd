@@ -13,6 +13,9 @@ extends Room
 ## Klickflächen sind mindestens so groß (m)
 const MIN_CLICK := 0.09
 const DOOR_TIME := 0.9
+## So weit (m) reichen Klicks auf Hotspots mindestens und auf den Boden höchstens
+const CLICK_RANGE := 30.0
+const WALK_RANGE := 90.0
 const COLUMN_RADIUS := 0.68              # m, Schaft und etwas Abstand für die Kamera
 const HIGHLIGHT := Color(1.0, 0.9, 0.5, 0.22)
 
@@ -404,7 +407,7 @@ func walk_target(mouse: Vector2) -> Variant:
 	var dir := camera.ray(mouse)
 	var from := camera.global_position
 	var above := 0.0
-	while above < camera.far:
+	while above < minf(camera.far, WALK_RANGE):
 		var t := above + 0.1
 		if not _over_ground(from + dir * t):
 			for i in 6:
@@ -436,10 +439,13 @@ func hotspot_at(mouse: Vector2, through: Array[RID] = []) -> Variant:
 
 func _hit(mouse: Vector2, through: Array[RID]) -> Variant:
 	var from := camera.global_position
-	var q := PhysicsRayQueryParameters3D.create(from, from + camera.ray(mouse) * 30.0)
+	var q := PhysicsRayQueryParameters3D.create(from, from + camera.ray(mouse) * maxf(camera.far, CLICK_RANGE))
 	q.exclude = through
 	var hit := camera.get_world_3d().direct_space_state.intersect_ray(q)
 	if hit.is_empty():
+		return null
+	# Im Freien reichen Klickflächen auch unter die Erde (Schächte, Fundamente): dort liegt der Boden davor
+	if camera.ground.is_valid() and not _over_ground(hit["position"] + Vector3(0, 0.05, 0)):
 		return null
 	var hid: String = hit["collider"].get_meta("id")
 	return find_hotspot(hid) if is_active(hid) else null

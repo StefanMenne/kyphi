@@ -165,19 +165,20 @@ Feste Regeln, damit die Bilder zueinander passen:
 ## Räume
 
 Der Bahnhof ist in 3D gebaut: ägyptische Halle im Fels mit breitem Tor aufs Meer, der Posten als 3D-Figur im Glaskasten, die
-Fahrtenanzeige als Nahansicht darüber. Die übrigen Räume sind noch gemalt.
+Fahrtenanzeige als Nahansicht darüber. Auch der Klippenweg ist in 3D: ein Ausschnitt der Insel mit Gras im Wind, Meer und der
+sitzenden Kolonie, Kasten 12 als Nahansicht mit aufklappbarem Deckel. Die übrigen Räume sind noch gemalt; die im Freien
+bekommen Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets).
 
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
 | Bahnhof im Fels | `area_52_station` | 3D | – | – |
-| Klippenweg | `area_52_cliff_path` | 2688×768 | 2, scrollt | mittel, etwa 230 / 320 px |
+| Klippenweg | `area_52_cliff_path` | 3D | – | – |
 | Purpurbucht | `area_52_bay` | 2048×768 | 1,5, scrollt | mittel |
 | Vogelwarte | `area_52_bird_station` | 2048×768 | 1,5, scrollt | normal, etwa 300 / 500 px |
 | Gästehaus | `area_52_guest_house` | 2048×768 | 1,5, scrollt | normal |
 | Zimmer 6 | `area_52_room_6` | 1344×768 | 1 | normal |
 | Saal des Lichts | `area_52_hall` | 1344×768 | 1 | mittel |
 | Leitstand | `area_52_control_room` | 2048×768 | 1,5, scrollt | normal |
-| Nistkasten 12 (Nahansicht) | `area_52_nest_box` | 1344×768 | Vollbild | nicht zu sehen |
 | Gezeitentümpel (Nahansicht) | `area_52_tide_pool` | 1344×768 | Vollbild | nicht zu sehen |
 | Beobachtungsbuch (Vollbild) | `area_52_logbook` | 1344×768 | Vollbild | nicht zu sehen |
 | Leinenstreifen (Vollbild) | `area_52_linen_strip` | 1344×768 | Vollbild | nicht zu sehen |

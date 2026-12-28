@@ -49,7 +49,7 @@ func _run() -> void:
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
 		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_manager_office": _check_abc_manager_office,
-		"abc_chamber": _check_abc_chamber, "area_52_station": _check_area_52_station, "workshop": _check_workshop,
+		"abc_chamber": _check_abc_chamber, "area_52_station": _check_area_52_station, "area_52_cliff_path": _check_area_52_cliff_path, "workshop": _check_workshop,
 		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -1097,6 +1097,84 @@ func _check_area_52_station() -> void:
 	expect(room._birds.multimesh.visible_instance_count == Seabirds.CIRCLING, "Kolonie ist weg")
 	Game.reset()
 	main.in_game = true
+
+
+func _check_area_52_cliff_path() -> void:
+	main._load_room("area_52_cliff_path", "area_52_station")
+	var room: Room3D = main.room
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52c_arrive")
+	# Der Boden unter Martin ist das sichtbare Gelände
+	for p in [Vector2(6, 1), Vector2(21, 2), Vector2(27.4, -5.5), Vector2(41, -5.5), Vector2(40.5, -12.5)]:
+		expect(absf(room.ground(p) - _height_of_mesh(room, p)) < 0.03, "Höhe des Geländes bei %s" % p)
+	Game.set_flag("beacon_placed")
+	room.refresh()
+	for v in [["gate", 6.0, 0.4, 14.0, 4.0, 7.0], ["wall", 21.0, 0.2, 5.0, 5.0, 7.0], ["opening", 32.2, -1.0, -4.0, 6.0, 7.0], ["along", 16.0, 0.5, -60.0, 5.0, 7.0],
+			["west", 40.0, 0.4, 62.0, 6.0, 8.0], ["sea", 24.0, 2.0, 180.0, 5.0, 6.0], ["bay", 44.6, 0.6, -80.0, 22.0, 6.0], ["hut", 27.4, -6.0, 15.0, 6.0, 7.0],
+			["guest", 40.5, -13.0, -5.0, 5.0, 7.0], ["low", 21.0, 2.0, -20.0, -12.0, 5.0], ["high", 26.0, 1.0, 10.0, 45.0, 9.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("a52c_" + v[0])
+		await _measure("Klippenweg " + v[0])
+	for hid in ["tunnel", "gate", "reader", "wall", "box12", "colony", "hut", "opening", "hall_steps", "guest_house", "lighthouse", "bay_stairs"]:
+		await _check_clickable(hid)
+	# Klicks auf den Weg vor Brüstung und Treppe treffen den Weg, nicht deren unterirdische Klickflächen
+	for hid in ["opening", "hall_steps"]:
+		main.player.position = room.find_hotspot(hid)["walk"]
+		room.camera.view(0.0, 25.0, 6.0)
+		room.camera.snap()
+		await get_tree().physics_frame
+		for z in [-0.6, 0.0, 0.8]:
+			var on_path: Vector3 = room.floor_point(Vector3(room.find_hotspot(hid)["walk"].x + 0.9, 0, z))
+			expect(room.hotspot_at(room.camera.to_screen(on_path)) == null, "Weg vor %s bei z = %.1f" % [hid, z])
+	# Kasten 12: offen, Falle gestellt (zu), nach der Nacht (offen, Dose weg)
+	Game.set_flag("box12_open")
+	room.refresh()
+	await room.look_into_box()
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52c_near_box")
+	expect(room.in_close_up() and room.is_active("tin") and not room.is_active("box12"), "Nahansicht von Kasten 12")
+	for hid in ["nest", "egg", "tin", "lid"]:
+		var at: Vector3 = room._things[hid]["body"].global_transform * (room._things[hid]["body"].get_child(0).position)
+		if hid == "nest":
+			at += Vector3(0.0, 0.0, -0.12)      # in der Mitte liegen Ei und Dose
+		var hs = room.hotspot_at(room.camera.to_screen(at))
+		expect(hs != null and hs["id"] == hid, "%s im Kasten anklickbar" % hid)
+	Game.set_flag("tin_marked")
+	Game.set_flag("lid_purple")
+	room.refresh()
+	await get_tree().create_timer(0.2).timeout
+	await shot("a52c_near_closed")
+	expect(not room.is_active("tin"), "Deckel zu")
+	Game.set_flag("a52_night_done")
+	room.refresh()
+	await get_tree().create_timer(0.2).timeout
+	await shot("a52c_near_after")
+	room.leave_close_up()
+	expect(room.is_active("box12") and not room.is_active("lid"), "Nahansicht verlassen")
+	# Mondlicht (für die Nacht)
+	room.set_dark(true, 0.3)
+	room._island.set_night(true)
+	for v in [["night", 21.0, 0.2, 5.0, 5.0, 7.0], ["night_sky", 33.0, 1.0, -30.0, -6.0, 7.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("a52c_" + v[0])
+	Game.reset()
+	main.in_game = true
+
+
+## Höhe des Geländenetzes an (x, z)
+func _height_of_mesh(room: Room3D, p: Vector2) -> float:
+	for mi: MeshInstance3D in room._model.find_children("ground_*", "MeshInstance3D", true, false):
+		var hit = mi.mesh.generate_triangle_mesh().intersect_ray(Vector3(p.x, 50, p.y), Vector3.DOWN)
+		if not hit.is_empty():
+			return hit["position"].y
+	return INF
 
 
 ## Aus einem Nachbarraum: Das Modell ist bereit, bis Martin an der Tür ist, und das Bild stockt nicht. Weit weg wird

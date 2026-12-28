@@ -9,7 +9,7 @@ gebaut hat. Das Spiel erscheint in Teilen; in Arbeit ist **Teil 1: Der Zugang**.
 | Pfad | Inhalt | Im Repo |
 |---|---|---|
 | `concept/` | Story und Rätsel der gebauten Orte (`museum.md`, `antarctica.md`); Überblick und Ideen für die übrigen im Repo kyphi-assets (`concept/`) | ja |
-| `assets/` | Fertige Assets: Szenen-Hintergründe mit Ebenen (`scenes/`), Videos (`videos/`, Ogg Theora), Inventar-Icons (`items/`), Verb-Icons (`ui/`), Katalog, Übersicht (`overview.html`); `characters/martin3d/` aus kyphi-3d; `rooms3d/`: Liste der 3D-Räume, ihre GLBs lädt `run.sh` | ja (GLBs der Räume: Release `room-data`) |
+| `assets/` | Fertige Assets: Szenen-Hintergründe mit Ebenen (`scenes/`), Videos (`videos/`, Ogg Theora), Inventar-Icons (`items/`), Verb-Icons (`ui/`), Himmel über der Insel (`outdoor/`), Katalog, Übersicht (`overview.html`); `characters/martin3d/` aus kyphi-3d; `rooms3d/`: Liste der 3D-Räume, ihre GLBs lädt `run.sh` | ja (GLBs der Räume: Release `room-data`) |
 | `game/` | Spielcode (Godot 4.7, GDScript): `main.gd`, Oberfläche, Martin, Räume in `rooms/`, Basis der 3D-Räume in `room3d/` | ja |
 | `tools/` | `fetch_rooms.gd` lädt und prüft die GLBs der 3D-Räume | ja |
 | `tests/` | Automatischer Durchlauf der Handlung, Prüfläufe für 3D-Räume und Laufwege | ja |

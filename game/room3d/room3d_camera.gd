@@ -9,6 +9,7 @@ const CENTER := Vector2(672, 297)
 const FOCAL := 900.0                     # Brennweite in Pixeln
 const KEY_SPEED := 250.0                 # Pfeiltasten, entspricht Mausweg in Pixeln je Sekunde
 const LOOK_AT_Y := 1.15                  # Höhe des Blickpunkts an Martin
+const ABOVE_GROUND := 0.45               # m, im Freien
 const LIFT_TIME := 0.8                   # s bis der Blickpunkt in einer lifts-Zone oben ist
 
 var target: Node3D
@@ -21,6 +22,8 @@ var slopes: Array[Plane] = []
 ## Bereiche am Boden, in denen die Kamera über Martins Kopf hinweg nach oben blickt: [Rect2 (x, z), Höhe des
 ## Blickpunkts, höchste Neigung beim Betreten]
 var lifts: Array = []
+## Höhe des Geländes an (x, z), im Freien: die Kamera bleibt darüber
+var ground := Callable()
 var max_dist := 5.0
 var min_pitch := -5.0
 var max_pitch := 60.0
@@ -88,6 +91,8 @@ func _goal() -> Transform3D:
 	var b := Basis.from_euler(Vector3(deg_to_rad(-_pitch), deg_to_rad(_yaw), 0))
 	var look := target.position + Vector3(0, _look_y, 0)
 	var p := (look + b.z * (0.0 if first_person else _dist)).clamp(box.position, box.end)
+	if ground.is_valid():
+		p.y = maxf(p.y, ground.call(Vector2(p.x, p.z)) + ABOVE_GROUND)
 	for s in slopes:
 		p -= s.normal * maxf(s.distance_to(p), 0.0)
 	for s in solids:
