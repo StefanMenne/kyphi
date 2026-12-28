@@ -476,43 +476,6 @@
   }
  },
  "scenes": {
-  "area_52_cliff_path": {
-   "name": "Area 52: Klippenweg",
-   "background": "scenes/area_52_cliff_path/background.png",
-   "size": [
-    2688,
-    768
-   ],
-   "layers": {
-    "beacon_placed": {
-     "name": "Bake an der Lichtöffnung",
-     "type": "state",
-     "file": "scenes/area_52_cliff_path/sprites/beacon_placed.png",
-     "x": 1792,
-     "y": 435,
-     "w": 240,
-     "h": 291
-    },
-    "reader_green": {
-     "name": "Kartenleser grün",
-     "type": "state",
-     "file": "scenes/area_52_cliff_path/sprites/reader_green.png",
-     "x": 803,
-     "y": 408,
-     "w": 61,
-     "h": 71
-    },
-    "lid_purple": {
-     "name": "Deckel von Kasten 12 purpurn",
-     "type": "state",
-     "file": "scenes/area_52_cliff_path/sprites/lid_purple.png",
-     "x": 1381,
-     "y": 469,
-     "w": 31,
-     "h": 17
-    }
-   }
-  },
   "area_52_bay": {
    "name": "Area 52: Purpurbucht",
    "background": "scenes/area_52_bay/background.png",
@@ -600,43 +563,6 @@
     768
    ],
    "layers": {}
-  },
-  "area_52_nest_box": {
-   "name": "Area 52: Nistkasten 12",
-   "background": "scenes/area_52_nest_box/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "closed": {
-     "name": "Deckel zu",
-     "type": "state",
-     "file": "scenes/area_52_nest_box/sprites/closed.png",
-     "x": 0,
-     "y": 0,
-     "w": 1342,
-     "h": 706
-    },
-    "closed_purple": {
-     "name": "Deckel zu, purpurn",
-     "type": "state",
-     "file": "scenes/area_52_nest_box/sprites/closed_purple.png",
-     "x": 0,
-     "y": 0,
-     "w": 1342,
-     "h": 706
-    },
-    "tin_gone": {
-     "name": "Dose weg",
-     "type": "state",
-     "file": "scenes/area_52_nest_box/sprites/tin_gone.png",
-     "x": 361,
-     "y": 0,
-     "w": 956,
-     "h": 579
-    }
-   }
   },
   "area_52_tide_pool": {
    "name": "Area 52: Gezeitentümpel",
