@@ -513,15 +513,6 @@
     }
    }
   },
-  "area_52_station": {
-   "name": "Area 52: Bahnhof im Fels",
-   "background": "scenes/area_52_station/background.png",
-   "size": [
-    2688,
-    768
-   ],
-   "layers": {}
-  },
   "area_52_bay": {
    "name": "Area 52: Purpurbucht",
    "background": "scenes/area_52_bay/background.png",
@@ -606,15 +597,6 @@
    "background": "scenes/area_52_control_room/background.png",
    "size": [
     2048,
-    768
-   ],
-   "layers": {}
-  },
-  "area_52_trip_board": {
-   "name": "Area 52: Fahrtenanzeige",
-   "background": "scenes/area_52_trip_board/background.png",
-   "size": [
-    1344,
     768
    ],
    "layers": {}
