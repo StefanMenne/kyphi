@@ -489,15 +489,6 @@
     "light": "scenes/area_52_hall/background_light.png"
    }
   },
-  "area_52_control_room": {
-   "name": "Area 52: Leitstand",
-   "background": "scenes/area_52_control_room/background.png",
-   "size": [
-    2048,
-    768
-   ],
-   "layers": {}
-  },
   "area_52_hall_rules": {
    "name": "Area 52: Saalordnung",
    "background": "scenes/area_52_hall_rules/background.png",
@@ -506,25 +497,6 @@
     768
    ],
    "layers": {}
-  },
-  "area_52_kessler_board": {
-   "name": "Area 52: Tafel „Kessler-Ereignis“",
-   "background": "scenes/area_52_kessler_board/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {
-    "zero": {
-     "name": "Zählwerk auf 0",
-     "type": "state",
-     "file": "scenes/area_52_kessler_board/sprites/zero.png",
-     "x": 374,
-     "y": 279,
-     "w": 535,
-     "h": 198
-    }
-   }
   }
  },
  "characters": {
