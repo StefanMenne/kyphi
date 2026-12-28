@@ -7,6 +7,10 @@ const SKY := preload("res://assets/outdoor/island_sky.png")
 const SEA_Y := -14.0
 const SEA_RADIUS := 1400.0
 const FAR := 1800.0
+## Pflasterweg zur Vogelwarte wie in yard.py (WAY): halbe Breite, Höhe über dem Gelände (m)
+const WAY: PackedVector2Array = [Vector2(28.1, -4.6), Vector2(27.5, -6.9), Vector2(26.5, -9.2), Vector2(24.6, -11.0), Vector2(23.2, -12.4), Vector2(22.9, -13.65)]
+const WAY_HALF := 0.62
+const WAY_LIFT := 0.035
 ## Gras: Kantenlänge einer Kachel und Sichtweite (m)
 const TILE := 5.0
 const GRASS_RANGE := 24.0
@@ -37,8 +41,27 @@ func setup(room: Room3D) -> void:
 	room.add_child(self)
 
 
-## Höhe des Geländes an (x, z); außerhalb des Rasters gilt sein Rand
+## Höhe des Geländes samt Pflasterweg an (x, z)
 func height(p: Vector2) -> float:
+	return _terrain(p) + _way(p)
+
+
+func normal(p: Vector2) -> Vector3:
+	var d := 0.25
+	return Vector3(_terrain(p - Vector2(d, 0)) - _terrain(p + Vector2(d, 0)), 2.0 * d, _terrain(p - Vector2(0, d)) - _terrain(p + Vector2(0, d))).normalized()
+
+
+func _way(p: Vector2) -> float:
+	if absf(p.x - 25.5) > 3.6 or absf(p.y + 9.1) > 5.0:
+		return 0.0
+	var away := INF
+	for i in WAY.size() - 1:
+		away = minf(away, p.distance_to(Geometry2D.get_closest_point_to_segment(p, WAY[i], WAY[i + 1])))
+	return WAY_LIFT * (1.0 - smoothstep(WAY_HALF - 0.15, WAY_HALF, away))
+
+
+## Außerhalb des Rasters gilt sein Rand
+func _terrain(p: Vector2) -> float:
 	var cols := _heights.size() / _rows
 	var a := clampf((p.x - _x) / _step, 0.0, cols - 1.001)
 	var b := clampf((p.y - _z) / _step, 0.0, _rows - 1.001)

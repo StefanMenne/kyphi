@@ -49,7 +49,8 @@ func _run() -> void:
 		"inner_earth_air_shaft": _check_inner_earth_air_shaft, "inner_earth_disc_hall": _check_inner_earth_disc_hall,
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
 		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_manager_office": _check_abc_manager_office,
-		"abc_chamber": _check_abc_chamber, "area_52_station": _check_area_52_station, "area_52_cliff_path": _check_area_52_cliff_path, "workshop": _check_workshop,
+		"abc_chamber": _check_abc_chamber, "area_52_station": _check_area_52_station, "area_52_cliff_path": _check_area_52_cliff_path,
+		"area_52_bird_station": _check_area_52_bird_station, "workshop": _check_workshop,
 		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -1106,7 +1107,7 @@ func _check_area_52_cliff_path() -> void:
 	await shot("a52c_arrive")
 	# Der Boden unter Martin ist das sichtbare Gelände
 	for p in [Vector2(6, 1), Vector2(21, 2), Vector2(27.4, -5.5), Vector2(41, -5.5), Vector2(40.5, -12.5)]:
-		expect(absf(room.ground(p) - _height_of_mesh(room, p)) < 0.03, "Höhe des Geländes bei %s" % p)
+		expect(absf(room.ground(p) - _height_of_mesh(room, p)) < 0.05, "Höhe des Geländes bei %s" % p)
 	Game.set_flag("beacon_placed")
 	room.refresh()
 	for v in [["gate", 6.0, 0.4, 14.0, 4.0, 7.0], ["wall", 21.0, 0.2, 5.0, 5.0, 7.0], ["opening", 32.2, -1.0, -4.0, 6.0, 7.0], ["along", 16.0, 0.5, -60.0, 5.0, 7.0],
@@ -1130,6 +1131,18 @@ func _check_area_52_cliff_path() -> void:
 		for z in [-0.6, 0.0, 0.8]:
 			var on_path: Vector3 = room.floor_point(Vector3(room.find_hotspot(hid)["walk"].x + 0.9, 0, z))
 			expect(room.hotspot_at(room.camera.to_screen(on_path)) == null, "Weg vor %s bei z = %.1f" % [hid, z])
+	# Der Pflasterweg führt zur Vogelwarte, die Seeschwalben daneben decken ihn nicht zu
+	for from in [Vector2(27.4, -6.2), Vector2(28.0, -2.6), Vector2(24.0, 0.5)]:
+		main.player.position = room.floor_point(Vector3(from.x, 0, from.y))
+		room.camera.view(8.0, 8.0, 7.0)
+		room.camera.snap()
+		await get_tree().physics_frame
+		for q in [Vector2(28.0, -5.0), Vector2(27.5, -6.9), Vector2(27.0, -8.0), Vector2(26.5, -9.2)]:
+			var at := room.camera.to_screen(Vector3(q.x, room.ground(q), q.y))
+			var hs = room.hotspot_at(at)
+			print("Weg %s von %s: %s" % [q, from, hs["id"] if hs else "Boden"])
+			expect(hs == null or hs["id"] != "colony", "Seeschwalben verdecken den Weg bei %s" % q)
+		await shot("a52c_way_%d" % from.x)
 	# Kasten 12: offen, Falle gestellt (zu), nach der Nacht (offen, Dose weg)
 	Game.set_flag("box12_open")
 	room.refresh()
@@ -1164,6 +1177,63 @@ func _check_area_52_cliff_path() -> void:
 		room.camera.snap()
 		await get_tree().create_timer(0.3).timeout
 		await shot("a52c_" + v[0])
+	Game.reset()
+	main.in_game = true
+
+
+func _check_area_52_bird_station() -> void:
+	Game.set_flag("bird_station_seen")
+	main._load_room("area_52_bird_station", "area_52_cliff_path")
+	var room: Room3D = main.room
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52b_arrive")
+	for p in [Vector2(26.6, -8.6), Vector2(23, -13), Vector2(20, -11.5), Vector2(28.8, -12.5), Vector2(28.2, -9.2)]:
+		expect(absf(room.ground(p) - _height_of_mesh(room, p)) < 0.05, "Höhe des Geländes bei %s" % p)
+	for v in [["door", 22.9, -12.6, 10.0, 6.0, 5.0], ["bench", 23.9, -12.1, -25.0, 8.0, 3.2], ["line", 28.0, -13.2, -5.0, 3.0, 4.5], ["scope", 28.2, -9.2, -40.0, 8.0, 4.5],
+			["down", 23.5, -11.5, 200.0, 12.0, 6.0], ["west", 24.0, -11.0, 70.0, 6.0, 6.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("a52b_" + v[0])
+		await _measure("Vogelwarte " + v[0])
+	for hid in ["path", "bucket", "door", "bench", "logbook", "line", "scope", "feddersen"]:
+		await _check_clickable(hid)
+	# Nahansichten
+	Game.set_flag("logbook_seen")
+	await room._look_closely("logbook")
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52b_near_book")
+	expect(room.is_active("logbook") and not room.is_active("bench"), "Nahansicht des Buchs")
+	room.leave_close_up()
+	expect(not room.is_active("strip") and not room._node("tool_strip").visible, "ohne Leinenstreifen")
+	Game.set_flag("strip_developed")
+	await room._look_closely("strip")
+	room.refresh()
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52b_near_strip")
+	expect(room.is_active("strip") and room._node("tool_strip").visible, "Nahansicht des Streifens")
+	room.leave_close_up()
+	# Feddersen geht zu Kasten 12
+	main.player.position = room.find_hotspot("feddersen")["walk"]
+	room.camera.view(10.0, 8.0, 5.0)
+	Game.set_flag("box12_visit")
+	Engine.time_scale = 2.0
+	room.follow_feddersen()
+	for i in 4:
+		await get_tree().create_timer(1.6).timeout
+		if Game.room_id == room.id:
+			await shot("a52b_walk_%d" % i)
+	while Game.room_id != "area_52_cliff_path":
+		await get_tree().process_frame
+	for i in 5:
+		await get_tree().create_timer(1.4).timeout
+		await shot("a52b_box_%d" % i)
+	while main.room._feddersen or main.busy and Game.flag("box12_visit"):
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+	expect(Game.flag("box12_open") and not main.room.closed(), "Kasten 12 offen")
 	Game.reset()
 	main.in_game = true
 

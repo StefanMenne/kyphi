@@ -7,7 +7,7 @@ extends RefCounted
 ## trips_seen, logbook_seen: Fahrtenanzeige und Beobachtungsbuch gelesen; revision_unbooked: Posten gefragt
 ## summons_read: Vorladung gelesen
 ## medal_opened: Spatel in den Sprung der Medaille (Leinenstreifen); strip_developed: Schrift in der Sonne erschienen
-## box12_open: Feddersen hat Kasten 12 geöffnet; tin_marked: Saft auf der Ringdose, Deckel wieder zu; lid_purple:
+## box12_visit: Feddersen geht gerade mit Martin zu Kasten 12; box12_open: Er hat ihn geöffnet; tin_marked: Saft auf der Ringdose, Deckel wieder zu; lid_purple:
 ##   Saft auf den Deckel (Fehlversuch)
 ## shard_known: mit der Scherbe die richtige Schnecke erkannt
 ## mic_known: Rauchmelder als Mikrofon erkannt; bait_set: Köder diktiert
@@ -104,6 +104,7 @@ static func talk_feddersen() -> void:
 				await fed("Novizen sind Nummern. Ich kenne keine Nummern.")
 				await martin("Er hat Ihnen etwas hinterlassen. Auf Leinen, in Schneckensaft.")
 				await show_strip()
+				return
 			"Welche Schnecke färbt?":
 				Game.set_flag("snail_hint")
 				await fed("Unten in den Tümpeln. Ich melke sie und setze sie zurück. Welche? Die, die stinkt.")
@@ -137,19 +138,15 @@ static func scare_question() -> void:
 				await martin("Ein Vogelbuch und ein Fetzen Leinen. Damit überführt man keine Revisorin.")
 
 
+## Feddersen erkennt die Schrift und führt Martin zu Kasten 12; dort geht es weiter (area_52_cliff_path.gd)
 static func show_strip() -> void:
 	await Game.main.flush_gesture()
 	Game.set_flag("feddersen_met")
 	await fed("Zeigen Sie her.")
 	await fed("… Das ist Mats' Schrift. Der Junge hat einen Sommer bei mir geholfen. Ich habe ihm das Zeichnen beigebracht.")
 	await fed("Kasten 12. Die Sturmschwalbe brütet da. Der Vogel kennt mich. Kommen Sie.")
-	await Game.main.ui.fade_out(0.6)
-	Game.set_flag("box12_open")
-	await Game.wait(0.5)
-	await Game.main.ui.fade_in(0.6)
-	await Game.say("", "[Feddersen klappt an der Mauer den Deckel von Kasten 12 auf und geht zurück zu seiner Bank.]")
-	await fed("Ein Ei und eine Blechdose. Die Dose ist nicht vom Vogel.")
-	await martin("V. weiß nicht, dass es den sechsten Zünder gibt. Wenn V. ihn holt, ist er weg, und ich kann nie beweisen, wer ihn geholt hat.")
+	Game.set_flag("box12_visit")
+	await Game.main.room.follow_feddersen()
 
 
 ## Gegenstand an Feddersen geben; true, wenn er etwas damit anfängt

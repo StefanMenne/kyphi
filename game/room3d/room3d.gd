@@ -243,6 +243,37 @@ func add_click_area(node: MeshInstance3D, hid: String) -> StaticBody3D:
 	return body
 
 
+## Wie add_click_area, aber genau nach der Form des Netzes: flache oder schräge Teile, deren Quader zu viel verdeckt
+func add_click_shape(node: MeshInstance3D, hid: String) -> void:
+	_click_body(node, hid, [[node.mesh.create_trimesh_shape(), Vector3.ZERO]])
+
+
+## Klickfläche für verstreute Dinge (Vögel am Hang): je Feld der Größe cell (m) ein Quader um das, was dort steht
+func add_click_cells(node: MeshInstance3D, hid: String, cell: float) -> void:
+	var boxes := {}
+	for v in node.mesh.get_faces():
+		var key := Vector2i(floori(v.x / cell), floori(v.z / cell))
+		boxes[key] = (boxes[key] as AABB).expand(v) if boxes.has(key) else AABB(v, Vector3.ZERO)
+	var shapes := []
+	for b: AABB in boxes.values():
+		var box := BoxShape3D.new()
+		box.size = b.size.max(Vector3.ONE * MIN_CLICK)
+		shapes.append([box, b.get_center()])
+	_click_body(node, hid, shapes)
+
+
+## shapes: [Form, Mitte]
+func _click_body(node: MeshInstance3D, hid: String, shapes: Array) -> void:
+	var body := StaticBody3D.new()
+	body.set_meta("id", hid)
+	for s in shapes:
+		var shape := CollisionShape3D.new()
+		shape.shape = s[0]
+		shape.position = s[1]
+		body.add_child(shape)
+	node.add_child(body)
+
+
 func _node(n: String) -> MeshInstance3D:
 	return _model.find_child(n, true, false) as MeshInstance3D
 
@@ -318,6 +349,11 @@ func floor_point(p: Vector3) -> Vector3:
 ## Höhe des Bodens an (x, z), auf Treppen als Rampe; gilt auch neben der Lauffläche (Klicks auf den Boden)
 func ground(_p: Vector2) -> float:
 	return 0.0
+
+
+## Normale des Bodens an (x, z); nur im Gelände geneigt
+func ground_normal(_p: Vector2) -> Vector3:
+	return Vector3.UP
 
 
 ## Zahl der Stufen ab dem Fuß der Treppe (Kommazahl), NAN neben der Treppe

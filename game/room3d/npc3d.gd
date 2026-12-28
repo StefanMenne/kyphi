@@ -36,6 +36,8 @@ var parts := {}
 var body := StaticBody3D.new()
 
 var _room: Room3D
+## m über dem Boden des Raums (Stuhl auf einem Podest)
+var _lift := 0.0
 var _anim: AnimationPlayer
 var _mouth: Mouth3D
 var _hold: ArmPose
@@ -44,6 +46,8 @@ var _lift_in := 6.0
 var _lifting: Tween
 var _home := 0.0
 var _want := 0.0
+## geht gerade (walk)
+var walking := false
 ## steht auf, setzt sich oder geht: _process() wählt keine Animation
 var _acting := false
 var _shape := CollisionShape3D.new()
@@ -78,7 +82,7 @@ func _init(glb: String, room: Room3D, size := 1.0) -> void:
 		else:
 			_hold = arm
 	figure.free()
-	add_child(SoftShadow.new(skel, func(_p: Vector2) -> float: return position.y))
+	add_child(SoftShadow.new(skel, func(p: Vector2) -> float: return room.ground(p) + _lift, func(p: Vector2) -> Vector3: return room.ground_normal(p)))
 	for a in [IDLE, TALK, SIT_IDLE, SIT_TALK, Martin3D.WALK]:
 		_anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	for a: String in SIT_TIMES:
@@ -93,6 +97,7 @@ func _init(glb: String, room: Room3D, size := 1.0) -> void:
 ## Platz und Blickrichtung (Grad), zu der die Figur nach einem Gespräch zurückkehrt
 func place(p: Vector3, yaw: float) -> void:
 	position = p
+	_lift = p.y - _room.ground(Vector2(p.x, p.z))
 	_home = deg_to_rad(yaw)
 	_want = _home
 	rotation.y = _home
@@ -125,24 +130,41 @@ func set_resting(anim: String) -> void:
 	_fit_body()
 
 
-## Geht über die Punkte (x, z), bleibt dort mit Blickrichtung yaw (Grad) stehen; der neue Platz der Figur
+## Geht über die Punkte (x, z) auf dem Boden des Raums, bleibt dort mit Blickrichtung yaw (Grad) stehen; der neue Platz der Figur
 func walk(points: PackedVector2Array, yaw: float) -> void:
+	var at := Vector2(position.x, position.z)
 	if Game.fast:
-		var end := points[-1]
-		place(Vector3(end.x, position.y, end.y), yaw)
+		at = points[-1]
+		place(Vector3(at.x, _room.ground(at) + _lift, at.y), yaw)
 		return
 	_acting = true
+	walking = true
 	_anim.play(Martin3D.WALK, 0.3)
 	var speed := Martin3D.walk_speed()
 	for p in points:
-		var goal := Vector3(p.x, position.y, p.y)
-		while position.distance_to(goal) > 0.01:
-			turn_to(goal)
+		while at.distance_to(p) > 0.01:
+			turn_to(Vector3(p.x, 0, p.y))
 			var k := clampf(cos(angle_difference(rotation.y, _want)), 0.0, 1.0)
-			position = position.move_toward(goal, speed * k * get_process_delta_time())
+			at = at.move_toward(p, speed * k * get_process_delta_time())
+			position = Vector3(at.x, _room.ground(at) + _lift, at.y)
 			await get_tree().process_frame
 	_home = deg_to_rad(yaw)
 	_want = _home
+	_acting = false
+	walking = false
+
+
+## Einmal-Bewegung aus martin.glb an Ort und Stelle; at_contact läuft, wenn die Hand am Ziel ist
+func act(a: String, at_contact: Callable) -> void:
+	if Game.fast:
+		at_contact.call()
+		return
+	_acting = true
+	_anim.play(a, 0.25)
+	var length := _anim.get_animation(a).length
+	await get_tree().create_timer(length * Martin3D.CONTACT).timeout
+	at_contact.call()
+	await get_tree().create_timer(length * (1.0 - Martin3D.CONTACT)).timeout
 	_acting = false
 
 

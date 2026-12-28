@@ -43,8 +43,6 @@ const PLACES := {
 	"area_52_bay": "Area 52, Purpurbucht",
 	"area_52_tide_pool": "Area 52, Gezeitentümpel",
 	"area_52_bird_station": "Area 52, Vogelwarte",
-	"area_52_logbook": "Area 52, Beobachtungsbuch",
-	"area_52_linen_strip": "Area 52, Leinenstreifen",
 	"area_52_guest_house": "Area 52, Gästehaus",
 	"area_52_summons": "Area 52, Vorladung",
 	"area_52_room_6": "Area 52, Zimmer 6",

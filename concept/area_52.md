@@ -158,7 +158,7 @@ Feste Regeln, damit die Bilder zueinander passen:
 - **Leuchtturm:** weiß mit einem roten Band und schwarzer Laterne, auf dem Klippenweg und in den Fenstern von
   Gästehaus und Zimmer 6 derselbe.
 - **Lichtöffnung:** auf dem Klippenweg eine runde gemauerte Brüstung, im Saal dieselbe runde Öffnung in der Decke.
-- **Schrift:** Alle Vollbilder mit Text (Beobachtungsbuch, Vorladung, Saalordnung,
+- **Schrift:** Alle Vollbilder und Nahansichten mit Text (Beobachtungsbuch, Vorladung, Saalordnung,
   Leinenstreifen) sind leere Flächen; die Schrift setzt das Spiel. Im Bild stehen nur die „12“ am Nistkasten und
   die Tafel im Leitstand.
 
@@ -166,7 +166,8 @@ Feste Regeln, damit die Bilder zueinander passen:
 
 Der Bahnhof ist in 3D gebaut: ägyptische Halle im Fels mit breitem Tor aufs Meer, der Posten als 3D-Figur im Glaskasten, die
 Fahrtenanzeige als Nahansicht darüber. Auch der Klippenweg ist in 3D: ein Ausschnitt der Insel mit Gras im Wind, Meer und der
-sitzenden Kolonie, Kasten 12 als Nahansicht mit aufklappbarem Deckel. Die übrigen Räume sind noch gemalt; die im Freien
+sitzenden Kolonie, Kasten 12 als Nahansicht mit aufklappbarem Deckel. Die Vogelwarte ist in 3D der Hof an der Hütte auf derselben
+Insel, Buch und Leinenstreifen sind Nahansichten, Feddersen sitzt auf der Bank und führt Martin zu Kasten 12. Die übrigen Räume sind noch gemalt; die im Freien
 bekommen Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets).
 
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
@@ -174,14 +175,12 @@ bekommen Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets)
 | Bahnhof im Fels | `area_52_station` | 3D | – | – |
 | Klippenweg | `area_52_cliff_path` | 3D | – | – |
 | Purpurbucht | `area_52_bay` | 2048×768 | 1,5, scrollt | mittel |
-| Vogelwarte | `area_52_bird_station` | 2048×768 | 1,5, scrollt | normal, etwa 300 / 500 px |
+| Vogelwarte | `area_52_bird_station` | 3D | – | – |
 | Gästehaus | `area_52_guest_house` | 2048×768 | 1,5, scrollt | normal |
 | Zimmer 6 | `area_52_room_6` | 1344×768 | 1 | normal |
 | Saal des Lichts | `area_52_hall` | 1344×768 | 1 | mittel |
 | Leitstand | `area_52_control_room` | 2048×768 | 1,5, scrollt | normal |
 | Gezeitentümpel (Nahansicht) | `area_52_tide_pool` | 1344×768 | Vollbild | nicht zu sehen |
-| Beobachtungsbuch (Vollbild) | `area_52_logbook` | 1344×768 | Vollbild | nicht zu sehen |
-| Leinenstreifen (Vollbild) | `area_52_linen_strip` | 1344×768 | Vollbild | nicht zu sehen |
 | Vorladung (Vollbild) | `area_52_summons` | 1344×768 | Vollbild | nicht zu sehen |
 | Saalordnung (Vollbild) | `area_52_hall_rules` | 1344×768 | Vollbild | nicht zu sehen |
 | Tafel „Kessler-Ereignis“ (Nahansicht) | `area_52_kessler_board` | 1344×768 | Vollbild | nicht zu sehen |
@@ -204,7 +203,7 @@ hinauf zum Klippenweg. Das Tageslicht fällt durch den Bogen auf den Bahnsteig u
 |---|---|
 | Zug in der Schleuse | Ein- und Aussteigen. Bei der ersten Ankunft fliegen draußen Hunderte Seeschwalben auf (kurze Sequenz). |
 | Posten im Glaskasten | Reden. Sieht auf die Karte: „Schwarz. Weiter. – 666? Für Sie hängt was im Gästehaus.“ Später: Frage nach Zügen ohne Eintrag. |
-| Fahrtenanzeige | Vollbild: alle Fahrten der letzten 60 Tage mit Datum, Uhrzeit und Kartennummer. Letzte Zeile: „14:10 an 666“. |
+| Fahrtenanzeige | Nahansicht: alle Fahrten der letzten 60 Tage mit Datum, Uhrzeit und Kartennummer. Letzte Zeile: „14:10 an 666“. |
 | Ausgang | Klippenweg |
 
 ### 2. Klippenweg (scrollend)
@@ -250,15 +249,15 @@ seiner Mitte die Zielbake auf dem Dreibein; rechts am Wasser der Gezeitentümpel
 
 Außen: Hütte, Bank, Wäscheleine in der Sonne.
 
-Anderthalb Bildschirme, Martin ist normal groß; die Hütte bleibt zu. Von links nach rechts: der Pfad vom
-Klippenweg (linker Bildrand); die Hütte, ihre Front frontal, links der Tür der Eimer, rechts der Tür die Bank mit
-dem aufgeschlagenen Buch (Feddersens Platz); die Wäscheleine von der Hüttenecke zu einem Pfosten, fünf Stücke in
-der Sonne, das erste noch nass; ganz rechts das Spektiv auf dem Stativ, auf den Hang mit der Kolonie gerichtet.
+Ein Pflasterweg führt vom Klippenweg herauf; die Hütte bleibt zu. An ihrer Front links der Tür Treibholz und der
+Eimer, rechts die Bank mit dem aufgeschlagenen Buch, daneben sitzt Feddersen. Die Wäscheleine reicht von der
+Hüttenecke zu einem Pfosten, fünf Stücke in der Sonne, das erste noch nass; eine Trockenmauer fasst den Hof ein.
+Am Weg steht das Spektiv auf dem Stativ, auf den Hang mit der Kolonie gerichtet.
 
 | Objekt | Aktion |
 |---|---|
 | Feddersen | Reden, Gegenstände zeigen. |
-| Beobachtungsbuch auf der Bank | Vollbild: Vierzig Jahre Einträge, jeden Tag mit Uhrzeit. Spalte „Störung: Kolonie fliegt auf“, am Rand: „Ursache? Die Falken sind es nicht.“ |
+| Beobachtungsbuch auf der Bank | Nahansicht: Vierzig Jahre Einträge, jeden Tag mit Uhrzeit. Spalte „Störung: Kolonie fliegt auf“, am Rand: „Ursache? Die Falken sind es nicht.“ |
 | Spektiv | Durchsehen: die Kolonie. Kulisse. |
 | Wäscheleine | Ansehen: „Jedes Stück hat ein F. Auf dem nassen Hemd ist es grün, daneben blau, auf den trockenen purpurn.“ Leinenstreifen benutzen. |
 | Eimer | Ansehen: leer. „Stinkt nach Knoblauch.“ |
@@ -355,7 +354,7 @@ Die Medaille ist eine Kapsel: Jeder Novize trägt darin eine Prise Kyphi.
    - **UV-Lampe:** „Die Flecken werden grün. Langsam. Und dabei bleibt es. Die Lampe ist zu schwach.“
 4. **Hinweise** auf der Insel: Der Eimer an der Vogelwarte stinkt genauso nach Knoblauch. An der Wäscheleine sind
    Feddersens Zeichen je nach Trockenzeit grün, blau oder purpurn.
-5. **Lösung:** den Leinenstreifen an die **Wäscheleine** in die Sonne hängen. Vollbild: Die Schrift erscheint,
+5. **Lösung:** den Leinenstreifen an die **Wäscheleine** in die Sonne hängen. Nahansicht: Die Schrift erscheint,
    erst grün, dann blau, dann purpurn.
 
 > „Sechs geholt für V. Fünf gegeben. Der sechste liegt bei der Sturmschwalbe, Kasten 12. Wenn ich falle, war es
@@ -630,7 +629,8 @@ Einzige Freiheit: dass der Saft auf der Dose im feuchten Kasten stundenlang abf�
 
 - Ankunft: Die Seeschwalben fliegen vor dem Tor auf (in 3D, kein Video mehr).
 - Videos: die Nacht, das Licht fällt in den Saal, die Hand wird purpurn.
-- Vollbilder: Fahrtenanzeige, Beobachtungsbuch, Vorladung, Saalordnung, Leinenstreifen (Schrift erscheint).
+- Nahansichten in 3D: Fahrtenanzeige, Beobachtungsbuch, Leinenstreifen (Schrift erscheint), Kasten 12.
+- Vollbilder: Vorladung, Saalordnung.
 - Alle Außenräume gibt es nur bei Tag. Die Nacht ist eine Sequenz, die Anhörung spielt im Saal.
 
 ## Folgen für andere Orte
@@ -686,7 +686,7 @@ Die früher offenen Punkte sind so entschieden:
 ## Im Spiel (game/rooms/area_52_*.gd, gemeinsamer Zustand in game/rooms/area_52.gd)
 
 - Der Posten lässt Martin nur mit schwarzer (oder purpurner) Karte die Treppe hinauf.
-- Der Leinenstreifen entsteht mit Spatel und Medaille; an der Wäscheleine öffnet sich das Vollbild, in dem die
+- Der Leinenstreifen entsteht mit Spatel und Medaille; an der Wäscheleine öffnet sich die Nahansicht, in der die
   Schrift grün, blau und purpurn erscheint.
 - Feddersen öffnet Kasten 12, sobald er den beschriebenen Streifen sieht; die Abschrift gibt er nach der Antwort
   „Der Zug.“ (Frage erst nach dem Beobachtungsbuch).

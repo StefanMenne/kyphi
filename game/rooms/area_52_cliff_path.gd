@@ -16,6 +16,13 @@ const BOX_VIEW := [Vector3(0, 0.86, 0.40), Vector3(0, 0.15, 0.04)]
 ## Der offene Deckel ist ein eigenes, im offenen Zustand eingebranntes Teil; der geschlossene dreht sich nur beim Zuklappen
 const LID_OPEN := -104.0
 const LID_TIME := 0.7
+## Feddersen öffnet Kasten 12: sein Modell, sein Platz und der von Martin (x, z), sein Weg zurück zur Vogelwarte
+const FEDDERSEN := "res://assets/characters/feddersen3d/feddersen.glb"
+const FEDDERSEN_AT := Vector2(BOX.x, -2.72)
+const MARTIN_AT := Vector2(22.75, -2.35)
+const WAY_BACK: PackedVector2Array = [Vector2(21.9, -1.9), Vector2(23.6, -1.5), Vector2(27.6, -2.3), Vector2(28.1, -4.6), Vector2(27.4, -7.0)]
+## m, Felder der Klickfläche der Seeschwalben
+const COLONY_CELL := 0.6
 const PURPLE := Color(0.62, 0.20, 0.72)
 ## Hotspots nur in der Nahansicht
 const INSIDE: Array[String] = ["nest", "egg", "tin", "lid"]
@@ -24,6 +31,8 @@ const LED := {false: Color(1.0, 0.10, 0.06), true: Color(0.15, 1.0, 0.25)}
 var _island := Island.new()
 var _birds := Seabirds.new()
 var _led := StandardMaterial3D.new()
+## nur solange er Kasten 12 zeigt, sonst null
+var _feddersen: Npc3D
 
 
 func build() -> void:
@@ -83,7 +92,15 @@ func build() -> void:
 	set_verbs({"tunnel": "go", "hut": "go", "hall_steps": "go", "guest_house": "go", "lighthouse": "go", "bay_stairs": "go"})
 	for part: String in ["boxes_left", "boxes_right", "wall_near"]:
 		add_click_area(_node(part), "wall")
-	add_click_area(_node("colony_east"), "colony")
+	for part: String in ["colony", "colony_east"]:
+		add_click_cells(_node(part), "colony", COLONY_CELL)
+	for part: String in ["path", "yard_path"]:
+		add_click_shape(_node(part), "hut")
+	add_click_area(_node("door"), "hut")
+	show_part("tool_strip", false)
+	if Game.flag("box12_visit"):
+		_feddersen = add_npc3d("feddersen", FEDDERSEN, _at(FEDDERSEN_AT), 180.0)
+		_feddersen.body.collision_layer = 0
 	containers = ["nest", "wall"]
 
 
@@ -95,12 +112,17 @@ func ground(p: Vector2) -> float:
 	return LANDING_Y if LANDING.has_point(p) else _island.height(p)
 
 
+func ground_normal(p: Vector2) -> Vector3:
+	return Vector3.UP if LANDING.has_point(p) else _island.normal(p)
+
+
 ## Deckel zu: vor Feddersens Besuch und nach der Falle bis zur Nacht
 func closed() -> bool:
 	return not Game.flag("box12_open") or (Game.flag("tin_marked") and not Game.flag("a52_night_done"))
 
 
 func refresh() -> void:
+	(_things["colony"]["body"] as StaticBody3D).collision_layer = 0      # der Quader über dem ganzen Hang; es gelten die Felder
 	show_part("tool_beacon", Game.flag("beacon_placed"))
 	show_part("shadow_beacon", Game.flag("beacon_placed"))
 	_led.albedo_color = LED[Game.flag("reader_green")]
@@ -139,6 +161,11 @@ func place_player(from: String, pos = null) -> void:
 			camera.view(8.0, 8.0, 7.0)
 		"area_52_hall":
 			camera.view(10.0, 7.0, 7.0)
+	if _feddersen:
+		var player: Martin3D = Game.main.player
+		player.position = _at(MARTIN_AT)
+		player.face(BOX, true)
+		camera.view(-20.0, 9.0, 4.4)
 	camera.snap()
 
 
@@ -149,6 +176,8 @@ func display_name(hs: Dictionary) -> String:
 
 
 func on_enter(_from: String) -> void:
+	if _feddersen:
+		await _show_box12()
 	if not Game.flag("cliff_path_seen"):
 		Game.set_flag("cliff_path_seen")
 		await say("Eine Felseninsel. Vogelschutzgebiet, Betreten verboten. Und ein Leuchtturm, der nicht mehr leuchtet.")
@@ -282,6 +311,26 @@ func use_item(hid: String, item: String) -> void:
 			await say("Das gehört nicht in einen Nistkasten.")
 		_:
 			await super(hid, item)
+
+
+## Feddersen klappt den Deckel auf und geht zurück zu seiner Bank
+func _show_box12() -> void:
+	await Game.wait(0.6)
+	await _feddersen.act(Player3D.GESTURES["hip"], func():
+		if not Game.fast:
+			create_tween().set_trans(Tween.TRANS_SINE).tween_property(_node("tool_lid"), "rotation:x", deg_to_rad(LID_OPEN), LID_TIME))
+	Game.set_flag("box12_open")
+	Game.set_flag("box12_visit", false)
+	refresh()
+	_feddersen.turn_to(Game.main.player.position)
+	await Game.say("feddersen", "Ein Ei und eine Blechdose. Die Dose ist nicht vom Vogel.")
+	_feddersen.walk(WAY_BACK, 180.0)
+	await say("V. weiß nicht, dass es den sechsten Zünder gibt. Wenn V. ihn holt, ist er weg, und ich kann nie beweisen, wer ihn geholt hat.")
+	while _feddersen.walking:
+		await get_tree().process_frame
+	npcs.erase("feddersen")
+	_feddersen.queue_free()
+	_feddersen = null
 
 
 func use_box12() -> void:

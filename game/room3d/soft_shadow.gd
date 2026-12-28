@@ -10,6 +10,7 @@ const FOOT_LIFT := 0.22     # m über dem Boden: ab hier ist der Fußschatten we
 
 var _skel: Skeleton3D
 var _ground: Callable       # Höhe des Bodens an (x, z)
+var _normal: Callable       # Normale des Bodens an (x, z)
 var _hip := -1
 var _feet: Array[int] = []
 var _toes: Array[int] = []
@@ -18,9 +19,10 @@ var _body: MeshInstance3D
 var _foot: Array[MeshInstance3D] = []
 
 
-func _init(skel: Skeleton3D, ground: Callable) -> void:
+func _init(skel: Skeleton3D, ground: Callable, normal: Callable) -> void:
 	_skel = skel
 	_ground = ground
+	_normal = normal
 	_skel.skeleton_updated.connect(_update)
 	_hip = _skel.find_bone("DEF-spine")
 	var tex := _blob_texture()
@@ -37,19 +39,21 @@ func _update() -> void:
 	if not is_inside_tree():     # beim Raumwechsel
 		return
 	var hip := _bone(_hip)
-	_body.global_position = _on_ground(hip, Y)
+	_lay(_body, hip, Y, 0.0)
 	_fade(_body, BODY_ALPHA)
 	for i in 2:
 		var heel := _bone(_feet[i])
 		var toe := _bone(_toes[i])
 		var mid := (heel + toe) / 2.0
-		_foot[i].global_position = _on_ground(mid, Y + 0.001)
-		_foot[i].global_rotation = Vector3(0, atan2(toe.x - heel.x, toe.z - heel.z), 0)
+		_lay(_foot[i], mid, Y + 0.001, atan2(toe.x - heel.x, toe.z - heel.z))
 		_fade(_foot[i], FOOT_ALPHA * clampf(1.0 - (heel.y - _ground.call(Vector2(heel.x, heel.z)) - _rest) / FOOT_LIFT, 0.0, 1.0))
 
 
-func _on_ground(p: Vector3, over: float) -> Vector3:
-	return Vector3(p.x, _ground.call(Vector2(p.x, p.z)) + over, p.z)
+## Legt den Fleck unter p flach auf den Boden, im Gelände geneigt; yaw: Drehung (rad)
+func _lay(mi: MeshInstance3D, p: Vector3, over: float, yaw: float) -> void:
+	var at := Vector2(p.x, p.z)
+	var up: Vector3 = _normal.call(at)
+	mi.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, up)) * Basis(Vector3.UP, yaw), Vector3(p.x, _ground.call(at), p.z) + up * over)
 
 
 func _bone(i: int) -> Vector3:
