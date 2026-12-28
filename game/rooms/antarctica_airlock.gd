@@ -38,6 +38,10 @@ func build() -> void:
 	hotspot("raincoat", "Spind mit Regenjacke")
 	hotspot("suit", "Kälteanzug im Spind")
 	hotspot("locker", "Großer Schrank")
+	add_parts("gate", ["gate_frame", "tool_gate_ice"])
+	add_parts("platform_door", ["platform_frame"])
+	for hid in ["cabinet", "raincoat", "suit"]:
+		add_niche(hid)
 	set_verbs({"platform_door": "go", "gate": "go"})
 
 

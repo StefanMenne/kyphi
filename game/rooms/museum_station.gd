@@ -43,6 +43,8 @@ func build() -> void:
 	hotspot("side_door", "Panzertor")
 	hotspot("train", "Zug in der Schleuse")
 	hotspot("train_door", "Offene Zugtür", "none")
+	add_parts("elevator", ["lift_1", "lift_2"])
+	add_parts("train_door", ["leaf_left", "leaf_right"])
 	set_verbs({"train_door": "go"})
 
 

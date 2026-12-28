@@ -41,6 +41,9 @@ func build() -> void:
 		set_verbs({item: "take"})
 	hotspot("lobby_door", "Tür zur Lobby", "hip")
 	hotspot("altar_door", "Tür zum Altarraum", "hip")
+	add_parts("bench", ["bench_props", "under_bench"])
+	for hid in ["shelf", "pegboard"]:
+		add_niche(hid)
 	set_verbs({"lobby_door": "go", "altar_door": "go"})
 
 

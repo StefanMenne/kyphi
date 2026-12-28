@@ -4,6 +4,9 @@ render_mode unshaded, shadows_disabled, fog_disabled;
 
 uniform sampler2D waves : filter_linear_mipmap, repeat_enable;     // Rauschen als Normalenkarte
 uniform float night = 0.0;
+// Brandung (island.gd: add_surf): Land weiß, zum Ufer hin weich; Ursprung und Größe in m
+uniform sampler2D shore : filter_linear, repeat_disable, hint_default_black;
+uniform vec4 shore_area = vec4(0.0, 0.0, 1.0, 1.0);
 
 varying vec3 world;
 
@@ -26,5 +29,15 @@ void fragment() {
 	vec3 deep = mix(vec3(0.012, 0.085, 0.115), vec3(0.03, 0.18, 0.21), clamp(0.5 + 1.6 * slope.y, 0.0, 1.0));
 	vec3 c = mix(deep, sky, mirror * 0.65);
 	c = mix(c, vec3(0.075, 0.205, 0.275), smoothstep(80.0, 700.0, far));
+	vec2 s = (p - shore_area.xy) / shore_area.zw;
+	if (all(greaterThan(s, vec2(0.0))) && all(lessThan(s, vec2(1.0)))) {
+		float near = texture(shore, s).r;
+		near *= smoothstep(0.0, 0.08, min(min(s.x, s.y), min(1.0 - s.x, 1.0 - s.y)));
+		float lace = texture(waves, p / 5.0 + TIME * vec2(0.012, -0.009)).x + texture(waves, p.yx / 2.3 - TIME * vec2(0.01, 0.014)).y - 1.0;
+		// Schaumkämme laufen auf das Ufer zu, davor bleibt ein Teppich aus Schaum
+		float crest = smoothstep(0.55, 1.0, sin(near * 26.0 - TIME * 0.8 + big.x * 5.0 + big.y * 4.0));
+		float foam = crest * smoothstep(0.03, 0.18, near) * smoothstep(-0.10, 0.25, lace) + smoothstep(0.32, 0.62, near + lace * 0.7);
+		c = mix(c, vec3(0.86, 0.91, 0.92), clamp(foam, 0.0, 1.0) * 0.85);
+	}
 	ALBEDO = mix(c, c * vec3(0.045, 0.075, 0.13), night);
 }

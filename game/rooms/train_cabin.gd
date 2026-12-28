@@ -57,6 +57,7 @@ func build() -> void:
 	hotspot("cabin_door", "Tür zum Bahnsteig", "none")
 	hotspot("seats", "Sitze", "none")
 	hotspot("seats2", "Sitze", "none")
+	add_parts("cabin_door", ["leaf_1", "leaf_2"])
 	var verbs := {"cabin_door": "go"}
 	for sid in STATIONS:
 		verbs["st_" + sid] = "go"

@@ -5,6 +5,8 @@ extends Node
 ## Raum belegt etwa 60 MB Grafikspeicher.
 
 var _loading: Array[String] = []
+## Pfad -> [Modell, Auftrag]: geladen, die Dreiecke für die Klicks (RoomPicker) werden noch aufbereitet
+var _meshing := {}
 ## Pfad -> geladenes Modell; solange es hier steht, liefert load() es sofort
 var _ready_models := {}
 var _wanted: Array[String] = []
@@ -34,9 +36,36 @@ func wait_for(path: String) -> void:
 
 func _process(_dt: float) -> void:
 	for path: String in _loading.duplicate():
-		if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		if not _meshing.has(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			continue
+		if not _meshing.has(path):
+			var loaded := ResourceLoader.load_threaded_get(path) as PackedScene
+			_meshing[path] = [loaded, WorkerThreadPool.add_task(_prepare_clicks.bind(loaded))]
+			continue
+		if not WorkerThreadPool.is_task_completed(_meshing[path][1]):
+			continue
+		WorkerThreadPool.wait_for_task_completion(_meshing[path][1])
+		var model: PackedScene = _meshing[path][0]
+		_meshing.erase(path)
 		_loading.erase(path)
-		var model := ResourceLoader.load_threaded_get(path)
 		if model and path in _wanted:
 			_ready_models[path] = model
+
+
+## Suchbäume für die Klicks aus den Dreiecken, die der Import neben die Netze legt (tools/room_import.gd). Läuft in einem
+## anderen Thread: nichts von der Grafikkarte lesen, das stürzt ab.
+func _prepare_clicks(model: PackedScene) -> void:
+	if model == null:
+		return
+	var state := model.get_state()
+	for i in state.get_node_count():
+		var mesh: Mesh
+		var faces := PackedVector3Array()
+		for k in state.get_node_property_count(i):
+			match state.get_node_property_name(i, k):
+				&"mesh":
+					mesh = state.get_node_property_value(i, k)
+				&"metadata/faces":
+					faces = state.get_node_property_value(i, k)
+		if mesh and not faces.is_empty():
+			RoomPicker.prepare(mesh, faces)

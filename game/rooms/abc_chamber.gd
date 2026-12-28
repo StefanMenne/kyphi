@@ -69,7 +69,6 @@ func build() -> void:
 		"pump": Vector2(-0.10, 2.75), "wagon": Vector2(2.2, 3.5), "rig_panel": Vector2(1.1, 3.5), "tank": Vector2(1.1, 3.5), "hose": Vector2(1.1, 3.5),
 		"couplings": Vector2(1.1, 3.5), "boom": Vector2(3.7, 3.6), "mirko": Vector2(4.3, 4.65), "beam": Vector2(5.5, 4.65), "wires": Vector2(5.0, 4.95),
 		"rubble_right": Vector2(5.5, 6.3)}
-	containers = ["wagon"]
 	mirror_in_floor(["puddles"], 0.62, ["floor_left", "floor_mid", "floor_right", "rails", "gravel"])
 	martin_light(Vector3(-35, 70, 0), 0.45, Color(1.0, 0.86, 0.66))
 	martin_light(Vector3(-50, -60, 0), 0.3, Color(0.75, 0.85, 1.0))
@@ -102,9 +101,11 @@ func build() -> void:
 	hotspot("beam", "Stahlträger")
 	hotspot("rubble_right", "Bruch")
 	set_verbs({"brenner": "talk", "mirko": "talk", "phone": "talk", "bucket_water": "take", "timbers": "take", "bomb": "go", "rig_panel": "go"})
-	for part: Array in [["tool_timber_1", "timbers"], ["tool_timber_2", "timbers"], ["tool_timber_3", "timbers"], ["tool_wire", "wires"],
-			["rig_door", "rig_panel"], ["tool_pump_lever", "pump"]]:
-		add_click_area(_node(part[0]), part[1])
+	add_parts("timbers", ["tool_timber_1", "tool_timber_2", "tool_timber_3"])
+	add_parts("wires", ["tool_wire"])
+	add_parts("rig_panel", ["rig_door"])
+	add_parts("pump", ["tool_pump_lever"])
+	add_parts("rig_panel", PANEL_PARTS)
 
 
 func level() -> int:
@@ -130,7 +131,6 @@ func refresh() -> void:
 	_pose(level())
 	for npc: Npc3D in [brenner, mirko]:
 		npc.visible = not Abc.rescued()
-		npc.body.collision_layer = 0 if Abc.rescued() else 1
 	mirko.set_holding(not Game.flag("mirko_free"))      # Animation „Trapped“: ein Bein unter dem Träger
 	if Game.flag("mirko_free"):
 		mirko.place(MIRKO_FREE_AT, 12.0)
@@ -138,14 +138,6 @@ func refresh() -> void:
 		find_hotspot("mirko")["walk"] = Vector3(-1.7, 0, 3.9)
 	else:
 		_things["mirko"]["center"] = MIRKO_AT + Vector3(0, 0.7, 0)
-	_only_panel_parts(in_close_up())
-
-
-## In der Nahansicht der Wartungsklappe zählen ihre Teile, sonst die Klappe als Ganzes
-func _only_panel_parts(on: bool) -> void:
-	for hid: String in PANEL_PARTS:
-		(_things[hid]["body"] as StaticBody3D).collision_layer = 1 if on else 0
-	(_things["rig_panel"]["body"] as StaticBody3D).collision_layer = 0 if on else 1
 
 
 ## Bohrarm und Träger in Stufe k (auch Zwischenwerte beim Anheben)
@@ -447,7 +439,6 @@ func open_panel() -> void:
 		return
 	await player.face(_things["rig_panel"]["center"])
 	enter_close_up(Transform3D(Basis.IDENTITY, PANEL_VIEW[0]).looking_at(PANEL_VIEW[1]))
-	_only_panel_parts(true)
 	if not Game.flag("rig_panel_seen"):
 		Game.set_flag("rig_panel_seen")
 		await say("Der Tank ist leer, der Schlauch zerfetzt. Alles, was drin war, liegt als Pfütze auf der Sohle.")
@@ -455,7 +446,6 @@ func open_panel() -> void:
 
 func leave_close_up() -> void:
 	super()
-	_only_panel_parts(false)
 
 
 func _use_on_panel(hid: String, item: String) -> void:

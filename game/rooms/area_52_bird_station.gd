@@ -66,7 +66,6 @@ func build() -> void:
 	_laundry.shader = LAUNDRY
 	_laundry.set_shader_parameter("albedo", (cloth.material_override as StandardMaterial3D).albedo_texture)
 	cloth.material_override = _laundry
-	add_click_area(cloth, "line")
 	_writing.text = A52.NEST_LINE
 	_writing.font_size = 44
 	_writing.pixel_size = PIXEL
@@ -87,7 +86,7 @@ func build() -> void:
 	hotspot("scope", "Spektiv")
 	hotspot("feddersen", "Vogelwart", "none")
 	set_verbs({"path": "go", "feddersen": "talk"})
-	containers = ["bench"]
+	add_parts("line", ["laundry"])
 
 
 func _at(p: Vector2) -> Vector3:
@@ -103,7 +102,6 @@ func ground_normal(p: Vector2) -> Vector3:
 
 
 func refresh() -> void:
-	(_things["line"]["body"] as StaticBody3D).collision_layer = 0      # reicht bis zum Boden; es gilt die Wäsche
 	_show_strip(_near == "strip")
 
 

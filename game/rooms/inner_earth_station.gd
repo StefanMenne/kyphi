@@ -111,6 +111,11 @@ func build() -> void:
 	hotspot("control_box", "Steuerkasten", "hip")
 	hotspot("gate", "Rolltor", "hip")
 	hotspot("beacon", "Rundumleuchte")
+	add_parts("train_door", ["leaf_left", "leaf_right"])
+	add_parts("canteen_door", ["canteen_portal"])
+	add_parts("kitchen_door", ["kitchen_portal"])
+	add_parts("locked_door", ["locked_portal"])
+	add_parts("machine_door", ["machine_portal"])
 	set_verbs({"train_door": "go", "kitchen_door": "go", "hydro_door": "go", "canteen_door": "go",
 		"machine_door": "go"})
 

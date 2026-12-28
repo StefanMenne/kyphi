@@ -25,6 +25,7 @@ Das Spiel läuft mit [Godot 4.7](https://godotengine.org/download):
 godot --path .                      # Spiel starten, ohne Import
 godot --path . -e                   # im Editor öffnen
 godot --headless --path . res://tests/walkthrough.tscn   # ganze Handlung automatisch durchspielen (PART=area_52: nur Area 52)
+godot --path . res://tests/click_areas.tscn              # 3D-Räume: anklickbar ist genau, was man sieht (PART=1/3 usw. für gleichzeitige Läufe)
 godot --path . res://tests/room3d_check.tscn             # 3D-Räume prüfen (Klickflächen, Gesten, Türen)
 godot --headless --fixed-fps 30 --path . res://tests/room3d_mouse.tscn   # Mausbedienung der 3D-Räume
 godot --headless --path . res://tests/save_slots.tscn    # Speichern und Laden
@@ -60,7 +61,7 @@ Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geo
 
 Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
 (bisher in 3D: das ganze Museum samt Lobby, Depot und Martins Wohnung, das Zugabteil, die ganze Antarktis und
-die ganze Innenerde, die ganze ABC GmbH und der Bahnhof von Area 52; noch gemalt: übriges Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+die ganze Innenerde, die ganze ABC GmbH und von Area 52 Bahnhof, Klippenweg, Vogelwarte und Purpurbucht; noch gemalt: übriges Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
 Grafik viel schneller sind.
 
 - **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.
@@ -70,6 +71,10 @@ Grafik viel schneller sind.
   Säulen dagegen `clear_from_inside` (die Kamera bleibt stehen, Martin ist kurz verdeckt).
   Polierter Boden: `mirror_in_floor()`. Licht im Raum ausschalten: `set_dark()`, zeigt das zweite Einbrennen aus `dark()` im Bauskript (Depot). Personen: `add_npc3d()` (`Npc3D`: eigenes Modell an Martins Skelett, Bewegungen aus
   `martin.glb`; bisher Pjotr, Frau Ackermann, der Koch, der Gast der Kantine, Kowalke, Siebert, Brenner, Mirko, der Posten und Feddersen; `talk_hold`: Armhaltung beim Reden, `set_sitting()`, `set_resting()` am Boden, `walk()`). Nahansicht, in der Klicks und Gegenstände wie sonst auf Hotspots wirken: `Room3D.enter_close_up()` (Hollmanns Kiste im Depot, `hollmann_box.gd`; Liftluke der Hydroponik, Schleifring im Maschinenraum, Wartungsklappe in der Kammer); eigene Bedienung dagegen in `HeatingCloseUp` im Kontrollraum der Antarktis. Raum ohne Martin: `show_player = false` und ein eigener Blickpunkt (`train_cabin.gd`).
+- **Klickflächen:** `RoomPicker` vergleicht den Sehstrahl mit den gezeichneten Netzen, eigene Klickflächen gibt es nicht. Alles
+  Sichtbare verdeckt, was dahinter liegt; Glas lässt durch (geringe Deckkraft oder Kennzeichen `glass` am Knoten). Gehört ein
+  weiteres Teil zum Hotspot: `add_parts()`. Offene Regale, Spinde und Gitter, deren Lücken mitzählen: `add_niche()`. Kleine Dinge und
+  schmale Lücken gelten auch 10 Bildpunkte daneben. Figuren: ein Quader je Knochen (`FigureShape`).
 - **Modell:** `assets/rooms3d/<raum>.glb`, Licht und Material sind in die Texturen eingebrannt. Gebaut wird es im Repo
   kyphi-assets (`rooms3d/`).
 - **Ablage:** Die GLBs sind Bauergebnisse und liegen nicht in Git, sondern im Release
@@ -85,10 +90,11 @@ Bauen prüfen: `godot --headless --path . --script res://tools/fetch_rooms.gd --
 
 **Einen Raum umstellen** (Vorbild: `game/rooms/workshop.gd`):
 
-1. Modell in kyphi-assets bauen und mit `room.py install` hierher kopieren (Ablauf: `rooms3d/README.md` dort).
+1. Modell in kyphi-assets bauen und mit `room.py install` hierher kopieren (Ablauf: `rooms3d/README.md` dort). In der neuen
+   `.glb.import` `gltf/embedded_image_handling=2` und `import_script/path="res://tools/room_import.gd"` setzen (Dreiecke für die Klicks).
 2. Raumskript auf `extends Room3D` umstellen: in `build()` Lauffläche, `camera_box`, `doors`, `entries` und Licht für
    Martin setzen, in `refresh()` Gegenstände mit `show_thing()` zeigen oder verbergen. `game/rooms/<raum>.json` löschen.
-3. Tests laufen lassen: `walkthrough`, `room3d_check`, `room3d_mouse`; im Spiel ansehen und abnehmen lassen.
+3. Tests laufen lassen: `walkthrough`, `click_areas` (mit `VERBOSE=1` auch vergessene Teile), `room3d_check`, `room3d_mouse`; im Spiel ansehen und abnehmen lassen.
 4. Veröffentlichen (`room.py publish`), `rooms.json` committen, gemalte Bilder samt Einträgen in `assets/catalog.json`
    und `assets/overview.html` löschen.
 

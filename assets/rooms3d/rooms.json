@@ -55,13 +55,17 @@
   "file": "apartment-v1.glb",
   "sha256": "9934a03cae7058ac20883a3fedcc5381fa1041f59f2ff59b45ebe192b3dd65f2"
  },
+ "area_52_bay": {
+  "file": "area_52_bay-v1.glb",
+  "sha256": "813b2bf4bb2686be7ae50469a43965149997a38403b1c07d091341c04df88d70"
+ },
  "area_52_bird_station": {
   "file": "area_52_bird_station-v1.glb",
   "sha256": "e1cfbfd03a9b9b2508dcbf3b705cbcc21ce969745b440ba869aba8360e90434f"
  },
  "area_52_cliff_path": {
-  "file": "area_52_cliff_path-v2.glb",
-  "sha256": "082fb4f82a88e5eb48c77b0a437efefd05d5a4b9f4c951e49e952bef0a7f54cd"
+  "file": "area_52_cliff_path-v3.glb",
+  "sha256": "d9c9a858f6cb8b63f7bca2f46dbf520e0971012c209deefbd2afb0f30a4310fe"
  },
  "area_52_station": {
   "file": "area_52_station-v1.glb",

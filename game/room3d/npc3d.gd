@@ -17,9 +17,10 @@ const STAND_UP := "Sitting_Exit"
 ## s bis zur Endhaltung; danach springen die beiden Animationen wieder zurück
 const SIT_TIMES := {SIT_DOWN: 1.3, STAND_UP: 1.04}
 const TURN_SPEED := 4.0
-const BODY := Vector3(0.62, 1.8, 0.62)     # Klickfläche (m)
-const SIT_BODY := Vector3(0.62, 1.4, 0.75)
-const REST_BODY := Vector3(0.75, 0.95, 1.25)   # am Boden sitzend
+## Höhe des Kopfs (m) für Untertitel: stehend, sitzend, am Boden
+const TOP := 1.8
+const SIT_TOP := 1.4
+const REST_TOP := 0.95
 const SIT_BACK := 0.22                      # m, der sitzende Körper ist hinter den Füßen
 const LIFT_PAUSE := Vector2(9.0, 20.0)      # s zwischen zweimal Anheben
 
@@ -33,7 +34,6 @@ var resting := ""
 var meshes: Array[MeshInstance3D] = []
 ## Alle Teile des GLB: Name -> MeshInstance3D
 var parts := {}
-var body := StaticBody3D.new()
 
 var _room: Room3D
 ## m über dem Boden des Raums (Stuhl auf einem Podest)
@@ -50,7 +50,7 @@ var _want := 0.0
 var walking := false
 ## steht auf, setzt sich oder geht: _process() wählt keine Animation
 var _acting := false
-var _shape := CollisionShape3D.new()
+var _shape: FigureShape
 
 
 ## size: Körpergröße im Vergleich zu Martins Skelett
@@ -88,10 +88,7 @@ func _init(glb: String, room: Room3D, size := 1.0) -> void:
 	for a: String in SIT_TIMES:
 		_anim.get_animation(a).length = SIT_TIMES[a]
 	_anim.play(IDLE)
-	_shape.shape = BoxShape3D.new()
-	_fit_body()
-	body.add_child(_shape)
-	add_child(body)
+	_shape = FigureShape.new(skel, meshes)
 
 
 ## Platz und Blickrichtung (Grad), zu der die Figur nach einem Gespräch zurückkehrt
@@ -103,16 +100,14 @@ func place(p: Vector3, yaw: float) -> void:
 	rotation.y = _home
 
 
-func _fit_body() -> void:
-	var size := REST_BODY if resting != "" else (SIT_BODY if sitting else BODY)
-	(_shape.shape as BoxShape3D).size = size
-	_shape.position = Vector3(0, size.y / 2.0, -SIT_BACK if sitting else 0.0)
+## Klickflächen der Figur in der Nähe des Sehstrahls (FigureShape.boxes)
+func click_boxes(from: Vector3, dir: Vector3, margin: float) -> Array[Array]:
+	return _shape.boxes(from, dir, margin)
 
 
 ## Sitzen oder stehen; der Platz (place) ist beide Male der der Füße. animated: hinsetzen oder aufstehen (await)
 func set_sitting(on: bool, animated := false) -> void:
 	sitting = on
-	_fit_body()
 	if not animated or Game.fast:
 		_anim.play(SIT_IDLE if on else IDLE)
 		return
@@ -127,7 +122,6 @@ func set_resting(anim: String) -> void:
 	resting = anim
 	_anim.get_animation(anim).loop_mode = Animation.LOOP_LINEAR
 	_anim.play(anim)
-	_fit_body()
 
 
 ## Geht über die Punkte (x, z) auf dem Boden des Raums, bleibt dort mit Blickrichtung yaw (Grad) stehen; der neue Platz der Figur
@@ -180,7 +174,7 @@ func turn_back() -> void:
 
 ## Bildschirmpunkt für Untertitel
 func speech_anchor() -> Vector2:
-	var top := _shape.position + Vector3(0, _shape.shape.size.y / 2.0, 0)
+	var top := Vector3(0, REST_TOP if resting != "" else (SIT_TOP if sitting else TOP), -SIT_BACK if sitting else 0.0)
 	return _room.camera.to_screen(global_transform * top + Vector3(0, 0.1, 0))
 
 

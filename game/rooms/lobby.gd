@@ -49,6 +49,9 @@ func build() -> void:
 	hotspot("portal", "Eingangsportal (nach Hause)", "none")
 	hotspot("painting", "Gemälde")
 	hotspot("stairs_door", "Tür zum Keller", "hip")
+	add_parts("counter", ["counter_items"])
+	add_parts("glass_door", ["glass_frame"])
+	add_niche("key_board")
 	set_verbs({"ackermann": "talk", "workshop_door": "go", "portal": "go", "stairs_door": "go", "glass_door": "go"})
 
 

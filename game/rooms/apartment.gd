@@ -58,6 +58,10 @@ func build() -> void:
 	hotspot("dictaphone", "Diktiergerät")
 	hotspot("remote", "Fernbedienung")
 	hotspot("door", "Wohnungstür", "hip")
+	add_parts("desk", ["desk_papers"])
+	add_parts("door", ["door_frame"])
+	for hid in ["bookshelf", "bookshelf2"]:
+		add_niche(hid)
 	set_verbs({"door": "go", "dictaphone": "take", "remote": "take"})
 
 
@@ -69,16 +73,6 @@ func refresh() -> void:
 ## In älteren Spielständen kamen die Batterien direkt vom Sofa ins Inventar, ohne die Fernbedienung
 func _remote_here() -> bool:
 	return not Game.flag("took_remote") and not Game.flag("took_batteries")
-
-
-## Die Fernbedienung liegt in der Klickfläche des Sofas
-func hotspot_at(mouse: Vector2, through: Array[RID] = []) -> Variant:
-	var hs = super(mouse, through)
-	if hs and hs["id"] == "sofa":
-		var behind = super(mouse, [(_things["sofa"]["body"] as StaticBody3D).get_rid()])
-		if behind and behind["id"] == "remote":
-			return behind
-	return hs
 
 
 func _add_led() -> void:

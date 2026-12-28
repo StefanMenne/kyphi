@@ -60,6 +60,7 @@ func build() -> void:
 		hotspot("panel_%d" % (i + 1), "Paneel %d" % (i + 1), "high")
 	hotspot("steel_door", "Stahltür mit Kartenleser", "hip")
 	hotspot("workshop_door", "Tür zur Werkstatt", "hip")
+	add_parts("ash", ["incense_altar"])
 	set_verbs({"workshop_door": "go"})
 
 

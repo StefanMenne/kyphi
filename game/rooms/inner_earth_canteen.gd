@@ -73,9 +73,10 @@ func build() -> void:
 	hotspot("long_tables", "Lange Tische")
 	hotspot("salt", "Salzstreuer")
 	hotspot("clock", "Uhr")
-	for part in ["serving", "shelf", "tool_cabin"]:
-		add_click_area(_node(part), "hatch")
-	add_click_area(_node("table_left"), "long_tables")
+	add_parts("hatch", ["serving", "shelf", "tool_cabin"])
+	add_parts("long_tables", ["table_left"])
+	add_parts("door", ["door_frame"])
+	add_parts("hatch", ["tool_hatch_glass"])
 	set_verbs({"door": "go", "guest": "talk", "salt": "take"})
 
 

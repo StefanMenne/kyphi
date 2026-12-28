@@ -52,6 +52,7 @@ func build() -> void:
 	hotspot("ladder", "Malerleiter")
 	hotspot("runner_broken", "Etwas im Schnee")
 	hotspot("station", "Zurück zur Station", "none")
+	add_parts("station", ["portal"])
 	set_verbs({"station": "go", "ladder": "take"})
 
 

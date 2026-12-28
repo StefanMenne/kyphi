@@ -22,7 +22,6 @@ func build() -> void:
 	}
 	walks = {"door": Vector2(-2.2, 3.2), "shelf": Vector2(-1.65, 0.85), "fuses": Vector2(-1.36, 0.85), "padlock": Vector2(0.3, 2.35),
 		"grille": Vector2(0.0, 2.35), "hoses": Vector2(-0.1, 2.35), "barrel": Vector2(1.0, 2.35), "pallet": Vector2(1.95, 2.35)}
-	containers = ["shelf", "grille"]
 	martin_light(Vector3(-65, 20, 0), 0.5, Color(1.0, 0.92, 0.78))
 	martin_light(Vector3(-15, 170, 0), 0.2, Color(1.0, 0.92, 0.80))
 	martin_lamp(Vector3(-1.05, 2.0, 2.75), 0.5, 3.0, Color(1.0, 0.82, 0.58))
@@ -35,10 +34,12 @@ func build() -> void:
 	hotspot("barrel", "Fass „HFC“")
 	hotspot("pallet", "Palette")
 	set_verbs({"door": "go", "fuses": "take"})
-	for part in ["hose_rack", "tool_hose"]:
-		add_click_area(_node(part), "hoses")
-	for part in ["tool_salt", "salt_sign"]:
-		add_click_area(_node(part), "pallet")
+	add_parts("hoses", ["hose_rack", "tool_hose"])
+	add_parts("pallet", ["tool_salt", "salt_sign"])
+	add_parts("grille", ["cage"])
+	add_parts("barrel", ["barrel_tag"])
+	for hid in ["shelf", "grille", "hoses"]:
+		add_niche(hid)
 
 
 func refresh() -> void:

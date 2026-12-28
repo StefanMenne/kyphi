@@ -10,11 +10,8 @@ extends Room
 ## Knoten im GLB: ein Hotspot heißt wie der Knoten <hid> oder tool_<hid>, der Schatten eines Gegenstands
 ## shadow_<hid>. Der Ursprung eines Türblatts liegt an der Angel.
 
-## Klickflächen sind mindestens so groß (m)
-const MIN_CLICK := 0.09
 const DOOR_TIME := 0.9
-## So weit (m) reichen Klicks auf Hotspots mindestens und auf den Boden höchstens
-const CLICK_RANGE := 30.0
+## So weit (m) reichen Klicks auf den Boden
 const WALK_RANGE := 90.0
 const COLUMN_RADIUS := 0.68              # m, Schaft und etwas Abstand für die Kamera
 const HIGHLIGHT := Color(1.0, 0.9, 0.5, 0.22)
@@ -28,14 +25,12 @@ var camera := Room3DCamera.new()
 ## Laufpunkte (x, z), wo der nächste Punkt der Lauffläche nicht passt: hid -> Vector2
 var walks := {}
 
-## Hotspots, in denen oder hinter denen andere liegen (Regal, Gitter): ein Klick meint zuerst das, was darin liegt
-var containers: Array[String] = []
-
 var _model: Node3D
 ## Am Boden gespiegeltes zweites Modell (mirror_in_floor) oder null
 var _mirror: Node3D
-## hid -> {node, shadow (oder null), body, center (Mitte in Weltkoordinaten)}
+## hid -> {node, shadow (oder null), center (Mitte in Weltkoordinaten)}
 var _things := {}
+var _picker := RoomPicker.new(is_active)
 ## Bilder ohne Raumlicht (zweites Einbrennen, dark() im Bauskript): Material -> [hell, dunkel]
 var _dark_textures := {}
 var _env := Environment.new()
@@ -63,6 +58,7 @@ func setup() -> void:
 	_highlight.albedo_color = HIGHLIGHT
 	_setup_environment()
 	build()
+	_picker.scan(_model)
 	for hs in hotspots:
 		_link_hotspot(hs)
 	camera.box = camera_box
@@ -210,13 +206,13 @@ func add_npc3d(npc_id: String, glb: String, p: Vector3, yaw: float, size := 1.0)
 	return n
 
 
-## Verbindet einen Hotspot mit seinem Knoten: Klickfläche aus den Maßen des Netzes, Laufpunkt davor
+## Verbindet einen Hotspot mit seinem Knoten, Laufpunkt davor
 func _link_hotspot(hs: Dictionary) -> void:
 	var hid: String = hs["id"]
 	if npcs.has(hid):
 		var npc: Npc3D = npcs[hid]
-		npc.body.set_meta("id", hid)
-		_things[hid] = {"node": npc, "shadow": null, "body": npc.body, "center": npc.position + Vector3(0, 1.3, 0)}
+		_picker.add_figure(npc)
+		_things[hid] = {"node": npc, "shadow": null, "center": npc.position + Vector3(0, 1.3, 0)}
 		hs["walk"] = floor_point(Vector3(walks[hid].x, 0, walks[hid].y))
 		return
 	var node := _node(hid) if _node(hid) else _node("tool_" + hid)
@@ -224,54 +220,21 @@ func _link_hotspot(hs: Dictionary) -> void:
 		push_error("Hotspot %s hat keinen Knoten in %s.glb" % [hid, id])
 		return
 	var center := node.transform * node.mesh.get_aabb().get_center()
-	_things[hid] = {"node": node, "shadow": _node("shadow_" + hid), "body": add_click_area(node, hid), "center": center}
+	_things[hid] = {"node": node, "shadow": _node("shadow_" + hid), "center": center}
+	_picker.add(node, hid, true)
 	hs["walk"] = floor_point(center) if not walks.has(hid) else floor_point(Vector3(walks[hid].x, 0, walks[hid].y))
 
 
-## Klickfläche des Hotspots hid aus den Maßen eines Netzes; auch für weitere Teile, die zum selben Hotspot gehören
-func add_click_area(node: MeshInstance3D, hid: String) -> StaticBody3D:
-	var aabb := node.mesh.get_aabb()
-	var box := BoxShape3D.new()
-	box.size = (aabb.size + Vector3.ONE * 0.02).max(Vector3.ONE * MIN_CLICK)
-	var shape := CollisionShape3D.new()
-	shape.shape = box
-	shape.position = aabb.get_center()
-	var body := StaticBody3D.new()
-	body.add_child(shape)
-	body.set_meta("id", hid)
-	node.add_child(body)
-	return body
+## Weitere Teile, die zum Hotspot hid gehören: anklicken und hervorheben wie dessen eigener Knoten. Auch andere Hotspots
+## (Knöpfe einer Tafel): Sind sie gerade nicht aktiv, gilt hid.
+func add_parts(hid: String, names: Array) -> void:
+	for n: String in names:
+		_picker.add(_node(n) if _node(n) else _node("tool_" + n), hid)
 
 
-## Wie add_click_area, aber genau nach der Form des Netzes: flache oder schräge Teile, deren Quader zu viel verdeckt
-func add_click_shape(node: MeshInstance3D, hid: String) -> void:
-	_click_body(node, hid, [[node.mesh.create_trimesh_shape(), Vector3.ZERO]])
-
-
-## Klickfläche für verstreute Dinge (Vögel am Hang): je Feld der Größe cell (m) ein Quader um das, was dort steht
-func add_click_cells(node: MeshInstance3D, hid: String, cell: float) -> void:
-	var boxes := {}
-	for v in node.mesh.get_faces():
-		var key := Vector2i(floori(v.x / cell), floori(v.z / cell))
-		boxes[key] = (boxes[key] as AABB).expand(v) if boxes.has(key) else AABB(v, Vector3.ZERO)
-	var shapes := []
-	for b: AABB in boxes.values():
-		var box := BoxShape3D.new()
-		box.size = b.size.max(Vector3.ONE * MIN_CLICK)
-		shapes.append([box, b.get_center()])
-	_click_body(node, hid, shapes)
-
-
-## shapes: [Form, Mitte]
-func _click_body(node: MeshInstance3D, hid: String, shapes: Array) -> void:
-	var body := StaticBody3D.new()
-	body.set_meta("id", hid)
-	for s in shapes:
-		var shape := CollisionShape3D.new()
-		shape.shape = s[0]
-		shape.position = s[1]
-		body.add_child(shape)
-	node.add_child(body)
+## Offene Regale, Spinde, Gitter: Auch die Lücken zwischen den Sachen gehören zum Hotspot
+func add_niche(hid: String) -> void:
+	_picker.add_niche(_node(hid) if _node(hid) else _node("tool_" + hid), hid)
 
 
 func _node(n: String) -> MeshInstance3D:
@@ -314,11 +277,10 @@ func slide(names: Array[String], by: Vector3, time: float) -> void:
 				create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "position", node.position + by, time)
 
 
-## Gegenstand samt Schatten und Klickfläche zeigen oder verbergen
+## Gegenstand samt Schatten zeigen oder verbergen
 func show_thing(hid: String, on: bool) -> void:
 	var t: Dictionary = _things[hid]
 	show_part(t["node"].name, on)
-	(t["body"] as StaticBody3D).collision_layer = 1 if on else 0
 	if t["shadow"]:
 		(t["shadow"] as Node3D).visible = on
 
@@ -461,30 +423,9 @@ func _over_ground(p: Vector3) -> bool:
 	return p.y > ground(Vector2(p.x, p.z))
 
 
-## through: Körper, durch die der Klick hindurchgeht
-func hotspot_at(mouse: Vector2, through: Array[RID] = []) -> Variant:
-	if not containers.is_empty():
-		var shells: Array[RID] = []
-		for hid in containers:
-			shells.append((_things[hid]["body"] as StaticBody3D).get_rid())
-		var inside = _hit(mouse, through + shells)
-		if inside:
-			return inside
-	return _hit(mouse, through)
-
-
-func _hit(mouse: Vector2, through: Array[RID]) -> Variant:
-	var from := camera.global_position
-	var q := PhysicsRayQueryParameters3D.create(from, from + camera.ray(mouse) * maxf(camera.far, CLICK_RANGE))
-	q.exclude = through
-	var hit := camera.get_world_3d().direct_space_state.intersect_ray(q)
-	if hit.is_empty():
-		return null
-	# Im Freien reichen Klickflächen auch unter die Erde (Schächte, Fundamente): dort liegt der Boden davor
-	if camera.ground.is_valid() and not _over_ground(hit["position"] + Vector3(0, 0.05, 0)):
-		return null
-	var hid: String = hit["collider"].get_meta("id")
-	return find_hotspot(hid) if is_active(hid) else null
+func hotspot_at(mouse: Vector2) -> Variant:
+	var hid := _picker.at(camera, mouse)
+	return find_hotspot(hid) if hid != "" else null
 
 
 func gesture_for(hs: Dictionary, with_item: bool, _feet = null) -> String:
@@ -492,7 +433,7 @@ func gesture_for(hs: Dictionary, with_item: bool, _feet = null) -> String:
 		return ""
 	if hs["gesture"] in ["low", "hip", "high"]:
 		return hs["gesture"]
-	var up: float = (_things[hs["id"]]["center"] as Vector3).y / Martin3D.HEIGHT
+	var up: float = ((_things[hs["id"]]["center"] as Vector3).y - (hs["walk"] as Vector3).y) / Martin3D.HEIGHT
 	return "low" if up < GESTURE_LOW else ("hip" if up < GESTURE_HIGH else "high")
 
 
@@ -598,7 +539,7 @@ func _process(_dt: float) -> void:
 
 func highlight(hid: String, on: bool) -> void:
 	var node: Node3D = _things[hid]["node"]
-	var parts: Array = (node as Npc3D).meshes if node is Npc3D else [node]
+	var parts: Array = (node as Npc3D).meshes if node is Npc3D else _picker.parts_of(hid)
 	for mi: MeshInstance3D in parts:
 		mi.material_overlay = _highlight if on else null
 

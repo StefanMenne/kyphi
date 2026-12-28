@@ -40,7 +40,6 @@ func build() -> void:
 	walks = {"door": Vector2(-2.85, 5.05), "store_door": Vector2(2.85, 5.3), "kowalke": Vector2(0.85, 3.25), "sink": Vector2(-2.3, 2.15),
 		"cups": Vector2(-1.2, 1.0), "coffee": Vector2(-1.9, 1.0), "charger": Vector2(0.3, 1.0), "duct_tape": Vector2(2.0, 1.86),
 		"pegboard": Vector2(2.0, 2.0), "bench": Vector2(2.0, 2.0)}
-	containers = ["shelf"]
 	# Leuchtstofflampen, grünliches Licht aus den Glasbausteinen, Arbeitslampe über der Werkbank
 	martin_light(Vector3(-65, 25, 0), 0.55, Color(1.0, 0.97, 0.90))
 	martin_light(Vector3(-20, -90, 0), 0.25, Color(0.72, 0.95, 0.86))
@@ -62,9 +61,11 @@ func build() -> void:
 	hotspot("store_door", "Tür zum Materiallager", "hip")
 	hotspot("kowalke", "Kowalke", "none")
 	set_verbs({"door": "go", "store_door": "go", "kowalke": "talk", "cups": "take", "duct_tape": "take"})
-	add_click_area(_node("tool_battery"), "charger")
-	add_click_area(_node("sink_table"), "sink")
-	add_click_area(_node("vise"), "bench")
+	add_parts("charger", ["tool_battery"])
+	add_parts("sink", ["sink_table"])
+	add_parts("bench", ["vise"])
+	for hid in ["shelf", "pegboard"]:
+		add_niche(hid)
 
 
 func refresh() -> void:
@@ -78,7 +79,6 @@ func refresh() -> void:
 
 func _show_kowalke(on: bool) -> void:
 	kowalke.visible = on
-	kowalke.body.collision_layer = 1 if on else 0
 	floor_poly = FLOOR_KOWALKE if on else FLOOR
 
 

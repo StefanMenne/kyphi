@@ -53,6 +53,9 @@ func build() -> void:
 	hotspot("airlock_door", "Tür zur Schleuse", "hip")
 	hotspot("stairs", "Treppe nach oben", "none")
 	hotspot("pharaoh", "Pharao im Eis")
+	add_parts("airlock_door", ["airlock_frame"])
+	add_parts("control_door", ["control_frame"])
+	add_parts("train_door", ["leaf_left", "leaf_right"])
 	set_verbs({"train": "go", "train_door": "go", "control_door": "go", "airlock_door": "go", "stairs": "go"})
 
 

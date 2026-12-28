@@ -167,20 +167,20 @@ Feste Regeln, damit die Bilder zueinander passen:
 Der Bahnhof ist in 3D gebaut: ägyptische Halle im Fels mit breitem Tor aufs Meer, der Posten als 3D-Figur im Glaskasten, die
 Fahrtenanzeige als Nahansicht darüber. Auch der Klippenweg ist in 3D: ein Ausschnitt der Insel mit Gras im Wind, Meer und der
 sitzenden Kolonie, Kasten 12 als Nahansicht mit aufklappbarem Deckel. Die Vogelwarte ist in 3D der Hof an der Hütte auf derselben
-Insel, Buch und Leinenstreifen sind Nahansichten, Feddersen sitzt auf der Bank und führt Martin zu Kasten 12. Die übrigen Räume sind noch gemalt; die im Freien
-bekommen Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets).
+Insel, Buch und Leinenstreifen sind Nahansichten, Feddersen sitzt auf der Bank und führt Martin zu Kasten 12. Die
+Purpurbucht ist in 3D eine Bucht aus Basaltsäulen am Fuß derselben Klippe, der Gezeitentümpel darin eine Nahansicht. Die übrigen Räume
+sind noch gemalt; die im Freien bekommen Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets).
 
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
 | Bahnhof im Fels | `area_52_station` | 3D | – | – |
 | Klippenweg | `area_52_cliff_path` | 3D | – | – |
-| Purpurbucht | `area_52_bay` | 2048×768 | 1,5, scrollt | mittel |
+| Purpurbucht | `area_52_bay` | 3D | – | – |
 | Vogelwarte | `area_52_bird_station` | 3D | – | – |
 | Gästehaus | `area_52_guest_house` | 2048×768 | 1,5, scrollt | normal |
 | Zimmer 6 | `area_52_room_6` | 1344×768 | 1 | normal |
 | Saal des Lichts | `area_52_hall` | 1344×768 | 1 | mittel |
 | Leitstand | `area_52_control_room` | 2048×768 | 1,5, scrollt | normal |
-| Gezeitentümpel (Nahansicht) | `area_52_tide_pool` | 1344×768 | Vollbild | nicht zu sehen |
 | Vorladung (Vollbild) | `area_52_summons` | 1344×768 | Vollbild | nicht zu sehen |
 | Saalordnung (Vollbild) | `area_52_hall_rules` | 1344×768 | Vollbild | nicht zu sehen |
 | Tafel „Kessler-Ereignis“ (Nahansicht) | `area_52_kessler_board` | 1344×768 | Vollbild | nicht zu sehen |

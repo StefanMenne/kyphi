@@ -67,6 +67,10 @@ func build() -> void:
 	for item in FINDS:
 		hotspot(item, Game.item_name(item))
 		set_verbs({item: "take"})
+	add_parts("shelf_d", ["tool_box_in_shelf"])
+	add_parts("box", FINDS)
+	for hid in ["shelf_a", "shelf_b", "shelf_c", "shelf_d"]:
+		add_niche(hid)
 	_box = HollmannBox.new(_node)
 
 
@@ -83,21 +87,8 @@ func _camera_solids() -> void:
 		camera.solids.append(AABB(Vector3(x - 0.3, 0, 0.4), Vector3(0.6, 2.3, 4.15)))
 	for i in _stairs.count:
 		var z := STAIRS_FOOT - (i + 1) * Stairs.TREAD
-		_solid_step(AABB(Vector3(STAIRS_X, 0, z), Vector3(1.8, (i + 1) * Stairs.RISE, Stairs.TREAD)))
-	_solid_step(AABB(Vector3(STAIRS_X, 0, 0), Vector3(1.8, _stairs.height(), STAIRS_FOOT - _stairs.count * Stairs.TREAD)))
-
-
-func _solid_step(step: AABB) -> void:
-	camera.solids.append(step)
-	var box := BoxShape3D.new()
-	box.size = step.size
-	var shape := CollisionShape3D.new()
-	shape.shape = box
-	shape.position = step.get_center()
-	var body := StaticBody3D.new()
-	body.set_meta("id", "stairs")
-	body.add_child(shape)
-	add_child(body)
+		camera.solids.append(AABB(Vector3(STAIRS_X, 0, z), Vector3(1.8, (i + 1) * Stairs.RISE, Stairs.TREAD)))
+	camera.solids.append(AABB(Vector3(STAIRS_X, 0, 0), Vector3(1.8, _stairs.height(), STAIRS_FOOT - _stairs.count * Stairs.TREAD)))
 
 
 func ground(p: Vector2) -> float:
@@ -144,23 +135,11 @@ func _board_up() -> bool:
 
 
 func is_active(hid: String) -> bool:
-	if hid == "stairs":
-		return false
 	if hid == "box":
 		return Game.flag("box_found")
 	if hid in FINDS:
 		return in_close_up() and _board_up() and not Game.flag("took_" + hid)
 	return not in_close_up()
-
-
-## Die Klickfläche der Kiste umschließt, was in ihr liegt: erst nach dem Inhalt sehen
-func hotspot_at(mouse: Vector2, through: Array[RID] = []) -> Variant:
-	if in_close_up() and _board_up():
-		var body: StaticBody3D = _things["box"]["body"]
-		var inside = super(mouse, [body.get_rid()] as Array[RID])
-		if inside != null:
-			return inside
-	return super(mouse, through)
 
 
 func display_name(hs: Dictionary) -> String:

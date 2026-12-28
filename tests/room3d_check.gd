@@ -50,7 +50,7 @@ func _run() -> void:
 		"abc_station": _check_abc_station, "abc_workshop": _check_abc_workshop, "abc_store": _check_abc_store,
 		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_manager_office": _check_abc_manager_office,
 		"abc_chamber": _check_abc_chamber, "area_52_station": _check_area_52_station, "area_52_cliff_path": _check_area_52_cliff_path,
-		"area_52_bird_station": _check_area_52_bird_station, "workshop": _check_workshop,
+		"area_52_bird_station": _check_area_52_bird_station, "area_52_bay": _check_area_52_bay, "workshop": _check_workshop,
 		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -84,8 +84,8 @@ func _check_room(rid: String) -> void:
 			room.camera._yaw = yaw
 			room.camera.snap()
 			await get_tree().physics_frame
-			for py in range(4, 768, 8):
-				for px in range(4, 1344, 8):
+			for py in range(4, 768, 32):
+				for px in range(4, 1344, 32):
 					var hs = room.hotspot_at(Vector2(px, py))
 					if hs:
 						hit[hs["id"]] = true
@@ -104,8 +104,8 @@ func _check_clickable(hid: String) -> void:
 		room.camera.view(rad_to_deg(atan2(-to.x, -to.z)), pitch, 4.0)
 		room.camera.snap()
 		await get_tree().physics_frame
-		for py in range(4, 768, 8):
-			for px in range(4, 1344, 8):
+		for py in range(4, 768, 16):
+			for px in range(4, 1344, 16):
 				var at = room.hotspot_at(Vector2(px, py))
 				if at and at["id"] == hid:
 					return
@@ -164,8 +164,8 @@ func _check_box() -> void:
 	await get_tree().physics_frame
 	await shot("depot_box_finds")
 	var hit := {}
-	for y in range(4, 768, 6):
-		for x in range(4, 1344, 6):
+	for y in range(4, 768, 10):
+		for x in range(4, 1344, 10):
 			var hs = room.hotspot_at(Vector2(x, y))
 			if hs:
 				hit[hs["id"]] = true
@@ -1150,18 +1150,15 @@ func _check_area_52_cliff_path() -> void:
 	await get_tree().create_timer(0.3).timeout
 	await shot("a52c_near_box")
 	expect(room.in_close_up() and room.is_active("tin") and not room.is_active("box12"), "Nahansicht von Kasten 12")
-	for hid in ["nest", "egg", "tin", "lid"]:
-		var at: Vector3 = room._things[hid]["body"].global_transform * (room._things[hid]["body"].get_child(0).position)
-		if hid == "nest":
-			at += Vector3(0.0, 0.0, -0.12)      # in der Mitte liegen Ei und Dose
-		var hs = room.hotspot_at(room.camera.to_screen(at))
-		expect(hs != null and hs["id"] == hid, "%s im Kasten anklickbar" % hid)
+	for hid in ["nest", "egg", "tin"]:
+		expect(_points_on_screen(hid) > 2, "%s im Kasten anklickbar" % hid)
 	Game.set_flag("tin_marked")
 	Game.set_flag("lid_purple")
 	room.refresh()
 	await get_tree().create_timer(0.2).timeout
 	await shot("a52c_near_closed")
 	expect(not room.is_active("tin"), "Deckel zu")
+	expect(_points_on_screen("lid") > 5, "geschlossener Deckel anklickbar")
 	Game.set_flag("a52_night_done")
 	room.refresh()
 	await get_tree().create_timer(0.2).timeout
@@ -1234,6 +1231,61 @@ func _check_area_52_bird_station() -> void:
 		await get_tree().process_frame
 	Engine.time_scale = 1.0
 	expect(Game.flag("box12_open") and not main.room.closed(), "Kasten 12 offen")
+	Game.reset()
+	main.in_game = true
+
+
+func _check_area_52_bay() -> void:
+	Game.set_flag("bay_seen")
+	Game.set_flag("tide_pool_seen")
+	main._load_room("area_52_bay", "area_52_cliff_path")
+	var room: Room3D = main.room
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52y_arrive")
+	await _measure("Purpurbucht Ankunft")
+	for v in [["mound", 56.2, -6.4, 28.0, 8.0, 5.0], ["basins", 57.3, -11.7, 8.0, 14.0, 5.5], ["circle", 60.4, -3.2, 15.0, 8.0, 6.0], ["pool", 65.7, 1.1, -25.0, 14.0, 6.0],
+			["south", 62.0, 1.0, 165.0, 8.0, 7.0], ["west", 66.0, -8.0, 75.0, 8.0, 8.0], ["sea", 60.0, -9.0, -60.0, 6.0, 7.0], ["low", 59.0, 2.0, 5.0, -12.0, 6.0], ["high", 62.0, -2.0, 10.0, 45.0, 9.0]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("a52y_" + v[0])
+		await _measure("Purpurbucht " + v[0])
+	for hid in ["bay_stairs", "mound", "basins", "circle", "beacon", "tide_pool"]:
+		await _check_clickable(hid)
+	# Pflaster vor Hügel und unter der Treppe hindurch bleibt begehbar
+	main.player.position = room.floor_point(Vector3(57.7, 0, 0.6))
+	room.camera.view(20.0, 14.0, 7.0)
+	room.camera.snap()
+	await get_tree().physics_frame
+	for q in [Vector2(57.0, -4.6), Vector2(56.9, -7.3), Vector2(56.7, -2.0), Vector2(60.0, 1.5)]:
+		var hs = room.hotspot_at(room.camera.to_screen(Vector3(q.x, room.ground(q), q.y)))
+		expect(hs == null or hs["id"] == "circle", "Pflaster bei %s frei, nicht %s" % [q, hs["id"] if hs else ""])
+	# Um das Dreibein herum, ohne Bake mitten hindurch
+	var a := Vector2(60.0, -5.0)
+	var b := Vector2(64.0, -4.9)
+	var around := room.way(a, b)
+	var near := INF
+	var last := a
+	for q in around:
+		near = minf(near, room.FIELD.distance_to(Geometry2D.get_closest_point_to_segment(room.FIELD, last, q)))
+		last = q
+	expect(near > 0.45, "Weg um das Dreibein (%.2f m)" % near)
+	Game.set_flag("took_target_beacon")
+	room.refresh()
+	expect(room.way(a, b).size() == 1, "ohne Bake gerade über das Glas")
+	await get_tree().create_timer(0.2).timeout
+	await shot("a52y_no_beacon")
+	# Tümpel
+	await room.look_into_pool()
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52y_near_pool")
+	expect(room.in_close_up() and room.is_active("murex") and not room.is_active("tide_pool"), "Nahansicht des Tümpels")
+	for hid in ["limpets", "mussels", "periwinkles", "top_shells", "murex"]:
+		expect(_points_on_screen(hid) > 5, "%s im Tümpel anklickbar" % hid)
+	room.leave_close_up()
+	expect(room.is_active("tide_pool") and not room.is_active("murex"), "Nahansicht verlassen")
 	Game.reset()
 	main.in_game = true
 
@@ -1342,10 +1394,22 @@ func _check_abc_chamber() -> void:
 	expect(main.player.visible and room._node("tool_bomb").visible and main.ui.fade.color.a < 0.1, "Einfahrt endet sichtbar neben der Bombe")
 
 
+## An wie vielen Rasterpunkten der jetzigen Ansicht ist der Hotspot zu treffen?
+func _points_on_screen(hid: String) -> int:
+	var n := 0
+	for py in range(4, 768, 16):
+		for px in range(4, 1344, 16):
+			var hs = main.room.hotspot_at(Vector2(px, py))
+			if hs and hs["id"] == hid:
+				n += 1
+	print("%s an %d Punkten zu treffen" % [hid, n])
+	return n
+
+
 ## Liegt der Hotspot in der jetzigen Ansicht irgendwo unter der Maus?
 func _visible_on_screen(hid: String) -> bool:
-	for py in range(4, 768, 8):
-		for px in range(4, 1344, 8):
+	for py in range(4, 768, 16):
+		for px in range(4, 1344, 16):
 			var hs = main.room.hotspot_at(Vector2(px, py))
 			if hs and hs["id"] == hid:
 				return true

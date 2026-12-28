@@ -75,6 +75,9 @@ func build() -> void:
 	hotspot("hood", "Abzugshaube")
 	hotspot("duct", "Lüftungskanal")
 	hotspot("plate_racks", "Geschirrregal")
+	add_parts("door", ["door_frame"])
+	add_parts("hatch", ["tool_hatch_glass", "lift_frame"])
+	add_niche("plate_racks")
 	set_verbs({"door": "go", "cook": "talk", "walnut_oil": "take"})
 
 

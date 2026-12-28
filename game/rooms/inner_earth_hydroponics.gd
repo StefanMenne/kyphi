@@ -95,9 +95,11 @@ func build() -> void:
 	hotspot("btn_kitchen", "Knopf mit Topf")
 	hotspot("table", "Pikiertisch")
 	hotspot("lamp", "Lampe")
-	add_click_area(_node("towers"), "side_rack")
-	for part in ["islands_1", "islands_2"]:
-		add_click_area(_node(part), "pool")
+	add_parts("side_rack", ["towers"])
+	add_parts("pool", ["islands_1", "islands_2", "water"])
+	add_parts("door", ["door_frame"])
+	add_parts("hatch", ["tool_hatch_glass", "lift_frame", "cabin"])
+	add_parts("button_plate", BUTTONS.keys())
 	set_verbs({"door": "go"})
 
 
@@ -127,15 +129,6 @@ func refresh() -> void:
 		display.text = Lift.weight_text() if Lift.at() == HERE else ""
 	show_part("tool_card_drying", Game.flag("card_drying"))
 	show_part("tool_paint", Game.value("paint", "") != "")
-	# Knöpfe einzeln erst in der Nahansicht, sonst die ganze Tafel
-	for hid: String in BUTTONS:
-		_set_clickable(hid, in_close_up())
-	_set_clickable("button_plate", not in_close_up())
-	_set_clickable("cabin", open)
-
-
-func _set_clickable(hid: String, on: bool) -> void:
-	(_things[hid]["body"] as StaticBody3D).collision_layer = 1 if on else 0
 
 
 func is_active(hid: String) -> bool:

@@ -32,7 +32,6 @@ const ROOMS := {
 	"area_52_station": preload("res://game/rooms/area_52_station.gd"),
 	"area_52_cliff_path": preload("res://game/rooms/area_52_cliff_path.gd"),
 	"area_52_bay": preload("res://game/rooms/area_52_bay.gd"),
-	"area_52_tide_pool": preload("res://game/rooms/area_52_tide_pool.gd"),
 	"area_52_bird_station": preload("res://game/rooms/area_52_bird_station.gd"),
 	"area_52_guest_house": preload("res://game/rooms/area_52_guest_house.gd"),
 	"area_52_summons": preload("res://game/rooms/area_52_summons.gd"),
@@ -47,7 +46,8 @@ const MERGED_ROOMS := {"abc_rig_panel": "abc_chamber", "inner_earth_lift_hatch":
 	"inner_earth_time_chamber": "inner_earth_disc_hall",
 	"abc_safety_board": "abc_station", "abc_blast_plan": "abc_station", "abc_ledger": "abc_station", "abc_photo": "abc_manager_office",
 	"area_52_trip_board": "area_52_station", "area_52_nest_box": "area_52_cliff_path",
-	"area_52_logbook": "area_52_bird_station", "area_52_linen_strip": "area_52_bird_station"}
+	"area_52_logbook": "area_52_bird_station", "area_52_linen_strip": "area_52_bird_station",
+	"area_52_tide_pool": "area_52_bay"}
 const SPEAKER_COLORS := {
 	"martin": Color("f4e8c8"),
 	"ackermann": Color("ffb59a"),

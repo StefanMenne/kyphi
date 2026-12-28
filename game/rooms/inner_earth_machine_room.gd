@@ -20,7 +20,6 @@ const RING_AT := Vector3(1.78, 1.24, 0.9)         # Blickpunkt der Nahansicht
 const RING_YAW := 20.0
 const RING_PITCH := 13.0
 const RING_DIST := 1.7
-const HOUSING := Vector3(1.44, 2.46, 1.24)        # Klickfläche eines Gehäuses, ohne Sockel und Hohlkehle
 const COVER_CLOSED := 115.0                       # Grad, im Modell offen
 const GRILLE_OPEN := -170.0
 const DRAWER_OUT := 0.30                          # m, im Modell offen
@@ -36,25 +35,6 @@ var _flicker: Array[Light3D] = []
 var _homes := {}
 var _time := 0.0
 var _turning := false
-
-
-func setup() -> void:
-	super()
-	# Die Hohlkehlen ragen vor, der Ring ist rund: engere Klickflächen, sonst verdecken sie Anhänger, Tür und Halter
-	for hid: String in DRIVES:
-		var box := BoxShape3D.new()
-		box.size = HOUSING
-		_set_shape(hid, box, Transform3D(Basis.IDENTITY, HOUSING / 2.0 - Vector3(HOUSING.x / 2.0, 0, 0)))
-	var ring := CylinderShape3D.new()
-	ring.radius = 0.36
-	ring.height = 0.42
-	_set_shape("drum", ring, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3.ZERO))
-
-
-func _set_shape(hid: String, shape: Shape3D, at: Transform3D) -> void:
-	var node := (_things[hid]["body"] as StaticBody3D).get_child(0) as CollisionShape3D
-	node.shape = shape
-	node.transform = at
 
 
 func build() -> void:
@@ -107,6 +87,10 @@ func build() -> void:
 	hotspot("holder", "Bürstenhalter")
 	hotspot("grating", "Gitterrost")
 	hotspot("button", "Taster der Drehvorrichtung")
+	add_parts("left_drive", ["left_drive_ring"])
+	add_parts("right_drive", ["right_drive_ring"])
+	add_parts("door", ["door_frame"])
+	add_parts("middle_drive", RING_PARTS)
 	set_verbs({"door": "go", "grille": "go", "emery_roll": "take"})
 
 
@@ -154,8 +138,6 @@ func refresh() -> void:
 	if not _turning:
 		show_part("tool_brush", Game.flag("ring_brush") or Game.flag("ring_brush_worn"))
 		_wear(0.0 if Game.flag("ring_brush") else WORN)
-	for hs in hotspots:
-		(_things[hs["id"]]["body"] as StaticBody3D).collision_layer = 1 if is_active(hs["id"]) else 0
 
 
 func _turn_to(part: String, property: String, deg: float) -> void:

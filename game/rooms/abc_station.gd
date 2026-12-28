@@ -24,7 +24,6 @@ const TOWER := AABB(Vector3(-6.6, 0, -1.5), Vector3(3.0, 8.5, 2.8))
 var _lock := TrainLock.new()
 ## Hotspot der offenen Nahansicht
 var _near := ""
-var _plan_bodies: Array[RID] = []
 
 
 func build() -> void:
@@ -80,9 +79,9 @@ func build() -> void:
 	hotspot("board", "Tafel „Unfallfrei“", "none")
 	hotspot("gate", "Werkstor", "hip")
 	set_verbs({"train_door": "go", "workshop_door": "go", "payroll_door": "go", "gate": "go"})
-	add_click_area(_node("big_gate"), "gate")
-	for part in ["tool_counter", "tool_counter_zero"]:
-		add_click_area(_node(part), "board")
+	add_parts("gate", ["big_gate"])
+	add_parts("board", ["tool_counter", "tool_counter_zero"])
+	add_parts("train_door", ["leaf_left", "leaf_right"])
 
 
 ## Durchsichtige Fläche auf dem Sprengplan, die sich hervorheben lässt
@@ -100,12 +99,6 @@ func _add_plan_part(part: String) -> void:
 	_model.add_child(node)
 
 
-func _link_hotspot(hs: Dictionary) -> void:
-	super(hs)
-	if hs["id"] in PLAN_PARTS:
-		_plan_bodies.append((_things[hs["id"]]["body"] as StaticBody3D).get_rid())
-
-
 func refresh() -> void:
 	show_part("tool_counter", not Game.flag("board_zero"))
 	show_part("tool_counter_zero", Game.flag("board_zero"))
@@ -119,12 +112,6 @@ func is_active(hid: String) -> bool:
 	if in_close_up():
 		return hid in PLAN_PARTS if _near == "blast_plan" else hid == _near
 	return hid not in PLAN_PARTS and super(hid)
-
-
-## Von weitem geht der Klick durch die Hälften des Plans hindurch auf den ganzen Aushang, in der Nahansicht durch dessen Rahmen
-func hotspot_at(mouse: Vector2, through: Array[RID] = []) -> Variant:
-	var plan: StaticBody3D = _things["blast_plan"]["body"]
-	return super(mouse, through + ([plan.get_rid()] as Array[RID] if in_close_up() else _plan_bodies))
 
 
 func ground(p: Vector2) -> float:

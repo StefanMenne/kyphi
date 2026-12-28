@@ -23,6 +23,8 @@ var _step := 1.0
 var _rows := 1
 var _heights := PackedFloat32Array()
 var _materials: Array[ShaderMaterial] = []
+var _sea_material: ShaderMaterial
+var _waves: NoiseTexture2D
 
 
 func setup(room: Room3D) -> void:
@@ -100,18 +102,38 @@ func _sea() -> void:
 	var mi := MeshInstance3D.new()
 	mi.mesh = plane
 	mi.position.y = SEA_Y
-	var m := _material(preload("res://game/room3d/shaders/island_sea.gdshader"))
-	var noise := NoiseTexture2D.new()
-	noise.noise = FastNoiseLite.new()
-	(noise.noise as FastNoiseLite).frequency = 0.022
-	noise.width = 256
-	noise.height = 256
-	noise.seamless = true
-	noise.as_normal_map = true
-	noise.bump_strength = 6.0
-	m.set_shader_parameter("waves", noise)
-	mi.material_override = m
+	_sea_material = _material(preload("res://game/room3d/shaders/island_sea.gdshader"))
+	_sea_material.set_shader_parameter("waves", wave_texture())
+	mi.material_override = _sea_material
 	add_child(mi)
+
+
+## Wellen als nahtlose Normalenkarte
+func wave_texture() -> Texture2D:
+	if _waves == null:
+		_waves = NoiseTexture2D.new()
+		_waves.noise = FastNoiseLite.new()
+		(_waves.noise as FastNoiseLite).frequency = 0.022
+		_waves.width = 256
+		_waves.height = 256
+		_waves.seamless = true
+		_waves.as_normal_map = true
+		_waves.bump_strength = 6.0
+	return _waves
+
+
+## Brandung: weißer Schaum am Ufer, wo das Höhenraster aus dem Meer ragt
+func add_surf() -> void:
+	var cols := _heights.size() / _rows
+	var land := Image.create_empty(cols, _rows, false, Image.FORMAT_L8)
+	for i in cols:
+		for j in _rows:
+			land.set_pixel(i, j, Color.WHITE if _heights[i * _rows + j] > SEA_Y else Color.BLACK)
+	# weich: so wird aus dem Umriss der Abstand zum Ufer
+	land.resize(cols / 20, _rows / 20, Image.INTERPOLATE_LANCZOS)
+	land.resize(cols, _rows, Image.INTERPOLATE_CUBIC)
+	_sea_material.set_shader_parameter("shore", ImageTexture.create_from_image(land))
+	_sea_material.set_shader_parameter("shore_area", Vector4(_x - _step / 2.0, _z - _step / 2.0, cols * _step, _rows * _step))
 
 
 ## grass: je Büschel x, y, z, Größe, Sonne 0..1, Art (0 Gras, 1 trocken, 2 Grasnelke)

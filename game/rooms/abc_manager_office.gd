@@ -43,7 +43,8 @@ func build() -> void:
 	hotspot("sofa", "Ledersofa")
 	hotspot("brenner", "Brenner", "none")
 	set_verbs({"door": "go", "brenner": "talk"})
-	add_click_area(_node("work_jacket"), "coat_rack")
+	add_parts("coat_rack", ["work_jacket"])
+	add_parts("sofa", ["blanket"])
 
 
 func is_active(hid: String) -> bool:

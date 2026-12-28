@@ -66,6 +66,9 @@ func build() -> void:
 	hotspot("dial", "Zifferblatt", "none")
 	hotspot("display", "Anzeige", "none")
 	hotspot("main_switch", "Hauptschalter", "none")
+	add_parts("window", ["tool_glass"])
+	add_parts("exit_door", ["exit_frame"])
+	add_parts("window", IN_CHAMBER)
 	set_verbs({"exit_door": "go"})
 
 
@@ -85,8 +88,8 @@ func is_active(hid: String) -> bool:
 	return (hid in IN_CHAMBER) == in_close_up() and super(hid)
 
 
-func hotspot_at(mouse: Vector2, through: Array[RID] = []) -> Variant:
-	var hs = super(mouse, through)
+func hotspot_at(mouse: Vector2) -> Variant:
+	var hs = super(mouse)
 	var from := camera.global_position
 	var dir := camera.ray(mouse)
 	if hs != null or in_close_up() or KIOSK.intersects_ray(from, dir) != null or _on_podium(from, dir) or not DiscRing.hit(from, dir):

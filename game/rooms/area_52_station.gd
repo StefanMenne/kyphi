@@ -88,8 +88,9 @@ func build() -> void:
 	hotspot("guard", "Posten", "none")
 	hotspot("railing", "Tor aufs Meer", "none")
 	hotspot("stairs", "Treppe nach oben", "none")
+	add_parts("train_door", ["leaf_left", "leaf_right"])
+	add_parts("booth", ["tool_glass"])
 	set_verbs({"train": "go", "train_door": "go", "stairs": "go", "guard": "talk"})
-	containers = ["booth"]
 
 
 ## Durch den durchscheinenden Boden darf man nur das Spiegelbild sehen, draußen über dem Geländer nur das Meer

@@ -88,9 +88,9 @@ func build() -> void:
 	hotspot("phone", "Grubentelefon")
 	hotspot("kowalke", "Kowalke", "none")
 	set_verbs({"gate": "go", "kowalke": "talk", "phone": "talk"})
-	add_click_area(_node("big_gate"), "gate")
-	for part in ["rig_boom", "rig_mast", "rig_drive"]:
-		add_click_area(_node(part), "rig")
+	add_parts("gate", ["big_gate"])
+	add_parts("rig", ["rig_boom", "rig_mast", "rig_drive"])
+	add_parts("supply", ["tool_capsule"])
 
 
 func refresh() -> void:
@@ -106,7 +106,6 @@ func refresh() -> void:
 	show_part("tool_core_lump", not Game.has("core_lump"))
 	_place_capsule(CAPSULE_DOWN if Game.flag("supply_down") else CAPSULE_Y)
 	kowalke.visible = Abc.kowalke_in_hall()
-	kowalke.body.collision_layer = 1 if kowalke.visible else 0
 	if _drilling() and not Game.fast:
 		if not _rig_sound.playing:
 			_rig_sound.play()

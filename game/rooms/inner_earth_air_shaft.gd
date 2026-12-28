@@ -108,6 +108,8 @@ func build() -> void:
 	hotspot("hood_grating", "Rost über der Küche", "none")
 	hotspot("cook", "Koch", "none")
 	hotspot("end_grille", "Gitter am Ende", "none")
+	for hid: String in ALSO:
+		add_parts(hid, ALSO[hid])
 	set_verbs({"station_grille": "go", "flap": "go", "riser": "go", "end_grille": "go", "upper_duct": "go", "lower_duct": "go",
 		"hood_grating": "go"})
 
@@ -129,29 +131,9 @@ func _veil() -> MeshInstance3D:
 	return mi
 
 
-func setup() -> void:
-	super()
-	for hid: String in ALSO:
-		for part: String in ALSO[hid]:
-			add_click_area(_node(part), hid)
-
-
 func _looped(stream: AudioStreamOggVorbis) -> AudioStreamOggVorbis:
 	stream.loop = true
 	return stream
-
-
-## Die Kamera steckt mitten in den Kanälen: Klickfläche ist das Netz selbst, von beiden Seiten
-func add_click_area(node: MeshInstance3D, hid: String) -> StaticBody3D:
-	var net := node.mesh.create_trimesh_shape()
-	net.backface_collision = true
-	var shape := CollisionShape3D.new()
-	shape.shape = net
-	var body := StaticBody3D.new()
-	body.add_child(shape)
-	body.set_meta("id", hid)
-	node.add_child(body)
-	return body
 
 
 ## Die Kanäle umgeben die Kamera; sie aufzuhellen, würde das ganze Bild ändern
@@ -163,7 +145,6 @@ func highlight(hid: String, on: bool) -> void:
 func refresh() -> void:
 	_show_haze()
 	cook.visible = not haze()
-	cook.body.collision_layer = 0 if haze() else 1
 	_node("tool_end_cover").rotation.z = deg_to_rad(COVER_OPEN if Game.flag("machine_grille_open") else 0.0)
 
 

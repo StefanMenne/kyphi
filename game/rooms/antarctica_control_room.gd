@@ -91,6 +91,9 @@ func build() -> void:
 	hotspot("heating_panel", "Schalttafel Leiterheizung", "none")
 	hotspot("fuse_box", "Sicherungskasten")
 	hotspot("door", "Tür zum Bahnsteig", "hip")
+	add_parts("coffee", ["tool_coffee_flap"])
+	add_parts("monitors", ["screen_frames"])
+	add_parts("door", ["door_frame"])
 	set_verbs({"pjotr": "talk", "door": "go"})
 
 

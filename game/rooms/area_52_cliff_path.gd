@@ -22,7 +22,6 @@ const FEDDERSEN_AT := Vector2(BOX.x, -2.72)
 const MARTIN_AT := Vector2(22.75, -2.35)
 const WAY_BACK: PackedVector2Array = [Vector2(21.9, -1.9), Vector2(23.6, -1.5), Vector2(27.6, -2.3), Vector2(28.1, -4.6), Vector2(27.4, -7.0)]
 ## m, Felder der Klickfläche der Seeschwalben
-const COLONY_CELL := 0.6
 const PURPLE := Color(0.62, 0.20, 0.72)
 ## Hotspots nur in der Nahansicht
 const INSIDE: Array[String] = ["nest", "egg", "tin", "lid"]
@@ -90,18 +89,14 @@ func build() -> void:
 	hotspot("tin", "Blechdose", "none")
 	hotspot("lid", "Deckel", "none")
 	set_verbs({"tunnel": "go", "hut": "go", "hall_steps": "go", "guest_house": "go", "lighthouse": "go", "bay_stairs": "go"})
-	for part: String in ["boxes_left", "boxes_right", "wall_near"]:
-		add_click_area(_node(part), "wall")
-	for part: String in ["colony", "colony_east"]:
-		add_click_cells(_node(part), "colony", COLONY_CELL)
-	for part: String in ["path", "yard_path"]:
-		add_click_shape(_node(part), "hut")
-	add_click_area(_node("door"), "hut")
+	add_parts("wall", ["boxes_left", "boxes_right", "wall_near"])
+	add_parts("colony", ["colony_east"])
+	add_parts("hut", ["door", "path", "yard_path"])
+	add_parts("lid", ["tool_lid_open"])
+	add_parts("box12", INSIDE + ["tool_lid_open"])
 	show_part("tool_strip", false)
 	if Game.flag("box12_visit"):
 		_feddersen = add_npc3d("feddersen", FEDDERSEN, _at(FEDDERSEN_AT), 180.0)
-		_feddersen.body.collision_layer = 0
-	containers = ["nest", "wall"]
 
 
 func _at(p: Vector2) -> Vector3:
@@ -122,23 +117,15 @@ func closed() -> bool:
 
 
 func refresh() -> void:
-	(_things["colony"]["body"] as StaticBody3D).collision_layer = 0      # der Quader über dem ganzen Hang; es gelten die Felder
 	show_part("tool_beacon", Game.flag("beacon_placed"))
 	show_part("shadow_beacon", Game.flag("beacon_placed"))
 	_led.albedo_color = LED[Game.flag("reader_green")]
 	for lid: String in ["tool_lid", "tool_lid_open"]:
 		(_node(lid).material_override as StandardMaterial3D).albedo_color = PURPLE if Game.flag("lid_purple") else Color.WHITE
-	_node("tool_lid").rotation.x = 0.0 if closed() else deg_to_rad(LID_OPEN)      # auch ausgeblendet Klickfläche des Deckels
+	_node("tool_lid").rotation.x = 0.0 if closed() else deg_to_rad(LID_OPEN)
 	show_part("tool_lid", closed())
 	show_part("tool_lid_open", not closed())
 	show_part("tool_tin", not Game.flag("a52_night_done"))
-	_update_clicks()
-
-
-## In der Nahansicht gilt, was im Kasten liegt, sonst der ganze Kasten
-func _update_clicks() -> void:
-	for hid: String in INSIDE + ["box12"]:
-		(_things[hid]["body"] as StaticBody3D).collision_layer = 1 if (hid in INSIDE) == in_close_up() and is_active(hid) else 0
 
 
 func is_active(hid: String) -> bool:
@@ -348,7 +335,6 @@ func look_into_box() -> void:
 			return
 		await player.face(BOX)
 		enter_close_up(Transform3D(Basis.IDENTITY, BOX + BOX_VIEW[0]).looking_at(BOX + BOX_VIEW[1]))
-		_update_clicks()
 	if Game.flag("a52_night_done"):
 		if not Game.flag("nest_box_after_night"):
 			Game.set_flag("nest_box_after_night")
@@ -367,7 +353,6 @@ func look_into_box() -> void:
 
 func leave_close_up() -> void:
 	super()
-	_update_clicks()
 
 
 func mark_tin() -> void:
