@@ -476,25 +476,6 @@
   }
  },
  "scenes": {
-  "area_52_bay": {
-   "name": "Area 52: Purpurbucht",
-   "background": "scenes/area_52_bay/background.png",
-   "size": [
-    2048,
-    768
-   ],
-   "layers": {
-    "beacon_taken": {
-     "name": "Bake weg",
-     "type": "state",
-     "file": "scenes/area_52_bay/sprites/beacon_taken.png",
-     "x": 1290,
-     "y": 240,
-     "w": 280,
-     "h": 460
-    }
-   }
-  },
   "area_52_guest_house": {
    "name": "Area 52: Gästehaus",
    "background": "scenes/area_52_guest_house/background.png",
@@ -541,15 +522,6 @@
    "background": "scenes/area_52_control_room/background.png",
    "size": [
     2048,
-    768
-   ],
-   "layers": {}
-  },
-  "area_52_tide_pool": {
-   "name": "Area 52: Gezeitentümpel",
-   "background": "scenes/area_52_tide_pool/background.png",
-   "size": [
-    1344,
     768
    ],
    "layers": {}
