@@ -476,34 +476,6 @@
   }
  },
  "scenes": {
-  "area_52_guest_house": {
-   "name": "Area 52: Gästehaus",
-   "background": "scenes/area_52_guest_house/background.png",
-   "size": [
-    2048,
-    768
-   ],
-   "layers": {
-    "key_taken": {
-     "name": "Schlüssel weg",
-     "type": "state",
-     "file": "scenes/area_52_guest_house/sprites/key_taken.png",
-     "x": 925,
-     "y": 275,
-     "w": 45,
-     "h": 64
-    }
-   }
-  },
-  "area_52_room_6": {
-   "name": "Area 52: Zimmer 6",
-   "background": "scenes/area_52_room_6/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {}
-  },
   "area_52_hall": {
    "name": "Area 52: Saal des Lichts",
    "background": "scenes/area_52_hall/background.png",
@@ -522,15 +494,6 @@
    "background": "scenes/area_52_control_room/background.png",
    "size": [
     2048,
-    768
-   ],
-   "layers": {}
-  },
-  "area_52_summons": {
-   "name": "Area 52: Vorladung",
-   "background": "scenes/area_52_summons/background.png",
-   "size": [
-    1344,
     768
    ],
    "layers": {}
