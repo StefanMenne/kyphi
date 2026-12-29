@@ -475,30 +475,7 @@
    "part": 2
   }
  },
- "scenes": {
-  "area_52_hall": {
-   "name": "Area 52: Saal des Lichts",
-   "background": "scenes/area_52_hall/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {},
-   "states": {
-    "dark": "scenes/area_52_hall/background_dark.png",
-    "light": "scenes/area_52_hall/background_light.png"
-   }
-  },
-  "area_52_hall_rules": {
-   "name": "Area 52: Saalordnung",
-   "background": "scenes/area_52_hall_rules/background.png",
-   "size": [
-    1344,
-    768
-   ],
-   "layers": {}
-  }
- },
+ "scenes": {},
  "characters": {
   "martin": {
    "name": "Martin Kessler",
