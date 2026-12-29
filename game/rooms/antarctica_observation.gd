@@ -80,7 +80,8 @@ func _window(hid: String, center: Vector3, size: Vector3) -> void:
 	mi.mesh = box
 	mi.name = hid
 	mi.position = center
-	mi.visible = false
+	mi.layers = 0                # nur anzuklicken, nicht zu sehen
+	mi.set_meta("glass", true)
 	_model.add_child(mi)
 	mi.owner = _model            # sonst findet _node ihn nicht
 

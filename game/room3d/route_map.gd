@@ -29,7 +29,7 @@ func setup(stations: Dictionary) -> void:
 		# auf der Seite, auf der keine Linie ankommt
 		label.position = at + Vector3(0, 0.15 if at.x == 0.0 else -0.16, 0.004)
 		add_child(label)
-		_stops[sid] = {"pos": at, "core": _disc("", 0.032, DOT, at + Vector3(0, 0, 0.004)), "glow": _glow(at, 0.34),
+		_stops[sid] = {"pos": at, "core": _disc("core_" + sid, 0.032, DOT, at + Vector3(0, 0, 0.004)), "glow": _glow(at, 0.34),
 			"line": _line(at), "label": label}
 	add_child(_train)
 	_train.add_child(_mesh(_round(0.02), _flat(HERE)))
@@ -114,7 +114,9 @@ func _glow_mesh(size: float, color: Color) -> MeshInstance3D:
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.albedo_texture = SoftShadow._blob_texture()
-	return _mesh(quad, m)
+	var mi := _mesh(quad, m)
+	mi.set_meta("glass", true)      # hält keinen Klick auf
+	return mi
 
 
 func _glow(at: Vector3, size: float) -> MeshInstance3D:

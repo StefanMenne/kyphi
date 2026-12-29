@@ -61,6 +61,7 @@ func build() -> void:
 	var verbs := {"cabin_door": "go"}
 	for sid in STATIONS:
 		verbs["st_" + sid] = "go"
+		add_parts("st_" + sid, ["core_" + sid])
 	set_verbs(verbs)
 	_tint("watcher_light", DOOR_LOCKED)
 
