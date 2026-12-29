@@ -75,6 +75,10 @@
   "file": "area_52_guest_house-v1.glb",
   "sha256": "89752f15b97486803709b5fb760b7d30a396d82a87d1578cf829b7c4b586939f"
  },
+ "area_52_hall": {
+  "file": "area_52_hall-v1.glb",
+  "sha256": "edf5a310852b93ed4c5ffe15a9e7b9b41b3b9a9dc1f3853aa5e92f1fff8fd118"
+ },
  "area_52_room_6": {
   "file": "area_52_room_6-v1.glb",
   "sha256": "f4edad4d0c37c8302cbed6fc7bfd2a9b99a7dfc8c738a933231ca6e2fef4d1a6"

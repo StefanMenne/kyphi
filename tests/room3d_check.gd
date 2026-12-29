@@ -51,6 +51,7 @@ func _run() -> void:
 		"abc_payroll_office": _check_abc_payroll_office, "abc_machine_hall": _check_abc_machine_hall, "abc_manager_office": _check_abc_manager_office,
 		"abc_chamber": _check_abc_chamber, "area_52_station": _check_area_52_station, "area_52_cliff_path": _check_area_52_cliff_path,
 		"area_52_bird_station": _check_area_52_bird_station, "area_52_bay": _check_area_52_bay, "area_52_guest_house": _check_area_52_guest_house, "area_52_room_6": _check_area_52_room_6, "area_52_control_room": _check_area_52_control_room,
+		"area_52_hall": _check_area_52_hall,
 		 "workshop": _check_workshop,
 		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
 	for rid: String in checks:
@@ -1299,6 +1300,73 @@ func _check_area_52_control_room() -> void:
 	room.refresh()
 	expect(not room._node("tool_days").visible and room._node("tool_days_zero").visible, "Tafel steht auf 0")
 	room.leave_close_up()
+	Game.reset()
+	main.in_game = true
+
+
+## Saal des Lichts: Ansichten am Tag, Tafel, dann die Anhörung mit Voss und Zuhörern, dem Licht der Spiegel und der Hand
+func _check_area_52_hall() -> void:
+	Game.set_flag("hall_seen")
+	main._load_room("area_52_hall", "area_52_cliff_path")
+	var room: Room3D = main.room
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52h_arrive")
+	for v in [["wide", 0.0, 10.2, 0.0, 4.0, 5.0], ["door", -2.4, 6.4, 50.0, 4.0, 4.6], ["right", 2.4, 7.4, -70.0, 4.0, 4.4], ["front", 0.4, 5.0, 178.0, 6.0, 4.6],
+			["up", 0.0, 9.4, 0.0, -20.0, 4.6]]:
+		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
+		main.player.set_yaw(180.0)
+		room.camera.view(v[3], v[4], v[5])
+		room.camera.snap()
+		await get_tree().create_timer(0.3).timeout
+		await shot("a52h_" + v[0])
+		await _measure("Saal " + v[0])
+	for hid in ["arch", "benches", "grille", "tablet", "stone"]:
+		await _check_clickable(hid)
+	var path := room.way(Vector2(0, 11.0), Vector2(0, 5.0))
+	expect(path.size() > 1, "Martin geht um den Lichtstein herum")
+	expect(absf(room.floor_point(Vector3(0.2, 0, 7.4)).z - 7.4) > 0.6, "im Lichtstein ist kein Boden")
+	Game.set_flag("hall_rules_read")
+	await room._read_rules()
+	await get_tree().create_timer(0.3).timeout
+	await shot("a52h_near_tablet")
+	room.leave_close_up()
+	Game.set_flag("hearing", 1)
+	Game.set_flag("hearing_opened")
+	main._load_room("area_52_hall", "area_52_room_6")
+	room = main.room
+	await get_tree().create_timer(1.0).timeout
+	await shot("a52h_hearing")
+	await _measure("Saal Anhörung")
+	Game.set_flag("hearing", 4)
+	room.refresh()
+	await shot("a52h_evidence")
+	Game.set_flag("hearing", 6)
+	room._light_comes()
+	for i in 6:
+		await get_tree().create_timer(0.7).timeout
+		await shot("a52h_light_%d" % i)
+	Game.set_flag("hearing", 9)
+	await get_tree().create_timer(3.0).timeout
+	room.refresh()
+	await get_tree().create_timer(0.5).timeout
+	await shot("a52h_full")
+	await _measure("Saal Licht")
+	room.camera.view(178.0, 8.0, 3.9)
+	await get_tree().create_timer(1.5).timeout
+	await shot("a52h_full_back")
+	room.camera.view(10.0, 9.0, 3.9)
+	room._show_hand()
+	for i in 4:
+		await get_tree().create_timer(1.3).timeout
+		await shot("a52h_hand_%d" % i)
+	await get_tree().create_timer(3.0).timeout
+	room._lead_out()
+	for i in 5:
+		await get_tree().create_timer(1.8).timeout
+		await shot("a52h_out_%d" % i)
+	await get_tree().create_timer(6.0).timeout
+	await shot("a52h_out_end")
+	room._end_hearing()
 	Game.reset()
 	main.in_game = true
 

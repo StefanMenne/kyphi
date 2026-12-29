@@ -39,6 +39,7 @@ var _room: Room3D
 ## m über dem Boden des Raums (Stuhl auf einem Podest)
 var _lift := 0.0
 var _anim: AnimationPlayer
+var _skel: Skeleton3D
 var _mouth: Mouth3D
 var _hold: ArmPose
 var _typing: ArmPose
@@ -62,6 +63,7 @@ func _init(glb: String, room: Room3D, size := 1.0) -> void:
 	var skel: Skeleton3D = base.find_children("*", "Skeleton3D", true, false)[0]
 	for mi in base.find_children("*", "MeshInstance3D", true, false):
 		mi.free()
+	_skel = skel
 	_anim = base.find_child("AnimationPlayer", true, false)
 	var figure := (load(glb) as PackedScene).instantiate()
 	parts = FigureParts.attach(skel, figure)
@@ -98,6 +100,11 @@ func place(p: Vector3, yaw: float) -> void:
 	_home = deg_to_rad(yaw)
 	_want = _home
 	rotation.y = _home
+
+
+## Haltung über den Animationen (HandRest)
+func attach_modifier(m: SkeletonModifier3D) -> void:
+	_skel.add_child(m)
 
 
 ## Klickflächen der Figur in der Nähe des Sehstrahls (FigureShape.boxes)

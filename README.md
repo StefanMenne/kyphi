@@ -47,10 +47,10 @@ Geheimtür im Altarraum öffnen (weiter mit Liftfahrt und Bahnhof), und gibt all
 Martin ist eine 3D-Figur: in gemalten Räumen `game/player3d.gd`, in 3D-Räumen `game/room3d/martin3d.gd`. Modell,
 Skelett und Animationen kommen aus dem Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) und liegen mit einer
 Übergabe-Info (`README.md`: Animationen, Lizenzen) in `assets/characters/martin3d/`; dort nicht von Hand ändern, sondern
-in kyphi-3d neu bauen und mit `./export.sh <pfad zu kyphi>` übergeben. Testbilder in sechs Räumen:
-`godot --path . res://tests/player3d_shots.tscn`. Pjotr, Frau Ackermann, der Koch, der Gast der Kantine, Kowalke, Siebert, Brenner, Mirko, der Posten von Area 52 und Feddersen
+in kyphi-3d neu bauen und mit `./export.sh <pfad zu kyphi>` übergeben.
+Pjotr, Frau Ackermann, der Koch, der Gast der Kantine, Kowalke, Siebert, Brenner, Mirko, der Posten von Area 52 und Feddersen
 (`assets/characters/pjotr3d/`, `ackermann3d/`, `cook3d/`, `guest3d/`, `kowalke3d/`, `siebert3d/`, `brenner3d/`, `mirko3d/`, `guard3d/`, `feddersen3d/`) kommen aus demselben Repo. Draußen in der Antarktis trägt Martin den Kälteanzug
-(`suit.glb`, `Room.suit`, nur in 3D-Räumen). Noch offen: Licht je gemaltem Raum, Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
+(`suit.glb`, `Room.suit`, nur in 3D-Räumen). Noch offen: Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
 
 Entwicklermodus (nur in Debug-Builds, also beim Start aus dem Projekt; nur gemalte Räume): **F9** blendet Lauffläche, Tiefe,
 Eingänge, Hotspot-Bereiche, Laufpunkte und verschiebbare Sprites (Leiter) des Raums ein und eine Martin-Silhouette in der Größe an der
@@ -61,7 +61,7 @@ Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geo
 
 Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
 (bisher in 3D: das ganze Museum samt Lobby, Depot und Martins Wohnung, das Zugabteil, die ganze Antarktis und
-die ganze Innenerde, die ganze ABC GmbH und von Area 52 Bahnhof, Klippenweg, Vogelwarte und Purpurbucht; noch gemalt: übriges Area 52). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
+die ganze Innenerde, die ganze ABC GmbH und ganz Area 52; gemalte Räume gibt es keine mehr). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
 Grafik viel schneller sind.
 
 - **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.

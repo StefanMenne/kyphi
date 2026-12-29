@@ -65,6 +65,11 @@ func _init() -> void:
 	add_child(SoftShadow.new(_skel, step, func(p: Vector2) -> Vector3: return room.ground_normal(p) if room else Vector3.UP))
 
 
+## Haltung über den Animationen (HandRest)
+func attach_modifier(m: SkeletonModifier3D) -> void:
+	_skel.add_child(m)
+
+
 ## Tempo der Laufanimation (m/s)
 static func walk_speed() -> float:
 	return JSON.parse_string(FileAccess.get_file_as_string(INFO))[WALK]["speed"]

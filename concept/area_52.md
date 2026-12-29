@@ -169,8 +169,9 @@ sitzenden Kolonie, Kasten 12 als Nahansicht mit aufklappbarem Deckel. Die Vogelw
 Insel, Buch und Leinenstreifen sind Nahansichten, Feddersen sitzt auf der Bank und führt Martin zu Kasten 12. Die
 Purpurbucht ist in 3D eine Bucht aus Basaltsäulen am Fuß derselben Klippe, der Gezeitentümpel darin eine Nahansicht. Gästehaus und Zimmer 6
 sind das Haus des Leuchtturmwärters, die Vorladung ist eine Nahansicht am Schwarzen Brett. Der Leitstand ist die
-alte Lampenstube oben im Leuchtturm mit Blick über die ganze Insel, die Tafel darin eine Nahansicht. Nur der Saal ist noch gemalt; er
-bekommt Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets).
+alte Lampenstube oben im Leuchtturm mit Blick über die ganze Insel, die Tafel darin eine Nahansicht. Der Saal ist ein
+runder ägyptischer Gerichtssaal unter der Lichtöffnung, die Saalordnung eine Nahansicht der Tafel. Nur die Nacht an Kasten 12 ist noch ein
+gemaltes Video.
 
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
@@ -180,9 +181,8 @@ bekommt Ausschnitte derselben Insel (`rooms3d/build/island.py` in kyphi-assets).
 | Vogelwarte | `area_52_bird_station` | 3D | – | – |
 | Gästehaus | `area_52_guest_house` | 3D | – | – |
 | Zimmer 6 | `area_52_room_6` | 3D | – | – |
-| Saal des Lichts | `area_52_hall` | 1344×768 | 1 | mittel |
+| Saal des Lichts | `area_52_hall` | 3D | – | – |
 | Leitstand | `area_52_control_room` | 3D | – | – |
-| Saalordnung (Vollbild) | `area_52_hall_rules` | 1344×768 | Vollbild | nicht zu sehen |
 
 Die englischen Raumbeschreibungen und Bildprompts mit allen Zuständen stehen in
 `concept/area_52_prompts.md` (kyphi-assets), die Prüfliste für die Bilder in `concept/area_52_image_check.md` (kyphi-assets).
@@ -299,18 +299,16 @@ hoch an der Rückwand über dem Bett.
 
 ### 7. Saal des Lichts
 
-Eine antike Zisterne, rund, tief im Fels. Licht kommt nur durch die Öffnung in der Decke.
-
-Ein Bildschirm, symmetrisch, Martin ist mittelgroß, damit die Kuppel mit der Öffnung ins Bild passt. Die
-gekrümmte Wand läuft um den Hintergrund. Genau in der Mitte des runden Bodens, im Lichtkegel, steht der
-hüfthohe Lichtstein. Links und rechts an der Wand zwei Reihen Steinbänke. In der Mitte der Rückwand, hinter dem
-Stein, das runde Sprechgitter aus Bronze, rechts daneben die Steintafel. Ganz links der Torbogen mit der Treppe
-hinauf zum Klippenweg. Bei der Anhörung stehen Voss links und Martin rechts am Stein.
+In 3D: ein runder ägyptischer Gerichtssaal, tief im Fels. Licht kommt nur durch die runde Öffnung in der Decke, dieselbe wie auf dem
+Klippenweg. Genau in der Mitte des polierten Bodens steht im Lichtkegel der hüfthohe Lichtstein mit zwei Handmulden, um ihn zwei Goldringe.
+Ringsum zwei Bankstufen, darauf zwölf Papyrussäulen unter einer Kuppel. Hinter dem Stein an der Rückwand das Sprechgitter als Sonnenscheibe aus
+Bronze, rechts daneben die Steintafel. Links führt ein Portal zur Treppe hinauf zum Klippenweg. Bei der Anhörung steht Voss links und Martin
+rechts am Stein, jeder mit der Hand in seiner Mulde; Feddersen, Malin, der Posten und der Anwärter sitzen auf den Bänken.
 
 | Objekt | Aktion |
 |---|---|
 | Lichtstein in der Mitte | Zwei Mulden für die Hand, eine für den Ankläger, eine für den Angeklagten. |
-| Steintafel | Vollbild: die Saalordnung. |
+| Steintafel | Nahansicht: die Saalordnung. |
 | Sprechgitter | Ansehen. Bei der Anhörung: die Stimme. |
 | Bänke | Kulisse, bei der Anhörung besetzt. |
 
@@ -519,7 +517,7 @@ Währenddessen ist ihre Hand auf dem Stein grün geworden, dann blau. Die Bänke
 
 Voss legt ihre Karte auf den Stein. Regel drei: Martin nimmt die **purpurne Karte**.
 
-Zwei Posten führen Voss zum Hangartor. Im Vorbeigehen:
+Der Posten führt Voss hinaus. Vor der Treppe bleibt sie stehen:
 
 > Voss: „Sie glauben, das war meine Idee, Novize? Fragen Sie unten, wer einen Stollen bestellt, der nie ankommen
 > darf.“
@@ -627,9 +625,8 @@ Einzige Freiheit: dass der Saft auf der Dose im feuchten Kasten stundenlang abf�
 ## Sequenzen und Vollbilder
 
 - Ankunft: Die Seeschwalben fliegen vor dem Tor auf (in 3D, kein Video mehr).
-- Videos: die Nacht, das Licht fällt in den Saal, die Hand wird purpurn.
-- Nahansichten in 3D: Fahrtenanzeige, Beobachtungsbuch, Leinenstreifen (Schrift erscheint), Kasten 12.
-- Vollbilder: Vorladung, Saalordnung.
+- Video: die Nacht. Das Licht im Saal und die purpurne Hand sind Szenen in 3D.
+- Nahansichten in 3D: Fahrtenanzeige, Beobachtungsbuch, Leinenstreifen (Schrift erscheint), Kasten 12, Vorladung, Saalordnung.
 - Alle Außenräume gibt es nur bei Tag. Die Nacht ist eine Sequenz, die Anhörung spielt im Saal.
 
 ## Folgen für andere Orte
@@ -694,7 +691,5 @@ Die früher offenen Punkte sind so entschieden:
 - Anhörung im Saal: Gegenstände auf den Lichtstein (Bürgschaft, Unfallanzeige, Zünderdraht, Leinenstreifen,
   Abschrift); das Licht kommt nach dem Zünderdraht. Danach „Ende von Teil 2“; der Kartenleser am Hangartor nimmt die
   purpurne Karte an, dahinter beginnt Teil 3 (noch nicht gebaut).
-- Ankunft: Die Kamera schwenkt auf das Tor, die Seeschwalben fliegen auf (in 3D). Videos: die Nacht an den Nistkästen (zwischen
-  den Zwischentiteln), das Licht im Saal (erstes und letztes Bild: Saal dunkel und hell mit Martin am Stein), die
-  Hand wird purpurn (Nahaufnahme). Schlüsselbilder aus kyphi-assets scripts/a52_video_keys.py.
-- Noch ohne eigenes Bild: Voss stehend am Stein und die Zuhörer auf den Bänken (Erzähltext).
+- Ankunft: Die Kamera schwenkt auf das Tor, die Seeschwalben fliegen auf (in 3D). Video: die Nacht an den Nistkästen
+  (zwischen den Zwischentiteln). Das Licht im Saal und die purpurne Hand spielen im 3D-Raum.

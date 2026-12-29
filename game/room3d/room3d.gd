@@ -25,6 +25,9 @@ var camera := Room3DCamera.new()
 ## Laufpunkte (x, z), wo der nächste Punkt der Lauffläche nicht passt: hid -> Vector2
 var walks := {}
 
+## Hindernisse mitten in der Lauffläche (Lichtstein), Umrisse (x, z)
+var floor_holes: Array[PackedVector2Array] = []
+
 var _model: Node3D
 ## Am Boden gespiegeltes zweites Modell (mirror_in_floor) oder null
 var _mirror: Node3D
@@ -333,17 +336,37 @@ func ground_slope(p: Vector2) -> float:
 	return ground(p)
 
 
+func clamp_to_floor(p: Vector2) -> Vector2:
+	var q := super(p)
+	for h in floor_holes:
+		if Geometry2D.is_point_in_polygon(q, h):
+			var edge := h[0]
+			for i in h.size():
+				var e := Geometry2D.get_closest_point_to_segment(q, h[i], h[(i + 1) % h.size()])
+				if i == 0 or e.distance_to(q) < edge.distance_to(q):
+					edge = e
+			q = edge
+	return q
+
+
 ## Weg auf der Lauffläche von a nach b (beide darauf) um ihre Ecken herum: Sichtbarkeitsgraph und A*
 func way(a: Vector2, b: Vector2) -> PackedVector2Array:
 	# etwas größer, damit Punkte und Kanten auf dem Rand als innen gelten
 	var area := Geometry2D.offset_polygon(floor_poly, 0.02)[0]
 	var points := PackedVector2Array([a, b])
 	points.append_array(floor_poly)
+	# Hindernisse etwas kleiner, damit ihre Kanten frei sind
+	var holes: Array[PackedVector2Array] = []
+	for h in floor_holes:
+		points.append_array(h)
+		holes.append(Geometry2D.offset_polygon(h, -0.02)[0])
 	var star := AStar2D.new()
 	for i in points.size():
 		star.add_point(i, points[i])
 		for j in i:
-			if Geometry2D.clip_polyline_with_polygon(PackedVector2Array([points[j], points[i]]), area).is_empty():
+			var line := PackedVector2Array([points[j], points[i]])
+			if Geometry2D.clip_polyline_with_polygon(line, area).is_empty() \
+					and holes.all(func(h): return Geometry2D.intersect_polyline_with_polygon(line, h).is_empty()):
 				star.connect_points(j, i)
 	var path := star.get_point_path(0, 1)
 	return path.slice(1) if not path.is_empty() else PackedVector2Array([b])
