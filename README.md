@@ -9,7 +9,7 @@ gebaut hat. Das Spiel erscheint in Teilen; in Arbeit ist **Teil 1: Der Zugang**.
 | Pfad | Inhalt | Im Repo |
 |---|---|---|
 | `concept/` | Story und Rätsel der gebauten Orte (`museum.md`, `antarctica.md`); Überblick und Ideen für die übrigen im Repo kyphi-assets (`concept/`) | ja |
-| `assets/` | Fertige Assets: Szenen-Hintergründe mit Ebenen (`scenes/`), Videos (`videos/`, Ogg Theora), Inventar-Icons (`items/`), Verb-Icons (`ui/`), Himmel über der Insel (`outdoor/`), Katalog, Übersicht (`overview.html`); `characters/martin3d/` aus kyphi-3d; `rooms3d/`: Liste der 3D-Räume, ihre GLBs lädt `run.sh` | ja (GLBs der Räume: Release `room-data`) |
+| `assets/` | Fertige Assets: Bilder für Nahansichten und Tafeln (`scenes/`), Videos (`videos/`, Ogg Theora), Inventar-Icons (`items/`), Verb-Icons (`ui/`), Himmel über der Insel (`outdoor/`), Katalog, Übersicht (`overview.html`); `characters/martin3d/` aus kyphi-3d; `rooms3d/`: Liste der 3D-Räume, ihre GLBs lädt `run.sh` | ja (GLBs der Räume: Release `room-data`) |
 | `game/` | Spielcode (Godot 4.7, GDScript): `main.gd`, Oberfläche, Martin, Räume in `rooms/`, Basis der 3D-Räume in `room3d/` | ja |
 | `tools/` | `fetch_rooms.gd` lädt und prüft die GLBs der 3D-Räume | ja |
 | `tests/` | Automatischer Durchlauf der Handlung, Prüfläufe für 3D-Räume und Laufwege | ja |
@@ -44,28 +44,22 @@ Mausrad ändert den Abstand. Im Luftschacht sieht man mit Martins Augen; dort dr
 Cheatmenü (nur in Debug-Builds): **F10** öffnet ein Menü, das an bestimmte Stellen der Handlung springt, z. B. die
 Geheimtür im Altarraum öffnen (weiter mit Liftfahrt und Bahnhof), und gibt alle Gegenstände für die Antarktis.
 
-Martin ist eine 3D-Figur: in gemalten Räumen `game/player3d.gd`, in 3D-Räumen `game/room3d/martin3d.gd`. Modell,
+Martin ist eine 3D-Figur (`game/room3d/martin3d.gd`). Modell,
 Skelett und Animationen kommen aus dem Repo [kyphi-3d](https://github.com/StefanMenne/kyphi-3d) und liegen mit einer
 Übergabe-Info (`README.md`: Animationen, Lizenzen) in `assets/characters/martin3d/`; dort nicht von Hand ändern, sondern
 in kyphi-3d neu bauen und mit `./export.sh <pfad zu kyphi>` übergeben.
 Pjotr, Frau Ackermann, der Koch, der Gast der Kantine, Kowalke, Siebert, Brenner, Mirko, der Posten von Area 52 und Feddersen
 (`assets/characters/pjotr3d/`, `ackermann3d/`, `cook3d/`, `guest3d/`, `kowalke3d/`, `siebert3d/`, `brenner3d/`, `mirko3d/`, `guard3d/`, `feddersen3d/`) kommen aus demselben Repo. Draußen in der Antarktis trägt Martin den Kälteanzug
-(`suit.glb`, `Room.suit`, nur in 3D-Räumen). Noch offen: Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
-
-Entwicklermodus (nur in Debug-Builds, also beim Start aus dem Projekt; nur gemalte Räume): **F9** blendet Lauffläche, Tiefe,
-Eingänge, Hotspot-Bereiche, Laufpunkte und verschiebbare Sprites (Leiter) des Raums ein und eine Martin-Silhouette in der Größe an der
-Mausposition. Alles lässt sich mit der Maus ziehen; **Strg+S** schreibt die Geometrie nach
-`game/rooms/<raum>.json`, **Strg+R** lädt sie neu. Die Hilfe steht oben im Bild.
+(`suit.glb`, `Room3D.suit`). Noch offen: Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
 
 ## 3D-Räume
 
-Die Räume werden nach und nach von gemalten Bildern auf 3D umgestellt; bis dahin laufen beide Arten gemischt
-(bisher in 3D: das ganze Museum samt Lobby, Depot und Martins Wohnung, das Zugabteil, die ganze Antarktis und
-die ganze Innenerde, die ganze ABC GmbH und ganz Area 52; gemalte Räume gibt es keine mehr). Das ganze Spiel läuft mit OpenGL (`gl_compatibility`), weil 3D-Räume damit auf einfacher
-Grafik viel schneller sind.
+Alle Schauplätze sind 3D-Räume. Den letzten Stand mit Code für gemalte Räume (2D-Hintergründe, F9-Editor) zeigt der Git-Tag
+`painted_rooms`. Das Spiel läuft mit OpenGL (`gl_compatibility`), weil das auf einfacher Grafik viel schneller ist.
 
-- **Code:** Ein 3D-Raum erweitert `Room3D` (`game/room3d/room3d.gd`), die Spiellogik bleibt wie bei gemalten Räumen.
-  Lauffläche, Eingänge und Licht für Martin stehen im Raumskript in Metern, eine `.json` gibt es nicht. Martin geht um
+- **Code:** Ein Raum erweitert `Room3D` (`game/room3d/room3d.gd`: Modell, Kamera, Laufen, Nehmen, Türen), das wiederum `Room`
+  (`game/room.gd`: Hotspots, Ansehen, Benutzen, Sprechen).
+  Lauffläche, Eingänge und Licht für Martin stehen im Raumskript in Metern. Martin geht um
   die Ecken der Lauffläche herum; Treppen beschreiben `ground()`, `ground_step()` und `steps()`
   (`FootIK` setzt die Füße auf die Stufen), Bereiche mit Blick nach oben `camera.lifts`, große Körper für die Kamera `camera.solids`,
   Säulen dagegen `clear_from_inside` (die Kamera bleibt stehen, Martin ist kurz verdeckt).
@@ -88,23 +82,21 @@ ersetzt oder gelöscht, deshalb passt zu jedem Commit seine Raumliste. Erst das 
 Der Tag `room-data` sagt nichts über den Code aus. Versionen des Spiels bekommen Tags `v0.1.0`, `v0.2.0`, …; vor dem
 Bauen prüfen: `godot --headless --path . --script res://tools/fetch_rooms.gd -- --check`.
 
-**Einen Raum umstellen** (Vorbild: `game/rooms/workshop.gd`):
+**Einen Raum anlegen** (Vorbild: `game/rooms/workshop.gd`):
 
 1. Modell in kyphi-assets bauen und mit `room.py install` hierher kopieren (Ablauf: `rooms3d/README.md` dort). In der neuen
    `.glb.import` `gltf/embedded_image_handling=2` und `import_script/path="res://tools/room_import.gd"` setzen (Dreiecke für die Klicks).
-2. Raumskript auf `extends Room3D` umstellen: in `build()` Lauffläche, `camera_box`, `doors`, `entries` und Licht für
-   Martin setzen, in `refresh()` Gegenstände mit `show_thing()` zeigen oder verbergen. `game/rooms/<raum>.json` löschen.
+2. Raumskript mit `extends Room3D`, eingetragen in `ROOMS` (`main.gd`): in `build()` Lauffläche, `camera_box`, `doors`, `entries` und Licht für
+   Martin setzen, in `refresh()` Gegenstände mit `show_thing()` zeigen oder verbergen.
 3. Tests laufen lassen: `walkthrough`, `click_areas` (mit `VERBOSE=1` auch vergessene Teile), `room3d_check`, `room3d_mouse`; im Spiel ansehen und abnehmen lassen.
-4. Veröffentlichen (`room.py publish`), `rooms.json` committen, gemalte Bilder samt Einträgen in `assets/catalog.json`
-   und `assets/overview.html` löschen.
+4. Veröffentlichen (`room.py publish`), `rooms.json` committen.
 
 **Noch zu entscheiden oder offen:**
 
-- Videos, die nahtlos an einen gemalten Raum anschließen, neu erzeugen, sobald der Raum in 3D ist.
 - `Room3D` kann nur eine Bodenhöhe je Punkt (`ground()`), also keine Brücken und Balkone. Stockwerke deshalb als Terrassen
   bauen, jede hinter der darunter (`inner_earth_station.gd`).
 - `run.bat` ist mit den 3D-Räumen noch nicht unter Windows getestet.
-- Ganz am Ende, wenn alle gemalten Räume weg sind: Git-Historie einmal neu schreiben, damit das Repo klein wird.
+- Git-Historie einmal neu schreiben, damit das Repo klein wird (alle gemalten Räume sind weg).
 
 ## Sprache
 

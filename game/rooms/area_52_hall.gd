@@ -257,8 +257,8 @@ func face_hotspot(hs: Dictionary, instant := false) -> void:
 		super(hs, instant)
 
 
-func gesture_for(hs: Dictionary, with_item: bool, feet = null) -> String:
-	return "hip" if step() > 0 and with_item else super(hs, with_item, feet)
+func gesture_for(hs: Dictionary, with_item: bool) -> String:
+	return "hip" if step() > 0 and with_item else super(hs, with_item)
 
 
 ## Die Stimme kommt aus dem Sprechgitter
@@ -447,7 +447,7 @@ func win() -> void:
 	await say("Knoblauch. Der geht weg. Die Farbe nicht.")
 	await voice("Purpur lügt nicht. Die Karte, Revisorin.")
 	_voss_hand.rest(false)
-	await voss.act(Player3D.GESTURES["hip"], func(): _lay_down("purple_card", Vector2(-0.30, 0.22), 0.16, 12.0).name = "card")
+	await voss.act(Martin3D.GESTURES["hip"], func(): _lay_down("purple_card", Vector2(-0.30, 0.22), 0.16, 12.0).name = "card")
 	await narrate("[Voss legt ihre Karte auf den Stein. Regel drei.]")
 	await _take_card()
 	Game.add_item("purple_card")

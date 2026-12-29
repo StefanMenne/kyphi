@@ -73,7 +73,7 @@ func _run(room: CliffPath) -> void:
 	steps.stop()
 	_look(Vector2(BOX.x, -3.0), 32.0, 16.0, 2.7)
 	await Game.wait(0.7)
-	await _voss.act(Player3D.GESTURES["hip"], _open)
+	await _voss.act(Martin3D.GESTURES["hip"], _open)
 	await Game.wait(0.5)
 	await _voss.act("PickUp_Table", func(): _in_hand = true)
 	# Schnitt: von hinten vor dem Meer

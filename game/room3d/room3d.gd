@@ -1,20 +1,34 @@
 class_name Room3D
 extends Room
-## Schauplatz als 3D-Raum. Die Spiellogik (Hotspots, look/use/use_item, take, go) ist dieselbe wie bei Room; Geometrie
+## Schauplatz als 3D-Raum. Die Spiellogik (Hotspots, look/use/use_item) steht in Room; Geometrie
 ## kommt aus assets/rooms3d/<id>.glb (gebaut in kyphi-assets/rooms3d, geladen mit tools/fetch_rooms.gd). Licht und
 ## Material sind in dessen Texturen eingebrannt, deshalb wird der Raum ohne Lichtberechnung gezeichnet.
 ##
 ## Einheiten: Meter; x nach rechts, y nach oben, z zum Betrachter, Rückwand bei z = 0. Lauffläche, Eingänge
-## und Laufpunkte sind hier (x, z) bzw. Vector3 in Metern statt Pixeln; es gibt keine game/rooms/<id>.json.
+## und Laufpunkte sind (x, z) bzw. Vector3 in Metern.
 ##
 ## Knoten im GLB: ein Hotspot heißt wie der Knoten <hid> oder tool_<hid>, der Schatten eines Gegenstands
 ## shadow_<hid>. Der Ursprung eines Türblatts liegt an der Angel.
 
+## Spielbild (Pixel), darunter liegt die Inventarleiste
+const SCREEN := Vector2(1344, 768)
 const DOOR_TIME := 0.9
 ## So weit (m) reichen Klicks auf den Boden
 const WALK_RANGE := 90.0
 const COLUMN_RADIUS := 0.68              # m, Schaft und etwas Abstand für die Kamera
 const HIGHLIGHT := Color(1.0, 0.9, 0.5, 0.22)
+## Grenzen für die Höhe der Geste (Körperhöhen über den Füßen): darunter "low", darüber "high", dazwischen "hip"
+const GESTURE_LOW := 0.25
+const GESTURE_HIGH := 0.7
+
+## Lauffläche (x, z)
+var floor_poly := PackedVector2Array()
+## Herkunftsraum -> [Position, Drehung in Grad, Tür oder ""]; "" ist der Start
+var entries := {}
+## Martin ist in diesem Raum zu sehen (im Zugabteil nicht)
+var show_player := true
+## Martin trägt hier den Kälteanzug (draußen in der Antarktis)
+var suit := false
 
 ## Bereich der Kamera (m), vom Raum in build() gesetzt
 var camera_box := AABB(Vector3(-2, 0.2, 0.2), Vector3(4, 2, 6))
@@ -50,7 +64,6 @@ static func model_path(room_id: String) -> String:
 
 
 func setup() -> void:
-	bg_size = Vector2(1344, 768)
 	_model = (load(model_path(id)) as PackedScene).instantiate()
 	add_child(_model)
 	for mi: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
@@ -100,7 +113,7 @@ func enter_close_up(view: Transform3D) -> void:
 	var b := Button.new()
 	b.text = "Zurück"
 	b.add_theme_font_size_override("font_size", 26)
-	b.position = Vector2(bg_size.x / 2.0 - 90, 700)
+	b.position = Vector2(SCREEN.x / 2.0 - 90, 700)
 	b.custom_minimum_size = Vector2(180, 52)
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(func(): if not Game.main.busy: leave_close_up())
@@ -222,7 +235,7 @@ func _link_hotspot(hs: Dictionary) -> void:
 	if node == null:
 		push_error("Hotspot %s hat keinen Knoten in %s.glb" % [hid, id])
 		return
-	var center := node.transform * node.mesh.get_aabb().get_center()
+	var center := node.global_transform * node.mesh.get_aabb().get_center()
 	_things[hid] = {"node": node, "shadow": _node("shadow_" + hid), "center": center}
 	_picker.add(node, hid, true)
 	hs["walk"] = floor_point(center) if not walks.has(hid) else floor_point(Vector3(walks[hid].x, 0, walks[hid].y))
@@ -337,16 +350,22 @@ func ground_slope(p: Vector2) -> float:
 
 
 func clamp_to_floor(p: Vector2) -> Vector2:
-	var q := super(p)
+	var q := p if Geometry2D.is_point_in_polygon(p, floor_poly) else _nearest_on_edge(p, floor_poly)
 	for h in floor_holes:
 		if Geometry2D.is_point_in_polygon(q, h):
-			var edge := h[0]
-			for i in h.size():
-				var e := Geometry2D.get_closest_point_to_segment(q, h[i], h[(i + 1) % h.size()])
-				if i == 0 or e.distance_to(q) < edge.distance_to(q):
-					edge = e
-			q = edge
+			q = _nearest_on_edge(q, h)
 	return q
+
+
+static func _nearest_on_edge(p: Vector2, poly: PackedVector2Array) -> Vector2:
+	var best := p
+	var best_d := INF
+	for i in poly.size():
+		var q := Geometry2D.get_closest_point_to_segment(p, poly[i], poly[(i + 1) % poly.size()])
+		if q.distance_to(p) < best_d:
+			best_d = q.distance_to(p)
+			best = q
+	return best
 
 
 ## Weg auf der Lauffläche von a nach b (beide darauf) um ihre Ecken herum: Sichtbarkeitsgraph und A*
@@ -374,10 +393,7 @@ func way(a: Vector2, b: Vector2) -> PackedVector2Array:
 
 # Schnittstelle zu main.gd
 
-func create_player() -> Node:
-	return Martin3D.new()
-
-
+## Martin an den Eingang für den Herkunftsraum stellen, oder an eine gespeicherte Position (saved_position)
 func place_player(from: String, pos = null) -> void:
 	var p: Martin3D = Game.main.player
 	var e: Array = entries.get(from, entries[""])
@@ -407,6 +423,7 @@ func saved_position() -> Vector2:
 	return Vector2(p.x, p.z)
 
 
+## Ohne Laufen an den Laufpunkt des Hotspots
 func jump_player(hs: Dictionary) -> void:
 	Game.main.player.stop()
 	Game.main.player.position = hs["walk"]
@@ -451,7 +468,8 @@ func hotspot_at(mouse: Vector2) -> Variant:
 	return find_hotspot(hid) if hid != "" else null
 
 
-func gesture_for(hs: Dictionary, with_item: bool, _feet = null) -> String:
+## Geste beim Benutzen des Hotspots ("" = keine)
+func gesture_for(hs: Dictionary, with_item: bool) -> String:
 	if in_close_up() or (hs["gesture"] == "none" and not with_item):
 		return ""
 	if hs["gesture"] in ["low", "hip", "high"]:
@@ -460,14 +478,16 @@ func gesture_for(hs: Dictionary, with_item: bool, _feet = null) -> String:
 	return "low" if up < GESTURE_LOW else ("hip" if up < GESTURE_HIGH else "high")
 
 
+## Tür, durch die Martin hereinkam, wieder schließen
 func close_entry_door(from: String) -> void:
 	var door: String = entries.get(from, ["", "", ""])[2]
 	if door != "":
 		_swing(door, 0.0)
 
 
-# Aktionen: wie in Room, aber der Gegenstand wandert in die Hand und die Tür schwingt auf
+# Nehmen und Gehen
 
+## Gegenstand aus dem Raum aufnehmen: Er wandert in die Hand, refresh() blendet ihn über das Flag aus.
 func take(item: String, line := "") -> void:
 	var g := _pop_gesture()
 	if g != "" and not Game.fast and not _things.has(item):
@@ -519,6 +539,7 @@ func put_back(item: String, grip: Transform3D) -> void:
 	refresh()
 
 
+## Raum verlassen, die Tür schwingt dabei auf
 func go(room_id: String, door := "") -> void:
 	var g := _pop_gesture()
 	if door != "" and not Game.fast:
@@ -549,7 +570,7 @@ func _process(_dt: float) -> void:
 	var blocked: bool = main.room != self or main.busy or main.ui.menu_open() or main.ui.actions_open()
 	camera.keys = main.room == self and not main.ui.menu_open()
 	var mouse := get_local_mouse_position()
-	var hs = null if blocked or mouse.y >= bg_size.y or main.ui.hover_item != "" else hotspot_at(mouse)
+	var hs = null if blocked or mouse.y >= SCREEN.y or main.ui.hover_item != "" else hotspot_at(mouse)
 	var hid: String = hs["id"] if hs else ""
 	if hid == _hover:
 		return
@@ -572,7 +593,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e is InputEventMouseMotion and e.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
 		camera.orbit(e.relative)
-	elif e is InputEventMouseButton and e.pressed and e.position.y < bg_size.y:
+	elif e is InputEventMouseButton and e.pressed and e.position.y < SCREEN.y:
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP:
 			camera.zoom(0.9)
 		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN:

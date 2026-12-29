@@ -41,7 +41,7 @@ func _run() -> void:
 	Game.reset()
 	main.in_game = true
 	for rid in main.ROOMS:
-		if main.ROOMS[rid].get_base_script() == Room3D and only in ["", rid]:
+		if only in ["", rid]:
 			await _check_room(rid)
 	var checks := {"altar_room": _check_altar_room, "depot": _check_depot, "inner_earth_station": _check_inner_earth_station,
 		"inner_earth_kitchen": _check_inner_earth_kitchen, "inner_earth_canteen": _check_inner_earth_canteen,
@@ -1622,7 +1622,7 @@ func _expect_gesture(hid: String, item: String, wanted: bool, what: String) -> v
 	var player: Martin3D = main.player
 	var seen := [false]
 	var watch := func():
-		if player._anim.current_animation in Player3D.GESTURES.values():
+		if player._anim.current_animation in Martin3D.GESTURES.values():
 			seen[0] = true
 	get_tree().process_frame.connect(watch)
 	main.selected = item
@@ -1636,8 +1636,6 @@ func _expect_gesture(hid: String, item: String, wanted: bool, what: String) -> v
 func _check_doors() -> void:
 	Game.reset()
 	for rid: String in main.ROOMS:
-		if main.ROOMS[rid].get_base_script() != Room3D:
-			continue
 		main._load_room(rid, "")
 		var room: Room3D = main.room
 		for from: String in room.entries:
@@ -1661,7 +1659,7 @@ func _check_doors() -> void:
 ## darüber. Kälteanzug und andere Figuren haben eigene Schuhe: bis 2 cm darunter.
 func _check_feet() -> void:
 	var standing := ["Idle_Subtle", "Walk"]
-	var martin := standing + ["Idle_ShakeOff", "Rope_Pull"] + Player3D.GESTURES.values()
+	var martin := standing + ["Idle_ShakeOff", "Rope_Pull"] + Martin3D.GESTURES.values()
 	var seated := ["Sitting_Idle", "Sitting_Talking"]
 	var clips: AnimationPlayer = Martin3D.GLB.instantiate().find_child("AnimationPlayer", true, false)
 	var figures := {"martin3d/martin": martin, "martin3d/suit": martin}
@@ -1671,7 +1669,7 @@ func _check_feet() -> void:
 		figures["%s3d/%s" % [n, n]] = seated
 	figures["guest3d/guest"] = standing + seated      # er und Kowalke gehen auch
 	figures["kowalke3d/kowalke"] += ["Walk"]
-	for a: String in ["Idle_ShakeOff", Npc3D.SIT_DOWN, Npc3D.STAND_UP] + Player3D.GESTURES.values():
+	for a: String in ["Idle_ShakeOff", Npc3D.SIT_DOWN, Npc3D.STAND_UP] + Martin3D.GESTURES.values():
 		await _check_end(a)
 	for figure: String in figures:
 		var body: Node3D = load("res://assets/characters/%s.glb" % figure).instantiate()

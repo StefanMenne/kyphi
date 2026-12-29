@@ -1,8 +1,7 @@
 class_name Martin3D
 extends Node3D
-## Martin in einem 3D-Raum (Room3D): gehen, drehen, Gesten, Mund, Schatten; in Metern. Gleiche Aufrufe wie Player3D,
-## das ihn in den gemalten Räumen zeigt: walk_to, stop, face, gesture, set_suit, update_scale, head_screen_pos,
-## talking, room, suit.
+## Martin: gehen, drehen, Gesten, Mund, Schatten; in Metern. Modell aus dem Repo kyphi-3d. Frühere Fassungen liegen in
+## den Git-Tags martin2d (Sprites) und painted_rooms (Player3D in gemalten Räumen).
 
 const GLB := preload("res://assets/characters/martin3d/martin.glb")
 ## Kälteanzug: gleiches Skelett, Teile Martin_Suit, Martin_Suit_Tape (Gewebeband), Martin_Suit_Head (ohne Material)
@@ -11,6 +10,8 @@ const INFO := "res://assets/characters/martin3d/martin.json"
 const HEIGHT := 1.8
 const IDLE := "Idle_Subtle"
 const WALK := "Walk"
+## Geste je Höhe
+const GESTURES := {"low": "Pick_Up", "hip": "Interact", "high": "PickUp_Table"}
 const TURN_SPEED := 10.0
 ## Anteil des Laufzyklus, bei dem der Körper auf der Treppe über der Stufenmitte ist, wenn der linke Fuß mitten auf
 ## ihr steht (gemessen: die Fußmitte liegt bei 0.22 rund 5 cm vor dem Körper)
@@ -171,9 +172,9 @@ func face(p: Vector3, instant := false) -> void:
 
 ## Geste in der Höhe kind ("low", "hip", "high"); at_contact wird beim Zugreifen aufgerufen. Endet im Idle.
 func gesture(kind: String, at_contact := Callable()) -> void:
-	if Game.fast or not Player3D.GESTURES.has(kind):
+	if Game.fast or not GESTURES.has(kind):
 		return
-	var a: String = Player3D.GESTURES[kind]
+	var a: String = GESTURES[kind]
 	_anim.play(a, 0.25)
 	await get_tree().create_timer(_anim.get_animation(a).length * CONTACT).timeout
 	if at_contact.is_valid():
@@ -216,11 +217,6 @@ func _load_suit() -> void:
 			mi.set_surface_override_material(0, _body.get_surface_override_material(0))
 		else:
 			FigureParts.matte(mi)
-
-
-## Nur in gemalten Räumen nötig (Player3D)
-func update_scale() -> void:
-	pass
 
 
 func head_screen_pos() -> Vector2:

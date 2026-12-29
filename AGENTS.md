@@ -10,7 +10,7 @@ Das Spiel besteht aus 5 Arealen (Änderungen möglich), verbunden durch einen Ho
 - **Museum** (Teil 1, „Der Zugang“): fertig und spielbar; Änderungen sind möglich, um andere Orte anzubinden.
 - **Antarktis:** weitgehend fertig, aber mit offenen Fäden, z. B. Gegenständen, die noch nicht platziert sind.
 - **ABC GmbH:** fertig und spielbar.
-- **Innenerde:** fertig und spielbar; im Luftschacht fehlt noch die Kriech-Animation.
+- **Innenerde:** fertig und spielbar.
 - **Area 52:** fertig und spielbar bis zur purpurnen Karte; enthält einen abgegrenzten Bereich, der nur mit der purpurnen
   Karte betreten werden kann (Teil 3, Konzept fertig, noch nicht gebaut).
 
@@ -37,8 +37,6 @@ Martin ist Restaurator, Mitte 30, gründlich und trocken-ironisch. Seit drei Woc
 - **Referenzauflösung: 1344×864.** Davon sind **1344×768 das Spielbild**, darunter liegt die Inventarleiste mit
   96 px. Auf anderen Bildschirmen skaliert Godot das Ganze mit gleichem Seitenverhältnis und füllt den Rest mit
   Schwarz (`stretch/mode=canvas_items`, `aspect=keep`).
-- **Raumhintergründe sind 768 px hoch**, damit sie im Spiel 1:1 erscheinen. Räume ohne Scrollen sind 1344×768,
-  scrollende Räume sind breiter (Vielfache von 64, z. B. 2048×768 oder 2688×768).
 - **Videos (Zwischensequenzen) sind 1344×768** und laufen im Spielbild. Zeigt ein Video einen Raum, sind seine
   Schlüsselbilder genau der Ausschnitt, den der Spieler in diesem Moment sieht, damit Raum und Video nahtlos
   ineinander übergehen.
@@ -48,7 +46,7 @@ Martin ist Restaurator, Mitte 30, gründlich und trocken-ironisch. Seit drei Woc
 
 ### 3D-Räume
 
-- Die gemalten Räume werden nach und nach durch 3D-Räume ersetzt (`Room3D`, siehe `README.md`). Zielstil ist die
+- Alle Schauplätze sind 3D-Räume (`Room3D`, siehe `README.md`). Zielstil ist die
   Werkstatt: realistisch, passend zu Martin, detailliert, aber nicht überfrachtet; Licht auf Martin weich von vorn.
 - Neue Räume auf einfacher Intel-Grafik messen (`tests/room3d_check.tscn` gibt Bilder/s aus).
 

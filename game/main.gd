@@ -67,20 +67,14 @@ const SPEAKER_COLORS := {
 	"": Color("d8d8d8"),
 }
 
-var world := Node2D.new()
-var camera := Camera2D.new()
-## Martin: Player3D in gemalten Räumen, Martin3D in 3D-Räumen (Room.create_player)
-var player: Node = Player3D.new()
-## Klasse des Raums (3D oder nicht) -> Figur
-var _players := {false: player}
+var player := Martin3D.new()
 var voice := AudioStreamPlayer.new()
 var sfx := AudioStreamPlayer.new()
 var ui: GameUI
-var editor: LayoutEditor
 var save_menu := SaveMenu.new(self)
 var items := ItemLogic.new()
 var preloader := RoomPreloader.new()
-var room: Room
+var room: Room3D
 ## Verlassene Räume; erst nach der laufenden Aktion freigeben, deren Skript noch auf den Raumwechsel wartet.
 var _old_rooms: Array = []
 var busy := false
@@ -93,28 +87,20 @@ var pending_gesture := ""
 
 func _ready() -> void:
 	Game.main = self
-	add_child(world)
-	world.add_child(camera)
-	camera.anchor_mode = Camera2D.ANCHOR_MODE_FIXED_TOP_LEFT
-	camera.make_current()
 	add_child(preloader)
 	add_child(voice)
 	add_child(sfx)
 	ui = GameUI.new(self)
 	add_child(ui)
-	if OS.is_debug_build():
-		editor = LayoutEditor.new(self)
-		world.add_child(editor)
 	if not Game.fast:
 		title_menu()
 
 
-## Beim Beenden freigeben, was gerade in keinem Raum hängt: die andere Martin-Figur (im Titelmenü beide) und
-## verlassene Räume. Sonst meldet Godot Speicherlecks.
+## Beim Beenden freigeben, was gerade in keinem Raum hängt: Martin (im Titelmenü) und verlassene Räume. Sonst meldet
+## Godot Speicherlecks.
 func _exit_tree() -> void:
-	for p: Node in _players.values():
-		if p.get_parent() == null:
-			p.free()
+	if player.get_parent() == null:
+		player.free()
 	for r: Node in _old_rooms:
 		r.free()
 	_old_rooms.clear()
@@ -242,63 +228,37 @@ func _load_room(room_id: String, from: String, pos = null) -> void:
 	if room:
 		player.stop()
 		player.get_parent().remove_child(player)
-		world.remove_child(room)
+		remove_child(room)
 		_old_rooms.append(room)
 	room = ROOMS[room_id].new()
 	room.id = room_id
-	world.add_child(room)
+	add_child(room)
 	room.setup()
-	var s := VIEW_H / room.bg_size.y
-	room.scale = Vector2(s, s)
-	var is_3d := room is Room3D
-	if not _players.has(is_3d):
-		_players[is_3d] = room.create_player()
-	player = _players[is_3d]
 	room.add_child(player)
 	player.visible = room.show_player
 	player.set_suit(room.suit)
 	player.room = room
 	room.place_player(from, pos)
-	camera.limit_left = 0
-	camera.limit_top = 0
-	camera.limit_right = int(room.bg_size.x * s)
-	camera.limit_bottom = int(VIEW_H + 96)
 	Game.room_id = room_id
-	_follow(true)
 	_preload_neighbours()
 
 
-static func _is_3d(room_id: String) -> bool:
-	return ROOMS.has(room_id) and (ROOMS[room_id] as GDScript).get_base_script() == Room3D
-
-
 func _wait_for_model(room_id: String) -> void:
-	if _is_3d(room_id):
-		await preloader.wait_for(Room3D.model_path(room_id))
+	await preloader.wait_for(Room3D.model_path(room_id))
 
 
 ## Modelle dieses Raums und der Nachbarn bereithalten. Nachbarn sind die Räume, aus denen man hierher kommt (entries).
 func _preload_neighbours() -> void:
 	var paths: Array[String] = []
 	for rid: String in [room.id] + room.entries.keys():
-		if _is_3d(rid):
+		if ROOMS.has(rid):
 			paths.append(Room3D.model_path(rid))
 	preloader.keep(paths)
-
-
-func _follow(instant := false) -> void:
-	var w := get_viewport().get_visible_rect().size.x
-	var target := clampf(player.global_position.x - w / 2, 0, maxf(0, camera.limit_right - w))
-	camera.position.x = target if instant else lerpf(camera.position.x, target, 0.12)
 
 
 func _process(_dt: float) -> void:
 	if room == null or not in_game:
 		return
-	if editor and editor.active:
-		ui.set_hover("")
-		return
-	_follow()
 	if busy or ui.menu_open() or ui.actions_open():
 		ui.set_hover("")
 		return
@@ -323,18 +283,12 @@ func _process(_dt: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not in_game:
 		return
-	if editor and event is InputEventKey and event.pressed and event.keycode == KEY_F9 and not busy \
-			and not room is Room3D:
-		editor.toggle()
-		return
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and event.keycode == KEY_F10 \
-			and not busy and not (editor and editor.active):
+			and not busy:
 		if ui.menu_open():
 			ui.hide_menu()
 		else:
 			cheat_menu()
-		return
-	if editor and editor.active:
 		return
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		if ui.actions_open():
@@ -391,7 +345,7 @@ func act(hs: Dictionary, mode: String, instant := false, hurry := false) -> void
 	busy = true
 	ui.set_hover("")
 	if mode == "use":
-		pending_gesture = room.gesture_for(hs, item != "", player.position)
+		pending_gesture = room.gesture_for(hs, item != "")
 	if mode == "look":
 		await room.look(hs["id"])
 	elif item != "":

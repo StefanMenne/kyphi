@@ -307,7 +307,7 @@ func use_item(hid: String, item: String) -> void:
 ## Feddersen klappt den Deckel auf und geht zurück zu seiner Bank
 func _show_box12() -> void:
 	await Game.wait(0.6)
-	await _feddersen.act(Player3D.GESTURES["hip"], func():
+	await _feddersen.act(Martin3D.GESTURES["hip"], func():
 		if not Game.fast:
 			create_tween().set_trans(Tween.TRANS_SINE).tween_property(_node("tool_lid"), "rotation:x", deg_to_rad(LID_OPEN), LID_TIME))
 	Game.set_flag("box12_open")

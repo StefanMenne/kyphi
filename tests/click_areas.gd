@@ -34,7 +34,7 @@ func _run() -> void:
 	Game.saving = false
 	var only := OS.get_environment("ROOM").split(",", false)
 	var part := OS.get_environment("PART").split("/", false)
-	var rooms: Array = main.ROOMS.keys().filter(func(rid): return main.ROOMS[rid].get_base_script() == Room3D and (only.is_empty() or rid in only))
+	var rooms: Array = main.ROOMS.keys().filter(func(rid): return only.is_empty() or rid in only)
 	for i in rooms.size():
 		if part.is_empty() or i % int(part[1]) == int(part[0]) - 1:
 			await _check_room(rooms[i])

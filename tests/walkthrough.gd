@@ -6,8 +6,6 @@ extends Node
 
 var main: Node
 var failed := false
-## Blickrichtungen passen nicht (bricht den Durchlauf nicht ab, das Ergebnis ist trotzdem FEHLER)
-var facing_failed := false
 var last := ""
 var actions := 0
 
@@ -18,15 +16,14 @@ func _ready() -> void:
 	main = load("res://game/main.tscn").instantiate()
 	add_child(main)
 	await get_tree().process_frame
-	check_facing()
 	if OS.get_environment("PART") == "area_52":
 		await only_area_52()
-		var done: bool = not failed and not facing_failed and Game.flag("reader_green")
+		var done: bool = not failed and Game.flag("reader_green")
 		print("\nERGEBNIS: ", "OK – nur Area 52" if done else "FEHLER")
 		get_tree().quit(0 if done else 1)
 		return
 	await run()
-	var ok: bool = not failed and not facing_failed and Game.flag("medal_found") and Game.flag("ledger_412") and Game.flag("reader_green")
+	var ok: bool = not failed and Game.flag("medal_found") and Game.flag("ledger_412") and Game.flag("reader_green")
 	print("\nERGEBNIS: ", "OK – Ende von Teil 1 erreicht, in Teil 2 Antarktis bis zur Medaille und zurück, Lift, Wetterschleuse, Kohlestaub, Walnussöl, umgearbeitete Karte und besseres Menü der Innenerde, ABC GmbH von der Bohrung bis zum Eintrag 412, Area 52 bis zur purpurnen Karte" if ok else "FEHLER")
 	get_tree().quit(0 if ok else 1)
 
@@ -47,34 +44,6 @@ func check(cond: bool, what: String) -> void:
 		failed = true
 		push_error("Prüfung fehlgeschlagen: " + what)
 		print("!! FEHLER: " + what)
-
-
-## Blickrichtung jedes Hotspots passt zu seinem Laufpunkt: bei "left"/"right" liegt die Mitte des Bereichs auf
-## dieser Seite, bei "back" liegt der Laufpunkt (bis auf 5 % Figurhöhe) unter dem Bereich. Räume ohne Martin
-## (Zugabteil) zählen nicht.
-func check_facing() -> void:
-	var rooms: Dictionary = main.ROOMS
-	for rid in rooms:
-		if rooms[rid].get_base_script() == Room3D:  # dort dreht er sich zum Gegenstand selbst; Aufbauen kostet je etwa 3 s
-			continue
-		var room: Room = rooms[rid].new()
-		room.id = rid
-		room.process_mode = Node.PROCESS_MODE_DISABLED
-		add_child(room)
-		room.setup()
-		if room.show_player:
-			for hs in room.hotspots:
-				var r: Rect2 = hs["area"]
-				var w: Vector2 = hs["walk"]
-				var tol := 0.05 * room.height_at(w.y)
-				var ok: bool = {"left": r.get_center().x < w.x, "right": r.get_center().x > w.x,
-					"back": w.x > r.position.x - tol and w.x < r.end.x + tol}.get(hs["face"], false)
-				if not ok:
-					facing_failed = true
-					push_error("Blickrichtung falsch")
-					print("!! FEHLER: Blickrichtung %s von %s in %s passt nicht zum Laufpunkt %s (Bereich x %d bis %d)" % [
-						hs["face"], hs["id"], rid, w, r.position.x, r.end.x])
-		room.free()
 
 
 ## Hotspot benutzen (item leer), ansehen (mode "look") oder Gegenstand darauf anwenden.

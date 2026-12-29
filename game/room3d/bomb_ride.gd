@@ -12,7 +12,7 @@ static func play(room: Room3D, from: Vector3, look: Vector3, to_y: float, time: 
 	room.add_child(eyes)
 	eyes.global_transform = Transform3D(Basis.IDENTITY, from).looking_at(look)
 	eyes.make_current()
-	var slit := _slit(room.bg_size.x)
+	var slit := _slit(room.SCREEN.x)
 	room.add_child(slit)
 	await ui.fade_in(0.8)
 	await Game.wait(0.8 if to_black else 0.0)
