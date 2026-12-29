@@ -54,6 +54,7 @@ func _on_knob(event: InputEvent, i: int) -> void:
 	var h := _h.duplicate()
 	h[i] = (int(h[i]) + 1) % HeatingBoard.STATES.size()
 	_board.show_levels(h)
+	Game.main.sounds.event("switch")
 	if _set.call(h):
 		_h = h
 		return

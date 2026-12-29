@@ -316,6 +316,7 @@ func show_actions(pos: Vector2, title: String, verbs: Array, on_pick: Callable) 
 		b.mouse_entered.connect(func(): actions_caption.text = VERBS[v])
 		b.mouse_exited.connect(func(): actions_caption.text = _actions_title)
 		b.pressed.connect(func():
+			main.sounds.click()
 			hide_actions()
 			on_pick.call(v))
 		actions_row.add_child(b)
@@ -388,6 +389,7 @@ func _on_blocker_input(event: InputEvent) -> void:
 
 func show_note(text: String) -> void:
 	note_label.text = text
+	main.sounds.event("paper")
 	note_panel.visible = true
 	await wait_or_skip(600.0)
 	note_panel.visible = false
@@ -404,6 +406,7 @@ func choose(options: Array) -> int:
 		b.add_theme_font_size_override("font_size", 24)
 		b.add_theme_color_override("font_color", Color(0.85, 0.8, 0.7))
 		b.add_theme_color_override("font_hover_color", Color(1, 0.85, 0.45))
+		b.pressed.connect(main.sounds.click)
 		b.pressed.connect(func(): chosen.emit(i))
 		choice_box.add_child(b)
 	choice_panel.visible = true
@@ -491,6 +494,7 @@ func show_menu(entries: Array, title := false) -> void:
 		var b := Button.new()
 		b.text = e[0]
 		b.add_theme_font_size_override("font_size", 28)
+		b.pressed.connect(main.sounds.click)
 		b.pressed.connect(e[1])
 		menu_box.add_child(b)
 	title_layer.visible = title

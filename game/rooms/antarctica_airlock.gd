@@ -68,6 +68,7 @@ func thaw() -> void:
 	if Game.flag("gate_thawed"):
 		return
 	Game.set_flag("gate_thawed")
+	Game.main.sounds.event("ice")
 	if not Game.fast:
 		await fade_out("tool_gate_ice", MELT_TIME)
 	refresh()
@@ -130,6 +131,7 @@ func use_item(hid: String, item: String) -> void:
 				await say("Noch mehr Band, und ich komme gar nicht mehr hinein.")
 				return
 			await Game.main.flush_gesture()
+			Game.main.sounds.event("tape")
 			Game.set_flag("suit_taped")
 			refresh()
 			await say("Ärmel, Hüfte, Beine. Abgebunden wie ein Rollbraten.")

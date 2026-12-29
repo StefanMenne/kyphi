@@ -118,6 +118,8 @@ func message(announce := false) -> void:
 	await _move_camera(Transform3D(Basis.IDENTITY, PHONE_VIEW[0]).looking_at(PHONE_VIEW[1]))
 	if announce:
 		await narrate("[Der Anrufbeantworter blinkt. Eine neue Nachricht.]")
+	Game.main.sounds.event("answering")
+	await Game.wait(1.6)
 	await Game.say("ackermann", "Herr Kessler, Ackermann hier. Im Altarraum … da ist Dreck. Auf Ihrem Altar. Asche oder so was. Ich hab nichts angefasst. Kommen Sie bitte. Ordnung muss sein.", "ackermann/answering_machine_phone")
 	_new_message = false
 	await _move_camera(back)

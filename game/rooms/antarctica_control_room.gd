@@ -233,6 +233,7 @@ func refresh() -> void:
 
 ## Wartungsklappe des Automaten auf- oder zuklappen; dahinter steckt die Sicherung
 func open_flap(on: bool) -> void:
+	Game.main.sounds.event("flap")
 	for flap in _with_mirror("tool_coffee_flap"):
 		var deg := deg_to_rad(FLAP_OPEN if on else 0.0)
 		if Game.fast:

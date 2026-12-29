@@ -454,6 +454,9 @@ func _spin(grinds: bool) -> Tween:
 		return null
 	_turning = true
 	_dust.emitting = grinds
+	if grinds:
+		var scrape: AudioStreamPlayer = Game.main.sounds.start_loop("grind", self)
+		create_tween().tween_callback(Game.main.sounds.stop_loop.bind(scrape)).set_delay(TURN_TIME)
 	var t := create_tween().set_parallel()
 	for part in ["drum", "tool_cloth"]:
 		for node in _with_mirror(part):

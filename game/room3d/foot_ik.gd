@@ -18,6 +18,9 @@ const RATE := 40.0           # Angleichen der Höhe je Sekunde
 const ARC_UP := [0.8, 0.12, 0.12]
 const ARC_DOWN := [0.5, 0.9, 0.9]
 
+## Ein Fuß setzt auf
+signal landed
+
 ## Höhe der Stufe und der Schräge an (x, z) im Raum
 var ground: Callable
 var slope: Callable
@@ -30,6 +33,7 @@ var _bones: Array[Dictionary] = []
 var _height: Array[float] = [0.0, 0.0]
 var _ankle: Array[float] = [0.0, 0.0]      # vor dem Körper, im Bild davor
 var _air: Array[float] = [0.0, 0.0]
+var _up: Array[bool] = [false, false]      # Fuß war seit dem letzten Aufsetzen in der Luft
 
 
 func _init(ground_step: Callable, ground_slope: Callable) -> void:
@@ -53,6 +57,11 @@ func _process_modification_with_delta(dt: float) -> void:
 			_air[i] = smoothstep(0.0, IN_AIR, (ankle.z - _ankle[i]) / dt)
 		_ankle[i] = ankle.z
 		var air := _air[i]
+		if air > 0.8:
+			_up[i] = true
+		elif air < 0.1 and _up[i]:
+			_up[i] = false
+			landed.emit()
 		var swing := clampf(inverse_lerp(BACK, FRONT, ankle.z), 0.0, 1.0)
 		var want := _want(base * (ankle + shift), base * (toe.origin + shift), air, swing)
 		if absf(_height[i] - want) > 0.5:      # Raumwechsel, Sprung zu einer Tür

@@ -18,6 +18,8 @@ const DESK := AABB(Vector3(2.75, 0, 3.0), Vector3(2.0, 1.35, 4.2))
 const BOARD_VIEW := [Vector3(3.30, 1.98, 5.52), Vector3(4.365, 1.98, 5.69)]
 
 var malin: Npc3D
+## Tastengeräusch, solange Malin tippt
+var _keys: AudioStreamPlayer
 var _chair: MeshInstance3D
 var _chair_yaw := DESK_YAW
 
@@ -44,6 +46,7 @@ func build() -> void:
 	malin = add_npc3d("malin", MALIN, CHAIR, DESK_YAW, 0.94)
 	malin.set_sitting(true)
 	malin.set_typing(true, 0.0)
+	_keys = Game.main.sounds.start_loop("keyboard", self)
 	_chair = _node("tool_malin_chair")
 	_turn_chair(DESK_YAW)
 	hotspot("stairs", "Wendeltreppe", "none")
@@ -91,11 +94,13 @@ func _face(yaw: float, typing: bool) -> void:
 		return
 	if not typing:
 		malin.set_typing(false)
+		Game.main.sounds.stop_loop(_keys)
 	var turn := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	turn.tween_method(_turn_chair, _chair_yaw, yaw, absf(yaw - _chair_yaw) / rad_to_deg(CHAIR_SPEED) + 0.3)
 	await turn.finished
 	if typing:
 		malin.set_typing(true)
+		_keys = Game.main.sounds.start_loop("keyboard", self)
 
 
 ## Nahansicht der Tafel: Martin geht erst hin

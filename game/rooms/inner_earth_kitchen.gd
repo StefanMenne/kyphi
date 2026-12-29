@@ -247,6 +247,7 @@ func use_door() -> void:
 
 func toggle_hatch() -> void:
 	await Game.main.flush_gesture()
+	Game.main.sounds.event("hatch")
 	if Lift.is_open(HERE):
 		Lift.close_hatch(HERE)
 		refresh()
@@ -258,6 +259,7 @@ func toggle_hatch() -> void:
 	var warn := Lift.open_hatch(HERE)
 	refresh()
 	if warn:
+		Game.main.sounds.event("warning")
 		await narrate("[Ein schrilles Piepen.]")
 		cook.turn_to(Game.main.player.position)
 		await say_cook("Hey! Finger weg vom Lift!")

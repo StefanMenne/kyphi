@@ -54,6 +54,8 @@ func ground(p: Vector2) -> float:
 
 func _slide_lift(open: bool, time: float) -> void:
 	var by := LIFT_LEAF if open else -LIFT_LEAF
+	if time > 0.0:
+		Game.main.sounds.event("lift_doors")
 	slide(["lift_1"], Vector3(0, 0, -by), time)
 	slide(["lift_2"], Vector3(0, 0, by), time)
 

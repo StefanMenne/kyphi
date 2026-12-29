@@ -284,6 +284,7 @@ func order(card: String) -> void:
 	await Game.main.flush_gesture()
 	Game.remove_item(card)
 	Lift.order("martin", card)
+	Game.main.sounds.event("automat")
 	await narrate("[Der Automat schluckt die Karte und summt.]")
 	await run_here()
 

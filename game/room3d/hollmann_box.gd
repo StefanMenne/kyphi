@@ -70,6 +70,7 @@ func open_lid() -> void:
 ## Werkzeug neben die Kiste, dann den Zwischenboden hoch
 func lift_board() -> void:
 	await _animate(_move_tools, 1.0)
+	Game.main.sounds.event("board")
 	await _animate(_turn_board, 1.0)
 
 

@@ -506,6 +506,7 @@ func take(item: String, line := "") -> void:
 		node.hide()
 		node.reparent(parent)
 		node.transform = home
+	Game.main.sounds.take()
 	Game.add_item(item)
 	Game.set_flag("took_" + item)
 	refresh()
@@ -558,6 +559,7 @@ func _door_leaf(door: String) -> Node3D:
 
 
 func _swing(door: String, deg: float) -> void:
+	Game.main.sounds.door(id, door, deg != 0.0)
 	for leaf in _with_mirror(_door_leaf(door).name):
 		create_tween().set_trans(Tween.TRANS_SINE).tween_property(leaf, "rotation:y", deg_to_rad(deg), DOOR_TIME)
 

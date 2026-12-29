@@ -63,6 +63,7 @@ func _init() -> void:
 	var slope := func(p: Vector2) -> float: return room.ground_slope(p) if room else 0.0
 	_legs = FootIK.new(step, slope)
 	_skel.add_child(_legs)
+	_legs.landed.connect(func(): if _walking: Game.main.sounds.step(room.id))
 	add_child(SoftShadow.new(_skel, step, func(p: Vector2) -> Vector3: return room.ground_normal(p) if room else Vector3.UP))
 
 

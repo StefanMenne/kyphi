@@ -276,6 +276,7 @@ func set_up_ladder() -> void:
 	await Game.main.flush_gesture()
 	Game.remove_item("ladder")
 	Game.set_flag("ladder_up")
+	Game.main.sounds.event("ladder")
 	refresh()
 	if not Game.flag("ladder_set_up_once"):
 		Game.set_flag("ladder_set_up_once")
@@ -353,6 +354,7 @@ func retape() -> void:
 		await say("Ich habe das Band gerade erst abgezogen. Brandschutz.")
 	else:
 		await Game.main.flush_gesture()
+		Game.main.sounds.event("tape")
 		Game.set_flag("detector_retaped")
 		refresh()
 		await say("„VORSICHT – FRISCH RESTAURIERT“. Passt.")
@@ -399,6 +401,7 @@ func kyphi() -> void:
 func light_cone() -> void:
 	Game.remove_item("incense_cone")
 	Game.swap_item("saucer", "cone_saucer")
+	Game.main.sounds.event("lighter")
 	await say("Dann wollen wir mal sehen, wohin der Rauch zieht.")
 	if Game.flag("tape_removed") and not Game.flag("detector_retaped"):
 		await alarm()
@@ -473,6 +476,7 @@ func panel(n: int, item: String) -> void:
 			if n == 4 and Game.flag("plugs_removed"):
 				await say("Hollmann, du alter Fuchs. Du hast es gewusst.", "martin/old_fox")
 				await Game.main.flush_gesture()
+				Game.main.sounds.event("screwdriver")
 				await say("Die Schrauben kommen raus. Und das Paneel … lässt sich abnehmen.")
 				Game.set_flag("panel_removed")
 				refresh()
@@ -512,6 +516,7 @@ func _uv_glow() -> void:
 func open_steel_door() -> void:
 	await say("Mal sehen, ob sie hier passt.")
 	await Game.main.flush_gesture()
+	Game.main.sounds.event("card_door")
 	await Game.wait(1.0)
 	await say("… Grün.")
 	await say("Hollmann hat ihnen die Karte abgenommen. Und dafür bezahlt.", "martin/black_card")

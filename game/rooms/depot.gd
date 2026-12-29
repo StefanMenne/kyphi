@@ -162,6 +162,7 @@ func _process(dt: float) -> void:
 ## Beim ersten Mal bleibt Martin stehen und sagt, woran es hakt.
 func _release_switch() -> void:
 	light_on = false
+	Game.main.sounds.event("switch")
 	refresh()
 	if Game.fast or Game.main.busy or Game.flag("switch_released"):
 		return
@@ -204,6 +205,7 @@ func use(hid: String) -> void:
 				await say("Hält.")
 			else:
 				await Game.main.flush_gesture()
+				Game.main.sounds.event("tube_light")
 				light_on = true
 				Game.set_flag("light_was_on")
 				_hold_pos = Game.main.player.position
@@ -227,6 +229,7 @@ func use_item(hid: String, item: String) -> void:
 	match [hid, item]:
 		["switch", "masking_tape"]:
 			await Game.main.flush_gesture()
+			Game.main.sounds.event("tape")
 			Game.set_flag("switch_taped")
 			refresh()
 			await say("Kreppband. Hält in diesem Haus mehr als die Verwaltung.")

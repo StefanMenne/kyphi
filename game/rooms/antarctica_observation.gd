@@ -144,6 +144,7 @@ func use_item(hid: String, item: String) -> void:
 				await say("Das Okular ist schon frei. Den Rest Tee trinke ich lieber selbst.")
 				return
 			await Game.main.flush_gesture()
+			Game.main.sounds.event("tea")
 			await say("Ein Schluck heißer Tee aufs Okular …")
 			Game.set_flag("telescope_thawed")
 			refresh()

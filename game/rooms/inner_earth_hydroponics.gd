@@ -317,6 +317,7 @@ func look_cabin() -> void:
 
 func toggle_hatch() -> void:
 	await Game.main.flush_gesture()
+	Game.main.sounds.event("hatch")
 	if Lift.is_open(HERE):
 		Lift.close_hatch(HERE)
 		refresh()
@@ -326,12 +327,14 @@ func toggle_hatch() -> void:
 	refresh()
 	if warn and not Game.flag("lift_alarm_heard"):
 		Game.set_flag("lift_alarm_heard")
+		Game.main.sounds.event("warning")
 		await narrate("[Ein leiser, anhaltender Warnton. Die Kontrolllampe blinkt.]")
 		await say("Hier unten hört das keiner. Hoffe ich.")
 
 
 func press(target: String) -> void:
 	await Game.main.flush_gesture()
+	Game.main.sounds.event("switch")
 	var from := Lift.at()
 	match Lift.send(target):
 		"locked":
@@ -386,9 +389,11 @@ func _ride(from: String, to: String, speed: float, shown: String) -> void:
 	_place_cabin(LEVEL[from])
 	show_part("tool_cabin", true)
 	if not Game.fast:
+		var hum: AudioStreamPlayer = Game.main.sounds.start_loop("food_lift", self)
 		var t := create_tween().set_trans(Tween.TRANS_SINE)
 		t.tween_method(_place_cabin, LEVEL[from], LEVEL[to], absf(LEVEL[to] - LEVEL[from]) / speed)
 		await t.finished
+		Game.main.sounds.stop_loop(hum)
 	_place_cabin(LEVEL[to])
 	show_part("tool_cabin", to == HERE)
 	_riding = false

@@ -71,6 +71,7 @@ var player := Martin3D.new()
 var voice := AudioStreamPlayer.new()
 var lips := LipSync.new(voice)
 var sfx := AudioStreamPlayer.new()
+var sounds := Sounds.new(voice)
 var ui: GameUI
 var save_menu := SaveMenu.new(self)
 var items := ItemLogic.new()
@@ -89,6 +90,7 @@ var pending_gesture := ""
 func _ready() -> void:
 	Game.main = self
 	add_child(preloader)
+	add_child(sounds)
 	add_child(voice)
 	add_child(sfx)
 	ui = GameUI.new(self)
@@ -116,6 +118,7 @@ func _notification(what: int) -> void:
 
 func title_menu() -> void:
 	in_game = false
+	sounds.enter_room("")
 	var entries := [["Neues Spiel", new_game]]
 	if Game.has_save():
 		entries.push_front(["Fortsetzen", load_game])
@@ -202,11 +205,16 @@ func pause_menu() -> void:
 	]
 	if SaveMenu.any_saved():
 		entries.append(["Spiel laden", save_menu.show_load.bind(pause_menu)])
+	entries.append(["Lautstärke", sound_menu])
 	entries.append_array([
 		["Hauptmenü", func(): Game.save_game(); title_menu()],
 		["Beenden", func(): Game.save_game(); get_tree().quit()],
 	])
 	ui.show_menu(entries)
+
+
+func sound_menu() -> void:
+	ui.show_menu(sounds.menu_entries(sound_menu) + [["Zurück", pause_menu]])
 
 
 # Räume
@@ -241,6 +249,7 @@ func _load_room(room_id: String, from: String, pos = null) -> void:
 	player.room = room
 	room.place_player(from, pos)
 	Game.room_id = room_id
+	sounds.enter_room(room_id)
 	_preload_neighbours()
 
 
