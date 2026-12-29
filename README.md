@@ -50,7 +50,8 @@ Skelett und Animationen kommen aus dem Repo [kyphi-3d](https://github.com/Stefan
 in kyphi-3d neu bauen und mit `./export.sh <pfad zu kyphi>` übergeben.
 Pjotr, Frau Ackermann, der Koch, der Gast der Kantine, Kowalke, Siebert, Brenner, Mirko, der Posten von Area 52 und Feddersen
 (`assets/characters/pjotr3d/`, `ackermann3d/`, `cook3d/`, `guest3d/`, `kowalke3d/`, `siebert3d/`, `brenner3d/`, `mirko3d/`, `guard3d/`, `feddersen3d/`) kommen aus demselben Repo. Draußen in der Antarktis trägt Martin den Kälteanzug
-(`suit.glb`, `Room3D.suit`). Noch offen: Lippensynchronisation (der Mund bewegt sich beim Sprechen zufällig).
+(`suit.glb`, `Room3D.suit`). Der Mund folgt beim Sprechen der Aufnahme
+(`game/lip_sync.gd`; Zeiten in `assets/voices/lips.json`, erzeugt in kyphi-assets mit `scripts/lip_sync.py`).
 
 ## 3D-Räume
 
@@ -121,6 +122,7 @@ Stand: gb10-assets 1.3.1 (13.11.2026)
 | `qwen-tts` | [Qwen3-TTS 1.7B VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) und [Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) (Alibaba) | Stimmen entwerfen, Sprachausgabe | Apache-2.0 |
 | `ltx-video` | [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) 22B (Lightricks) | Videos mit Ton | [LTX-2.x Community License](https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x) |
 | `pixal3d` | [Pixal3D](https://huggingface.co/Comfy-Org/Pixal3D) auf TRELLIS.2, ausgeführt von ComfyUI | 3D-Modelle (GLB) aus einem Bild | MIT; Bildencoder DINOv3: [DINOv3 License](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m); ComfyUI: GPL-3.0 |
+| `rhubarb` (lokal, nicht gb10-assets) | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) 1.14.0 | Mundbewegung zu den Sprachaufnahmen | MIT; die erzeugten Daten sind frei |
 | `blender` | [Blender](https://www.blender.org) 5.2 (bpy) | Riggen, Animieren, Rendern, Texturkorrekturen | GPL-3.0 |
 
 Hinweise zu den Lizenzen, die nicht Apache-2.0 oder MIT sind:

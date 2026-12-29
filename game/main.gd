@@ -69,6 +69,7 @@ const SPEAKER_COLORS := {
 
 var player := Martin3D.new()
 var voice := AudioStreamPlayer.new()
+var lips := LipSync.new(voice)
 var sfx := AudioStreamPlayer.new()
 var ui: GameUI
 var save_menu := SaveMenu.new(self)
@@ -411,12 +412,14 @@ func say(speaker: String, text: String, voice_id := "") -> void:
 		await get_tree().process_frame
 		return
 	var seconds := clampf(text.length() * 0.065, 1.6, 9.0)
+	lips.start("")
 	if voice_id == "":
 		voice_id = Game.voice_for(speaker, text)
 	if voice_id != "":
 		var path := "res://assets/voices/%s.ogg" % voice_id
 		if ResourceLoader.exists(path):
 			voice.stream = load(path)
+			lips.start(voice_id)
 			voice.play()
 			seconds = voice.stream.get_length() + 0.35
 	var anchor = room.speaker_anchor(speaker)
