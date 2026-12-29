@@ -491,12 +491,13 @@ func close_entry_door(from: String) -> void:
 func take(item: String, line := "") -> void:
 	var g := _pop_gesture()
 	if g != "" and not Game.fast and not _things.has(item):
-		await Game.main.player.gesture(g)      # steckt in etwas anderem, ist selbst nicht zu sehen
+		await Game.main.player.gesture(g, Game.main.sounds.take)      # steckt in etwas anderem, ist selbst nicht zu sehen
 	elif g != "" and not Game.fast:
 		var node: Node3D = _things[item]["node"]
 		var home := node.transform
 		var parent := node.get_parent()
 		await Game.main.player.gesture(g, func():
+			Game.main.sounds.take()
 			if _things[item]["shadow"]:
 				_things[item]["shadow"].hide()
 			node.reparent(Game.main.player.hand)
@@ -506,7 +507,8 @@ func take(item: String, line := "") -> void:
 		node.hide()
 		node.reparent(parent)
 		node.transform = home
-	Game.main.sounds.take()
+	else:
+		Game.main.sounds.take()
 	Game.add_item(item)
 	Game.set_flag("took_" + item)
 	refresh()

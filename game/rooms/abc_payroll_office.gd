@@ -223,14 +223,16 @@ func talk_siebert() -> void:
 				await Game.say("siebert", "Wofür?")
 				await say("Für einen Hydraulikschlauch. Für Brenner. Unten.")
 				await _write_slip()
-				await Game.main.player.gesture("hip", show_part.bind("tool_slip_tray", false))
+				await Game.main.player.gesture("hip", func():
+					Game.main.sounds.take()
+					show_part("tool_slip_tray", false))
 				Game.set_flag("slip_issued")
 				Game.add_item("material_slip")
 				await Game.say("siebert", "Bitte sehr. Unterschrift Betriebsleiter. Vorschrift ist Vorschrift.")
 				await say("Der Betriebsleiter liegt 58 Meter unter uns.")
 				await Game.say("siebert", "Dann wird er da unten ja wohl einen Stift haben.")
 			"Herr Brenner sagt, Sie schreiben eine Unfallanzeige.":
-				await Game.main.player.gesture("hip")
+				await Game.main.player.gesture("hip", Game.main.sounds.take)
 				Game.set_flag("report_given")
 				Game.add_item("accident_report")
 				await Game.say("siebert", "Schon geschrieben. Die erste seit 4.012 Tagen. Sie als Retter, Herr Mirko als Zeuge.")

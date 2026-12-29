@@ -449,7 +449,7 @@ func take_contents() -> void:
 	if c.is_empty():
 		await say("Die Kabine ist leer.")
 		return
-	await Game.main.flush_gesture()
+	await Game.main.flush_gesture(true)
 	for item in c:
 		Game.add_item(item)
 	refresh()
@@ -517,7 +517,7 @@ func take_card() -> void:
 	if int(Game.value("rooms_entered", 0)) <= int(Game.value("card_drying_since", 0)) + 1:
 		await say("Noch feucht. Ich lasse sie liegen und schaue später wieder nach.")
 		return
-	await Game.main.flush_gesture()
+	await Game.main.flush_gesture(true)
 	Game.set_flag("card_drying", false)
 	refresh()
 	var layers := int(Game.value("card_layers", 0))

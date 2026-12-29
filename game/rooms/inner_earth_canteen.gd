@@ -321,7 +321,7 @@ func take_tray() -> void:
 	if tray == "" and shelf().is_empty():
 		await say("Die Luke öffnet nur der Automat.")
 		return
-	await Game.main.flush_gesture()
+	await Game.main.flush_gesture(true)
 	for item in shelf():
 		Game.add_item(item)
 	Game.set_flag("canteen_shelf", [])

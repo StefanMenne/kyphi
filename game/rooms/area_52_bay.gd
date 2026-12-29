@@ -254,7 +254,7 @@ func _use_in_pool(hid: String, item: String) -> bool:
 			elif Game.has("sea_snail"):
 				await say("Eine reicht mir.")
 			else:
-				await Game.main.flush_gesture()
+				await Game.main.flush_gesture(true)
 				Game.add_item("sea_snail")
 				await say("Mit der Pinzette. Sie riecht nach Knoblauch.")
 		"sea_snail":

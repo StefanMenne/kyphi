@@ -133,7 +133,7 @@ static func scare_question() -> void:
 			await fed("… Dann fährt bei Ihnen nachts aber einer, den es nicht gibt. Zweimal.")
 			await martin("Können Sie mir die Einträge abschreiben?")
 			await fed("Aus dem Buch reiße ich nichts. Abschreiben, ja.")
-			await Game.main.flush_gesture()
+			await Game.main.flush_gesture(true)
 			Game.add_item("logbook_copy")
 			await Game.say("", "[Feddersen schreibt mit einem kurzen Bleistift vier Zeilen auf einen Zettel.]")
 			if Game.flag("strip_developed") and Game.flag("summons_read"):

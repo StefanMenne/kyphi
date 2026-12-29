@@ -550,7 +550,10 @@ func _show_hand() -> void:
 func _take_card() -> void:
 	var card := get_node_or_null("card")
 	_martin_hand.rest(false)
-	await Game.main.player.gesture("hip", func(): if card: card.hide())
+	await Game.main.player.gesture("hip", func():
+		Game.main.sounds.take()
+		if card:
+			card.hide())
 	if card:
 		card.queue_free()
 

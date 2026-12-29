@@ -287,7 +287,7 @@ func use(hid: String) -> void:
 			await say("Glattes Kupfer. Daran schleift sich nichts ab.")
 		"holder":
 			if Game.flag("ring_brush"):
-				await Game.main.flush_gesture()
+				await Game.main.flush_gesture(true)
 				Game.set_flag("ring_brush", false)
 				Game.add_item("spare_brush")
 				refresh()
@@ -352,7 +352,7 @@ func open_cover() -> void:
 
 
 func cut_cloth() -> void:
-	await Game.main.flush_gesture()
+	await Game.main.flush_gesture(true)
 	Game.add_item("emery_cloth")
 	await say("Ich schneide mir einen Streifen ab, so lang wie die im Eimer.")
 
@@ -365,7 +365,7 @@ func take_brush() -> void:
 	if Game.has("spare_brush"):
 		await say("Eine habe ich schon. Ersatz gibt es hier genug.")
 		return
-	await Game.main.flush_gesture()
+	await Game.main.flush_gesture(true)
 	Game.add_item("spare_brush")
 	await say("Eine Kohlebürste. Davon liegen hier Dutzende.")
 
@@ -411,6 +411,7 @@ func use_grating() -> void:
 	match bag():
 		"full":
 			Game.set_flag("ring_bag", "")
+			Game.main.sounds.take()
 			Game.add_item("evidence_bag_coal")
 			refresh()
 			await say("Kohlestaub. Graphit und Kupfer. Fein wie Mehl.")

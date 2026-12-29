@@ -109,7 +109,7 @@ func use(hid: String) -> void:
 			await say("Ein Steigschutzläufer. Er muss von oben heruntergefallen sein. Die Feder ist gebrochen.")
 		"ladder":
 			# wird auch in der Innenerde gebraucht (Wetterschleuse)
-			await Game.main.flush_gesture()
+			await Game.main.flush_gesture(true)
 			Game.set_flag("antenna_ladder", false)
 			Game.add_item("ladder")
 			refresh()

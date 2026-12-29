@@ -145,6 +145,7 @@ func talk_brenner() -> void:
 		Game.set_flag("brenner_thanked")
 		await Game.main.flush_gesture()
 		await Game.say("brenner", "Ich habe ein paar Dinge zu erledigen, und die erste sind Sie.")
+		Game.main.sounds.take()
 		Game.add_item("guarantee")
 		await Game.say("brenner", "Eine Bürgschaft. Wer immer Sie fragt, wer Sie sind: Ich war mit Ihnen unter Tage.")
 		await say("Danke. Das kann ich vermutlich gut gebrauchen.")

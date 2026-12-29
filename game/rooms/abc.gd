@@ -135,6 +135,7 @@ static func give_kowalke(item: String, room: Room) -> bool:
 			await kowalke("Die Feder ist angesägt. Den habe ich vor sechs Wochen geprüft, da war sie heil.")
 			await martin("Angesägt? Der Mann, der damit gestürzt ist, war ein Novize.")
 			await kowalke("Dann hat ihn jemand nicht leiden können. Hier, ein neuer. Neu nur gegen Alt.")
+			Game.main.sounds.take()
 			Game.swap_item("runner_broken", "runner")
 			Game.set_flag("runner_sawn")
 			return true
@@ -146,6 +147,7 @@ static func give_kowalke(item: String, room: Room) -> bool:
 			await kowalke("Unterschrieben. Mit links, aber unterschrieben. Moment.")
 			Game.remove_item("material_slip_signed")
 			await room.call("fetch_hose")
+			Game.main.sounds.take()
 			Game.add_item("hydraulic_hose")
 			await kowalke("Sechzehner, zwei Meter, Steckkupplungen. Geht ohne Werkzeug. Für Brenner das Beste, was wir haben.")
 			return true

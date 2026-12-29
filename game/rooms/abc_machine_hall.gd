@@ -307,9 +307,11 @@ func use_winch() -> void:
 	if Game.flag("slip_in_capsule"):
 		Game.set_flag("slip_in_capsule", false)
 		if Game.flag("slip_signed"):
+			Game.main.sounds.take()
 			Game.add_item("material_slip_signed")
 			await say("Der Materialschein. Unterschrieben, mit Stempel. Brenner hat da unten sogar einen Stempel.")
 		else:
+			Game.main.sounds.take()
 			Game.add_item("material_slip")
 			await say("Der Schein ist noch leer. Ich hätte Brenner vorher Bescheid sagen sollen.")
 

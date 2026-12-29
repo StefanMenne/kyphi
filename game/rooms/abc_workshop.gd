@@ -248,7 +248,7 @@ func take_cup() -> void:
 	if Game.has("cup"):
 		await say("Einen leeren Becher habe ich schon.")
 		return
-	await Game.main.flush_gesture()
+	await Game.main.flush_gesture(true)
 	Game.add_item("cup")
 	await say("Ein Becher.")
 
@@ -258,7 +258,7 @@ func use_charger() -> void:
 		"charging":
 			await say("Noch rot. Der braucht Zeit.")
 		"ready":
-			await Game.main.flush_gesture()
+			await Game.main.flush_gesture(true)
 			Game.set_flag("battery_at", -1)
 			Game.add_item("drill_battery_charged")
 			refresh()

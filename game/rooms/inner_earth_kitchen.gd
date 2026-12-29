@@ -302,7 +302,7 @@ func take_contents() -> void:
 	if c.is_empty():
 		await say("Die Kabine ist leer.")
 		return
-	await Game.main.flush_gesture()
+	await Game.main.flush_gesture(true)
 	for item in c:
 		Game.add_item(item)
 	refresh()

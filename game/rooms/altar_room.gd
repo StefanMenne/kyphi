@@ -284,7 +284,7 @@ func set_up_ladder() -> void:
 
 
 func take_ladder() -> void:
-	await Game.main.flush_gesture()
+	await Game.main.flush_gesture(true)
 	Game.set_flag("ladder_up", false)
 	Game.add_item("ladder")
 	refresh()
@@ -337,7 +337,7 @@ func take_hair() -> void:
 	elif not Game.has("evidence_bag"):
 		await say("Und wohin damit? Ich brauche ein Fundtütchen.")
 	else:
-		await Game.main.flush_gesture()
+		await Game.main.flush_gesture(true)
 		Game.set_flag("hair_secured")
 		# Fundtütchen sind ein ganzer Stapel: die leeren bleiben (Kohlestaub in der Innenerde)
 		Game.add_item("evidence_bag_hair")
@@ -382,7 +382,7 @@ func cabinet() -> void:
 	if Game.flag("dictaphone_hidden") and not Game.flag("night_done"):
 		await say("Das Diktiergerät liegt gut versteckt. Jetzt nach Hause.")
 	elif Game.flag("night_done") and not Game.flag("dictaphone_retrieved"):
-		await Game.main.flush_gesture()
+		await Game.main.flush_gesture(true)
 		Game.set_flag("dictaphone_retrieved")
 		Game.add_item("dictaphone")
 		await say("Da ist es. Abhören am Laptop, zu Hause.")

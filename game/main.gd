@@ -397,12 +397,15 @@ func look_item(item: String) -> void:
 
 
 ## Greifgeste der laufenden Aktion. Nur aufrufen, wenn Martin wirklich etwas tut (nehmen, geben, einsetzen, schalten):
-## Reden, Ansehen und Ablehnen bleiben ohne Geste. take() und go() spielen sie selbst.
-func flush_gesture() -> void:
+## Reden, Ansehen und Ablehnen bleiben ohne Geste. take() und go() spielen sie selbst. taking: Martin nimmt etwas, mit
+## Geräusch beim Zugreifen.
+func flush_gesture(taking := false) -> void:
 	if pending_gesture != "":
 		var g := pending_gesture
 		pending_gesture = ""
-		await player.gesture(g)
+		await player.gesture(g, sounds.take if taking else Callable())
+	elif taking:
+		sounds.take()
 
 
 func _after_action() -> void:

@@ -140,7 +140,7 @@ func use_item(hid: String, item: String) -> void:
 			if Game.flag("drill_battery_out"):
 				await say("Den Akku habe ich schon herausgenommen.")
 				return
-			await Game.main.flush_gesture()
+			await Game.main.flush_gesture(true)
 			Game.set_flag("drill_battery_out")
 			Game.add_item("drill_battery")
 			await say("Die Anzugheizung hat ein Akkufach. Der Akku vom Akkuschrauber passt!")

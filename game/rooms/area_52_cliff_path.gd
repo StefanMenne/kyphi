@@ -262,7 +262,7 @@ func use(hid: String) -> void:
 			await say("Die lasse ich in Ruhe.")
 		"opening":
 			if Game.flag("beacon_placed"):
-				await Game.main.flush_gesture()
+				await Game.main.flush_gesture(true)
 				Game.set_flag("beacon_placed", false)
 				Game.add_item("target_beacon")
 				refresh()

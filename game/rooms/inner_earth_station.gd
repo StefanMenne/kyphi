@@ -465,7 +465,7 @@ func use_gate() -> void:
 			await say("Das öffnet nur der Steuerkasten.")
 		"open":
 			if Game.flag("ladder_in_gate"):
-				await Game.main.flush_gesture()
+				await Game.main.flush_gesture(true)
 				Game.set_flag("ladder_in_gate", false)
 				Game.add_item("ladder")
 				refresh()

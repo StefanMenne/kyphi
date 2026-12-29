@@ -215,7 +215,7 @@ func ask_key() -> void:
 		return
 	await say("D-0912. Hollmann, Nachlass.")
 	await ack("D-0912. Eingetragen. Hier, der Schlüssel. Und Sie bringen ihn zurück, Herr Kessler.")
-	await Game.main.flush_gesture()
+	await Game.main.flush_gesture(true)
 	Game.add_item("depot_key")
 	if not Game.flag("asked_fingers"):
 		Game.set_flag("asked_fingers")
@@ -253,6 +253,7 @@ func give_cone() -> void:
 	await ack("Ein Räucherkegel … So einen hatte meine Mutter immer im Räuchermännchen. Weihnachten, die ganze Wohnung hat danach gerochen.", "ackermann/incense_memory")
 	Game.set_flag("ack_holds_cone", false)
 	await ack("Hier. Nehmen Sie beides.")
+	Game.main.sounds.take()
 	Game.add_item("lighter")
 	Game.set_flag("lighter_given")
 	await ack("Aber nicht hier in der Lobby. Und Sie haben das nicht von mir.", "ackermann/not_from_me")

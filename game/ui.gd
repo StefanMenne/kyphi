@@ -316,7 +316,6 @@ func show_actions(pos: Vector2, title: String, verbs: Array, on_pick: Callable) 
 		b.mouse_entered.connect(func(): actions_caption.text = VERBS[v])
 		b.mouse_exited.connect(func(): actions_caption.text = _actions_title)
 		b.pressed.connect(func():
-			main.sounds.click()
 			hide_actions()
 			on_pick.call(v))
 		actions_row.add_child(b)
