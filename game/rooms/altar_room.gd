@@ -163,7 +163,7 @@ func is_active(hid: String) -> bool:
 func on_enter(_from: String) -> void:
 	if not Game.flag("altar_seen"):
 		Game.set_flag("altar_seen")
-		await say("Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.", "martin/reference")
+		await say("Asche auf dem Altar und Ruß an der Decke. Offenes Feuer ist hier streng verboten. Und der Rauchmelder hat nichts gemerkt? Interessant.")
 
 
 func look(hid: String) -> void:

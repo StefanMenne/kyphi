@@ -414,7 +414,7 @@ func say(speaker: String, text: String, voice_id := "") -> void:
 	if voice_id == "":
 		voice_id = Game.voice_for(speaker, text)
 	if voice_id != "":
-		var path := "res://assets/voices/%s.wav" % voice_id
+		var path := "res://assets/voices/%s.ogg" % voice_id
 		if ResourceLoader.exists(path):
 			voice.stream = load(path)
 			voice.play()
