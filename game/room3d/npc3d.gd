@@ -107,6 +107,11 @@ func attach_modifier(m: SkeletonModifier3D) -> void:
 	_skel.add_child(m)
 
 
+## Mitte der rechten Hand im Raum
+func hand() -> Vector3:
+	return _skel.global_transform * (_skel.get_bone_global_pose(_skel.find_bone("DEF-hand.R")) * Vector3(0, 0.08, 0))
+
+
 ## Klickflächen der Figur in der Nähe des Sehstrahls (FigureShape.boxes)
 func click_boxes(from: Vector3, dir: Vector3, margin: float) -> Array[Array]:
 	return _shape.boxes(from, dir, margin)

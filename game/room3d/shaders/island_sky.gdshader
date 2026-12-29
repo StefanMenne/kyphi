@@ -9,6 +9,9 @@ uniform sampler2D picture : source_color, filter_linear;
 uniform float aspect = 2.37;     // Breite durch Höhe des Bilds
 uniform float night = 0.0;
 
+// Mond über dem Meer im Osten, tiefer als sein eingebranntes Licht, damit er im Bild steht; wie in island_sea.gdshader
+const vec3 MOON = vec3(0.952, 0.208, 0.224);
+
 float hash(vec3 p) {
 	return fract(sin(dot(p, vec3(12.99, 78.23, 37.72))) * 43758.55);
 }
@@ -23,5 +26,8 @@ void sky() {
 	vec3 q = EYEDIR * 160.0;
 	float star = step(0.9955, hash(floor(q))) * smoothstep(0.5, 0.1, length(fract(q) - 0.5));
 	dark += star * 0.8 * smoothstep(0.03, 0.3, EYEDIR.y);
+	float off = distance(EYEDIR, MOON);
+	dark = mix(dark, vec3(0.86, 0.90, 0.95), smoothstep(0.021, 0.018, off));
+	dark += vec3(0.16, 0.22, 0.34) * exp(-off * 9.0);
 	COLOR = mix(day, dark, night);
 }

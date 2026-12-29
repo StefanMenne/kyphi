@@ -16,6 +16,8 @@ const BOX_VIEW := [Vector3(0, 0.86, 0.40), Vector3(0, 0.15, 0.04)]
 ## Der offene Deckel ist ein eigenes, im offenen Zustand eingebranntes Teil; der geschlossene dreht sich nur beim Zuklappen
 const LID_OPEN := -104.0
 const LID_TIME := 0.7
+## Richtung des Mondlichts
+const MOON := Vector3(-0.62, -0.60, -0.42)
 ## Feddersen öffnet Kasten 12: sein Modell, sein Platz und der von Martin (x, z), sein Weg zurück zur Vogelwarte
 const FEDDERSEN := "res://assets/characters/feddersen3d/feddersen.glb"
 const FEDDERSEN_AT := Vector2(BOX.x, -2.72)
@@ -30,6 +32,7 @@ const LED := {false: Color(1.0, 0.10, 0.06), true: Color(0.15, 1.0, 0.25)}
 var _island := Island.new()
 var _birds := Seabirds.new()
 var _led := StandardMaterial3D.new()
+var _sun: Light3D
 ## nur solange er Kasten 12 zeigt, sonst null
 var _feddersen: Npc3D
 
@@ -66,7 +69,8 @@ func build() -> void:
 		"guest_house": slope, "lighthouse": slope, "bay_stairs": Vector2(44.8, 0.6)}
 	_env.ambient_light_color = Color(0.72, 0.84, 1.0)
 	_env.ambient_light_energy = 0.75
-	martin_light(Vector3.ZERO, 1.15, Color(1.0, 0.95, 0.84)).basis = Basis.looking_at(Island.SUN)
+	_sun = martin_light(Vector3.ZERO, 1.15, Color(1.0, 0.95, 0.84))
+	_sun.basis = Basis.looking_at(Island.SUN)
 	_birds.position = Vector3(24, 2, -24)
 	add_child(_birds)
 	_led.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -374,6 +378,19 @@ func mark_tin() -> void:
 	await say("Farblos. Solange es dunkel bleibt.")
 	if not Game.flag("bait_set"):
 		await say("Fehlt nur noch, dass V. von Kasten 12 erfährt. Hingehen und es erzählen kann ich schlecht.")
+
+
+## Mondnacht wie beim Einbrennen (island.py: night), ohne Martin und ohne kreisende Vögel (Night)
+func set_night() -> void:
+	set_dark(true, 0.4)
+	for m: StandardMaterial3D in _dark_textures:
+		m.albedo_color = Color(1.4, 1.4, 1.4, m.albedo_color.a)
+	_island.set_night(true)
+	_sun.basis = Basis.looking_at(MOON)
+	_sun.light_color = Color(0.55, 0.72, 1.0)
+	_sun.light_energy = 0.55
+	_birds.hide()
+	Game.main.player.hide()
 
 
 ## Fehlversuch: Saft außen auf den Deckel; im Sonnenlicht sofort purpurn

@@ -18,7 +18,7 @@ func _init() -> void:
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_custom_data = true
-	multimesh.mesh = _bird()
+	multimesh.mesh = bird_mesh()
 	multimesh.instance_count = CIRCLING + COLONY
 	multimesh.visible_instance_count = CIRCLING
 	custom_aabb = AABB(Vector3(-60, -30, -60), Vector3(120, 70, 62))
@@ -33,7 +33,7 @@ func _init() -> void:
 
 
 ## Rumpf und zwei geknickte Flügel; die Flügel schlägt der Shader
-func _bird() -> ArrayMesh:
+static func bird_mesh() -> ArrayMesh:
 	var h := SPAN / 2.0
 	var tris: Array[Vector3] = [Vector3(0, 0, -0.20), Vector3(0.035, 0, 0.0), Vector3(-0.035, 0, 0.0),
 		Vector3(0.035, 0, 0.0), Vector3(0, 0, 0.22), Vector3(-0.035, 0, 0.0)]

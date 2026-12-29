@@ -170,8 +170,8 @@ Insel, Buch und Leinenstreifen sind Nahansichten, Feddersen sitzt auf der Bank u
 Purpurbucht ist in 3D eine Bucht aus Basaltsäulen am Fuß derselben Klippe, der Gezeitentümpel darin eine Nahansicht. Gästehaus und Zimmer 6
 sind das Haus des Leuchtturmwärters, die Vorladung ist eine Nahansicht am Schwarzen Brett. Der Leitstand ist die
 alte Lampenstube oben im Leuchtturm mit Blick über die ganze Insel, die Tafel darin eine Nahansicht. Der Saal ist ein
-runder ägyptischer Gerichtssaal unter der Lichtöffnung, die Saalordnung eine Nahansicht der Tafel. Nur die Nacht an Kasten 12 ist noch ein
-gemaltes Video.
+runder ägyptischer Gerichtssaal unter der Lichtöffnung, die Saalordnung eine Nahansicht der Tafel. Die Nacht an
+Kasten 12 spielt im Klippenweg bei Mondlicht.
 
 | Raum | Code | Größe | Bildschirme | Martin (Rückwand / vorn) |
 |---|---|---|---|---|
@@ -477,8 +477,9 @@ Bett in Zimmer 6 benutzen. Martin legt sich erst hin, wenn er die Vorladung kenn
 | Falle und Köder | „Ich habe nichts gegen V. in der Hand. Wenn ich mich jetzt hinlege, wache ich als Saboteur auf.“ |
 | Bake an der Lichtöffnung | „Bei erstem Licht ist es im Saal kaum heller als jetzt hier.“ |
 
-Dann eine Sequenz wie die Nacht in Teil 1: die Uhr, 01:30. Eine Gestalt an der Mauer mit den Nistkästen, ein
-Deckel, eine Sturmschwalbe flattert davon. Die Dose fliegt über die Klippe. Dann eine Glocke: erstes Licht.
+Dann eine Sequenz wie die Nacht in Teil 1: die Uhr, 01:30. Eine Gestalt kommt vom Gästehaus zur Mauer
+mit den Nistkästen, ein Deckel, eine Sturmschwalbe flattert davon. Am Podest der Holztreppe wirft sie die Dose ins Meer, vor dem
+Mond, nur von hinten zu sehen. Dann eine Glocke: erstes Licht. Die Szene spielt im 3D-Klippenweg (`area_52_night.gd`).
 
 ### 7. Die Anhörung
 
@@ -625,7 +626,7 @@ Einzige Freiheit: dass der Saft auf der Dose im feuchten Kasten stundenlang abf�
 ## Sequenzen und Vollbilder
 
 - Ankunft: Die Seeschwalben fliegen vor dem Tor auf (in 3D, kein Video mehr).
-- Video: die Nacht. Das Licht im Saal und die purpurne Hand sind Szenen in 3D.
+- Die Nacht, das Licht im Saal und die purpurne Hand sind Szenen in 3D, ohne Videos.
 - Nahansichten in 3D: Fahrtenanzeige, Beobachtungsbuch, Leinenstreifen (Schrift erscheint), Kasten 12, Vorladung, Saalordnung.
 - Alle Außenräume gibt es nur bei Tag. Die Nacht ist eine Sequenz, die Anhörung spielt im Saal.
 
@@ -691,5 +692,5 @@ Die früher offenen Punkte sind so entschieden:
 - Anhörung im Saal: Gegenstände auf den Lichtstein (Bürgschaft, Unfallanzeige, Zünderdraht, Leinenstreifen,
   Abschrift); das Licht kommt nach dem Zünderdraht. Danach „Ende von Teil 2“; der Kartenleser am Hangartor nimmt die
   purpurne Karte an, dahinter beginnt Teil 3 (noch nicht gebaut).
-- Ankunft: Die Kamera schwenkt auf das Tor, die Seeschwalben fliegen auf (in 3D). Video: die Nacht an den Nistkästen
-  (zwischen den Zwischentiteln). Das Licht im Saal und die purpurne Hand spielen im 3D-Raum.
+- Ankunft: Die Kamera schwenkt auf das Tor, die Seeschwalben fliegen auf (in 3D). Die Nacht an den Nistkästen
+  (zwischen den Zwischentiteln), das Licht im Saal und die purpurne Hand spielen in den 3D-Räumen.

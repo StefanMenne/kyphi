@@ -365,10 +365,15 @@ func hide_line() -> void:
 
 ## Wartet die Zeit ab oder bis zum nächsten Klick.
 func wait_or_skip(seconds: float) -> void:
+	await until_or_skip(get_tree().create_timer(seconds).timeout)
+
+
+## Bis zum Signal; ein Klick überspringt
+func until_or_skip(done: Signal) -> void:
 	_seq += 1
 	var my := _seq
 	blocker.visible = true
-	get_tree().create_timer(seconds).timeout.connect(func(): advanced.emit(my))
+	done.connect(func(): advanced.emit(my))
 	while true:
 		var s: int = await advanced
 		if s == my:
@@ -459,15 +464,7 @@ func play_video(path: String) -> void:
 	var k := minf(W / vs.x, VIEW_H / vs.y)
 	vp.size = vs * k
 	vp.position = (Vector2(W, VIEW_H) - vp.size) / 2
-	_seq += 1
-	var my := _seq
-	blocker.visible = true
-	vp.finished.connect(func(): advanced.emit(my))
-	while true:
-		var s: int = await advanced
-		if s == my:
-			break
-	blocker.visible = false
+	await until_or_skip(vp.finished)
 	fade.color.a = 1.0
 	vp.stop()
 	vp.queue_free()

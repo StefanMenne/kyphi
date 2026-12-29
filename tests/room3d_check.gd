@@ -52,7 +52,7 @@ func _run() -> void:
 		"abc_chamber": _check_abc_chamber, "area_52_station": _check_area_52_station, "area_52_cliff_path": _check_area_52_cliff_path,
 		"area_52_bird_station": _check_area_52_bird_station, "area_52_bay": _check_area_52_bay, "area_52_guest_house": _check_area_52_guest_house, "area_52_room_6": _check_area_52_room_6, "area_52_control_room": _check_area_52_control_room,
 		"area_52_hall": _check_area_52_hall,
-		 "workshop": _check_workshop,
+		"night": _check_night, "workshop": _check_workshop,
 		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
 	for rid: String in checks:
 		if only in ["", rid]:
@@ -1167,15 +1167,35 @@ func _check_area_52_cliff_path() -> void:
 	await shot("a52c_near_after")
 	room.leave_close_up()
 	expect(room.is_active("box12") and not room.is_active("lid"), "Nahansicht verlassen")
-	# Mondlicht (für die Nacht)
-	room.set_dark(true, 0.3)
-	room._island.set_night(true)
-	for v in [["night", 21.0, 0.2, 5.0, 5.0, 7.0], ["night_sky", 33.0, 1.0, -30.0, -6.0, 7.0]]:
-		main.player.position = room.floor_point(Vector3(v[1], 0, v[2]))
-		room.camera.view(v[3], v[4], v[5])
-		room.camera.snap()
-		await get_tree().create_timer(0.3).timeout
-		await shot("a52c_" + v[0])
+	Game.reset()
+	main.in_game = true
+
+
+## Die Nacht an Kasten 12: einmal ganz mit Bildern, einmal nach 3 s mit einem Klick übersprungen
+func _check_night() -> void:
+	for f in ["box12_open", "tin_marked", "beacon_placed"]:
+		Game.set_flag(f)
+	main.ui.fade.color.a = 1.0
+	var over := [false]
+	var t0 := Time.get_ticks_msec()
+	(func(): await Night.play(); over[0] = true).call()
+	var i := 0
+	while not over[0] and i < 60:
+		await get_tree().create_timer(0.7).timeout
+		await shot("night_%02d" % i)
+		i += 1
+	expect(over[0], "die Nacht geht zu Ende")
+	expect(main.ui.fade.color.a == 1.0 and not main.ui.blocker.visible, "nach der Nacht ist das Bild schwarz")
+	print("Nacht: %.1f s" % ((Time.get_ticks_msec() - t0) / 1000.0))
+	over[0] = false
+	(func(): await Night.play(); over[0] = true).call()
+	await get_tree().create_timer(3.0).timeout
+	main.ui.advanced.emit(main.ui._seq)
+	await get_tree().create_timer(0.3).timeout
+	expect(over[0] and main.ui.fade.color.a == 1.0, "die Nacht lässt sich überspringen")
+	main._load_room("area_52_hall", "area_52_room_6")
+	await get_tree().create_timer(1.0).timeout
+	main.ui.fade.color.a = 0.0
 	Game.reset()
 	main.in_game = true
 

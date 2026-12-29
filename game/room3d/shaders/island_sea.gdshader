@@ -4,6 +4,7 @@ render_mode unshaded, shadows_disabled, fog_disabled;
 
 uniform sampler2D waves : filter_linear_mipmap, repeat_enable;     // Rauschen als Normalenkarte
 uniform float night = 0.0;
+const vec3 MOON = vec3(0.952, 0.208, 0.224);     // wie in island_sky.gdshader
 // Brandung (island.gd: add_surf): Land weiß, zum Ufer hin weich; Ursprung und Größe in m
 uniform sampler2D shore : filter_linear, repeat_disable, hint_default_black;
 uniform vec4 shore_area = vec4(0.0, 0.0, 1.0, 1.0);
@@ -39,5 +40,9 @@ void fragment() {
 		float foam = crest * smoothstep(0.03, 0.18, near) * smoothstep(-0.10, 0.25, lace) + smoothstep(0.32, 0.62, near + lace * 0.7);
 		c = mix(c, vec3(0.86, 0.91, 0.92), clamp(foam, 0.0, 1.0) * 0.85);
 	}
-	ALBEDO = mix(c, c * vec3(0.045, 0.075, 0.13), night);
+	// Mondglitzern: ein Streifen aus blinkenden Wellen unter dem Mond
+	float street = smoothstep(0.975, 1.0, dot(normalize(eye.xz), normalize(MOON.xz)));
+	float spark = texture(waves, p / vec2(38.0, 9.0) + TIME * vec2(0.02, -0.03)).x + texture(waves, p.yx / vec2(7.0, 26.0) + TIME * vec2(-0.03, 0.02)).y;
+	float glint = street * (0.12 + 1.6 * smoothstep(0.98, 1.22, spark));
+	ALBEDO = mix(c, c * vec3(0.045, 0.075, 0.13) + glint * vec3(0.50, 0.60, 0.72), night);
 }
