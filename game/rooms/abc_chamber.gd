@@ -64,6 +64,7 @@ func build() -> void:
 		"": [Vector3(-3.0, 0, 5.2), 60.0, ""],
 		"abc_machine_hall": [Vector3(-4.4, 0, 4.1), 70.0, ""],
 	}
+	fixed_walks = ["pump"]      # die Hände liegen am Hebel
 	walks = {"rubble_left": Vector2(-5.5, 5.0), "bomb": Vector2(-4.6, 3.6), "pipe": Vector2(-4.3, 1.75), "phone": Vector2(-3.6, 1.85),
 		"brenner": Vector2(-2.2, 3.9), "timbers": Vector2(-0.35, 1.75), "drip": Vector2(-0.7, 3.5), "bucket_water": Vector2(-0.95, 3.4),
 		"pump": Vector2(-0.10, 2.75), "wagon": Vector2(2.2, 3.5), "rig_panel": Vector2(1.1, 3.5), "tank": Vector2(1.1, 3.5), "hose": Vector2(1.1, 3.5),

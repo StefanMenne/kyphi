@@ -28,6 +28,7 @@ var room: Room3D
 var suit := false
 var talking := false
 var hand := BoneAttachment3D.new()
+var _left_hand := BoneAttachment3D.new()
 
 var _speed: float
 var _skel: Skeleton3D
@@ -55,6 +56,8 @@ func _init() -> void:
 	_skel = body.find_children("*", "Skeleton3D", true, false)[0]
 	_skel.add_child(hand)
 	hand.bone_name = "DEF-hand.R"
+	_skel.add_child(_left_hand)
+	_left_hand.bone_name = "DEF-hand.L"
 	_anim = body.find_child("AnimationPlayer", true, false)
 	for a in [IDLE, WALK]:
 		_anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
@@ -96,12 +99,12 @@ func _process(dt: float) -> void:
 	_mouth.update(dt, talking)
 
 
-## Geht zu p, mit hurry zügig; false, wenn ein neuer Weg oder stop() diesen abgelöst hat
-func walk_to(p: Vector3, hurry := false) -> bool:
+## Geht zu p, mit hurry zügig, mit exact auch knapp neben die Lauffläche (Room3D.stand); false, wenn ein neuer Weg oder stop() diesen abgelöst hat
+func walk_to(p: Vector3, hurry := false, exact := false) -> bool:
 	_token += 1
 	_hurry = hurry
 	var my := _token
-	var goal := room.floor_point(p)
+	var goal := p if exact else room.floor_point(p)
 	if Game.fast:
 		position = goal
 		await get_tree().process_frame
@@ -183,6 +186,11 @@ func gesture(kind: String, at_contact := Callable()) -> void:
 	while is_inside_tree() and _anim.is_playing() and _anim.current_animation == a:
 		await get_tree().process_frame
 	_anim.play(IDLE, 0.4)
+
+
+## Hand, mit der er bei der Geste zugreift
+func grabbing_hand(kind: String) -> BoneAttachment3D:
+	return hand if kind == "low" else _left_hand
 
 
 ## Spielt eine Bewegung aus martin.glb, mit seconds so lange in Schleife. Endet im Idle.

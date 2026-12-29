@@ -192,6 +192,22 @@ func _pick(from: Vector3, dir: Vector3) -> String:
 	return pane if hid == "" and glass < solid else hid
 
 
+## Abstand vom Punkt from in Richtung dir (Länge 1) bis zur nächsten sichtbaren Fläche, höchstens far. Ohne die Teile in
+## skip und ohne Personen; Glas zählt mit.
+func distance(from: Vector3, dir: Vector3, far: float, skip: Array[MeshInstance3D] = []) -> float:
+	var best := far
+	for mi in _parts:
+		if not mi.is_visible_in_tree() or mi in skip:
+			continue
+		var inv := mi.global_transform.affine_inverse()
+		if mi.get_aabb().grow(0.01).intersects_segment(inv * from, inv * (from + dir * best)) == null:
+			continue
+		var hit := _triangles(mi).intersect_ray(inv * from, (inv.basis * dir).normalized())
+		if not hit.is_empty():
+			best = minf(best, from.distance_to(mi.global_transform * (hit["position"] as Vector3)))
+	return best
+
+
 func _is_small(camera: Room3DCamera, hid: String) -> bool:
 	if _figures.any(func(npc: Npc3D) -> bool: return npc.name == hid):
 		return false

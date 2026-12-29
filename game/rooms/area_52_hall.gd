@@ -252,6 +252,11 @@ func walk_target(mouse: Vector2) -> Variant:
 	return null if step() > 0 else super(mouse)
 
 
+## In der Anhörung bleibt er am Stein stehen
+func stand(hs: Dictionary, with_item: bool) -> Vector3:
+	return hs["walk"] if step() > 0 else super(hs, with_item)
+
+
 func face_hotspot(hs: Dictionary, instant := false) -> void:
 	if step() == 0:
 		super(hs, instant)

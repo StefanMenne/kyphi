@@ -38,6 +38,8 @@ var doors := {}
 var camera := Room3DCamera.new()
 ## Laufpunkte (x, z), wo der nächste Punkt der Lauffläche nicht passt: hid -> Vector2
 var walks := {}
+## Hotspots, bei denen Martin genau am Laufpunkt steht (sonst rückt Reach ihn zurecht)
+var fixed_walks: Array[String] = []
 
 ## Hindernisse mitten in der Lauffläche (Lichtstein), Umrisse (x, z)
 var floor_holes: Array[PackedVector2Array] = []
@@ -48,6 +50,9 @@ var _mirror: Node3D
 ## hid -> {node, shadow (oder null), center (Mitte in Weltkoordinaten)}
 var _things := {}
 var _picker := RoomPicker.new(is_active)
+var _reach := Reach.new(self, _picker)
+## Blickrichtung am zuletzt berechneten Standpunkt: hid -> Richtung (Länge 1)
+var _facing := {}
 ## Bilder ohne Raumlicht (zweites Einbrennen, dark() im Bauskript): Material -> [hell, dunkel]
 var _dark_textures := {}
 var _env := Environment.new()
@@ -368,8 +373,22 @@ static func _nearest_on_edge(p: Vector2, poly: PackedVector2Array) -> Vector2:
 	return best
 
 
-## Weg auf der Lauffläche von a nach b (beide darauf) um ihre Ecken herum: Sichtbarkeitsgraph und A*
+## Weg von a nach b. Standpunkte zum Greifen liegen knapp neben der Lauffläche: dorthin und zurück auf kürzestem Weg
 func way(a: Vector2, b: Vector2) -> PackedVector2Array:
+	var from := clamp_to_floor(a)
+	var to := clamp_to_floor(b)
+	if a.distance_to(b) < 0.5 and (from != a or to != b):
+		return PackedVector2Array([b])
+	var path := _way_inside(from, to)
+	if from != a:
+		path.insert(0, from)
+	if to != b:
+		path.append(b)
+	return path
+
+
+## Weg auf der Lauffläche von a nach b (beide darauf) um ihre Ecken herum: Sichtbarkeitsgraph und A*
+func _way_inside(a: Vector2, b: Vector2) -> PackedVector2Array:
 	# etwas größer, damit Punkte und Kanten auf dem Rand als innen gelten
 	var area := Geometry2D.offset_polygon(floor_poly, 0.02)[0]
 	var points := PackedVector2Array([a, b])
@@ -426,14 +445,31 @@ func saved_position() -> Vector2:
 ## Ohne Laufen an den Laufpunkt des Hotspots
 func jump_player(hs: Dictionary) -> void:
 	Game.main.player.stop()
-	Game.main.player.position = hs["walk"]
+	Game.main.player.position = stand(hs, false)
+
+
+## Standpunkt zum Benutzen: so, dass die Hand der Geste den Hotspot trifft; ohne Geste der Laufpunkt
+func stand(hs: Dictionary, with_item: bool) -> Vector3:
+	var hid: String = hs["id"]
+	_facing.erase(hid)
+	var kind := gesture_for(hs, with_item)
+	if kind == "" or hid in fixed_walks or npcs.has(hid):
+		return hs["walk"]
+	var found := _reach.stand(hs, _things[hid]["node"], kind)
+	if found.is_empty():
+		return hs["walk"]
+	_facing[hid] = found["dir"]
+	return found["at"]
 
 
 func face_hotspot(hs: Dictionary, instant := false) -> void:
-	Game.main.player.face(_things[hs["id"]]["center"], instant)
+	var player: Martin3D = Game.main.player
+	var hid: String = hs["id"]
+	player.face(player.position + _facing[hid] if _facing.has(hid) else _things[hid]["center"], instant)
 
 
 func face_for_look(hs: Dictionary) -> void:
+	_facing.erase(hs["id"])
 	Game.main.player.stop()
 	face_hotspot(hs)
 
@@ -500,7 +536,7 @@ func take(item: String, line := "") -> void:
 			Game.main.sounds.take()
 			if _things[item]["shadow"]:
 				_things[item]["shadow"].hide()
-			node.reparent(Game.main.player.hand)
+			node.reparent(Game.main.player.grabbing_hand(g))
 			var t := create_tween().set_parallel()
 			t.tween_property(node, "position", Vector3(0, 0.08, 0), 0.15)
 			t.tween_property(node, "scale", Vector3.ONE * 0.5, 0.15))

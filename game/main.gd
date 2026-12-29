@@ -346,7 +346,7 @@ func select_item(item: String) -> void:
 ## (Doppelklick auf Türen, Martin steht schon dort). hurry: zügig hingehen.
 func act(hs: Dictionary, mode: String, instant := false, hurry := false) -> void:
 	var item := selected
-	if mode == "use" and not await player.walk_to(hs["walk"], hurry):
+	if mode == "use" and not await player.walk_to(room.stand(hs, item != ""), hurry, true):
 		return
 	if mode == "use":
 		room.face_hotspot(hs, instant)

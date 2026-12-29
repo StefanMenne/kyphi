@@ -4,7 +4,7 @@ extends Node
 ## godot --path . res://tests/room3d_check.tscn   (Bilder nach $SHOTS, falls gesetzt; Rückgabewert 1 bei Fehler)
 ## ROOM=<raum>: nur diesen Raum prüfen, ROOM=gestures: Greifgesten nur, wenn Martin wirklich etwas tut,
 ## ROOM=doors: Türen schwingen von Martin weg, ROOM=feet: Sohlen stehen auf dem Boden,
-## ROOM=stairs: Füße gehen gleichmäßig über die Stufen
+## ROOM=stairs: Füße gehen gleichmäßig über die Stufen, ROOM=reach: Beim Zugreifen steckt die Hand in keiner Fläche
 
 var main: Node
 var out := OS.get_environment("SHOTS")
@@ -53,7 +53,7 @@ func _run() -> void:
 		"area_52_bird_station": _check_area_52_bird_station, "area_52_bay": _check_area_52_bay, "area_52_guest_house": _check_area_52_guest_house, "area_52_room_6": _check_area_52_room_6, "area_52_control_room": _check_area_52_control_room,
 		"area_52_hall": _check_area_52_hall,
 		"night": _check_night, "workshop": _check_workshop,
-		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs}
+		"gestures": _check_gestures, "doors": _check_doors, "feet": _check_feet, "stairs": _check_stairs, "reach": _check_reach}
 	for rid: String in checks:
 		if only in ["", rid]:
 			await checks[rid].call()
@@ -710,7 +710,8 @@ func _check_workshop() -> void:
 	await shot("workshop_empty")
 	var saved: Vector2 = main.room.saved_position()
 	main._load_room("workshop", "", saved)
-	expect(main.room.saved_position().distance_to(saved) < 0.01, "Speicherpunkt")
+	# Standpunkte zum Greifen liegen knapp neben der Lauffläche, geladen wird auf ihrem Rand
+	expect(main.room.saved_position().distance_to(main.room.clamp_to_floor(saved)) < 0.01, "Speicherpunkt")
 	for door in [["lobby_door", "lobby"], ["altar_door", "altar_room"]]:
 		main._load_room("workshop", "")
 		var widest := [0.0]
@@ -1653,6 +1654,25 @@ func _check_doors() -> void:
 			expect(open.dot(across) * martin < 0.0, "%s in %s schwingt zu Martin" % [door, rid])
 			room.place_player(from)
 			await shot("door_%s_%s" % [rid, door])
+
+
+## Am Standpunkt jedes Hotspots endet die Hand höchstens 3 cm tief in einer Fläche
+func _check_reach() -> void:
+	Game.reset()
+	for rid: String in main.ROOMS:
+		main._load_room(rid, "")
+		var room: Room3D = main.room
+		await get_tree().process_frame
+		for hs in room.hotspots:
+			var hid: String = hs["id"]
+			var kind := room.gesture_for(hs, true)
+			if kind == "" or room.npcs.has(hid) or hid in room.fixed_walks or not room.is_active(hid):
+				continue
+			var at := room.stand(hs, true)
+			var dir: Vector3 = room._facing.get(hid, Reach._flat(room._things[hid]["center"] - at))
+			var tip: Vector3 = Reach.TIP[kind]
+			var free := room._picker.distance(at + Vector3.UP.cross(dir) * tip.x + Vector3.UP * tip.y, dir, tip.z)
+			expect(free > tip.z - 0.03, "Hand steckt in %s: %s %.2f m" % [rid, hid, tip.z - free])
 
 
 ## In jeder benutzten Bewegung steht der tiefere Fuß auf dem Boden: höchstens 1 cm darunter und 1,5 cm
