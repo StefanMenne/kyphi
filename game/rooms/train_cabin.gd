@@ -15,15 +15,15 @@ const MAP_POS := Vector3(0, 1.32, 0.052)
 const LEAF := 0.45                       # Weg eines Türblatts
 const DOOR_FREE := Color(0.45, 1.0, 0.7)
 const DOOR_LOCKED := Color(1.0, 0.16, 0.08)
-## Ablauf der Fahrt (s), passend zum Ton: Anfahren, Bremsen, Stillstand
-const RIDE_START := 0.8
-const RIDE_BRAKE := 6.0
-const RIDE_END := 9.5
+const GLASS := Vector2(2.64, 1.5)        # Glaswand
+const EYE := Vector3(0, 0, 2.2)          # Blickpunkt der Kamera im Stand
 
 var _maps: Array[RouteMap] = []
 var _eye := Node3D.new()                 # Blickpunkt der Kamera
 var _sound := AudioStreamPlayer.new()
-var _shake := 0.0
+var _tunnel := TrainTunnel.new()
+var _riding := false
+var _lens: float                         # Bildhöhe der Kamera im Stand
 
 
 func _init() -> void:
@@ -44,13 +44,18 @@ func build() -> void:
 	camera.max_dist = 3.2
 	camera.view(0.0, 2.0, 2.9)
 	entries = {"": [Vector3(0, 0, 3.55), 180.0, ""], "museum_station": [Vector3(0, 0, 3.55), 180.0, ""]}
-	_eye.position = Vector3(0, 0, 2.2)
+	_eye.position = EYE
+	_lens = camera.size
 	add_child(_eye)
 	mirror_in_floor(["floor"], 0.72)
 	for model: Node3D in [_model, _mirror]:
 		_maps.append(_add_map(model))
 	_maps[1].below_floor()
 	add_child(_sound)
+	_tunnel.add_window(_model, MAP_POS - Vector3(0, 0, 0.003), GLASS, false)
+	_tunnel.add_window(_mirror, MAP_POS - Vector3(0, 0, 0.003), GLASS, true)
+	_tunnel.light_up(_model.find_children("*", "MeshInstance3D", true, false).filter(_catches_light), ["floor"])
+	add_child(_tunnel)
 
 	for sid in STATIONS:
 		hotspot("st_" + sid, STATIONS[sid][0], "none")
@@ -155,56 +160,68 @@ func travel(sid: String) -> void:
 	await go(STATIONS[sid][1])
 
 
-## Die Kabine ruckt an, das Licht flackert und wird schwach, auf der Karte wandert ein Punkt zum Ziel.
+## Die Karte verblasst, die Glaswand gibt den Blick in den Tunnel frei (TrainTunnel); am Ende leuchtet das neue Ziel.
 ## false: mit einem Klick übersprungen
 func _ride(from: String, to: String) -> bool:
 	_tint("door_light", DOOR_LOCKED)
+	for map in _maps:
+		map.ride(from, to, 0.0, TrainTunnel.PUSH)
 	_sound.stream = preload("res://assets/sounds/train_ride.ogg")
 	_sound.play()
-	for map in _maps:
-		map.ride(from, to, RIDE_START, RIDE_END - RIDE_START)
-	_flicker()
-	var t := create_tween()
-	t.tween_interval(RIDE_START)
-	t.tween_property(self, "_shake", 1.0, 1.5)
-	t.tween_interval(RIDE_BRAKE - RIDE_START - 1.5)
-	t.tween_property(self, "_shake", 0.0, RIDE_END - RIDE_BRAKE)
-	# beim Anfahren drückt es in den Sitz, beim Bremsen nach vorn
-	var push := create_tween().set_trans(Tween.TRANS_SINE)
-	push.tween_interval(RIDE_START)
-	push.tween_property(_eye, "position:z", 2.45, 1.4)
-	push.tween_property(_eye, "position:z", 2.2, 2.5)
-	push.tween_interval(RIDE_BRAKE - RIDE_START - 3.9)
-	push.tween_property(_eye, "position:z", 1.95, 1.4)
-	push.tween_property(_eye, "position:z", 2.2, RIDE_END - RIDE_BRAKE - 1.4)
+	_tunnel.start()
+	_riding = true
 	var started := Time.get_ticks_msec()
-	await Game.main.ui.wait_or_skip(RIDE_END)
+	await Game.main.ui.wait_or_skip(TrainTunnel.END)
+	var whole := Time.get_ticks_msec() - started > TrainTunnel.END * 950.0
+	_riding = false
+	_tunnel.stop()
+	_pose(-1.0)
 	Game.set_flag("station", to)
 	refresh()
-	if Time.get_ticks_msec() - started < RIDE_END * 950.0:
+	if not whole:
 		_sound.stop()
-		return false
-	await Game.wait(0.5)
-	return true
+	return whole
 
 
-## Licht der Kabine: flackert beim Anfahren, bleibt während der Fahrt gedämpft, kommt beim Halten zurück
-func _flicker() -> void:
-	var t := create_tween()
-	t.tween_interval(RIDE_START)
-	for level: Array in [[0.3, 0.05], [0.9, 0.08], [0.2, 0.06], [0.75, 0.1], [0.5, 0.5]]:
-		t.tween_method(_set_light, level[0], level[0], level[1])
-	t.tween_interval(RIDE_BRAKE - RIDE_START)
-	t.tween_method(_set_light, 0.5, 1.0, 1.6)
+## Karte, Kabinenlicht und Kamera zur Zeit t der Fahrt, -1 = Stillstand
+func _pose(t: float) -> void:
+	var gone := TrainTunnel.clear(t)
+	for map in _maps:
+		map.fade(1.0 - gone)
+	_set_light(1.0 - 0.72 * gone)
+	if t < 0.0:
+		_eye.position = EYE
+		camera.view(0.0, 2.0, 2.9)
+		camera.size = _lens
+		return
+	# Beschleunigen drückt in den Sitz (weg von der Glaswand), Bremsen nach vorn; dazwischen näher an die Scheibe
+	var push := smoothstep(TrainTunnel.PUSH, TrainTunnel.BANG[0], t) * (1.0 - smoothstep(TrainTunnel.TOP, TrainTunnel.TOP + 2.0, t))
+	var brake := smoothstep(TrainTunnel.BRAKE, TrainTunnel.BRAKE + 1.5, t) * (1.0 - smoothstep(TrainTunnel.STOP - 1.5, TrainTunnel.STOP, t))
+	var hold := TrainTunnel.rush(t)
+	var back := smoothstep(TrainTunnel.STOP - 0.5, TrainTunnel.END, t)
+	camera.view(0.0, lerpf(-1.5, 2.0, back), lerpf(2.9, lerpf(0.55, 2.9, back), smoothstep(0.0, TrainTunnel.PUSH, t)))
+	camera.size = _lens * (1.0 + 0.16 * hold - 0.05 * brake)
+	# Zittern wächst bis zum Knall, der schlägt durch; bei Höchsttempo ist es ruhig
+	var shake := 0.9 * push * (1.0 - hold) + 0.12 * hold + 0.5 * brake
+	var hit := 0.0
+	for at in TrainTunnel.BANG:
+		if t > at:
+			hit += exp(-(t - at) * 5.0) * sin((t - at) * 42.0)
+	_eye.position = EYE + Vector3(shake * (0.004 * sin(t * 23.0) + 0.005 * sin(t * 37.3)),
+		shake * (0.005 * sin(t * 31.0) + 0.004 * sin(t * 47.7)) + 0.035 * hit, 0.35 * push - 0.30 * brake - 0.95 * hold + 0.10 * absf(hit))
 
 
 func _set_light(level: float) -> void:
 	for mi: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
-		if mi.get_parent() is RouteMap or mi.name in ["door_light", "watcher_light"] or mi.name.begins_with("band_"):
-			continue
 		var m := mi.material_override as StandardMaterial3D
-		if m and m.albedo_texture:
+		if _catches_light(mi) and not mi.name.begins_with("band_") and m.albedo_texture:
 			m.albedo_color = Color(level, level, level, m.albedo_color.a)
+
+
+## Eingebrannte Teile der Kabine, keine Karte und keine Leuchten
+func _catches_light(mi: MeshInstance3D) -> bool:
+	return mi.material_override is StandardMaterial3D and not mi.get_parent() is RouteMap \
+		and not mi.name in ["door_light", "watcher_light", "screen"]
 
 
 func _open_door() -> void:
@@ -217,9 +234,7 @@ func _open_door() -> void:
 	await Game.wait(0.9)
 
 
-## Zittern des fahrenden Zugs: Millimeter, ungleichmäßig
 func _process(dt: float) -> void:
 	super(dt)
-	var t := Time.get_ticks_msec() / 1000.0
-	_eye.position.x = _shake * (0.004 * sin(t * 23.0) + 0.006 * sin(t * 7.3))
-	_eye.position.y = _shake * (0.005 * sin(t * 31.0) + 0.004 * sin(t * 11.7))
+	if _riding:
+		_pose(_tunnel.time)

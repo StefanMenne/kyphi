@@ -66,6 +66,22 @@ func ride(a: String, b: String, delay: float, time: float) -> void:
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
+## Karte durchsichtig werden lassen (k = 0) oder zeigen (1)
+func fade(k: float) -> void:
+	visible = k > 0.0
+	for g: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
+		if g is Label3D:
+			(g as Label3D).modulate.a = k
+			continue
+		var m := g.material_override as StandardMaterial3D
+		if not m.has_meta("alpha"):
+			m.set_meta("alpha", m.albedo_color.a)
+			m.set_meta("solid", m.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED)
+		m.albedo_color.a = m.get_meta("alpha") * k
+		if m.get_meta("solid"):
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if k < 1.0 else BaseMaterial3D.TRANSPARENCY_DISABLED
+
+
 func _flat(color: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
