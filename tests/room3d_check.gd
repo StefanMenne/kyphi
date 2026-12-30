@@ -1682,6 +1682,7 @@ func _check_feet() -> void:
 	var martin := standing + ["Idle_ShakeOff", "Rope_Pull"] + Martin3D.GESTURES.values()
 	var seated := ["Sitting_Idle", "Sitting_Talking"]
 	var clips: AnimationPlayer = Martin3D.GLB.instantiate().find_child("AnimationPlayer", true, false)
+	PickSmall.add_to(clips)
 	var figures := {"martin3d/martin": martin, "martin3d/suit": martin}
 	for n in ["ackermann", "cook", "kowalke", "pjotr"]:
 		figures["%s3d/%s" % [n, n]] = ["Idle_Subtle", "Idle_Talking"]
@@ -1719,6 +1720,7 @@ func _check_end(a: String) -> void:
 	add_child(body)
 	var skel: Skeleton3D = body.find_children("*", "Skeleton3D", true, false)[0]
 	var anim: AnimationPlayer = body.find_child("AnimationPlayer", true, false)
+	PickSmall.add_to(anim)
 	var length := anim.get_animation(a).length
 	var poses := []
 	for i in 5:

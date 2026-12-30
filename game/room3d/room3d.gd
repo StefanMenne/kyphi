@@ -508,7 +508,7 @@ func hotspot_at(mouse: Vector2) -> Variant:
 func gesture_for(hs: Dictionary, with_item: bool) -> String:
 	if in_close_up() or (hs["gesture"] == "none" and not with_item):
 		return ""
-	if hs["gesture"] in ["low", "hip", "high"]:
+	if Martin3D.GESTURES.has(hs["gesture"]):
 		return hs["gesture"]
 	var up: float = ((_things[hs["id"]]["center"] as Vector3).y - (hs["walk"] as Vector3).y) / Martin3D.HEIGHT
 	return "low" if up < GESTURE_LOW else ("hip" if up < GESTURE_HIGH else "high")

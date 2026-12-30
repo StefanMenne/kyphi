@@ -6,7 +6,8 @@ extends RefCounted
 ## vor kleinen Dingen so, dass sie über ihnen ist.
 
 ## Fingerspitzen beim Zugreifen gegenüber Martin (x links, y hoch, z vorn), gemessen an den Animationen in martin.glb
-const TIP := {"low": Vector3(0.0, 0.25, 0.28), "hip": Vector3(0.14, 1.24, 0.56), "high": Vector3(0.0, 0.88, 0.47)}
+const TIP := {"low": Vector3(-0.19, 0.24, 0.28), "heavy": Vector3(0.0, 0.25, 0.28),
+	"hip": Vector3(0.14, 1.24, 0.56), "high": Vector3(0.0, 0.88, 0.47)}
 const BODY := 0.22                                   # m, halbe Tiefe des Körpers mit etwas Luft
 const BODY_AT: Array[float] = [0.12, 0.45, 0.8, 1.15, 1.45]      # Höhen, in denen er nicht anstoßen darf
 const SMALL := 0.45                                  # m; vor schmaleren Dingen steht er mittig

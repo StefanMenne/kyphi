@@ -28,7 +28,7 @@ func on_enter(_from: String) -> void:
 
 
 ## gesture: Geste beim Benutzen; "auto" (nach der Höhe der Hotspot-Mitte über den Füßen: "low" am Boden, "hip" bis
-## Brusthöhe, "high" darüber), fest "low"/"hip"/"high" oder "none" (ohne Gegenstand keine Geste, z. B. Personen und
+## Brusthöhe, "high" darüber), fest "low"/"hip"/"high", "heavy" (Last mit beiden Händen vom Boden) oder "none" (ohne Gegenstand keine Geste, z. B. Personen und
 ## offene Durchgänge)
 func hotspot(hid: String, name: String, gesture := "auto") -> void:
 	hotspots.append({"id": hid, "name": name, "walk": Vector3.ZERO, "gesture": gesture, "verb": "use"})

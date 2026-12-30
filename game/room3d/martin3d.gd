@@ -10,8 +10,8 @@ const INFO := "res://assets/characters/martin3d/martin.json"
 const HEIGHT := 1.8
 const IDLE := "Idle_Subtle"
 const WALK := "Walk"
-## Geste je Höhe
-const GESTURES := {"low": "Pick_Up", "hip": "Interact", "high": "PickUp_Table"}
+## Geste je Höhe; "heavy": eine Last mit beiden Händen vom Boden heben
+const GESTURES := {"low": PickSmall.NAME, "heavy": "Pick_Up", "hip": "Interact", "high": "PickUp_Table"}
 const TURN_SPEED := 10.0
 ## Anteil des Laufzyklus, bei dem der Körper auf der Treppe über der Stufenmitte ist, wenn der linke Fuß mitten auf
 ## ihr steht (gemessen: die Fußmitte liegt bei 0.22 rund 5 cm vor dem Körper)
@@ -59,6 +59,7 @@ func _init() -> void:
 	_skel.add_child(_left_hand)
 	_left_hand.bone_name = "DEF-hand.L"
 	_anim = body.find_child("AnimationPlayer", true, false)
+	PickSmall.add_to(_anim)
 	for a in [IDLE, WALK]:
 		_anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	_anim.play(IDLE)
@@ -174,7 +175,7 @@ func face(p: Vector3, instant := false) -> void:
 		await get_tree().process_frame
 
 
-## Geste in der Höhe kind ("low", "hip", "high"); at_contact wird beim Zugreifen aufgerufen. Endet im Idle.
+## Geste kind (GESTURES); at_contact wird beim Zugreifen aufgerufen. Endet im Idle.
 func gesture(kind: String, at_contact := Callable()) -> void:
 	if Game.fast or not GESTURES.has(kind):
 		return
@@ -190,7 +191,7 @@ func gesture(kind: String, at_contact := Callable()) -> void:
 
 ## Hand, mit der er bei der Geste zugreift
 func grabbing_hand(kind: String) -> BoneAttachment3D:
-	return hand if kind == "low" else _left_hand
+	return hand if kind in ["low", "heavy"] else _left_hand
 
 
 ## Spielt eine Bewegung aus martin.glb, mit seconds so lange in Schleife. Endet im Idle.

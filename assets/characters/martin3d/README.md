@@ -66,7 +66,7 @@ Füße nicht rutschen.
 | `Sitting_Writing` | Schleife | 3.96 |  | Mesh2Motion (`sitting-writing.glb`) |  |
 | `Sit_Ground_Idle` | Schleife | 2.96 |  | Mesh2Motion (`sit-ground-idle.glb`) |  |
 | `Sleeping` | Schleife | 1.58 |  | Mesh2Motion (`sleeping.glb`) |  |
-| `Pick_Up` | einmal | 2.33 | Geste `low`: Nehmen/Benutzen am Boden | Mesh2Motion (`pick-up.glb`) |  |
+| `Pick_Up` | einmal | 2.33 | Geste `heavy`: Last vom Boden heben; daraus im Spiel `Pick_Small` (`low`) | Mesh2Motion (`pick-up.glb`) |  |
 | `PickUp_Table` | einmal | 1.00 | Geste `high`: Nehmen/Benutzen oben | Quaternius (`pickup-table.glb`) |  |
 | `Interact` | einmal | 2.46 | Geste `hip`: Benutzen auf Hüfthöhe | Quaternius (`interact.glb`) |  |
 | `Open_Door` | einmal | 4.54 |  | Mesh2Motion (`open-door.glb`) |  |
