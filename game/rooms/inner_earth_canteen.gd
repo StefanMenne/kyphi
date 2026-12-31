@@ -51,7 +51,7 @@ func build() -> void:
 		"inner_earth_station": [Vector3(0.6, 0, 0.9), 0.0, "door"],
 	}
 	walks = {"door": Vector2(0.75, 0.75), "clock": Vector2(0.5, 3.0), "hatch": Vector2(-3.75, 2.95), "slot": Vector2(-1.75, 2.75),
-		"display": Vector2(-1.75, 2.8), "guest": Vector2(-0.85, 3.8), "small_table": Vector2(-0.6, 3.75), "salt": Vector2(0.85, 3.05),
+		"display": Vector2(-1.75, 2.8), "guest": Vector2(-0.85, 3.8), "guest_card": Vector2(-0.85, 3.8), "small_table": Vector2(-0.6, 3.75), "salt": Vector2(0.85, 3.05),
 		"long_tables": Vector2(0.85, 3.6)}
 	# warme Strahler, kühles Licht aus der Sternendecke
 	martin_light(Vector3(-65, 20, 0), 0.5, Color(1.0, 0.90, 0.76))
@@ -69,6 +69,7 @@ func build() -> void:
 	hotspot("display", "Menüanzeige")
 	hotspot("slot", "Kartenschlitz")
 	hotspot("guest", "Gast", "none")
+	hotspot("guest_card", "Schwarze Karte", "none")
 	hotspot("small_table", "Kleiner Tisch")
 	hotspot("long_tables", "Lange Tische")
 	hotspot("salt", "Salzstreuer")
@@ -77,7 +78,7 @@ func build() -> void:
 	add_parts("long_tables", ["table_left"])
 	add_parts("door", ["door_frame"])
 	add_parts("hatch", ["tool_hatch_glass"])
-	set_verbs({"door": "go", "guest": "talk", "salt": "take"})
+	set_verbs({"door": "go", "guest": "talk", "guest_card": "take", "salt": "take"})
 
 
 func dish() -> String:
@@ -190,6 +191,8 @@ func _guest_fetches() -> void:
 func is_active(hid: String) -> bool:
 	if hid == "salt":
 		return not Game.flag("took_salt")
+	if hid == "guest_card":
+		return guest_state() == ""       # sonst hat er sie mitgenommen
 	return true
 
 
@@ -227,6 +230,8 @@ func look(hid: String) -> void:
 				await say("Er isst. Zum ersten Mal sieht er beinahe zufrieden aus.")
 			else:
 				await say("Ein hagerer Herr mit Nickelbrille. Er hat eine schwarze Karte vor sich liegen.")
+		"guest_card":
+			await say("Eine schwarze Karte. Meine ist grau." if Game.has("id_card") else "Eine schwarze Karte. Eine echte.")
 		"small_table":
 			await say("Ein kleiner Tisch für zwei. Der zweite Stuhl ist frei, aber einladend wirkt er nicht.")
 		"long_tables":
@@ -247,6 +252,8 @@ func use(hid: String) -> void:
 			await talk_guest()
 		"hatch":
 			await take_tray()
+		"guest_card":
+			await say("Er sitzt direkt davor. Das merkt er.")
 		"salt":
 			await take("salt", "Wer weiß, wofür man Salz noch braucht.")
 		"slot":

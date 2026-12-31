@@ -174,6 +174,9 @@ func combine(a: String, b: String) -> void:
 			await say("Trocken passiert da gar nichts. Erst Wasser in den Becher.")
 		["cup_clay", "salt"]:
 			await say("Zu spät. Der Brei ist schon gequollen. Ich bräuchte erst Salzwasser und dann den Brocken.")
+		["evidence_bag_coal", "walnut_oil"], ["spatula_soot", "walnut_oil"], ["brush_soot", "walnut_oil"]:
+			# angerührt wird am Pikiertisch (inner_earth_hydroponics.gd, mix_paint)
+			await say("Gute Idee. Aber nicht in der Hand. Dafür brauche ich einen Tisch und gutes Licht.")
 		["bucket_water", "glycol_canister"]:
 			await say("Mischen kann ich das auch gleich im Tank.")
 		_:
