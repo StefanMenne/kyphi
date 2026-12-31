@@ -8,7 +8,8 @@ extends Room3D
 ## Küche; ohne sie gelesen zu haben, kann Martin nur raten). Bestellungen laufen über
 ## das Liftmodell (Lift.order, Lift.run_order): Ist irgendwo eine Luke offen, wartet der Automat.
 ##
-## guest_state: "" (wartet am Tisch, Karte vor sich), "ordered" (steht am Automaten), "eating" (isst am Tisch).
+## guest_state: "" (wartet am Tisch, Karte vor sich), "ordered" (steht am Automaten), "eating" (isst am Tisch). Geht Martin
+## hinaus, während der Gast isst, ist er danach fertig (guest_ate) und lässt sich wieder zum Bestellen bringen.
 
 const KITCHEN := preload("res://game/rooms/inner_earth_kitchen.gd")
 const GUEST := "res://assets/characters/guest3d/guest.glb"
@@ -111,8 +112,7 @@ func _show_tray(tray: String, card: String) -> void:
 
 func _swing_hatch(open: bool) -> void:
 	for part in ["tool_hatch", "tool_hatch_glass"]:
-		for node in _with_mirror(part):
-			create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "rotation:y", deg_to_rad(HATCH_OPEN if open else 0.0), 0.4)
+		move_part(part, "rotation:y", deg_to_rad(HATCH_OPEN if open else 0.0), 0.4)
 
 
 ## Was der Automat aus der Kabine geräumt hat: die Ölflasche als Modell, alles andere als Bild
@@ -165,8 +165,6 @@ func _show_guest_things() -> void:
 ## Der Gast steht auf, nimmt seine Karte mit und geht zum Automaten
 func _guest_orders() -> void:
 	_guest_acts = true
-	if _guest_shown == "eating":
-		await guest.set_holding(false, 0.4)
 	_show_guest_things()
 	await guest.set_sitting(false, true)
 	await guest.walk(TO_SLOT, SLOT_YAW)
@@ -247,6 +245,9 @@ func look(hid: String) -> void:
 func use(hid: String) -> void:
 	match hid:
 		"door":
+			if guest_state() == "eating":
+				Game.set_flag("guest_ate")
+				Game.set_flag("guest_state", "")
 			await go("inner_earth_station", "door")
 		"guest":
 			await talk_guest()
@@ -284,9 +285,6 @@ func order(card: String) -> void:
 		return
 	if Game.value("canteen_tray", "") != "":
 		await say("Erst nehme ich, was schon in der Ausgabe liegt.")
-		return
-	if card == "id_card_black" and Game.flag("black_rejected") and Game.value("weight_seen_black", "") == "":
-		await say("Noch einmal rate ich nicht. Ich muss wissen, was eine echte wiegt.")
 		return
 	await Game.main.flush_gesture()
 	Game.remove_item(card)
@@ -345,7 +343,6 @@ func take_tray() -> void:
 		"standard":
 			await say("%s. Riecht gar nicht schlecht." % dish())
 		"rejected":
-			Game.set_flag("black_rejected")
 			await say("Das Gewicht stimmt nicht. Der Koch merkt so etwas.")
 
 
@@ -392,6 +389,9 @@ func talk_guest() -> void:
 
 ## Martin nennt das richtige Gericht: Der Gast bestellt, wenn Martin es weiß und Automat und Ausgabe frei sind
 func _tell_dish() -> void:
+	if guest_state() == "eating":
+		await Game.say("guest", "Ja, sehr lecker.")
+		return
 	if not Game.flag("dish_known"):
 		await Game.say("guest", "Haben Sie das gelesen, oder raten Sie?")
 		await say("Geraten.")
@@ -403,7 +403,7 @@ func _tell_dish() -> void:
 	if Game.value("canteen_tray", "") != "":
 		await narrate("[Der Gast sieht zur Ausgabe. Dort steht noch Martins Tablett. Er bleibt sitzen.]")
 		return
-	if guest_state() == "eating":
+	if Game.flag("guest_ate"):
 		await Game.say("guest", "Noch eine Portion? Warum eigentlich nicht.")
 	else:
 		await Game.say("guest", "%s? Das hätten Sie gleich sagen können!" % dish())

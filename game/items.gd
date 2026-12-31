@@ -146,14 +146,14 @@ func combine(a: String, b: String) -> void:
 			await say("Passt.")
 		["emery_cloth", "spare_brush"], ["spare_brush", "spatula"]:
 			await say("Ein paar Krümel. So schleife ich bis morgen.")
-		["id_card_black", "spatula"]:
-			var n := int(Game.value("card_layers", 0)) - 1
-			Game.set_flag("card_layers", n)
-			if n <= 0:
-				Game.swap_item("id_card_black", "id_card")
-				await say("Alles wieder herunter. Grau wie vorher.")
+		["id_card", "spare_brush"], ["id_card_black", "spare_brush"]:
+			# beschwert wird am Pikiertisch (inner_earth_hydroponics.gd, weight_card)
+			if Game.flag("card_weighted"):
+				await say("Die Karte wiegt schon, was sie soll.")
+			elif not Lift.weight_known():
+				await say("Schwerer machen, ja. Aber um wie viel?")
 			else:
-				await say("Eine Schicht abgeschabt. Restaurieren geht auch rückwärts.")
+				await say("Gute Idee. Aber nicht in der Hand. Dafür brauche ich einen Tisch und gutes Licht.")
 		["cone_saucer", "lighter"]:
 			await say("Brennt schon.")
 		["medal", "spatula"]:

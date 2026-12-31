@@ -26,6 +26,8 @@ const GLASS_ALPHA := 0.22
 const LEVEL := {"canteen": 0.8, "hydroponics": 0.0, "kitchen": -0.8}
 const RIDE_SPEED := 0.6                  # m/s
 const ORDER_SPEED := 0.4                 # langsamer, damit die Anzeige zu lesen ist
+const LOADING := 1.5                     # s, so lange belädt der Automat die Kabine
+const COOKING := 4.0                     # s, so lange steht sie in der Küche
 const ICON := 0.13                       # m, Gegenstände in der Kabine
 const CARD_X := 0.135                    # m, Karte rechts neben dem Teller
 const BLINK := 0.45                      # s
@@ -119,8 +121,7 @@ func _load_cabin() -> void:
 func refresh() -> void:
 	var open := Lift.is_open(HERE)
 	for part in ["tool_hatch", "tool_hatch_glass"]:
-		for node in _with_mirror(part):
-			create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "rotation:y", deg_to_rad(HATCH_OPEN if open else 0.0), 0.4)
+		move_part(part, "rotation:y", deg_to_rad(HATCH_OPEN if open else 0.0), 0.4)
 	if not _riding:
 		_place_cabin(0.0)
 		show_part("tool_cabin", Lift.at() == HERE)
@@ -211,7 +212,7 @@ func look(hid: String) -> void:
 			if Game.flag("card_drying"):
 				await say("Die Karte trocknet unter der Lampe.")
 			elif Game.value("paint", "") != "":
-				await say("Schwarze Farbe auf einem Untersetzer. Reicht für viele Schichten.")
+				await say("Schwarze Farbe auf einem Untersetzer.")
 			else:
 				await say("Ein Pikiertisch. Blumentöpfe, eine Schaufel, gutes Licht. Fast wie in meiner Werkstatt.")
 		"lamp":
@@ -263,6 +264,8 @@ func use_item(hid: String, item: String) -> void:
 			await paint_card(item)
 		["table", "walnut_oil"], ["table", "evidence_bag_coal"], ["table", "spatula_soot"], ["table", "brush_soot"]:
 			await mix_paint(item)
+		["table", "spare_brush"]:
+			await weight_card()
 		["hatch", _], ["cabin", _]:
 			if not Lift.is_open(HERE):
 				await say("Durch das Glas geht nichts. Erst die Luke auf.")
@@ -347,10 +350,12 @@ func press(target: String) -> void:
 		"passed", "moved":
 			await _ride(from, target, RIDE_SPEED, Lift.weight_text())
 			refresh()
+			await _weigh_card()
 
 
 ## Eine wartende Bestellung läuft los: Die Kabine fährt zur Kantine und mit Tablett und Karte am Fenster vorbei
-## hinunter in die Küche; die Anzeige ist dabei zu lesen.
+## hinunter in die Küche, nach einer Weile wieder hinauf; die Anzeige ist dabei zu lesen. Martin nennt nur das Gewicht
+## der Fahrt nach unten.
 func watch_order() -> void:
 	var from := Lift.at()
 	var r := Lift.run_order()
@@ -362,10 +367,11 @@ func watch_order() -> void:
 	if not r["cleared"].is_empty():
 		await narrate("[Oben klappert es. Der Automat räumt sie aus.]")
 	var card := "tool_card_grey" if r["card"] == "id_card" else "tool_card_painted"
+	display.text = ""
+	await Game.wait(LOADING)
 	_show_load(["tool_tray", card])
 	await _ride("canteen", "kitchen", ORDER_SPEED, r["down"])
-	var key: String = "weight_seen_black" if r["card"] == "guest_card" else "weight_seen_" + r["card"]
-	Game.set_flag(key, r["down"])
+	Game.set_flag("weighed_black" if r["card"] == "guest_card" else "weighed_own")
 	match r["card"]:
 		"guest_card":
 			await say("Tablett und schwarze Karte: %s." % r["down"])
@@ -373,13 +379,34 @@ func watch_order() -> void:
 			await say("Tablett und meine graue Karte: %s." % r["down"])
 		"id_card_black":
 			await say("Tablett und meine Karte: %s." % r["down"])
+	display.text = ""
+	await Game.wait(COOKING)
 	if r["result"] == "rejected":
-		await _ride("kitchen", "canteen", RIDE_SPEED, r["down"])
+		await _ride("kitchen", "canteen", ORDER_SPEED, r["up"])
 		await narrate("[Auf dem Rückweg liegt auf dem Tablett nur die Karte.]")
 	else:
 		_show_load(["tool_tray", card, "tool_meal"] + (["tool_thermos"] if r["result"] == "better" else []))
-		await _ride("kitchen", "canteen", RIDE_SPEED, "")
+		await _ride("kitchen", "canteen", ORDER_SPEED, r["up"])
 	refresh()
+	await _conclude_weight()
+
+
+## Liegt Martins Karte allein in der Kabine, zeigt die Waage ihr Gewicht
+func _weigh_card() -> void:
+	if Lift.at() == HERE and Lift.contents() in [["id_card"], ["id_card_black"]]:
+		Game.set_flag("weighed_card")
+		await _conclude_weight()
+
+
+## Einmal, sobald Martin alle drei Messungen hat
+func _conclude_weight() -> void:
+	if not Lift.weight_known() or Game.flag("weight_concluded"):
+		return
+	Game.set_flag("weight_concluded")
+	if Game.flag("card_weighted"):
+		return
+	await say("Jetzt weiß ich, was die schwarze Karte wiegt. Ein Gramm mehr als meine. Also 6,6.")
+	await say("Ein Gramm. Etwas Schweres, Flaches, das man nicht sieht.")
 
 
 ## Kabine von einer Station zur anderen, soweit sie hinter dem Fenster zu sehen ist; shown: Text der Anzeige
@@ -439,6 +466,7 @@ func put_item(item: String) -> void:
 	Lift.put(item)
 	refresh()
 	await narrate("[Die Waage zeigt %s.]" % Lift.weight_text())
+	await _weigh_card()
 
 
 func take_contents() -> void:
@@ -462,7 +490,7 @@ func take_contents() -> void:
 # Karte umarbeiten
 
 ## Farbe auf einem Blumentopf-Untersetzer anrühren: Walnussöl und ein Pigment (Kohlestaub; Ruß ist die falsche
-## Fährte, er trocknet in Öl nicht). Öl und Pigment reichen für viele Schichten.
+## Fährte, er trocknet in Öl nicht). Öl und Pigment gehen nicht aus.
 func mix_paint(item: String) -> void:
 	var pigment := ""
 	if Game.has("evidence_bag_coal"):
@@ -484,10 +512,13 @@ func mix_paint(item: String) -> void:
 		await say("Ruß und Walnussöl. Schwarz ist schwarz.")
 
 
-## Eine Schicht auf die Karte: die 666 mit Kreppband abkleben, streichen, unter die Lampe legen.
+## Die Karte schwärzen, eine Schicht reicht: die 666 mit Kreppband abkleben, streichen, unter die Lampe legen.
 func paint_card(item: String) -> void:
 	if Game.flag("card_drying"):
 		await say("Die Karte liegt schon unter der Lampe.")
+		return
+	if item == "id_card_black":
+		await say("Schwarz ist sie schon.")
 		return
 	if Game.value("paint", "") == "":
 		await say("Erst brauche ich Farbe. Pigment und ein Öl, das trocknet.")
@@ -509,7 +540,7 @@ func paint_card(item: String) -> void:
 		await say("666 abkleben, dünn streichen, unter die Lampe. Licht und Wärme, dann trocknet Öl schneller.")
 		await say("Trotzdem dauert das. Ich mache solange etwas anderes.")
 	else:
-		await say("666 abkleben, noch eine dünne Schicht, unter die Lampe.")
+		await say("Noch einmal: 666 abkleben, dünn streichen, unter die Lampe.")
 
 
 func take_card() -> void:
@@ -520,24 +551,47 @@ func take_card() -> void:
 	await Game.main.flush_gesture(true)
 	Game.set_flag("card_drying", false)
 	refresh()
-	var layers := int(Game.value("card_layers", 0))
 	if Game.value("card_drying_paint") == "soot":
 		if Game.value("paint", "") == "soot":
 			Game.set_flag("paint", "")       # weg damit: neu anrühren
 			refresh()
-		Game.add_item("id_card" if layers == 0 else "id_card_black")
+		Game.add_item("id_card")
 		await say("Klebt immer noch. Lampenschwarz trocknet in Öl wochenlang. Das weiß jeder Maler.")
 		await say("Also wieder herunter damit.")
 		if not Game.flag("soot_failed"):
 			Game.set_flag("soot_failed")
 		return
-	Game.set_flag("card_layers", layers + 1)
 	Game.add_item("id_card_black")
-	if layers == 0:
-		await say("Trocken. Kreppband ab: die rote 666 auf Schwarz.")
+	await say("Trocken. Kreppband ab: die rote 666 auf Schwarz.")
+	if not Lift.weight_known():
 		await say("Schwarz sieht sie aus. Ob sie auch so viel wiegt, sagt mir die Waage im Lift.")
-	else:
-		await say("Trocken. Eine Schicht mehr.")
+
+
+## Kupferlitze einer Kohlebürste in die Karte legen, grau oder schon schwarz; geht erst, wenn Martin weiß, was fehlt.
+func weight_card() -> void:
+	if Game.flag("card_weighted"):
+		await say("Die Karte wiegt schon, was sie soll.")
+		return
+	if Game.flag("card_drying"):
+		await say("Die Karte liegt schon unter der Lampe.")
+		return
+	if not (Game.has("id_card") or Game.has("id_card_black")):
+		await say("Dafür brauche ich meine Karte.")
+		return
+	if not Lift.weight_known():
+		await say("Schwerer machen, ja. Aber um wie viel?")
+		return
+	if not (Game.has("spatula") or Game.has("spatula_soot")):
+		await say("Ohne Spatel bekomme ich die Karte nicht auf.")
+		return
+	await Game.main.flush_gesture()
+	await say("Kupferlitze. Feine Drähte, schwer genug. Mit dem Spatel den Rand der Karte auf, flach hinein, am Chip vorbei.")
+	await Game.main.ui.fade_out()
+	Game.remove_item("spare_brush")
+	Game.set_flag("card_weighted")
+	await Game.main.ui.fade_in()
+	await narrate("[Martin wiegt nach, kürzt einen Draht und wiegt noch einmal: 6,6 g. Unter der warmen Lampe schließt sich der Rand.]")
+	await say("Sieht aus wie vorher. Und wiegt wie eine echte.")
 
 
 func use_door() -> void:

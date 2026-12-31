@@ -103,8 +103,7 @@ func _setup_display() -> void:
 func refresh() -> void:
 	var open := Lift.is_open(HERE)
 	for part in ["tool_hatch", "tool_hatch_glass"]:
-		for node in _with_mirror(part):
-			create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "rotation:y", deg_to_rad(HATCH_OPEN if open else 0.0), 0.4)
+		move_part(part, "rotation:y", deg_to_rad(HATCH_OPEN if open else 0.0), 0.4)
 	show_part("tool_cabin", Lift.at() == HERE)
 	show_part("tool_cabin_oil", Lift.at() == HERE and "walnut_oil" in Lift.contents())
 	show_thing("walnut_oil", is_active("walnut_oil"))

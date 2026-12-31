@@ -457,7 +457,7 @@ func _check_inner_earth_hydroponics() -> void:
 	await _run_through(func(): await room.toggle_hatch(), 1.0)
 	get_tree().process_frame.disconnect(watch)
 	expect(seen[0] > 2, "Tablett, Karte und Gewicht gleiten sichtbar am Fenster vorbei")
-	expect(Game.value("weight_seen_black", "") == "418,9 g" and not room._node("tool_cabin").visible, "Bestellung ist durch")
+	expect(Game.flag("weighed_black") and not room._node("tool_cabin").visible, "Bestellung ist durch")
 	expect("walnut_oil" in Game.value("canteen_shelf", []), "der Automat hat die Kabine ausgeräumt")
 	room.leave_close_up()
 	expect(room.is_active("table") and not room.is_active("btn_kitchen"), "zurück im Raum")

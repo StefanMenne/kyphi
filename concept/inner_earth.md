@@ -291,8 +291,11 @@ dem Herd, an dem der Koch steht, und der würde ihn sehen. Es sei denn, in der K
    den Lift.
 3. Hydroponik: Luke schließen. Der Lift fährt in die Kantine, wird beladen und fährt zur Küche.
 4. Im Vorbeifahren durch das Glasfenster ablesen: **Tablett + schwarze Karte**.
-5. Dasselbe noch einmal mit der eigenen grauen Karte: **Tablett + graue Karte**. Die Differenz (etwa 1 g) ist das,
-   was der grauen Karte fehlt. Auf die zweite Messung muss der Spieler selbst kommen.
+5. Dasselbe noch einmal mit der eigenen Karte, grau oder schon gestrichen: **Tablett + eigene Karte**. Die Differenz
+   (1 g) ist das, was ihr fehlt. Auf diese Messung muss der Spieler selbst kommen.
+6. Die eigene Karte allein in der Liftkabine der Hydroponik wiegen: 5,6 g.
+
+Die Reihenfolge ist egal. Hat Martin alle drei Messungen, sagt er das Ergebnis selbst: ein Gramm mehr, also 6,6 g.
 
 **Kantinengast:** Die Menüanzeige ist defekt, er wartet auf sein Lieblingsgericht und bestellt vorher nicht.
 Martin liest in der Küche an der Tafel, was gekocht wird, und sagt es ihm. Das muss in den Dialogen stecken:
@@ -349,9 +352,10 @@ Martins Arbeitsplatz ist der Pikiertisch in der Hydroponik.
 
 1. Die rote **666** mit **Kreppband** abkleben. Ohne Nummer weist der Koch die Karte ab.
 2. Kohlestaub und Walnussöl zu Farbe mischen und die Karte streichen.
-3. **Gewicht:** Die fehlenden etwa 1 g kommen allein aus der Farbschicht (rund 50 µm auf beiden Seiten, das ist
-   realistisch). Martin trägt Schicht um Schicht auf und wiegt in der Hydroponik in der Liftkabine nach, bis die
-   Differenz stimmt.
+3. **Gewicht:** Die Farbe wiegt nichts. Das fehlende Gramm ist **Kupferlitze** von einer Ersatzkohlebürste (Schublade im
+   Maschinenraum): Ersatzbürste auf den Pikiertisch, sobald Martin alle drei Messungen hat (siehe „Gewicht der schwarzen
+   Karte“). Er öffnet die Karte mit dem Spatel am Rand, legt die feinen Drähte flach hinein (1 g Kupfer, auf der Fläche
+   verteilt, ist rund 0,03 mm dick), wiegt nach und schließt den Rand unter der Lampe. Das geht vor oder nach dem Streichen.
 4. **Trocknen:** dauert. Karte unter der Pflanzenlampe liegen lassen, anderswo weitermachen, später abholen (wie
    beim Akku).
 5. In der Kantine mit der Karte bestellen: besseres Menü mit Thermoskanne.
@@ -365,7 +369,7 @@ echten Grund:
   klebrig. Martin kann die Karte mit Ruß und Walnussöl schwärzen, aber sie schmiert, und der Koch weist sie ab.
   Martin wischt sie wieder sauber (keine Sackgasse).
 - Der Kohlestaub ist aus einem echten Grund richtig: Kohlebürsten für hohe Ströme enthalten Kupfer, und Metalle
-  beschleunigen das Trocknen von Öl. Schwerer ist er auch, was zum Gewicht passt.
+  beschleunigen das Trocknen von Öl.
 - Martin benennt nach dem Fehlversuch nur das Problem (die Farbe trocknet nicht), nicht die Lösung.
 
 ## Stand im Spiel
@@ -397,14 +401,16 @@ echten Grund:
 - **Kantine** (`inner_earth_canteen.gd`), seit 25.12.2026 in 3D: Der Gast (`assets/characters/guest3d/`) sitzt am
   kleinen Tisch, steht zum Bestellen auf, geht zum Automaten, holt sein Tablett und isst sichtbar (`guest_state`). Er
   nennt sein Leibgericht; drei Gerichte stehen zur Wahl. Er bestellt nur, wenn Martin das richtige nennt und die Tafel
-  gelesen hat (auch mehrmals), sonst fragt er, ob Martin rät. Bestellungen laufen über das Liftmodell (`Lift.order`,
+  gelesen hat, sonst fragt er, ob Martin rät. Während er isst, bestellt er nicht nach („Ja, sehr
+  lecker.“); verlässt Martin die Kantine, ist er danach fertig und lässt sich erneut zum Bestellen bringen. Bestellungen laufen über das Liftmodell (`Lift.order`,
   `Lift.run_order`): Ist eine Luke offen, wartet der Automat; wird die Luke in der Hydroponik geschlossen, fährt die
   Kabine am Fenster vorbei, die Anzeige zeigt Tablett und Karte (Tablett 412,3 g: schwarz 418,9 g, grau 417,9 g).
-  Martin nennt nur die Messwerte, das eine Gramm rechnet der Spieler selbst aus. Martins Karte: grau gibt das
+  Nach ein paar Sekunden in der Küche fährt sie wieder hinauf, mit dem Gewicht samt Essen; das kommentiert Martin nicht.
+  Drei Messungen (`weighed_black`, `weighed_own`, `weighed_card`), Reihenfolge egal; bei der dritten nennt Martin das eine
+  Gramm Unterschied (`Lift.weight_known()`). Martins Karte: grau gibt das
   Standardmenü, schwarz mit richtigem Gewicht das bessere mit Thermoskanne, falsches Gewicht weist der Koch ab. Der
-  Automat liest keine Karten, er reicht sie nur weiter (deshalb stört der graue Chip nicht). Nach der ersten Ablehnung
-  steckt Martin die schwarze Karte erst wieder ein, wenn er das Gewicht einer echten gesehen hat (`black_rejected`,
-  `weight_seen_black`); die graue geht weiter. Was in der Kabine lag, liegt sichtbar auf der Ablage. Es gibt immer nur
+  Automat liest keine Karten, er reicht sie nur weiter (deshalb stört der graue Chip nicht). Eine
+  Ablehnung schadet nicht, er darf es beliebig oft versuchen. Was in der Kabine lag, liegt sichtbar auf der Ablage. Es gibt immer nur
   eine Bestellung: Solange Martins Karte im Automaten steckt oder sein Tablett in der Ausgabe steht, bleibt der Gast
   sitzen. Salzstreuer zum Mitnehmen.
   - Der Gast sagt, warum er nicht selbst nachsieht (zwei Treppen), dass man mit der schwarzen Karte auch in Area 52
@@ -414,9 +420,9 @@ echten Grund:
 - **Karte umarbeiten** (Hydroponik, Pikiertisch): Walnussöl und Kohlestaub (oder Ruß, falsche Fährte) auf dem
   Tisch zu Farbe anrühren; Karte mit Pinsel und Kreppband (666 abkleben) streichen, sie trocknet unter der Lampe
   und ist fertig, wenn Martin den Raum verlassen hat und wiederkommt. Ruß bleibt klebrig, Martin wischt ab und muss
-  neue Farbe anrühren. Jede
-  Schicht Kohlefarbe wiegt 0,25 g; die graue Karte 5,6 g, die schwarze 6,6 g, also vier Schichten (`Lift.GREY_CARD`,
-  `BLACK_CARD`, `PAINT_LAYER`). Zu viel Farbe schabt Martin mit dem Spatel wieder ab (Spatel + Karte). Die
+  neue Farbe anrühren. Eine
+  Schicht reicht, sie wiegt nichts. Die graue Karte wiegt 5,6 g, die schwarze 6,6 g (`Lift.GREY_CARD`, `BLACK_CARD`); das
+  Gramm bringt die Kupferlitze einer Ersatzbürste (Ersatzbürste + Pikiertisch, `card_weighted`). Die
   gestrichene Karte öffnet weiter die Stahltür im Museum (grauer Chip).
 - **Karte grau:** Hollmanns Karte ist jetzt auch im Spiel grau (Text); Icon und die zwei vertonten Sätze („Eine
   graue Karte …“ im Inventar und im Depot) müssen noch neu entstehen, das alte schwarze Icon ist jetzt das der

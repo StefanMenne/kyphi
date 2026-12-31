@@ -138,6 +138,7 @@ func new_game() -> void:
 func load_game(save := Game.AUTO) -> void:
 	ui.hide_menu()
 	var data := Game.load_save(save)
+	Lift.upgrade_save()
 	await enter_game(MERGED_ROOMS.get(data["room"], data["room"]), "", Vector2(data["x"], data["y"]))
 
 

@@ -62,6 +62,8 @@ var _back: CanvasLayer
 var _hover := ""
 var _highlight := StandardMaterial3D.new()
 var _columns: Array[MeshInstance3D] = []
+## Raum steht fertig da: Erst ab dann bewegt move_part() die Teile sichtbar
+var _built := false
 
 
 static func model_path(room_id: String) -> String:
@@ -85,6 +87,7 @@ func setup() -> void:
 	camera.box = camera_box
 	add_child(camera)
 	refresh()
+	_built = true
 
 
 func _baked_material(mi: MeshInstance3D) -> StandardMaterial3D:
@@ -286,6 +289,16 @@ func _with_mirror(n: String) -> Array[MeshInstance3D]:
 		if node:
 			found.append(node)
 	return found
+
+
+## Bringt ein Teil samt Spiegelbild in die Stellung value (property z. B. "rotation:y"); beim Betreten des Raums sofort,
+## damit eine offene Klappe nicht erst aufgeht
+func move_part(n: String, property: String, value: float, time: float) -> void:
+	for node in _with_mirror(n):
+		if _built:
+			create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, property, value, time)
+		else:
+			node.set_indexed(property, value)
 
 
 ## Verschiebt Teile samt Spiegelbild um by

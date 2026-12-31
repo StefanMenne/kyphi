@@ -126,11 +126,9 @@ func bag() -> String:
 
 
 func refresh() -> void:
-	_turn_to("tool_cover", "rotation:y", COVER_CLOSED if Game.flag("cover_closed") else 0.0)
-	_turn_to("tool_grille", "rotation:z", GRILLE_OPEN if Game.flag("machine_grille_open") else 0.0)
-	for node in _with_mirror("tool_drawer"):
-		var z: float = _homes["tool_drawer"].z - (0.0 if Game.flag("drawer_open") else DRAWER_OUT)
-		create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, "position:z", z, 0.4)
+	move_part("tool_cover", "rotation:y", deg_to_rad(COVER_CLOSED if Game.flag("cover_closed") else 0.0), 0.5)
+	move_part("tool_grille", "rotation:z", deg_to_rad(GRILLE_OPEN if Game.flag("machine_grille_open") else 0.0), 0.5)
+	move_part("tool_drawer", "position:z", _homes["tool_drawer"].z - (0.0 if Game.flag("drawer_open") else DRAWER_OUT), 0.4)
 	show_part("tool_cloth", Game.flag("ring_cloth"))
 	show_part("tool_bag", bag() == "empty")
 	show_part("tool_bag_full", bag() == "full")
@@ -138,11 +136,6 @@ func refresh() -> void:
 	if not _turning:
 		show_part("tool_brush", Game.flag("ring_brush") or Game.flag("ring_brush_worn"))
 		_wear(0.0 if Game.flag("ring_brush") else WORN)
-
-
-func _turn_to(part: String, property: String, deg: float) -> void:
-	for node in _with_mirror(part):
-		create_tween().set_trans(Tween.TRANS_SINE).tween_property(node, property, deg_to_rad(deg), 0.5)
 
 
 ## Schiebt die Bürste um by (m) längs ihrer Achse in den Ring: Sie sieht kürzer aus
