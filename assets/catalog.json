@@ -254,6 +254,14 @@
    "icon_small": "items/duct_tape_128.png",
    "part": 2
   },
+  "tape_core": {
+   "name": "Leere Rolle",
+   "found": "Sieberts Stiftehalter im Lohnbüro (ABC GmbH), gegen einen Becher",
+   "use": "Kowalke geben, dafür gibt er das Gewebeband frei",
+   "icon": "items/tape_core.png",
+   "icon_small": "items/tape_core_128.png",
+   "part": 2
+  },
   "medal": {
    "name": "Medaille",
    "found": "Bei 412 oben auf der Antenne",

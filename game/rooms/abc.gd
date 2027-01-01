@@ -11,6 +11,9 @@ extends RefCounted
 ## accident_known: Kowalke hat vom Einsturz erzählt (siehe knows_accident)
 ## need_hose: Brenner hat am Grubentelefon gesagt, was unten fehlt
 ## supply_down, slip_in_capsule, slip_signed: Versorgungskapsel und Materialschein
+## tape_wanted: Martin wollte das Gewebeband, als Kowalke nicht in der Werkstatt war (dann kann er ihn am Bohrplatz fragen)
+## tape_rule, tape_allowed: Kowalke hat „Volle Rolle nur gegen leere Rolle“ gesagt; er hat die leere, Martin darf die volle nehmen
+## pencils_in_cup: Siebert hat den Becher, Martin die leere Rolle
 ## ring_passed: Martin hat sich durch den Lehrring gezwängt
 ## lift_level, cribbed: Stufen gehoben und unterbaut (Kammer), mirko_free, rescued
 ## brenner_thanked, report_ordered, board_zero: nach der Rettung in Brenners Büro
@@ -79,6 +82,8 @@ static func talk_kowalke() -> void:
 			opts.append("Wie komme ich da runter?")
 		if not Game.flag("battery_hint") and Game.has("drill_battery"):
 			opts.append("Kann ich hier einen Akku laden?")
+		if Game.flag("tape_wanted") and not Game.flag("tape_rule") and not Game.flag("tape_allowed"):
+			opts.append("Kann ich das Gewebeband von der Werkbank haben?")
 		opts.append_array(["Wofür steht eigentlich ABC?", "Bis später."])
 		var c: String = opts[await Game.choose(opts)]
 		if c == "Bis später.":
@@ -116,6 +121,8 @@ static func talk_kowalke() -> void:
 			"Kann ich hier einen Akku laden?":
 				Game.set_flag("battery_hint")
 				await kowalke("Ladegerät steht in der Werkstatt im Regal. Dauert, bis er voll ist. Bedienen Sie sich.")
+			"Kann ich das Gewebeband von der Werkbank haben?":
+				await tape_rule()
 			"Wofür steht eigentlich ABC?":
 				var n := int(Game.value("abc_asked_kowalke", 0))
 				Game.set_flag("abc_asked_kowalke", n + 1)
@@ -123,6 +130,11 @@ static func talk_kowalke() -> void:
 					"Ausbau, Bohren, Ce… Cement? Nein. Das hieß schon so, als ich anfing.",
 					"Wenn Sie es rauskriegen, sagen Sie es mir."]
 				await kowalke(answers[mini(n, answers.size() - 1)])
+
+
+static func tape_rule() -> void:
+	Game.set_flag("tape_rule")
+	await kowalke("Moment. Volle Rolle nur gegen leere Rolle. Sonst stimmt der Bestand nicht.")
 
 
 ## Gegenstand an Kowalke geben; true, wenn er etwas damit anfängt. Der Raum zeigt, wie er den Schlauch holt
@@ -138,6 +150,13 @@ static func give_kowalke(item: String, room: Room) -> bool:
 			Game.main.sounds.take()
 			Game.swap_item("runner_broken", "runner")
 			Game.set_flag("runner_sawn")
+			return true
+		"tape_core":
+			await Game.main.flush_gesture()
+			Game.remove_item("tape_core")
+			Game.set_flag("tape_allowed")
+			await martin("Eine leere Rolle. Ich hätte gern eine volle.")
+			await kowalke("Na also. Nehmen Sie sich die volle.")
 			return true
 		"material_slip":
 			await kowalke("Da fehlt die Unterschrift vom Betriebsleiter. Ohne die rühre ich das Gitter nicht an.")

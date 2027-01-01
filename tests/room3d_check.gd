@@ -989,7 +989,7 @@ func _check_abc_payroll_office() -> void:
 		await get_tree().create_timer(0.3).timeout
 		await shot("abcp_" + v[0])
 		await _measure("Lohnbüro " + v[0])
-	for hid in ["siebert", "typewriter", "binders", "board", "notice", "manager_door", "plant", "door"]:
+	for hid in ["siebert", "typewriter", "pencil_holder", "binders", "board", "notice", "manager_door", "plant", "door"]:
 		await _check_clickable(hid)
 	expect(not room._node("tool_report").visible and room._node("manager_door").rotation.y == 0.0, "vor der Rettung: keine Anzeige, Tür zu")
 	for hid in ["board", "notice"]:
@@ -1014,6 +1014,14 @@ func _check_abc_payroll_office() -> void:
 		await get_tree().process_frame
 	await shot("abcp_tray")
 	expect(not room._node("tool_slip_desk").visible and not room._node("tool_slip_stamped").visible and not room.siebert.parts["Siebert_Stamp"].visible, "Schein nur noch in der Durchreiche")
+	# Stiftehalter gegen Becher
+	expect(room._node("tool_pencil_holder").visible and not room._node("tool_pencil_cup").visible, "Bleistifte in der leeren Rolle")
+	await shot("abcp_pencils_roll")
+	Game.add_item("cup")
+	await room._swap_pencil_holder()
+	await shot("abcp_pencils_cup")
+	expect(room._node("tool_pencil_cup").visible and not room._node("tool_pencil_holder").visible and Game.has("tape_core"), "Bleistifte im Becher")
+	await _check_clickable("pencil_holder")
 	Game.set_flag("rescued")
 	room.refresh()
 	expect(room._node("tool_report").visible and room._node("manager_door").rotation.y < -1.0, "nach der Rettung: Anzeige liegt da, Tür offen")

@@ -199,7 +199,7 @@ func use(hid: String) -> void:
 		"charger":
 			await use_charger()
 		"duct_tape":
-			await take("duct_tape", "Gewebeband. Kann man immer brauchen.")
+			await take_tape()
 		"shelf", "bench", "pegboard":
 			await say("Das ist Kowalkes Werkzeug. Das lasse ich hier.")
 		_:
@@ -251,6 +251,19 @@ func take_cup() -> void:
 	await Game.main.flush_gesture(true)
 	Game.add_item("cup")
 	await say("Ein Becher.")
+
+
+## Das Gewebeband gibt Kowalke erst frei, wenn er die leere Rolle hat (Abc.give_kowalke)
+func take_tape() -> void:
+	if Game.flag("tape_allowed"):
+		await take("duct_tape", "Gewebeband. Kann man immer brauchen.")
+	elif kowalke.visible:
+		kowalke.turn_to(Game.main.player.position)
+		await Abc.tape_rule()
+		kowalke.turn_back()
+	else:
+		Game.set_flag("tape_wanted")
+		await say("Nicht hinter Kowalkes Rücken.")
 
 
 func use_charger() -> void:

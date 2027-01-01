@@ -31,6 +31,7 @@ const LOOK := {
 	"runner_broken": "Ein Steigschutzläufer. Die Feder ist gebrochen.",
 	"runner": "Ein neuer Steigschutzläufer.",
 	"duct_tape": "Gewebeband. Hält alles, was nicht halten will.",
+	"tape_core": "Eine leere Rolle. Nur noch Pappe und ein Rest Klebeband.",
 	"medal": "Die Medaille von 412. Gesprungen. Und durch den Sprung riecht es nicht nach Kyphi. Eher nach Knoblauch.",
 	"spare_brush": "Eine Kohlebürste mit Kupferlitze. Graphit mit Kupfer, schwer für ihre Größe.",
 	"emery_cloth": "Ein Streifen Schleifleinen, so lang wie die im Abfalleimer.",

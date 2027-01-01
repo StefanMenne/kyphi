@@ -117,7 +117,7 @@ Kamera Spinde. Kowalke steht an der Werkbank. Er nimmt Gegenstände hier und sp�
 |---|---|
 | Kowalke | Reden. Gegenstände geben (siehe unten). Wechselt an den Bohrplatz, sobald die Bohrung wieder läuft. |
 | Ladegerät im Regal | Akku (leer) benutzen: steckt, Leuchte rot. Ist geladen (Leuchte grün), sobald Martin die ABC GmbH einmal verlassen hat: Akku (geladen) nehmen. |
-| Werkbank | Gewebeband nehmen. |
+| Werkbank | Gewebeband nehmen: erst, wenn Kowalke die leere Rolle hat. „Volle Rolle nur gegen leere Rolle. Sonst stimmt der Bestand nicht.“ Steht er am Bohrplatz, nimmt Martin es nicht hinter seinem Rücken und kann ihn dort fragen. |
 | Kaffeeecke, Becherstapel | Becher nehmen (beliebig oft). |
 | Waschbecken | Becher benutzen: Becher mit Wasser. |
 | Tür | Materiallager |
@@ -126,6 +126,7 @@ An Kowalke geben:
 
 - Steigschutzläufer, kaputt → Steigschutzläufer, neu. „Die Feder ist angesägt. Den habe ich vor sechs
   Wochen geprüft, da war sie heil.“ (Hinweis 1)
+- Leere Rolle (aus dem Lohnbüro) → er gibt das Gewebeband auf der Werkbank frei (auch am Bohrplatz).
 - Materialschein (unterschrieben) → Hydraulikschlauch (er geht sichtbar ins Lager und kommt mit dem Schlauch zurück).
 - Becher mit festem Brocken → er geht zum Werkstor hinaus und kippt Streusalz in den Spültank, man hört die Bohrung anlaufen (nur wenn Martin vorher
   den Brocken in klarem Wasser quellen sah).
@@ -155,6 +156,7 @@ gepolsterte Tür „Betriebsleitung“, davor der Gummibaum.
 | Objekt | Aktion |
 |---|---|
 | Siebert | Reden. Stellt den Materialschein aus, sobald Martin von Brenner weiß, dass er den Schlauch braucht: Er tippt ihn, stempelt ihn und legt ihn in die Durchreiche. „Unterschrift Betriebsleiter. Vorschrift ist Vorschrift.“ |
+| Stiftehalter auf Sieberts Schreibtisch | Eine leere Rolle Gewebeband. Nehmen: „Und wohin mit den Bleistiften?“ Leeren Becher benutzen (hier oder bei Siebert): „Behältnis gegen Behältnis. Das kann ich verbuchen.“ Martin bekommt die leere Rolle. |
 | Beitragsliste an der Wand | Ansehen (Nahansicht): „666 – Rückstand 26 Monate“. Siebert will kassieren (Gag, offen). |
 | Aushang „Verschüttetsein: Arbeitszeit oder Bereitschaft?“ | Ansehen (Nahansicht, Gag). |
 | Unfallanzeige | Liegt nach der Rettung auf Sieberts Schreibtisch. Ansehen (Nahansicht): am 21., Zünderdrähte in der Firste. Den Durchschlag gibt Siebert, sobald Brenner ihn erwähnt hat. |
@@ -245,7 +247,7 @@ mit weißem Helm und Warnjacke und ein Ledersofa. Brenner sitzt ohne Helm im fri
 1. Kiste mit Sicherungen (mit Maß) → Sicherung F7
 2. Steigschutzläufer, kaputt → Kowalke → Steigschutzläufer, neu
 3. Akku (leer) + Ladegerät → nach Rückkehr Akku (geladen)
-4. Gewebeband von der Werkbank
+4. Becher (leer) → Siebert → leere Rolle → Kowalke → Gewebeband von der Werkbank
 
 ### B. Die Bohrung in Gang bringen
 
@@ -292,8 +294,9 @@ B und C sind in beliebiger Reihenfolge lösbar, A ist unabhängig vom Rest.
 | Sicherung F7 | Materiallager | Antarktis | Antarktis |
 | Steigschutzläufer, neu | Kowalke | Antarktis | Antarktis |
 | Akku (geladen) | Ladegerät | Antarktis | Antarktis |
-| Gewebeband | Werkbank | Antarktis | Antarktis |
-| Becher (in vier Zuständen) | Kaffeeecke | Tonversuch | im Ort |
+| Gewebeband | Werkbank, gegen leere Rolle | Antarktis | Antarktis |
+| Leere Rolle | Sieberts Stiftehalter, gegen Becher | Gewebeband | im Ort |
+| Becher (in vier Zuständen) | Kaffeeecke | Tonversuch; leer: Sieberts Stiftehalter | im Ort |
 | Bohrkernbrocken | Bohrkernkisten | Tonversuch | im Ort |
 | Materialschein (leer, unterschrieben) | Siebert | Hydraulikschlauch | im Ort |
 | Hydraulikschlauch | Kowalke | Bohrwagen | im Ort |
