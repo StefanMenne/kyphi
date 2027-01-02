@@ -342,11 +342,12 @@ Die Tafel ist das Gegenstück zu „Unfallfrei seit 4.012 Tagen“ am Werkstor d
 
 ### 1. Was 412 hinterlassen hat
 
-Die Medaille ist eine Kapsel: Jeder Novize trägt darin eine Prise Kyphi.
+Die Medaille ist eine Kapsel: Jeder Novize trägt darin eine Prise Kyphi (Hintergrund, im Spiel sagt es niemand, weil
+Martin es nicht wissen kann).
 
-1. **Medaille ansehen:** „Gesprungen. Und durch den Sprung riecht es nicht nach Kyphi. Eher nach Knoblauch.“
-2. **Spatel** in den Sprung: Die Kapsel geht auf. Statt Harz liegt ein aufgerollter **Leinenstreifen** darin.
-   „Leer. Ein paar blasse, gelbgrüne Flecken. Wer versteckt ein leeres Stück Stoff?“
+1. **Medaille ansehen:** „Sie hat einen Sprung, und daraus riecht es nach Knoblauch. Seltsam.“
+2. **Spatel** in den Sprung: Die Kapsel geht auf. Darin liegt ein aufgerollter **Leinenstreifen**.
+   „Er ist leer, bis auf ein paar blasse, gelbgrüne Flecken.“
 3. Fehlversuche, die Martin nur beschreibt:
    - **Feuerzeug:** „Zitronensaft würde jetzt braun. Das hier nicht.“
    - **UV-Lampe:** „Die Flecken werden grün. Langsam. Und dabei bleibt es. Die Lampe ist zu schwach.“

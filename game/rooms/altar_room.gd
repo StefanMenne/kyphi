@@ -482,7 +482,12 @@ func light_cone() -> void:
 	await say("Dann wollen wir mal sehen, wohin der Rauch zieht.")
 	if Game.flag("tape_removed") and not Game.flag("detector_retaped"):
 		await alarm()
-	elif not Game.flag("lit_once"):
+		return
+	# was Kyphi ist, soll jeder erfahren, auch wer die Asche nie mit dem Kegel untersucht hat
+	if not Game.flag("kyphi_known"):
+		Game.set_flag("kyphi_known")
+		await say("Honig, Wacholder und Harz. Das ist Kyphi, das Räucherwerk der ägyptischen Tempel. Genauso riecht die Asche auf dem Altar.")
+	if not Game.flag("lit_once"):
 		Game.set_flag("lit_once")
 		await say("Großartig. Jetzt bin ich einer von denen.", "martin/one_of_them")
 

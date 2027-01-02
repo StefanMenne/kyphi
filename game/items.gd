@@ -32,7 +32,7 @@ const LOOK := {
 	"runner": "Ein neuer Steigschutzläufer.",
 	"duct_tape": "Gewebeband. Hält alles, was nicht halten will.",
 	"tape_core": "Eine leere Rolle. Nur noch Pappe und ein Rest Klebeband.",
-	"medal": "Die Medaille von 412. Gesprungen. Und durch den Sprung riecht es nicht nach Kyphi. Eher nach Knoblauch.",
+	"medal": "Die Medaille von 412. Sie hat einen Sprung, und daraus riecht es nach Knoblauch. Seltsam.",
 	"spare_brush": "Eine Kohlebürste mit Kupferlitze. Graphit mit Kupfer, schwer für ihre Größe.",
 	"emery_cloth": "Ein Streifen Schleifleinen, so lang wie die im Abfalleimer.",
 	"evidence_bag_coal": "Feiner schwarzer Staub mit einem Kupferschimmer. Ein echtes Pigment.",
@@ -163,8 +163,8 @@ func combine(a: String, b: String) -> void:
 			else:
 				Game.set_flag("medal_opened")
 				Game.add_item("linen_strip")
-				await say("Die Medaille ist eine Kapsel. Jeder Novize trägt darin eine Prise Kyphi.")
-				await say("Statt Harz liegt ein aufgerollter Streifen Leinen darin. Leer. Ein paar blasse, gelbgrüne Flecken.")
+				await say("Die Medaille ist innen hohl, wie eine kleine Kapsel.")
+				await say("Darin liegt ein aufgerollter Streifen Leinen. Er ist leer, bis auf ein paar blasse, gelbgrüne Flecken.")
 		["lighter", "linen_strip"]:
 			await say("Zitronensaft würde jetzt braun. Das hier nicht.")
 		["linen_strip", "uv_lamp"]:

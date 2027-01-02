@@ -254,6 +254,11 @@ Das kann beliebig oft passieren. Ihre Reaktion wird nur jedes Mal knapper:
 
 **Lösung:** Mit der Leiter den Rauchmelder mit **Kreppband** abkleben und erst dann den Kegel anzünden.
 
+Hat er Kyphi vorher noch nicht an der Asche erkannt, erklärt er es beim ersten Anzünden ohne Alarm, damit jeder
+Spieler es erfährt:
+
+> Martin: „Honig, Wacholder und Harz. Das ist Kyphi, das Räucherwerk der ägyptischen Tempel. Genauso riecht die Asche auf dem Altar.“
+
 > Martin: „Großartig. Jetzt bin ich einer von denen.“
 
 **Rätsel 6c – Der Luftzug**
