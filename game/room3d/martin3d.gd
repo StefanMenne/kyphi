@@ -71,16 +71,18 @@ func _init() -> void:
 	add_child(SoftShadow.new(_skel, step, func(p: Vector2) -> Vector3: return room.ground_normal(p) if room else Vector3.UP))
 
 
-## Haltung über den Animationen (HandRest)
+## Haltung über den Animationen (HandRest, LimbIK)
 func attach_modifier(m: SkeletonModifier3D) -> void:
+	if m is LimbIK:
+		m.grip = _anim.get_animation(LimbIK.GRIP)
 	_skel.add_child(m)
 
 
 ## Setzt Füße und Hände an die Leiter, bis leave_ladder(). Martin steht dafür an climb.start().
 func mount_ladder(climb: LadderClimb) -> void:
-	climb.setup(self, _anim.get_animation(LadderClimb.GRIP))
+	climb.setup(self)
 	_legs.active = false
-	_skel.add_child(climb)
+	attach_modifier(climb)
 
 
 func leave_ladder(climb: LadderClimb) -> void:

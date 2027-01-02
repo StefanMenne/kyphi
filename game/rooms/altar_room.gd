@@ -19,9 +19,15 @@ const AT_SOOT := Vector3(1.05, PODIUM_H + 3.03, 5.2)
 ## Blick auf die Leiter, solange Martin darauf steht: Drehung, Neigung (Grad), Abstand (m), Höhe über dem Podest (m)
 const LADDER_VIEW := [24.0, -6.0, 4.6, 1.6]
 
+## Auftrieb des Rauchs; am Paneel mit dem Hohlraum zieht es ihn zur Wand (m/s²)
+const SMOKE_UP := Vector3(0, 0.03, 0)
+const SMOKE_DRAUGHT := 0.25
+
 var _climb: StepLadderClimb
 var _stairs := Stairs.new(STAIRS_FOOT, 14, -STAIRS_X, STAIRS_X)
 var smoke := CPUParticles3D.new()
+## der brennende Kegel in Martins Hand, null ohne
+var _plate: CarryPlate
 
 
 func build() -> void:
@@ -107,31 +113,38 @@ func steps(p: Vector2) -> float:
 	return _stairs.steps(p) if _stairs.covers(p) else NAN
 
 
+## Feiner Faden von der Spitze des Kegels, der nach oben breiter und blasser wird
 func _setup_smoke() -> void:
-	smoke.amount = 40
-	smoke.lifetime = 2.5
+	smoke.amount = 200
+	smoke.lifetime = 3.2
 	smoke.direction = Vector3.UP
-	smoke.spread = 8.0
-	smoke.gravity = Vector3(0, 0.06, 0)
-	smoke.initial_velocity_min = 0.12
-	smoke.initial_velocity_max = 0.22
+	smoke.spread = 3.0
+	smoke.gravity = SMOKE_UP
+	smoke.initial_velocity_min = 0.20
+	smoke.initial_velocity_max = 0.24
 	smoke.local_coords = false
-	smoke.scale_amount_min = 0.5
-	smoke.scale_amount_max = 1.3
+	smoke.scale_amount_min = 0.8
+	smoke.scale_amount_max = 1.2
+	var wider := Curve.new()
+	wider.max_value = 1.0
+	wider.add_point(Vector2(0, 0.08))
+	wider.add_point(Vector2(0.25, 0.2))
+	wider.add_point(Vector2(1, 1))
+	smoke.scale_amount_curve = wider
 	smoke.emitting = false
 	var g := Gradient.new()
-	g.offsets = [0.0, 0.2, 1.0]
-	g.colors = [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+	g.offsets = [0.0, 0.05, 0.35, 1.0]
+	g.colors = [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0.45), Color(1, 1, 1, 0)]
 	smoke.color_ramp = g
 	var puff := QuadMesh.new()
-	puff.size = Vector2(0.13, 0.13)
+	puff.size = Vector2(0.22, 0.22)
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.billboard_keep_scale = true
 	m.vertex_color_use_as_albedo = true
-	m.albedo_color = Color(0.9, 0.9, 0.92, 0.5)
+	m.albedo_color = Color(0.9, 0.9, 0.92, 0.22)
 	m.albedo_texture = SoftShadow._blob_texture()
 	puff.material = m
 	smoke.mesh = puff
@@ -151,10 +164,17 @@ func refresh() -> void:
 
 func _process(dt: float) -> void:
 	super(dt)
-	smoke.emitting = Game.has("cone_saucer")
-	# die Untertasse vor der Brust
-	var p: Node3D = Game.main.player
-	smoke.position = p.position + p.basis.z * 0.42 + Vector3(0, 1.15, 0)
+	# auf der Leiter braucht er beide Hände
+	var carried: bool = Game.has("cone_saucer") and _climb == null
+	if carried and _plate == null:
+		_plate = CarryPlate.new()
+		Game.main.player.attach_modifier(_plate)
+	elif not carried and _plate:
+		_plate.queue_free()
+		_plate = null
+	if _plate:
+		smoke.position = _plate.tip()
+	smoke.emitting = carried
 
 
 func is_active(hid: String) -> bool:
@@ -493,16 +513,38 @@ func alarm() -> void:
 		await say("Der Melder. Natürlich. Den muss ich wieder abkleben.")
 
 
+## Hält den Teller ans Paneel; hinter Paneel 4 zieht der Luftzug den Rauch in die Fuge
+func _smoke_test(n: int) -> void:
+	Game.main.pending_gesture = ""
+	if Game.fast or _plate == null:
+		return
+	# von seiner rechten Seite, sonst verdeckt er Teller und Rauch
+	var player: Martin3D = Game.main.player
+	camera.hold(player.position + player.basis.z * 0.25 + Vector3(0, 1.45, 0), rad_to_deg(player.rotation.y) + 180.0 + 62.0, 4.0, 1.7)
+	await _plate.hold_out(true)
+	if n == 4:
+		smoke.gravity = player.basis.z.normalized() * SMOKE_DRAUGHT
+	await Game.wait(1.2)
+
+
+func _smoke_back() -> void:
+	smoke.gravity = SMOKE_UP
+	if _plate and _plate.out > 0.0:
+		_plate.hold_out(false)
+		camera.release()
+
+
 func panel(n: int, item: String) -> void:
 	match item:
 		"cone_saucer":
-			await Game.main.flush_gesture()
+			await _smoke_test(n)
 			if n == 4:
 				Game.set_flag("panel4_found")
 				await say("Der Rauch … er wird in die Fuge gezogen.")
 				await say("Dahinter ist ein Hohlraum. Mit Luftzug. Wie die Schraffur im Notizbuch.")
 			else:
 				await say("Der Rauch steigt gerade nach oben.")
+			_smoke_back()
 		"uv_lamp":
 			await Game.main.flush_gesture()
 			await _uv_glow()
