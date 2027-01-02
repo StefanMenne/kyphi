@@ -76,6 +76,18 @@ func attach_modifier(m: SkeletonModifier3D) -> void:
 	_skel.add_child(m)
 
 
+## Setzt Füße und Hände an die Leiter, bis leave_ladder(). Martin steht dafür an climb.start().
+func mount_ladder(climb: LadderClimb) -> void:
+	climb.setup(self, _anim.get_animation(LadderClimb.GRIP))
+	_legs.active = false
+	_skel.add_child(climb)
+
+
+func leave_ladder(climb: LadderClimb) -> void:
+	climb.queue_free()
+	_legs.active = true
+
+
 ## Tempo der Laufanimation (m/s)
 static func walk_speed() -> float:
 	return JSON.parse_string(FileAccess.get_file_as_string(INFO))[WALK]["speed"]

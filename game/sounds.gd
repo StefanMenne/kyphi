@@ -106,6 +106,11 @@ func step(room_id: String) -> void:
 	play("common/step_" + FLOORS.get(room_id, "stone"), STEP_DB)
 
 
+## Schritt auf einer Leitersprosse
+func rung() -> void:
+	play("common/step_tiles", STEP_DB)
+
+
 func door(room_id: String, door_name: String, open: bool) -> void:
 	var kind := "steel" if room_id in STEEL or door_name in STEEL_DOORS else "wood"
 	play("common/door_%s_%s" % [kind, "open" if open else "close"], DOOR_DB)

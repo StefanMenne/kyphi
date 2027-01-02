@@ -12,6 +12,12 @@ const CR := preload("res://game/rooms/antarctica_control_room.gd")
 const EYE := Vector3(0, 1.6, 5.0)
 const TIP := Vector3(0, 63, -8)
 
+## Fuß der angelehnten Malerleiter; Blick beim Klettern: Höhe über dem Boden (m), Drehung, Neigung (Grad), Abstand (m)
+const LADDER := Vector3(0, 0.04, -5.99)
+const CLIMB_VIEW := [2.1, 26.0, -10.0, 5.2]
+## so weit ist er auf der Leiter (Schritte), wenn das Bild nach dem Aufstieg wieder hell wird
+const BACK_AT := 4.0
+
 var _sky := AntarcticSky.new()
 
 
@@ -137,7 +143,7 @@ func use_item(hid: String, item: String) -> void:
 			await super(hid, item)
 
 
-## Aufstieg im Dunkeln; das Ergebnis berichtet Martin, wenn er wieder unten ist.
+## Man sieht ihn die Malerleiter hinauf- und wieder herunterklettern, der Turm selbst bleibt im Dunkeln. Das Ergebnis berichtet Martin, wenn er wieder unten ist.
 func climb() -> void:
 	if Game.flag("medal_found"):
 		await say("Da oben war ich schon. Den Rest übernimmt die Station.")
@@ -146,7 +152,7 @@ func climb() -> void:
 	if not Game.has("runner") and not Game.has("runner_broken"):
 		await say("Ohne Steigschutzläufer gehe ich da nicht rauf. Ich will auch heil wieder herunterkommen.")
 		return
-	await Game.main.flush_gesture()
+	var ladder := await _climb_ladder()
 	await Game.main.ui.fade_out(0.8)
 	await Game.wait(1.5)
 	if not Game.has("runner"):
@@ -159,6 +165,31 @@ func climb() -> void:
 		Game.set_flag("medal_found")
 		Game.add_item("medal")
 		lines = ["Ich war ganz oben. Da liegt wirklich 412.", "Die Medaille hatte er noch um den Hals. Ich habe sie mitgenommen.", "Ich sage Pjotr Bescheid. Jetzt kann man ihn holen."]
-	await Game.main.ui.fade_in(0.8)
+	await _climb_back(ladder)
 	for l in lines:
 		await say(l)
+
+
+func _climb_ladder() -> LadderClimb:
+	Game.main.pending_gesture = ""
+	if Game.fast:
+		return null
+	var player: Martin3D = Game.main.player
+	var ladder := LeanLadderClimb.new(LADDER)
+	await player.walk_to(ladder.start(), false, true)
+	await player.face(LADDER)
+	camera.hold(LADDER + Vector3(0, CLIMB_VIEW[0], 0), CLIMB_VIEW[1], CLIMB_VIEW[2], CLIMB_VIEW[3])
+	player.mount_ladder(ladder)
+	await ladder.up()
+	return ladder
+
+
+func _climb_back(ladder: LadderClimb) -> void:
+	if ladder == null:
+		await Game.main.ui.fade_in(0.8)
+		return
+	ladder.jump(BACK_AT)
+	Game.main.ui.fade_in(0.8)
+	await ladder.down()
+	Game.main.player.leave_ladder(ladder)
+	camera.release()

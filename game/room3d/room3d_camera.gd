@@ -36,6 +36,8 @@ var _pitch := 12.0
 var _dist := 3.0
 var _look_y := LOOK_AT_Y
 var _lifted := false
+var _hold: Variant = null        # fester Blickpunkt (Vector3), solange hold() gilt
+var _before := []               # Ansicht vor hold()
 
 
 func _init() -> void:
@@ -68,6 +70,19 @@ func aim() -> Vector2:
 	return Vector2(_yaw, _pitch)
 
 
+## Blickt auf look statt auf target, bis release(): etwas geschieht, das größer ist als Martin (Leiter)
+func hold(look: Vector3, yaw: float, pitch: float, dist: float) -> void:
+	_before = [_yaw, _pitch, _dist]
+	_hold = look
+	view(yaw, pitch, dist)
+
+
+## Wieder target, mit der Ansicht von vorher
+func release() -> void:
+	_hold = null
+	view(_before[0], _before[1], _before[2])
+
+
 ## Zone, in der Martin steht: Blickpunkt heben; die Neigung nur beim Betreten, danach darf der Spieler sie ändern
 func _update_lift(dt: float) -> void:
 	var want := LOOK_AT_Y
@@ -89,7 +104,7 @@ func snap() -> void:
 
 func _goal() -> Transform3D:
 	var b := Basis.from_euler(Vector3(deg_to_rad(-_pitch), deg_to_rad(_yaw), 0))
-	var look := target.position + Vector3(0, _look_y, 0)
+	var look: Vector3 = target.position + Vector3(0, _look_y, 0) if _hold == null else _hold
 	var p := (look + b.z * (0.0 if first_person else _dist)).clamp(box.position, box.end)
 	if ground.is_valid():
 		p.y = maxf(p.y, ground.call(Vector2(p.x, p.z)) + ABOVE_GROUND)

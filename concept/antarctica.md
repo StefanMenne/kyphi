@@ -63,7 +63,8 @@ Saalordnung gelesen hat.
 - Die unteren drei Meter der Turmleiter fehlen: Martin stellt die **Malerleiter** (Teil 1) an. Er kann sie
   jederzeit wieder mitnehmen (die Wetterschleuse der Innenerde braucht sie auch).
 - Im Schnee liegt **412s Steigschutzläufer** mit gebrochener Feder.
-- Aufstieg im Dunkeln, danach berichtet Martin die erste nicht erfüllte Bedingung:
+- Man sieht Martin die Malerleiter hinaufklettern; der Turm selbst bleibt im Dunkeln. Zurück auf der Malerleiter
+  steigt er herunter und berichtet die erste nicht erfüllte Bedingung:
   1. kein Läufer: Martin steigt gar nicht erst hinauf;
   2. nur 412s Läufer: „Der Läufer greift nicht …“ → in der Werkstatt der ABC GmbH gegen einen neuen tauschen
      („Den alten behalte ich“), der Werkmeister erkennt: Feder angesägt (**Sabotage-Hinweis 1**);
@@ -109,6 +110,6 @@ wegschlage, fällt sie durch den Rost.“) oder als eigener Bildschirm oben auf 
 (damit ließe sich auch das bisherige Bild der Plattform ersetzen: 412 ist dort zu groß, die Plattform sieht noch
 nicht gut aus).
 
-### Aufstieg zeigen
+### Scheitern am Turm zeigen
 
-Statt nur abzudunkeln, den Aufstieg kurz zeigen (Video oder Bildfolge von unten), vor allem beim Scheitern im Wind.
+Den Weg über der Malerleiter kurz zeigen (Video oder Bildfolge von unten), vor allem beim Scheitern im Wind.

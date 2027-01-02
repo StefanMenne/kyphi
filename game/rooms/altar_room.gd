@@ -12,6 +12,14 @@ const STAIRS_FOOT := 12.16
 const STAIRS_X := 4.2
 const PODIUM_X := 8.0
 
+## Fuß der aufgestellten Leiter, Arbeitsstellen an der Decke (Fingerspitzen)
+const LADDER := Vector3(1.3, PODIUM_H, 5.35)
+const AT_DETECTOR := Vector3(1.33, PODIUM_H + 2.97, 5.37)
+const AT_SOOT := Vector3(1.05, PODIUM_H + 3.03, 5.2)
+## Blick auf die Leiter, solange Martin darauf steht: Drehung, Neigung (Grad), Abstand (m), Höhe über dem Podest (m)
+const LADDER_VIEW := [24.0, -6.0, 4.6, 1.6]
+
+var _climb: StepLadderClimb
 var _stairs := Stairs.new(STAIRS_FOOT, 14, -STAIRS_X, STAIRS_X)
 var smoke := CPUParticles3D.new()
 
@@ -293,7 +301,7 @@ func take_ladder() -> void:
 		await say("Die nehme ich wieder mit.")
 
 
-## Arbeit an der Decke: nur von der aufgestellten Leiter aus.
+## Arbeit an der Decke: nur von der aufgestellten Leiter aus. Gibt es dort etwas zu tun, steigt action hinauf (climb_up).
 func on_ladder(action: Callable) -> void:
 	if not Game.flag("ladder_up"):
 		if Game.has("ladder"):
@@ -302,11 +310,52 @@ func on_ladder(action: Callable) -> void:
 			await say("Viel zu hoch. Ich brauche die Leiter aus der Werkstatt.")
 		return
 	await action.call()
+	await climb_down()
+
+
+## Steht die Leiter, geht Martin für alles an der Decke gleich zu ihr
+func stand(hs: Dictionary, with_item: bool) -> Vector3:
+	if Game.flag("ladder_up") and hs["id"] in ["soot", "detector"]:
+		_facing[hs["id"]] = Vector3.FORWARD
+		return LADDER + StepLadderClimb.START_AT
+	return super(hs, with_item)
+
+
+## Auf die Leiter steigen; herunter geht es am Ende von on_ladder() oder mit climb_down()
+func climb_up() -> void:
+	Game.main.pending_gesture = ""
+	if Game.fast:
+		return
+	var player: Martin3D = Game.main.player
+	_climb = StepLadderClimb.new(LADDER)
+	await player.walk_to(_climb.start(), false, true)
+	await player.face(LADDER)
+	# die Kamera folgt Martin nicht hinauf, sondern zeigt Leiter und Decke
+	camera.hold(LADDER + Vector3(0, LADDER_VIEW[3], 0.3), LADDER_VIEW[0], LADDER_VIEW[1], LADDER_VIEW[2])
+	player.mount_ladder(_climb)
+	await _climb.up()
+
+
+func climb_down() -> void:
+	if _climb == null:
+		return
+	await _climb.down()
+	Game.main.player.leave_ladder(_climb)
+	_climb = null
+	camera.release()
+
+
+## Oben an der Decke zugreifen; done läuft, wenn die Hand dort ist
+func work_above(at: Vector3, done: Callable) -> void:
+	if _climb:
+		await _climb.touch(at, done)
+	else:
+		done.call()
 
 
 func scrape_soot() -> void:
-	await Game.main.flush_gesture()
-	Game.swap_item("spatula", "spatula_soot")
+	await climb_up()
+	await work_above(AT_SOOT, func(): Game.swap_item("spatula", "spatula_soot"))
 	await say("Ein bisschen Ruß. Könnte nützlich sein.")
 
 
@@ -315,15 +364,19 @@ func scrape_soot() -> void:
 func detector() -> void:
 	if not Game.flag("detector_seen"):
 		Game.set_flag("detector_seen")
+		await climb_up()
 		await say("Der Melder ist mit Klebeband abgedeckt. Und darunter klebt ein langes graues Haar.")
 	elif not Game.flag("hair_secured"):
 		await say("Mit bloßen Händen?")
 		await say("Kontamination. Nein.", "martin/contamination")
 	elif not Game.flag("tape_removed"):
-		await Game.main.flush_gesture()
-		Game.set_flag("tape_removed")
-		refresh()
+		await climb_up()
+		await work_above(AT_DETECTOR, func():
+			Game.main.sounds.event("tape")
+			Game.set_flag("tape_removed")
+			refresh())
 		await say("Und das Klebeband kommt ab. Brandschutz geht vor.")
+		await climb_down()
 		await say("Hier ist nachts jemand. Und er bereitet sich vor. Ich will wissen, wer.")
 	else:
 		await say("Der Melder ist frei.")
@@ -337,11 +390,14 @@ func take_hair() -> void:
 	elif not Game.has("evidence_bag"):
 		await say("Und wohin damit? Ich brauche ein Fundtütchen.")
 	else:
-		await Game.main.flush_gesture(true)
-		Game.set_flag("hair_secured")
-		# Fundtütchen sind ein ganzer Stapel: die leeren bleiben (Kohlestaub in der Innenerde)
-		Game.add_item("evidence_bag_hair")
+		await climb_up()
+		await work_above(AT_DETECTOR, func():
+			Game.main.sounds.take()
+			Game.set_flag("hair_secured")
+			# Fundtütchen sind ein ganzer Stapel: die leeren bleiben (Kohlestaub in der Innenerde)
+			Game.add_item("evidence_bag_hair"))
 		await say("Pinzette, Fundtütchen. Gesichert.")
+		await climb_down()
 		await say("Ein paar leere hab ich noch.")
 
 
@@ -353,10 +409,11 @@ func retape() -> void:
 	elif not Game.flag("recording_heard"):
 		await say("Ich habe das Band gerade erst abgezogen. Brandschutz.")
 	else:
-		await Game.main.flush_gesture()
-		Game.main.sounds.event("tape")
-		Game.set_flag("detector_retaped")
-		refresh()
+		await climb_up()
+		await work_above(AT_DETECTOR, func():
+			Game.main.sounds.event("tape")
+			Game.set_flag("detector_retaped")
+			refresh())
 		await say("„VORSICHT – FRISCH RESTAURIERT“. Passt.")
 
 
