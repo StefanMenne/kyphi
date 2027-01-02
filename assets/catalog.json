@@ -4655,10 +4655,6 @@
      "file": "voices/martin/in_den_nachten_zum_9.ogg",
      "text": "In den Nächten zum 9. und zum 21. ist kein Zug gefahren. Laut Anzeige."
     },
-    "die_medaille_von_412_gesprungen": {
-     "file": "voices/martin/die_medaille_von_412_gesprungen.ogg",
-     "text": "Die Medaille von 412. Gesprungen. Und durch den Sprung riecht es nicht nach Kyphi. Eher nach Knoblauch."
-    },
     "eine_schalenscherbe_dick_mit_knotenreihen": {
      "file": "voices/martin/eine_schalenscherbe_dick_mit_knotenreihen.ogg",
      "text": "Eine Schalenscherbe. Dick, mit Knotenreihen, innen orangerot."
@@ -4694,14 +4690,6 @@
     "die_kapsel_ist_schon_offen": {
      "file": "voices/martin/die_kapsel_ist_schon_offen.ogg",
      "text": "Die Kapsel ist schon offen. Leer."
-    },
-    "die_medaille_ist_eine_kapsel": {
-     "file": "voices/martin/die_medaille_ist_eine_kapsel.ogg",
-     "text": "Die Medaille ist eine Kapsel. Jeder Novize trägt darin eine Prise Kyphi."
-    },
-    "statt_harz_liegt_ein_aufgerollter": {
-     "file": "voices/martin/statt_harz_liegt_ein_aufgerollter.ogg",
-     "text": "Statt Harz liegt ein aufgerollter Streifen Leinen darin. Leer. Ein paar blasse, gelbgrüne Flecken."
     },
     "zitronensaft_wurde_jetzt_braun_das": {
      "file": "voices/martin/zitronensaft_wurde_jetzt_braun_das.ogg",
@@ -5286,6 +5274,22 @@
     "tablett_und_meine_karte_417": {
      "file": "voices/martin/tablett_und_meine_karte_417.ogg",
      "text": "Tablett und meine Karte: 417,9 g."
+    },
+    "die_medaille_von_412_sie": {
+     "file": "voices/martin/die_medaille_von_412_sie.ogg",
+     "text": "Die Medaille von 412. Sie hat einen Sprung, und daraus riecht es nach Knoblauch. Seltsam."
+    },
+    "die_medaille_ist_innen_hohl": {
+     "file": "voices/martin/die_medaille_ist_innen_hohl.ogg",
+     "text": "Die Medaille ist innen hohl, wie eine kleine Kapsel."
+    },
+    "darin_liegt_ein_aufgerollter_streifen": {
+     "file": "voices/martin/darin_liegt_ein_aufgerollter_streifen.ogg",
+     "text": "Darin liegt ein aufgerollter Streifen Leinen. Er ist leer, bis auf ein paar blasse, gelbgrüne Flecken."
+    },
+    "honig_wacholder_und_harz_das": {
+     "file": "voices/martin/honig_wacholder_und_harz_das.ogg",
+     "text": "Honig, Wacholder und Harz. Das ist Kyphi, das Räucherwerk der ägyptischen Tempel. Genauso riecht die Asche auf dem Altar."
     }
    }
   },
