@@ -134,7 +134,7 @@ func look_photo() -> void:
 	await say("Der rechte … ist Hollmann.")
 	if not Game.flag("photo_told"):
 		Game.set_flag("photo_told")
-		await Game.say("brenner", "Hollmann und ich, bei den Pionieren. Brücken bauen, Bunker bauen. Danach haben wir uns aus den Augen verloren.")
+		await Game.say("brenner", "Das sind Hollmann und ich bei den Pionieren. Wir haben Brücken und Bunker gebaut. Danach haben wir uns aus den Augen verloren.")
 		await Game.say("brenner", "Vor gut zwei Jahren rief er mich an. Wie man eine Stahltür unsichtbar in eine Altbauwand setzt, wollte er wissen.")
 		await say("Im Museum. Hinter dem Altarraum.")
 		await Game.say("brenner", "Mehr hat er nicht gesagt. Und ich habe nicht gefragt. Das war ein Fehler, oder?")
@@ -153,7 +153,6 @@ func talk_brenner() -> void:
 		Game.set_flag("board_zero")
 		await Game.say("brenner", "Und die Unfallanzeige schreibt Siebert. Sie als Retter, Mirko als Zeuge. Holen Sie sich einen Durchschlag.")
 		await Game.say("brenner", "Siebert! Und stellen Sie die Tafel draußen auf null. Es war ein Unfall.")
-		return
 	while true:
 		var opts := ["Wie geht es Mirko?", "Wer hat die Zünder in die Firste gebohrt?"]
 		if not Game.flag("photo_told"):
@@ -162,7 +161,7 @@ func talk_brenner() -> void:
 		var c: String = opts[await Game.choose(opts)]
 		if c == "Erholen Sie sich.":
 			await say(c)
-			await Game.say("brenner", "Später. Erst die Arbeit.")
+			await Game.say("brenner", "Das machen wir später. Erst kommt die Arbeit.")
 			return
 		await say(c)
 		match c:

@@ -362,47 +362,51 @@ func talk_guest() -> void:
 		await Game.say("guest", "Sie sehen doch, ich esse.")
 		opts = ["Schmeckt es?", today]
 	opts += ["Warum ist hier so wenig los?", "Was ist das für eine Karte?", "Auf Wiedersehen."]
-	var c: String = opts[await Game.choose(opts)]
-	if c != "Auf Wiedersehen.":
+	while true:
+		var c: String = opts[await Game.choose(opts)]
 		await say(c)
-	if c == today:
-		await _tell_dish()
-	elif c.begins_with("Heute gibt es"):
-		await Game.say("guest", "Woher wollen Sie das wissen? Raten kann ich selbst.")
-	elif c.begins_with("Worauf"):
-		await Game.say("guest", "Auf mein Leibgericht, Linseneintopf mit Würstchen. Die Anzeige ist kaputt, und ich bestelle doch nicht blind.")
-		await say("Warum sehen Sie nicht selbst nach?")
-		await Game.say("guest", "Zwei Treppen, nur um eine Tafel zu lesen? Dafür gibt es eine Anzeige.")
-	elif c.begins_with("Schmeckt"):
-		await Game.say("guest", "Die Würstchen könnten heißer sein. Aber es ist Linseneintopf.")
-	elif c.begins_with("Warum"):
-		await Game.say("guest", "Die meisten sind nach Area 52 verlegt. Für den großen Tag. Heißt es. Geschrieben hat noch keiner.")
-		await say("Was für ein großer Tag?")
-		await Game.say("guest", "Eines Tages endet die Nacht, und dann bleibt es hell. So bringt man es uns bei Schwarz bei.")
-		await say("Und wie soll das gehen?")
-		await Game.say("guest", "Mit den Scheiben, nehme ich an. Fragen Sie jemanden in Purpur. Ich bin nur zum Essen hier.")
-	elif c.begins_with("Was ist"):
-		await Game.say("guest", "Schwarz. Höhere Stufe. Damit gibt es das bessere Menü, mit Tee. Und in Area 52 lässt einen der Posten vorbei.")
-		if Game.has("id_card"):
-			await Game.say("guest", "Ihre ist grau, nehme ich an.")
+		if c == "Auf Wiedersehen.":
+			return
+		if c == today:
+			if await _tell_dish():
+				return
+		elif c.begins_with("Heute gibt es"):
+			await Game.say("guest", "Woher wollen Sie das wissen? Raten kann ich selbst.")
+		elif c.begins_with("Worauf"):
+			await Game.say("guest", "Auf mein Leibgericht, Linseneintopf mit Würstchen. Die Anzeige ist kaputt, und ich bestelle doch nicht blind.")
+			await say("Warum sehen Sie nicht selbst nach?")
+			await Game.say("guest", "Zwei Treppen, nur um eine Tafel zu lesen? Dafür gibt es eine Anzeige.")
+		elif c.begins_with("Schmeckt"):
+			await Game.say("guest", "Die Würstchen könnten heißer sein. Aber es ist Linseneintopf.")
+		elif c.begins_with("Warum"):
+			await Game.say("guest", "Die meisten sind nach Area 52 verlegt. Angeblich für den großen Tag. Geschrieben hat noch keiner.")
+			await say("Was für ein großer Tag?")
+			await Game.say("guest", "Eines Tages endet die Nacht, und dann bleibt es hell. So bringt man es uns bei Schwarz bei.")
+			await say("Und wie soll das gehen?")
+			await Game.say("guest", "Mit den Scheiben, nehme ich an. Fragen Sie jemanden in Purpur. Ich bin nur zum Essen hier.")
+		elif c.begins_with("Was ist"):
+			await Game.say("guest", "Die schwarze Karte ist eine höhere Stufe. Damit gibt es das bessere Menü, mit Tee. Und in Area 52 lässt einen der Posten vorbei.")
+			if Game.has("id_card"):
+				await Game.say("guest", "Ihre ist grau, nehme ich an.")
 
 
-## Martin nennt das richtige Gericht: Der Gast bestellt, wenn Martin es weiß und Automat und Ausgabe frei sind
-func _tell_dish() -> void:
+## Martin nennt das richtige Gericht: Der Gast bestellt, wenn Martin es weiß und Automat und Ausgabe frei sind;
+## true, wenn er dafür aufsteht (dann endet das Gespräch)
+func _tell_dish() -> bool:
 	if guest_state() == "eating":
 		await Game.say("guest", "Ja, sehr lecker.")
-		return
+		return false
 	if not Game.flag("dish_known"):
 		await Game.say("guest", "Haben Sie das gelesen, oder raten Sie?")
 		await say("Geraten.")
-		return
+		return false
 	# es gibt nur eine wartende Bestellung; eine zweite würde Martins Karte verschlucken
 	if Lift.pending():
 		await narrate("[Der Gast sieht zum Automaten. Dort steckt noch Martins Karte. Er bleibt sitzen.]")
-		return
+		return false
 	if Game.value("canteen_tray", "") != "":
 		await narrate("[Der Gast sieht zur Ausgabe. Dort steht noch Martins Tablett. Er bleibt sitzen.]")
-		return
+		return false
 	if Game.flag("guest_ate"):
 		await Game.say("guest", "Noch eine Portion? Warum eigentlich nicht.")
 	else:
@@ -412,3 +416,4 @@ func _tell_dish() -> void:
 	await _guest_orders()
 	await narrate("[Der Gast steckt seine schwarze Karte in den Automaten.]")
 	await run_here()
+	return true

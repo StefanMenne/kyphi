@@ -83,6 +83,7 @@ Die Werkstatt ist Martins Arbeitsraum und liefert die meisten Werkzeuge für die
 - **Kreppband**, beschriftet mit „VORSICHT – FRISCH RESTAURIERT“
 - **Akkuschrauber**, ohne passenden Bit für Spezialschrauben
 - **Untertasse**, auf der Martin sonst Retuschierfarben mischt
+- **Vermessungsblatt** des Opferaltars, gerahmt an der Wand; nur Schmuck: schön gezeichnet, aber die Maße kann keiner lesen
 - **Türen**: Lobby, Altarraum
 
 ### Keller mit Depot
@@ -140,7 +141,7 @@ Martin macht Feierabend und geht nach Hause. Ein Zwischenschnitt zeigt die Nacht
 
 ### Kapitel 3 – Die Aufnahme
 
-Dieses Kapitel ist kein Rätsel, sondern ein Story-Moment. Die Aufnahme setzt um **3:02 Uhr** ein: Schritte, mehrere Personen, eine Tür. Es ist nicht die Tür zur Werkstatt, und der Besucherzugang ist mit der Bauwand verschlossen; das Geräusch ist dumpfer, wie Holz.
+Dieses Kapitel ist kein Rätsel, sondern ein Story-Moment. Die Aufnahme setzt um **3:02 Uhr** ein: eine Tür, dann Schritte, mehrere Personen. Es ist nicht die Tür zur Werkstatt, und der Besucherzugang ist mit der Bauwand verschlossen; das Geräusch ist dumpfer, wie Holz.
 
 Dann folgt das Wichtigste:
 
@@ -148,7 +149,7 @@ Dann folgt das Wichtigste:
 > Stimme 2: „… Jemand war hier.“  
 > Stimme 1: „Dann heute ohne Räucherwerk. Nur das Gebet. Und lasst ihn so. Wenn er morgen wieder zu ist, weiß er, dass wir es wissen.“
 
-Danach ist ein leiser, gleichmäßiger Sprechgesang auf Altägyptisch zu hören, von dem Martin nur einzelne Wörter versteht. Am Ende entfernen sich Schritte. Kurz bevor die Tür zufällt, sagt eine ruhige, ältere Stimme:
+Danach ist ein leises, gleichmäßiges Gebet auf Altägyptisch zu hören, von allen zusammen gesprochen; Martin versteht nur einzelne Wörter. (Es ist das Kyphi-Rezept von Edfu, aufgelöst in Teil 3: „Bit, irep, wenesch, uan“ – Honig, Wein, Rosinen, Wacholder; dazu „kapet“, Kyphi, „antiu“, Myrrhe, und „senetscher“, Weihrauch.) Am Ende entfernen sich Schritte. Kurz bevor die Tür zufällt, sagt eine ruhige, ältere Stimme:
 
 > „… Hollmanns Kiste steht immer noch unten im Depot. Im Frühjahr ist Inventur. Holt sie raus, bevor der Neue sie findet.“
 

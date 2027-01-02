@@ -10,6 +10,9 @@ const PHONE_VIEW := [Vector3(-1.52, 1.2, 1.0), Vector3(-1.64, 0.84, 0.47)]
 const PHONE_TIME := 1.1
 ## Näher kommt die Kamera Martin auf der Fahrt nicht, ohne dass er ausgeblendet wird (m, waagerecht)
 const PHONE_CLEAR := 0.7
+## Pegel der Geräusche auf der nächtlichen Aufnahme und ihres Rauschens (dB); die Stimmen sind auf dem Band sehr leise
+const TAPE_DB := -16.0
+const TAPE_ROOM_DB := -28.0
 
 var _led := MeshInstance3D.new()
 ## Nachricht im Prolog noch nicht abgehört
@@ -209,13 +212,38 @@ func laptop() -> void:
 ## Kapitel 3: Die Aufnahme.
 func recording() -> void:
 	Game.set_flag("recording_heard")
-	await narrate("[Aufnahme, 3:02 Uhr. Schritte, mehrere Personen. Eine Tür – dumpf, wie Holz.]")
+	var room_tone := _play_tape("night_room", TAPE_ROOM_DB)
+	await _tape("night_arrive", "[Aufnahme, 3:02 Uhr. Eine Tür – dumpf, wie Holz. Schritte, mehrere Personen.]")
 	await Game.say("cult1", "Der Melder ist frei.", "cult1/detector_free_recorder")
 	await Game.say("cult2", "… Jemand war hier.", "cult2/someone_was_here_recorder")
 	await Game.say("cult1", "Dann heute ohne Räucherwerk. Nur das Gebet. Und lasst ihn so. Wenn er morgen wieder zu ist, weiß er, dass wir es wissen.", "cult1/only_prayer_recorder")
-	await narrate("[Ein leiser, gleichmäßiger Sprechgesang auf Altägyptisch. Martin versteht nur einzelne Wörter.]")
-	await narrate("[Schritte entfernen sich.]")
+	await _tape("night_prayer", "[Ein leises, gleichmäßiges Gebet auf Altägyptisch, alle zusammen. Martin versteht nur einzelne Wörter.]")
+	await _tape("night_leave", "[Schritte entfernen sich.]")
 	await Game.say("elder", "… Hollmanns Kiste steht immer noch unten im Depot. Im Frühjahr ist Inventur. Holt sie raus, bevor der Neue sie findet.", "elder/hollmanns_box_recorder")
-	await narrate("[Eine Tür fällt zu.]")
+	await _tape("night_close", "[Eine Tür fällt zu.]")
+	room_tone.queue_free()
 	await say("Der Neue. … Das bin ich.", "martin/the_new_one")
 	await say("Frau Ackermann hat den Depotschlüssel.")
+
+
+## Geräusch der Aufnahme mit Untertitel, bis es zu Ende ist; ein Klick überspringt
+func _tape(sound: String, text: String) -> void:
+	if Game.fast:
+		await narrate(text)
+		return
+	var p := _play_tape(sound, TAPE_DB)
+	Game.main.ui.show_line(text, Color.WHITE, Game.main.room.speaker_anchor(""))
+	await Game.main.ui.until_or_skip(p.finished)
+	Game.main.ui.hide_line()
+	p.queue_free()
+
+
+func _play_tape(sound: String, db: float) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.volume_db = db
+	add_child(p)
+	if not Game.fast:
+		p.stream = load("res://assets/sounds/%s.ogg" % sound)
+		p.stream.loop = sound == "night_room"
+		p.play()
+	return p

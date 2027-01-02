@@ -241,7 +241,8 @@ func use(hid: String) -> void:
 		"door":
 			await use_door()
 		"grille", "duct":
-			await Game.main.flush_gesture()
+			if not Game.flag("machine_grille_open"):
+				await Game.main.flush_gesture()
 			Game.set_flag("machine_grille_open")
 			refresh()
 			await narrate("[Über die Werkbank hinauf und durch das Gitter in den Kanal.]")
@@ -365,7 +366,8 @@ func take_brush() -> void:
 
 func use_door() -> void:
 	if not Game.flag("machine_door_unlocked"):
-		await Game.main.flush_gesture()
+		if STATION.weather_alarm():      # sonst greift er erst beim Öffnen zu (go)
+			await Game.main.flush_gesture()
 		Game.set_flag("machine_door_unlocked")
 		await say("Ein Dreh am Knauf. Entriegelt.")
 	if STATION.weather_alarm():

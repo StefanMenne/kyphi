@@ -36,6 +36,7 @@ func build() -> void:
 	hotspot("shelf", "Regal")
 	hotspot("pegboard", "Lochwand")
 	hotspot("bench", "Werkbank")
+	hotspot("poster", "Vermessungsblatt", "none")
 	for item in TOOLS:
 		hotspot(item, TOOLS[item][0], TOOLS[item][1])
 		set_verbs({item: "take"})
@@ -68,6 +69,8 @@ func look(hid: String) -> void:
 			await say("Die Lochwand. Jedes Werkzeug hat seinen Platz.")
 		"bench":
 			await say("Meine Werkbank.")
+		"poster":
+			await say("Das Vermessungsblatt zum Opferaltar. Wunderschön gezeichnet. Nur die Maße kann kein Mensch lesen.")
 		"ladder":
 			await say("Die Malerleiter.")
 		"saucer":
@@ -93,6 +96,8 @@ func use(hid: String) -> void:
 			await go("lobby", "lobby_door")
 		"altar_door":
 			await go("altar_room", "altar_door")
+		"poster":
+			await say("Das bleibt hängen. Es ist das Einzige hier, das ich nicht restaurieren muss.")
 		"boxes", "boxes2", "shelf", "pegboard", "bench":
 			await say("Was ich brauche, liegt offen herum.")
 		_:

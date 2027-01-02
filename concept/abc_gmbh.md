@@ -18,8 +18,13 @@ Versorgungsbohrung versorgt. Die große Rettungsbohrung frisst sich bei 41 m fes
 sondern ein „Ereignis“. Martin bringt die Bohrung in Gang, fährt als Einziger, der in die Rettungskapsel passt,
 selbst ein, befreit Mirko und entdeckt, dass der Einsturz gesprengt war.
 
+Sprechweise: Alle reden in ganzen Sätzen. Kowalke ist bodenständig und hilfsbereit und erklärt gern seine Technik, Siebert
+ist förmlich und pedantisch, Brenner direkt und herzlich.
+
 Figuren: Kowalke (Werkmeister), Siebert (Lohnbuchhalter), Brenner (zuerst nur Stimme am
-Grubentelefon), Mirko (unten). Running Gag: Niemand weiß mehr, wofür „ABC“ steht.
+Grubentelefon), Mirko (unten). Running Gag: Niemand weiß mehr, wofür „ABC“ steht,
+nur Siebert: Während des Krieges hieß die Firma offiziell „Arbeit, Bohren, Chemie und Elektro GmbH“, was allen zu lang war.
+Später meldete sie Insolvenz an; seither arbeitet sie inoffiziell für die Sekte, geblieben ist nur der Name.
 
 ## Was Martin mitbringt
 
@@ -117,7 +122,7 @@ Kamera Spinde. Kowalke steht an der Werkbank. Er nimmt Gegenstände hier und sp�
 |---|---|
 | Kowalke | Reden. Gegenstände geben (siehe unten). Wechselt an den Bohrplatz, sobald die Bohrung wieder läuft. |
 | Ladegerät im Regal | Akku (leer) benutzen: steckt, Leuchte rot. Ist geladen (Leuchte grün), sobald Martin die ABC GmbH einmal verlassen hat: Akku (geladen) nehmen. |
-| Werkbank | Gewebeband nehmen: erst, wenn Kowalke die leere Rolle hat. „Volle Rolle nur gegen leere Rolle. Sonst stimmt der Bestand nicht.“ Steht er am Bohrplatz, nimmt Martin es nicht hinter seinem Rücken und kann ihn dort fragen. |
+| Werkbank | Gewebeband nehmen: erst, wenn Kowalke die leere Rolle hat. „Eine volle Rolle gibt es nur gegen eine leere. Sonst stimmt der Bestand nicht.“ Steht er am Bohrplatz, nimmt Martin es nicht hinter seinem Rücken und kann ihn dort fragen. |
 | Kaffeeecke, Becherstapel | Becher nehmen (beliebig oft). |
 | Waschbecken | Becher benutzen: Becher mit Wasser. |
 | Tür | Materiallager |
@@ -128,6 +133,8 @@ An Kowalke geben:
   Wochen geprüft, da war sie heil.“ (Hinweis 1)
 - Leere Rolle (aus dem Lohnbüro) → er gibt das Gewebeband auf der Werkbank frei (auch am Bohrplatz).
 - Materialschein (unterschrieben) → Hydraulikschlauch (er geht sichtbar ins Lager und kommt mit dem Schlauch zurück).
+- Becher mit Tonbrei (solange die Bohrung steht) → „Mit dem Spülungszusatz ist das nie passiert.“ Darin ist Kaliumchlorid, „irgendein
+  Salz“, und es ist alle. Hinweis auf Salz.
 - Becher mit festem Brocken → er geht zum Werkstor hinaus und kippt Streusalz in den Spültank, man hört die Bohrung anlaufen (nur wenn Martin vorher
   den Brocken in klarem Wasser quellen sah).
 
@@ -155,7 +162,7 @@ gepolsterte Tür „Betriebsleitung“, davor der Gummibaum.
 
 | Objekt | Aktion |
 |---|---|
-| Siebert | Reden. Stellt den Materialschein aus, sobald Martin von Brenner weiß, dass er den Schlauch braucht: Er tippt ihn, stempelt ihn und legt ihn in die Durchreiche. „Unterschrift Betriebsleiter. Vorschrift ist Vorschrift.“ |
+| Siebert | Reden. Stellt den Materialschein aus, sobald Martin von Brenner weiß, dass er den Schlauch braucht: Er tippt ihn, stempelt ihn und legt ihn in die Durchreiche. „Der Betriebsleiter muss noch unterschreiben. Vorschrift ist Vorschrift.“ |
 | Stiftehalter auf Sieberts Schreibtisch | Eine leere Rolle Gewebeband. Nehmen: „Und wohin mit den Bleistiften?“ Leeren Becher benutzen (hier oder bei Siebert): „Behältnis gegen Behältnis. Das kann ich verbuchen.“ Martin bekommt die leere Rolle. |
 | Beitragsliste an der Wand | Ansehen (Nahansicht): „666 – Rückstand 26 Monate“. Siebert will kassieren (Gag, offen). |
 | Aushang „Verschüttetsein: Arbeitszeit oder Bereitschaft?“ | Ansehen (Nahansicht, Gag). |
@@ -169,7 +176,7 @@ Eine rohe Felshalle mit Laufstegen und Scheinwerfern im Dunst; an der linken Sei
 - Tor zum Werkstor (in der Klinkerwand), davor eine Drehplatte im Gleis.
 - **Dahlbusch-Bombe und Lehrring:** Die Bombe liegt von Anfang an fertig auf zwei Böcken vor der
   Klinkerwand, der rote Lehrring hängt daneben an einem Haken. So sieht der Spieler früh, worauf alles hinausläuft (Kowalke: „Die
-  Bombe ist fertig. Fehlt nur das Loch.“).
+  Bombe ist fertig. Jetzt fehlt uns nur noch das Loch.“).
 - **Schneidrad:** hinten im Tunnel, 9 m hoch, mit Rollenmeißeln. Man kommt bis davor. Kowalke: Damit wurde die
   Scheibenhalle gegraben.
 - **Bohrkernkisten** auf einem Tisch neben dem Tor (Nahansicht): In der Rinne ab 40 m bricht der Kern grau ab.
@@ -187,7 +194,7 @@ Ist die Bohrung durch, ist das Gestänge gezogen, und die Bombe hängt am Seil d
 | Rettungsbohranlage | Ansehen: „Sie steht. Laut Steuerpult bei 41 Metern.“ Läuft später (Leuchte grün); ist durch, sobald Martin den Ort einmal verlassen hat. |
 | Bohrkernkisten | Ansehen: Der Kern endet bei 41 m in grauem Bruch. Bohrkernbrocken nehmen (beliebig oft). |
 | Spültank | Ansehen: grauer Schlamm, dick wie Pudding. Läuft die Bohrung: dünne braune Brühe. |
-| Leere Säcke am Spültank | Ansehen: „Spülungszusatz KCl – Toninhibitor“. Kowalke dazu: „Ist alle. Kommt in KW 47.“ |
+| Leere Säcke am Spültank | Ansehen: „Spülungszusatz KCl – Toninhibitor“. Kowalke dazu: „Der ist uns ausgegangen. Die nächste Lieferung kommt in KW 47.“ |
 | Versorgungsbohrung mit Winde und Kapsel | Materialschein in die Kapsel legen, Winde benutzen (hinunter, herauf). Schlauch: „Den bringe ich selbst.“ |
 | Grubentelefon | Mit Brenner reden. |
 | Lehrring an der Wand (38,5 cm) | Benutzen, wenn die Bohrung durch ist: Martin passt hindurch (Schwarzblende mit Geräusch), Kowalke nicht. |
@@ -223,8 +230,8 @@ Mirkos Bein, zwischen Sohle und Bogen. Im Spiel drehen sich Bohrarm und Bogen al
 | Bohrwagen, Wartungsklappe (Nahansicht) | Gerissener Schlauch: Hydraulikschlauch benutzen: getauscht (Steckkupplungen, ohne Werkzeug). Tank: Glykol-Kanister benutzen: Schauglas halb voll. Eimer mit Tropfwasser benutzen: halb voll. Beides in beliebiger Reihenfolge: voll. |
 | Eimer unter der Tropfstelle | Eimer mit Tropfwasser nehmen. |
 | Handpumpe | Ohne neuen Schlauch: „Dann pumpe ich alles auf die Sohle.“ Tank nicht voll: „Die Pumpe zieht Luft.“ Sonst: hebt eine Stufe. Zweimal hintereinander ohne Unterbauen: Martin bricht ab („Wenn der Schlauch noch einmal reißt, liegt alles wieder auf seinem Bein.“). |
-| Stapel Kanthölzer | Kantholz nehmen (drei Stück). |
-| Stahlbogen | Kantholz benutzen: unterbaut (nur nach einer Stufe Heben). Nach der dritten Stufe und dem dritten Kantholz zieht Brenner Mirko heraus. |
+| Stapel Kanthölzer | Kantholz nehmen (zwei Stück). |
+| Stahlbogen | Kantholz benutzen: unterbaut (nur nach einer Stufe Heben). Nach dem ersten ist das Bein locker, aber der Stiefel passt noch nicht unter dem Träger durch. Nach dem zweiten zählt Brenner bis drei, und Mirko schiebt sich selbst rückwärts heraus (Szene). |
 | Zünderdrähte in der Firste | Ansehen, dann Zünderdraht mit Stufenschild nehmen. Brenner: „In der Firste hat keiner was zu bohren.“ (Hinweis 2) |
 | Dahlbusch-Bombe | Erst wenn Mirko frei ist: Mirko fährt aus, dann Martin, Brenner zuletzt. |
 
@@ -275,7 +282,7 @@ mit weißem Helm und Warnjacke und ein Ledersofa. Brenner sitzt ohne Helm im fri
 17. Lehrring benutzen → Dahlbusch-Bombe benutzen → Kammer
 18. Wartungsklappe des Bohrwagens: Hydraulikschlauch + gerissener Schlauch
 19. Glykol-Kanister + Tank, Eimer mit Tropfwasser + Tank (beliebige Reihenfolge; erst dann ist der Tank voll)
-20. Handpumpe, Kantholz + Stahlbogen, dreimal im Wechsel → Mirko frei
+20. Handpumpe, Kantholz + Stahlbogen, zweimal im Wechsel → Mirko frei
 21. Zünderdraht mit Stufenschild nehmen
 22. Ausfahren
 
@@ -301,7 +308,7 @@ B und C sind in beliebiger Reihenfolge lösbar, A ist unabhängig vom Rest.
 | Materialschein (leer, unterschrieben) | Siebert | Hydraulikschlauch | im Ort |
 | Hydraulikschlauch | Kowalke | Bohrwagen | im Ort |
 | Eimer mit Tropfwasser | Kammer | Tank des Bohrwagens | im Ort |
-| Kantholz (drei Stück) | Kammer | Stahlbogen unterbauen | im Ort |
+| Kantholz (zwei Stück) | Kammer | Stahlbogen unterbauen | im Ort |
 | Zünderdraht mit Stufenschild | Kammer | Sprengstoffbuch; Area 52, Anhörung | Area 52 |
 | Bürgschaft von Brenner | Brenner | Area 52, Anhörung | Area 52 |
 | Unfallanzeige | Siebert | Area 52, Anhörung | Area 52 |

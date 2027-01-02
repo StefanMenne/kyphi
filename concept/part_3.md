@@ -937,7 +937,7 @@ ein Brennpunkt mitten in der Herde genügt, um die Kettenreaktion in Minuten sta
 | Das graue Haar (Teil 1) | Hollmanns. Mit Absicht unter das Band geklebt. |
 | Die ältere Stimme (Teil 1, Area 52) | Der Älteste, Albrecht Sander. |
 | Stimme 1 und 2 vom Band | Kastner und Tilda. |
-| Der Sprechgesang | Das Kyphi-Rezept von Edfu. |
+| Das Gebet auf der Aufnahme (Teil 1) | Das Kyphi-Rezept von Edfu. Zu hören ist „Bit, irep, wenesch, uan“: Honig, Wein, Rosinen, Wacholder. |
 | Was aus Hollmann wurde | Er lebt als „Archivar“ unter der Insel. |
 | Was die Sekte über Martin weiß | Der Älteste alles, das Kollegium nichts. |
 | Wer 666 vorher war | Tilda. Hollmann hat ihr die Karte gestohlen. |

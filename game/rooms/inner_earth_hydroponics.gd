@@ -598,8 +598,7 @@ func use_door() -> void:
 	if STATION.weather_alarm():
 		await say("Gesperrt. Über der Tür blinkt es rot.")
 		return
-	if not Game.flag("hydroponics_door_unlocked"):
-		await Game.main.flush_gesture()
+	if not Game.flag("hydroponics_door_unlocked"):      # der Griff zum Knauf ist der, mit dem er sie gleich öffnet (go)
 		Game.set_flag("hydroponics_door_unlocked")
 		await say("Ein Dreh am Knauf. Offen.")
 	await go("inner_earth_station", "door")

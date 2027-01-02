@@ -724,7 +724,7 @@ func abc_gmbh() -> void:
 	main.room.leave_close_up()
 	in_room("abc_chamber")
 	await act("beam", "", "look")
-	for i in 3:
+	for i in 2:
 		await act("timbers")
 		await act("pump")
 		await act("pump")
@@ -804,8 +804,8 @@ func area_52() -> void:
 	await act("keys")
 	check(Game.has("key_room_6"), "Schlüssel Zimmer 6")
 	await act("voss")
-	for i in 3:
-		await act("candidate_m")
+	Game.choice_script = ["Warum", "Worauf", "Viel"]
+	await act("candidate_m")
 	check(Game.flag("detector_hint"), "Anwärter: Sitz im Kollegium und Melder")
 	await act("room_door")
 	in_room("area_52_room_6")

@@ -49,6 +49,8 @@ var _home := 0.0
 var _want := 0.0
 ## geht gerade (walk)
 var walking := false
+## rutscht gerade (scoot)
+var scooting := false
 ## steht auf, setzt sich oder geht: _process() wählt keine Animation
 var _acting := false
 var _shape: FigureShape
@@ -200,7 +202,7 @@ func _process(dt: float) -> void:
 			_anim.play(a, 0.4)
 	if _mouth:
 		_mouth.update(dt, talking)
-	if _hold and _hold.active:
+	if _hold and _hold.active and resting == "":
 		_update_hold(dt)
 
 
@@ -224,6 +226,20 @@ func _blend(arm: ArmPose, on: bool, time: float) -> void:
 		await create_tween().tween_property(arm, "influence", 1.0 if on else 0.0, time).finished
 	arm.influence = 1.0
 	arm.active = on
+
+
+## Am Boden sitzend rückwärts rutschen: dist (m) in pushes Schüben. Die Haltung hat bei Sekunde 1 Hände und einen Fuß um push (m) weiter
+## vorn am Körper: Sie bleiben beim Schub am Platz und rücken danach nach.
+func scoot(pushes: int, push: float) -> void:
+	scooting = true
+	for i in pushes:
+		var back := position - global_basis.z.normalized() * push
+		var t := create_tween().set_trans(Tween.TRANS_SINE)
+		t.tween_property(self, "position", back, 0.55)
+		t.parallel().tween_property(_hold, "time", 1.0, 0.55)
+		t.tween_property(_hold, "time", 0.0, 0.35).set_delay(0.1)
+		await t.finished
+	scooting = false
 
 
 ## 0 Ruhe, 1 ganz angehoben

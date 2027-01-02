@@ -310,7 +310,7 @@ func take_contents() -> void:
 func talk_cook() -> void:
 	cook.turn_to(Game.main.player.position)
 	await say("Was gibt es heute?")
-	await say_cook("Steht an der Tafel. Lesen kann jeder.")
+	await say_cook("Das steht an der Tafel. Lesen wirst du ja wohl können.")
 	while true:
 		var opts := ["Was ist mit dem Lift?", "Darf ich mir etwas Öl leihen?", "Zieht die Haube gut?", "Prüfen Sie jede Karte?",
 			"Wann haben Sie Feierabend?", "Auf Wiedersehen."]

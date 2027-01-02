@@ -375,8 +375,8 @@ func use_item(hid: String, item: String) -> void:
 
 
 func use_grille() -> void:
-	await Game.main.flush_gesture()
 	if not Game.flag("station_grille_open"):
+		await Game.main.flush_gesture()
 		Game.set_flag("station_grille_open")
 		refresh()
 		await say("Zwei Flügelmuttern. Fester angezogen als nötig, aber es geht.")

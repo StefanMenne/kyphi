@@ -182,34 +182,42 @@ func talk_voss() -> void:
 		await Game.say("voss", "Sie tauchen auf, wo etwas kaputtgeht.")
 		await say("Oder wo etwas wieder ganz wird.")
 		await Game.say("voss", "Das klären wir morgen. Im Licht. Dr. Voss, Revision.")
-		return
-	var opts := ["Was werfen Sie mir vor?", "Was passiert bei der Anhörung?", "Auf Wiedersehen."]
-	var c: String = opts[await Game.choose(opts)]
-	await say(c)
-	match c:
-		"Was werfen Sie mir vor?":
-			await Game.say("voss", "Steht auf der Vorladung. Der Absturz von 412 und Stollen 7. Lesen Sie, dann reden wir.")
-		"Was passiert bei der Anhörung?":
-			await Game.say("voss", "Sie legen die Hand auf den Stein und sagen die Wahrheit. Das Licht erledigt den Rest.")
-		_:
-			await Game.say("voss", "Bis morgen, 666. Schlafen Sie gut.")
+	while true:
+		var opts := ["Was werfen Sie mir vor?", "Was passiert bei der Anhörung?", "Auf Wiedersehen."]
+		var c: String = opts[await Game.choose(opts)]
+		await say(c)
+		match c:
+			"Was werfen Sie mir vor?":
+				await Game.say("voss", "Das steht auf der Vorladung. Es geht um den Absturz von 412 und um Stollen 7. Lesen Sie, dann reden wir.")
+			"Was passiert bei der Anhörung?":
+				await Game.say("voss", "Sie legen die Hand auf den Stein und sagen die Wahrheit. Das Licht erledigt den Rest.")
+			_:
+				await Game.say("voss", "Bis morgen, 666. Schlafen Sie gut.")
+				return
 
 
-## Erst die Begrüßung, dann der freie Sitz im Kollegium (Voss' Motiv) und der Melder, danach die Regeln
+## Der freie Sitz im Kollegium (Voss' Motiv) und der Melder, die Regeln
 func talk_candidate_m() -> void:
-	await say("Guten Tag.")
 	if not Game.flag("cand_m_met"):
 		Game.set_flag("cand_m_met")
+		await say("Guten Tag.")
 		await Game.say("candidate_m", "Sie sind 666? Der mit der Vorladung? Ich kenne Sie nicht.")
 		await Game.say("candidate_m", "Ich warte seit Tagen auf die Prüfung zum schwarzen Grad. Die nimmt die Revision ab. Und die hat gerade anderes zu tun.")
-		return
-	if Game.flag("detector_hint"):
-		await Game.say("candidate_m", "Regel drei kennt jeder. Durchgefallen wird an Regel vier.")
-		await Game.say("candidate_m", "Wer anklagt und nichts in der Hand hat, geht ohne Karte nach Hause.")
-		return
-	await Game.say("candidate_m", "Im Kollegium ist seit einem halben Jahr ein Sitz frei. Er geht an den, der einen großen Fall löst.")
-	await Game.say("candidate_m", "Raten Sie, wer seit einem halben Jahr keinen kleinen mehr anfasst.")
-	await Game.say("candidate_m", "Nicht so laut. Der Melder.")
-	await Game.say("candidate_m", "Ich sage ja nichts. Ich sage nur, dass sie noch nie einen Fall verloren hat.")
-	Game.set_flag("detector_hint")
-	await say("Der Melder. Im Gästehaus haben die Wände offenbar Ohren.")
+	while true:
+		var opts := ["Warum hat die Revision gerade anderes zu tun?", "Worauf kommt es bei der Prüfung an?", "Viel Glück."]
+		var c: String = opts[await Game.choose(opts)]
+		await say(c)
+		match c:
+			"Warum hat die Revision gerade anderes zu tun?":
+				await Game.say("candidate_m", "Im Kollegium ist seit einem halben Jahr ein Sitz frei. Er geht an den, der einen großen Fall löst.")
+				await Game.say("candidate_m", "Raten Sie, wer seit einem halben Jahr keinen kleinen mehr anfasst.")
+				await Game.say("candidate_m", "Nicht so laut. Der Melder.")
+				await Game.say("candidate_m", "Ich sage ja nichts. Ich sage nur, dass sie noch nie einen Fall verloren hat.")
+				if not Game.flag("detector_hint"):
+					Game.set_flag("detector_hint")
+					await say("Der Melder. Im Gästehaus haben die Wände offenbar Ohren.")
+			"Worauf kommt es bei der Prüfung an?":
+				await Game.say("candidate_m", "Regel drei kennt jeder. Durchgefallen wird an Regel vier.")
+				await Game.say("candidate_m", "Wer anklagt und nichts in der Hand hat, geht ohne Karte nach Hause.")
+			_:
+				return

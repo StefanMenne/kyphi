@@ -80,7 +80,8 @@ Jungen zeigt.
 **Malin, Schichtleiterin im Leitstand** (schwarz). Jung, stolz auf ihre Arbeit, rechnet Bahnen und fragt nicht,
 wofür. Nennt die Satelliten „die Herde“.
 
-**Der Posten** am Bahnhof. Sieht den ganzen Tag schwarze Karten und sonst nichts.
+**Der Posten** am Bahnhof. Sieht den ganzen Tag schwarze Karten und sonst nichts. Spricht
+absichtlich im Telegrammstil („Schwarz. Weiter.“).
 
 **Die Stimme.** Das Kollegium sitzt unten und ist im Saal nur über ein Sprechgitter zu hören. Eine ruhige, ältere
 Stimme: dieselbe, die auf Martins Aufnahme aus Teil 1 von Hollmanns Kiste spricht (Sprecher `elder`). Durch das
@@ -332,7 +333,7 @@ Lichtplan.
 
 > Martin: „Kessler-Ereignis?“  
 > Malin: „Zwei Satelliten stoßen zusammen, die Trümmer treffen die nächsten, und immer so weiter. Am Ende ist der
-> Himmel zu. Heißt nach irgendeinem Kessler.“  
+> Himmel zu. Das ist nach irgendeinem Kessler benannt.“  
 > Martin: „Nie gehört.“
 
 Die Tafel ist das Gegenstück zu „Unfallfrei seit 4.012 Tagen“ am Werkstor der ABC GmbH.

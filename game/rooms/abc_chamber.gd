@@ -7,7 +7,8 @@ extends Room3D
 ##
 ## Heben: Jeder Hub der Handpumpe dreht Bohrarm (tool_boom) und Träger (tool_beam) eine Stufe weiter um ihre Gelenke
 ## (lift_level); unterbaut wird mit je einem Kantholz (cribbed). Zweimal heben ohne zu unterbauen lässt Martin
-## nicht zu. Nach der dritten Stufe und dem dritten Kantholz zieht Brenner Mirko heraus (mirko_free).
+## nicht zu. Nach der ersten Stufe ist das Bein locker, aber der Stiefel passt noch nicht unter dem Träger durch; nach der
+## zweiten und dem zweiten Kantholz schiebt Mirko sich selbst heraus (mirko_free).
 
 const BRENNER := "res://assets/characters/brenner3d/brenner.glb"
 const MIRKO := "res://assets/characters/mirko3d/mirko.glb"
@@ -22,14 +23,21 @@ const WAGON := AABB(Vector3(0.4, 0.0, 1.3), Vector3(2.95, 2.1, 1.55))
 ## Drehung je Stufe (Grad), gerechnet in scene.py (lifts)
 const BEAM_STEP := 2.78
 const BOOM_STEP := 1.476
-const STEPS := 3
+const STEPS := 2
 const LEVER_DOWN := 0.75             # rad
 const STROKES := 3
 const PUMP_TIME := 4.5               # s
 const BRENNER_AT := Vector3(-2.71, 0, 2.92)
 const MIRKO_AT := Vector3(5.03, 0, 3.66)
+## Haltung „Trapped“ (kyphi-3d/mirko/rig_mirko.py): so viel höher liegt sie auf, und so weit (m) rückt jeder Schub
+const MIRKO_LIFT := 0.04
+const MIRKO_PUSH := 0.20
+const MIRKO_PUSHES := 3
+## Drehung der eingebauten Kanthölzer: fast gleichlaufend mit dem Bein, sonst schneidet ihre Ecke hinein
+const CRIB_YAW: Array[float] = [-2.0, 3.0]
 ## nach der Befreiung: beim Lager
 const MIRKO_FREE_AT := Vector3(-1.95, 0, 2.62)
+const RESCUE_VIEW := [Vector3(4.6, 1.15, 6.4), Vector3(4.85, 0.45, 3.7)]
 const PANEL_VIEW := [Vector3(1.10, 1.06, 3.80), Vector3(1.10, 1.03, 2.80)]      # Kamera, Blickpunkt
 const PANEL_PARTS: Array[String] = ["tank", "hose", "couplings"]
 const DRIP_FROM := Vector3(-0.95, 4.35, 2.55)
@@ -102,7 +110,7 @@ func build() -> void:
 	hotspot("beam", "Stahlträger")
 	hotspot("rubble_right", "Bruch")
 	set_verbs({"brenner": "talk", "mirko": "talk", "phone": "talk", "bucket_water": "take", "timbers": "take", "bomb": "go", "rig_panel": "go"})
-	add_parts("timbers", ["tool_timber_1", "tool_timber_2", "tool_timber_3"])
+	add_parts("timbers", ["tool_timber_1", "tool_timber_2"])
 	add_parts("wires", ["tool_wire"])
 	add_parts("rig_panel", ["rig_door"])
 	add_parts("pump", ["tool_pump_lever"])
@@ -122,6 +130,10 @@ func refresh() -> void:
 	for i in STEPS:
 		show_part("tool_timber_%d" % (i + 1), i < STEPS - n)
 		show_part("tool_crib_%d" % (i + 1), i < cribbed())
+		for node in _with_mirror("tool_crib_%d" % (i + 1)):
+			node.rotation.y = deg_to_rad(CRIB_YAW[i])
+	for part in ["tool_timber_3", "tool_crib_3"]:      # im Modell noch da, gebraucht werden nur zwei
+		show_part(part, false)
 	show_thing("bucket_water", not Game.flag("took_bucket_water"))
 	show_part("tool_wire", not Game.flag("took_detonator_wire"))
 	show_part("tool_hose", not Game.flag("hose_replaced"))
@@ -132,13 +144,15 @@ func refresh() -> void:
 	_pose(level())
 	for npc: Npc3D in [brenner, mirko]:
 		npc.visible = not Abc.rescued()
-	mirko.set_holding(not Game.flag("mirko_free"))      # Animation „Trapped“: ein Bein unter dem Träger
+	mirko.set_holding(true)      # Animation „Trapped“: das verletzte Bein gestreckt, Hände und Füße auf dem Boden
 	if Game.flag("mirko_free"):
 		mirko.place(MIRKO_FREE_AT, 12.0)
 		_things["mirko"]["center"] = MIRKO_FREE_AT + Vector3(0, 0.7, 0)
 		find_hotspot("mirko")["walk"] = Vector3(-1.7, 0, 3.9)
 	else:
+		mirko.place(MIRKO_AT, 90.0)
 		_things["mirko"]["center"] = MIRKO_AT + Vector3(0, 0.7, 0)
+	mirko.position.y = MIRKO_LIFT
 
 
 ## Bohrarm und Träger in Stufe k (auch Zwischenwerte beim Anheben)
@@ -236,15 +250,13 @@ func look(hid: String) -> void:
 		"bucket_water":
 			await say("Ein Eimer unter der Tropfstelle, halb voll mit klarem Wasser.")
 		"pipe":
-			await say("Das Rohr der Versorgungsbohrung. Darüber kommen Wasser und Brote. Und Materialscheine.")
+			await say("Das Rohr der Versorgungsbohrung. Darüber kommen Wasser und Essen. Und Materialscheine.")
 		"phone":
 			await say("Das Grubentelefon. Am anderen Ende sitzt Kowalke.")
 		"timbers":
-			match 3 - int(Game.value("timbers_taken", 0)):
-				3:
-					await say("Kanthölzer, drei Stück. Zum Unterbauen.")
+			match STEPS - int(Game.value("timbers_taken", 0)):
 				2:
-					await say("Noch zwei Kanthölzer.")
+					await say("Zwei Kanthölzer. Damit kann ich den Träger abstützen.")
 				1:
 					await say("Das letzte Kantholz.")
 				_:
@@ -277,7 +289,7 @@ func look(hid: String) -> void:
 			await say("Der Bohrarm. Darauf liegt der Stahlträger.")
 		"beam":
 			if Game.flag("mirko_free"):
-				await say("Der Träger liegt jetzt auf drei Kanthölzern. Darunter ist niemand mehr.")
+				await say("Der Träger liegt jetzt auf zwei Kanthölzern. Darunter ist niemand mehr.")
 			else:
 				await say("Ein Stahlträger aus dem Ausbau. Ein Ende im Bruch, das andere auf dem Bohrarm. Darunter Mirkos Bein.")
 				if level() > cribbed():
@@ -348,9 +360,9 @@ func use_item(hid: String, item: String) -> void:
 		["brenner", "hydraulic_hose"]:
 			await Game.say("brenner", "Mit einem Arm kriege ich die Kupplungen nicht zusammen. Die Klappe ist am Bohrwagen. Machen Sie das.")
 		["brenner", "glycol_canister"]:
-			await Game.say("brenner", "Glykol. Gut. HFC ist zur Hälfte Wasser, das wissen Sie?")
+			await Game.say("brenner", "Glykol, sehr gut. Sie wissen, dass HFC zur Hälfte aus Wasser besteht?")
 		["brenner", "detonator_wire"]:
-			await Game.say("brenner", "Stufe 0. Momentzünder. Bei uns benutzt die keiner.")
+			await Game.say("brenner", "Stufe 0 ist ein Momentzünder. So etwas benutzt bei uns keiner.")
 		["brenner", "timber"], ["mirko", "timber"]:
 			await say("Das Holz gehört unter den Träger.")
 		["mirko", "bucket_water"]:
@@ -361,7 +373,7 @@ func use_item(hid: String, item: String) -> void:
 
 func take_timber() -> void:
 	var n := int(Game.value("timbers_taken", 0))
-	if n >= 3:
+	if n >= STEPS:
 		await say("Es sind keine mehr da.")
 		return
 	if Game.has("timber"):
@@ -392,11 +404,11 @@ func pump() -> void:
 	if Game.flag("mirko_free"):
 		await say("Mirko ist frei. Das Heben ist vorbei.")
 		return
+	if cribbed() >= STEPS:      # Spielstand aus der Zeit mit drei Kanthölzern
+		await free_mirko()
+		return
 	if level() > cribbed():
 		await say("Wenn der Schlauch noch einmal reißt, liegt alles wieder auf seinem Bein. Erst unterbauen.")
-		return
-	if level() >= STEPS:
-		await say("Höher geht der Arm nicht.")
 		return
 	await Game.main.flush_gesture()
 	var from := level()
@@ -503,16 +515,33 @@ func crib() -> void:
 	if cribbed() < STEPS:
 		await narrate("[Martin schiebt das Kantholz neben Mirkos Bein unter den Träger.]")
 		await say("Unterbaut. Hält.")
+		await Game.say("mirko", "Das Bein ist locker! Aber mit dem Stiefel komme ich noch nicht unter dem Träger durch.")
+		await Game.say("brenner", "Dann pumpen Sie noch einmal. Ein Stück fehlt noch.")
 		return
-	await narrate("[Das dritte Kantholz. Zwischen Träger und Sohle ist jetzt eine Handbreit Luft.]")
-	await Game.say("brenner", "Jetzt! Mirko, auf drei. Eins, zwei …")
+	await narrate("[Martin schiebt das zweite Kantholz auf das erste. Der Träger liegt auf.]")
+	await free_mirko()
+
+
+## Mirko schiebt sich rückwärts unter dem Träger heraus, danach sitzt er beim Lager
+func free_mirko() -> void:
+	if not Game.fast:
+		enter_close_up(Transform3D(Basis.IDENTITY, RESCUE_VIEW[0]).looking_at(RESCUE_VIEW[1]))
+		_back.hide()      # Szene, kein Zurück
+	await Game.say("brenner", "Der Träger hält. Mirko, du musst dich selbst herausschieben. Auf drei! Eins, zwei …")
+	if not Game.fast:
+		mirko.scoot(MIRKO_PUSHES, MIRKO_PUSH)
 	await Game.say("mirko", "Drei! Aaah!")
-	await narrate("[Brenner packt Mirko mit dem gesunden Arm unter der Schulter und zieht ihn unter dem Träger hervor.]")
+	while mirko.scooting:
+		await get_tree().process_frame
+	await Game.wait(0.5)
 	await Game.main.ui.fade_out(0.5)
+	if in_close_up():
+		leave_close_up()
 	Game.set_flag("mirko_free")
 	refresh()
-	Game.main.player.position = Vector3(-1.0, 0, 4.3)
+	Game.main.player.position = Vector3(-0.3, 0, 3.9)
 	Game.main.player.face(MIRKO_FREE_AT, true)
+	camera.view(8.0, 8.0, 3.2)
 	camera.snap()
 	await Game.wait(0.6)
 	await Game.main.ui.fade_in(0.5)
@@ -555,31 +584,32 @@ func talk_brenner() -> void:
 			"Gleich geht es weiter.":
 				return
 			"Was ist passiert?":
-				await Game.say("brenner", "Erster Bruch, Mirko dahinter. Ich bin rein, ihn holen. Dann kam der zweite Bruch, genau über uns.")
+				await Game.say("brenner", "Nach dem ersten Bruch saß Mirko dahinter fest. Ich bin hineingegangen, um ihn zu holen. Dann kam der zweite Bruch, genau über uns.")
 				await Game.say("brenner", "Der Träger hat Mirko erwischt. Ich wollte ihn mit dem Bohrarm anheben, da ist der Schlauch geplatzt.")
 				await Game.say("brenner", "Zwei Brüche an einem Tag. In dreißig Jahren habe ich so etwas nicht gesehen.")
 			"Können Sie den Schlauch tauschen?":
 				await Game.say("brenner", "Mit einem Arm? Die Kupplungen gehen schwer. Machen Sie das, Sie haben zwei.")
 			"Was sind das für Drähte in der Firste?":
-				await Game.say("brenner", "Zünderdrähte. Die gehören da nicht hin. Gesprengt wird an der Ortsbrust, nicht in der Firste.")
+				await Game.say("brenner", "Das sind Zünderdrähte, und die gehören da nicht hin. Gesprengt wird an der Ortsbrust, nicht in der Firste.")
 				await Game.say("brenner", "Das war kein Bruch, Kessler. Das hat jemand gemacht.")
 			"Wofür steht eigentlich ABC?":
-				await Game.say("brenner", "Das weiß nicht mal Siebert. Und Siebert weiß alles.")
+				await Game.say("brenner", "Das weiß höchstens noch Siebert. Der weiß alles.")
 
 
 func talk_mirko() -> void:
 	if Game.flag("mirko_free"):
 		await Game.say("mirko", "Ich geb dir ein Bier aus. Wenn es hier unten je wieder Bier gibt.")
 		return
-	var c := await Game.choose(["Wie geht es dem Bein?", "Halten Sie durch.", "Wofür steht eigentlich ABC?"])
-	match c:
-		0:
-			await say("Wie geht es dem Bein?")
-			await Game.say("mirko", "Spüre ich nicht mehr. Ist das gut?")
-			await Game.say("brenner", "Ja, Mirko. Das ist gut.")
-		1:
-			await say("Halten Sie durch.")
-			await Game.say("mirko", "Wohin sollte ich auch gehen?")
-		2:
-			await say("Wofür steht eigentlich ABC?")
-			await Game.say("mirko", "Ausbau, Bohren, Chaos. Sagt Kowalke immer.")
+	while true:
+		var opts := ["Wie geht es dem Bein?", "Wofür steht eigentlich ABC?", "Halten Sie durch."]
+		var c: String = opts[await Game.choose(opts)]
+		await say(c)
+		match c:
+			"Wie geht es dem Bein?":
+				await Game.say("mirko", "Spüre ich nicht mehr. Ist das gut?")
+				await Game.say("brenner", "Ja, Mirko. Das ist gut.")
+			"Wofür steht eigentlich ABC?":
+				await Game.say("mirko", "Ausbau, Bohren, Chaos. Sagt Kowalke immer.")
+			"Halten Sie durch.":
+				await Game.say("mirko", "Wohin sollte ich auch gehen?")
+				return

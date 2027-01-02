@@ -178,7 +178,7 @@ func look(hid: String) -> void:
 			else:
 				await say("Eine Dahlbusch-Bombe. Eine Rettungskapsel für einen Menschen, schmal wie ein Ofenrohr. Lengede, 1963.")
 				if Abc.kowalke_in_hall():
-					await Game.say("kowalke", "Die Bombe ist fertig. Fehlt nur das Loch.")
+					await Game.say("kowalke", "Die Bombe ist fertig. Jetzt fehlt uns nur noch das Loch.")
 		"cutter":
 			await say("Das Schneidrad einer Tunnelbohrmaschine, neun Meter. Damit bohren die hier ihre Tunnel für die Sekte.")
 			if Abc.kowalke_in_hall():
@@ -206,13 +206,13 @@ func look(hid: String) -> void:
 			Game.set_flag("sacks_seen")
 			await say("Leere Säcke: „Spülungszusatz KCl – Toninhibitor“. Kaliumchlorid. Alle leer.")
 			if Abc.kowalke_in_hall():
-				await Game.say("kowalke", "Ist alle. Kommt in KW 47.")
+				await Game.say("kowalke", "Der ist uns ausgegangen. Die nächste Lieferung kommt in KW 47.")
 		"supply":
 			await say("Die Versorgungsbohrung. Ein Rohr, so dick wie ein Arm, darüber ein Dreibein mit Winde.")
 			if Game.flag("supply_down"):
 				await say("Die Kapsel ist unten.")
 			else:
-				await say("Daran hängt eine kleine Kapsel für Wasser und Brote.")
+				await say("Am Seil hängt eine kleine Kapsel. Damit kommen Wasser und Essen nach unten.")
 		"phone":
 			await say("Das Grubentelefon. Das Kabel läuft ins Rohr, bis hinunter.")
 		"kowalke":
@@ -266,7 +266,7 @@ func use_item(hid: String, item: String) -> void:
 		["supply", "hydraulic_hose"]:
 			await say("Der Schlauch passt durch das Rohr. Aber unten kann ihn keiner einbauen. Den bringe ich selbst.")
 		["supply", _]:
-			await say("Die Kapsel ist für Wasser und Brote. Und dafür ist sie schon zu klein.")
+			await say("Die Kapsel ist für Wasser und Essen. Und selbst dafür ist sie fast zu klein.")
 		["tank", "cup"]:
 			await say("Den Schlamm will ich nicht im Becher.")
 		["tank", _] when item.begins_with("cup"):
@@ -330,7 +330,6 @@ func call_brenner() -> void:
 		await Game.say("brenner", "Dabei ist der Hydraulikschlauch gerissen. Die ganze Flüssigkeit ist ausgelaufen, und der Arm ist wieder abgesackt.")
 		await Game.say("brenner", "Ich habe nur einen Arm. Wir brauchen einen neuen Schlauch, Hydraulikflüssigkeit und jemanden, der hier runterkommt.")
 		Game.set_flag("need_hose")
-		return
 	while true:
 		var opts := []
 		if Game.flag("slip_in_capsule") and Game.flag("supply_down") and not Game.flag("slip_signed"):
@@ -347,16 +346,17 @@ func call_brenner() -> void:
 				await Game.say("brenner", "Was sollen wir sonst tun.")
 				return
 			"In der Kapsel liegt ein Materialschein.":
-				await Game.say("brenner", "Ein Materialschein. Für meinen eigenen Schlauch, in meinem eigenen Betrieb.")
+				await Game.say("brenner", "Ich brauche einen Materialschein für meinen eigenen Schlauch, in meinem eigenen Betrieb.")
 				await narrate("[Rascheln. Ein Stempel knallt auf Papier.]")
-				await Game.say("brenner", "Unterschrieben. Mit links. Ziehen Sie hoch.")
+				await Game.say("brenner", "Ich habe mit links unterschrieben. Sie können die Kapsel hochziehen.")
 				Game.set_flag("slip_signed")
 			"Was brauchen Sie?":
-				await Game.say("brenner", "Einen Hydraulikschlauch, Sechzehner, und Hydraulikflüssigkeit. HFC. Kein Öl, Öl brennt.")
-				await Game.say("brenner", "Und jemanden, der zwei Hände hat. Durch das Rohr hier passt nur ein Butterbrot.")
+				await Game.say("brenner", "Wir brauchen einen Sechzehner Hydraulikschlauch und Hydraulikflüssigkeit, und zwar HFC. Nehmen Sie kein Öl, das brennt.")
+				await Game.say("brenner", "Und wir brauchen jemanden, der zwei Hände hat. Durch das Rohr hier passt nur ein Butterbrot.")
 			"Wie geht es Mirko?":
-				await Game.say("mirko", "Hallo, oben! Mein Bein ist eingeschlafen. Das ist ein gutes Zeichen, sagt der Chef.")
-				await Game.say("brenner", "Er flucht noch. Solange er flucht, ist alles in Ordnung.")
+				await Game.say("brenner", "Fragen Sie ihn selbst. Mirko, da ist einer für dich.")
+				await Game.say("mirko", "Verdammt noch mal, wann holt ihr uns hier endlich raus? Mein Bein spüre ich schon gar nicht mehr!")
+				await Game.say("brenner", "Sie hören es ja, er flucht noch. Solange er flucht, ist alles in Ordnung.")
 			"Die Bohrung läuft wieder!":
 				Game.set_flag("told_brenner_rig")
 				await Game.say("brenner", "Ich höre es. Der ganze Stoß zittert. Das schönste Geräusch seit elf Tagen.")
@@ -372,7 +372,7 @@ func use_bomb() -> void:
 		await say("Erst braucht die Bombe ein Loch.")
 		return
 	if not Game.flag("ring_passed"):
-		await Game.say("kowalke", "Halt! Erst durch den Lehrring. Wenn Sie in 30 Metern stecken bleiben, holt Sie keiner mehr raus.")
+		await Game.say("kowalke", "Halt! Sie müssen erst durch den Lehrring. Wenn Sie in 30 Metern stecken bleiben, holt Sie keiner mehr raus.")
 		return
 	if not (Game.has("hydraulic_hose") and Game.has("glycol_canister")):
 		await Game.say("kowalke", "Ohne Schlauch und Hydraulikflüssigkeit fahren Sie mir nicht runter. Mit leeren Händen nützen Sie da unten keinem.")
@@ -380,7 +380,7 @@ func use_bomb() -> void:
 			await Game.say("kowalke", "HFC ist Wasser mit Glykol. Ohne Glykol brauchen Sie es gar nicht erst zu versuchen.")
 		return
 	await Game.main.flush_gesture()
-	await Game.say("kowalke", "Schlauch, Glykol, Helm. Arme nach oben. Und nicht an den Wänden festhalten.")
+	await Game.say("kowalke", "Schlauch, Glykol und Helm haben Sie. Nehmen Sie die Arme nach oben, und halten Sie sich nicht an den Wänden fest.")
 	await narrate("[Martin zwängt sich in die Bombe. Kowalke schließt die Klappe und geht an die Anlage.]")
 	Game.set_flag("descended")
 	await _sink()

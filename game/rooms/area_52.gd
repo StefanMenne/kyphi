@@ -93,9 +93,9 @@ static func talk_feddersen() -> void:
 			opts.append("Welche Schnecke färbt?")
 		opts.append_array(["Warum heißt das hier 52?", "Bis später."])
 		var c: String = opts[await Game.choose(opts)]
+		await martin(c)
 		if c == "Bis später.":
 			return
-		await martin(c)
 		match c:
 			"Was machen Sie hier?":
 				await fed("Vögel zählen. Vierzig Jahre, jeden Tag, mit Uhrzeit. Steht alles im Buch.")

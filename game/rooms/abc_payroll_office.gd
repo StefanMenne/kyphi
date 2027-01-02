@@ -224,11 +224,11 @@ func use(hid: String) -> void:
 func use_item(hid: String, item: String) -> void:
 	match [hid, item]:
 		["siebert", "material_slip"]:
-			await Game.say("siebert", "Ausgestellt ist er. Fehlt die Unterschrift des Betriebsleiters.")
+			await Game.say("siebert", "Ausgestellt ist er. Es fehlt aber noch die Unterschrift des Betriebsleiters.")
 		["siebert", "material_slip_signed"]:
-			await Game.say("siebert", "Ordnungsgemäß. Den geben Sie Kowalke, nicht mir.")
+			await Game.say("siebert", "Der Schein ist ordnungsgemäß. Geben Sie ihn bitte Kowalke, nicht mir.")
 		["siebert", "id_card"], ["siebert", "id_card_black"]:
-			await Game.say("siebert", "666. Sechsundzwanzig Monate Rückstand. Barzahlung ist auch möglich.")
+			await Game.say("siebert", "Sie sind mit sechsundzwanzig Monatsbeiträgen im Rückstand. Barzahlung ist auch möglich.")
 		["siebert", "cup"], ["pencil_holder", "cup"] when not Game.flag("pencils_in_cup"):
 			await _swap_pencil_holder()
 		["siebert", _], ["pencil_holder", _]:
@@ -248,9 +248,9 @@ func talk_siebert() -> void:
 			opts.append("Was ist mit Brenner und Mirko?")
 		opts.append_array(["Wofür steht eigentlich ABC?", "Auf Wiedersehen."])
 		var c: String = opts[await Game.choose(opts)]
+		await say(c)
 		if c == "Auf Wiedersehen.":
 			return
-		await say(c)
 		match c:
 			"Ich brauche einen Materialschein.":
 				await Game.say("siebert", "Wofür?")
@@ -261,19 +261,23 @@ func talk_siebert() -> void:
 					show_part("tool_slip_tray", false))
 				Game.set_flag("slip_issued")
 				Game.add_item("material_slip")
-				await Game.say("siebert", "Bitte sehr. Unterschrift Betriebsleiter. Vorschrift ist Vorschrift.")
+				await Game.say("siebert", "Bitte sehr. Der Betriebsleiter muss noch unterschreiben. Vorschrift ist Vorschrift.")
 				await say("Der Betriebsleiter liegt 58 Meter unter uns.")
 				await Game.say("siebert", "Dann wird er da unten ja wohl einen Stift haben.")
 			"Herr Brenner sagt, Sie schreiben eine Unfallanzeige.":
 				await Game.main.player.gesture("hip", Game.main.sounds.take)
 				Game.set_flag("report_given")
 				Game.add_item("accident_report")
-				await Game.say("siebert", "Schon geschrieben. Die erste seit 4.012 Tagen. Sie als Retter, Herr Mirko als Zeuge.")
-				await Game.say("siebert", "Ein Durchschlag für Sie. Für die Ablage.")
+				await Game.say("siebert", "Die habe ich schon geschrieben. Es ist die erste seit 4.012 Tagen. Sie stehen als Retter darin und Herr Mirko als Zeuge.")
+				await Game.say("siebert", "Hier ist ein Durchschlag für Ihre Ablage.")
 			"Was ist mit Brenner und Mirko?":
 				await Game.say("siebert", "Offiziell ist das kein Unfall, sondern ein Ereignis. Die Zentrale prüft noch, ob Verschüttetsein Arbeitszeit ist.")
 				await Game.say("siebert", "Bis dahin stempelt Kowalke für die beiden. Damit die Liste stimmt.")
 			"Wofür steht eigentlich ABC?":
-				await Game.say("siebert", "Das steht in der Gründungsurkunde.")
-				await say("Und wo ist die?")
-				await Game.say("siebert", "Im Archiv. Das Archiv war in Stollen 7.")
+				await Game.say("siebert", "Während des Krieges war die Firma ganz offiziell als „Arbeit, Bohren, Chemie und Elektro GmbH“ gemeldet.")
+				await Game.say("siebert", "Das war allen viel zu lang. Deshalb hieß sie immer nur ABC GmbH.")
+				await say("Und wo ist das E für Elektro geblieben?")
+				await Game.say("siebert", "Das hat man eingespart.")
+				await say("Und was macht die Firma heute?")
+				await Game.say("siebert", "Offiziell gar nichts, sie hat später Insolvenz angemeldet. Seither arbeiten wir hier inoffiziell für die Kyphi-Sekte.")
+				await Game.say("siebert", "Von der Firma ist praktisch nur noch der Name übrig. Die Gründungsurkunde lag im Archiv, und das Archiv war in Stollen 7.")

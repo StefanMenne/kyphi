@@ -190,7 +190,7 @@ func use_item(hid: String, item: String) -> void:
 		["malin", "target_beacon"]:
 			await Game.say("malin", "Meine Bake! Was machen Sie mit der? … Na ja. Solange sie heute früh irgendwo steht.")
 		["malin", _]:
-			await Game.say("malin", "Brauch ich nicht. Ich hab die Herde.")
+			await Game.say("malin", "Das brauche ich nicht. Ich habe ja die Herde.")
 		_:
 			await super(hid, item)
 
@@ -206,9 +206,9 @@ func talk_malin() -> void:
 			opts.append("Worauf zielt die Probe?")
 		opts.append("Bis später.")
 		var c: String = opts[await Game.choose(opts)]
+		await say(c)
 		if c == "Bis später.":
 			return
-		await say(c)
 		match c:
 			"Was machen Sie hier?":
 				await Game.say("malin", "Ich rechne Bahnen. Fünfzigtausend Satelliten, jeder mit einem Spiegel. Die Herde.")
@@ -216,7 +216,7 @@ func talk_malin() -> void:
 				await Game.say("malin", "Aber das brauchen wir nie.")
 			"Kessler-Ereignis?":
 				await Game.say("malin", "Zwei Satelliten stoßen zusammen, die Trümmer treffen die nächsten, und immer so weiter. Am Ende ist der Himmel zu.")
-				await Game.say("malin", "Heißt nach irgendeinem Kessler.")
+				await Game.say("malin", "Das ist nach irgendeinem Kessler benannt.")
 				await say("Nie gehört.")
 			"Worauf zielt die Probe?":
 				await Game.say("malin", "Wir zielen nie auf Koordinaten. Immer auf die Bake. Dann kann sich keiner vertippen und eine Stadt treffen.")

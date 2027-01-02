@@ -66,7 +66,7 @@ Saalordnung gelesen hat.
 - Aufstieg im Dunkeln, danach berichtet Martin die erste nicht erfüllte Bedingung:
   1. kein Läufer: Martin steigt gar nicht erst hinauf;
   2. nur 412s Läufer: „Der Läufer greift nicht …“ → in der Werkstatt der ABC GmbH gegen einen neuen tauschen
-     („Neu nur gegen Alt“), der Werkmeister erkennt: Feder angesägt (**Sabotage-Hinweis 1**);
+     („Den alten behalte ich“), der Werkmeister erkennt: Feder angesägt (**Sabotage-Hinweis 1**);
   3. Anzug nicht abgebunden: „Der riesige Anzug ist wie ein Segel.“ → **Gewebeband** mit dem Anzug benutzen
      (Ärmel, Hüfte, Beine), das Band bleibt am Anzug;
   4. Heizung falsch: „Ebene x ist komplett zugefroren.“ (x = unterste falsche Ebene, nur ein Hinweis);

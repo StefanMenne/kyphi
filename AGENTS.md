@@ -53,6 +53,10 @@ Martin ist Restaurator, Mitte 30, gründlich und trocken-ironisch. Seit drei Woc
 ### Sonstiges
 
 - Das Spiel ist deutsch (Texte, Dialoge, Sprachausgabe); Verzeichnisse, Dateinamen und Code sind englisch.
+- Figuren sprechen in ganzen, natürlich klingenden Sätzen. Telegrammstil nur, wenn er im Konzept der Figur ausdrücklich
+  steht oder die Situation ihn verlangt (Ausrufe, Gefahr).
+- Gespräche mit Auswahl: Nach jeder Antwort kommt die Auswahl wieder, auch gleich nach der Begrüßung. Ein Gespräch endet nur,
+  wenn der Spieler sich verabschiedet (letzte Auswahl, Martin spricht sie) oder die Figur sichtbar etwas anderes tut.
 - Jede Konzeptdatei beginnt in Zeile 1 mit einer Überschrift `# Kyphi – <Ort>`; Dokumente, die keinen Ort
   beschreiben, entsprechend `# Kyphi – <Thema>` (`story.md`, `part_3.md`).
 - `AGENTS.md` ist die einzige Instruktionsdatei, `CLAUDE.md` nur ein Symlink darauf — Inhalte immer hier editieren.
