@@ -30,7 +30,8 @@ Saalordnung gelesen hat.
 
 ### Schleuse: hinauskommen
 
-1. **Anzug:** Im Spind hängt nur ein XXL-Anzug. Er bleibt immer im Spind: Martin zieht ihn nur draußen an.
+1. **Anzug:** Im Spind hängt nur ein XXL-Anzug. Er bleibt immer in der Schleuse: Martin zieht ihn am Spind
+   an, bevor er hinausgeht, und hängt ihn beim Hereinkommen zurück (Umziehen bei dunklem Bild).
 2. **Anzugheizung:** Martin benutzt den Akkuschrauber (Teil 1) mit dem Anzug und nimmt den Akku heraus. Er passt
    ins Akkufach, ist aber leer. Laden: Werkstatt der ABC GmbH (gleiches Akkusystem), einstecken, anderswo
    weitermachen, später abholen.

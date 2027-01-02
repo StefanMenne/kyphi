@@ -203,6 +203,11 @@ func gesture(kind: String, at_contact := Callable()) -> void:
 	_anim.play(IDLE, 0.4)
 
 
+## Bricht die Geste ab, wenn niemand hinsieht (Bild dunkel)
+func end_gesture() -> void:
+	_anim.play(IDLE)
+
+
 ## Hand, mit der er bei der Geste zugreift
 func grabbing_hand(kind: String) -> BoneAttachment3D:
 	return hand if kind in ["low", "heavy"] else _left_hand

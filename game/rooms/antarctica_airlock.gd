@@ -1,6 +1,6 @@
 extends Room3D
 ## Antarktis: Schleuse (Teil 2). Im Spind hängt der XXL-Kälteanzug (er bleibt immer hier: Martin zieht ihn
-## nur draußen an). Die Anzugheizung braucht einen geladenen Akku (der aus dem Akkuschrauber ist leer).
+## am Spind an, bevor er hinausgeht, und hängt ihn danach zurück; gewechselt wird bei dunklem Bild). Die Anzugheizung braucht einen geladenen Akku (der aus dem Akkuschrauber ist leer).
 ## Das Außentor ist festgefroren; Salz hilft bei -68 °C nicht, nur die Torheizung, und der fehlt Sicherung F7.
 ## Läuft sie, taut das Eis (Knoten tool_gate_ice) sichtbar ab, sobald Martin hereinkommt.
 ## Im Wartungsschrank steht der Glykol-Kanister (gebraucht erst in Prüfung 3).
@@ -9,6 +9,17 @@ extends Room3D
 const GATE_X := -0.55
 const DOOR_Z := 2.7
 const MELT_TIME := 4.0
+## Inneres des Spinds: Mitte und halbe Breite, Rückwand und Tiefe, unten und oben (m)
+const LOCKER_X := Vector2(1.93, 0.436)
+const LOCKER_Z := Vector2(0.053, 0.77)
+const LOCKER_Y := Vector2(0.103, 2.24)
+const CHANGE_TIME := 1.8          # s dunkel beim Umziehen
+
+signal _arrived
+
+## Martin trägt den Anzug, der Spind ist leer
+var _suit_on := false
+var _lining := Node3D.new()
 
 
 func build() -> void:
@@ -43,19 +54,65 @@ func build() -> void:
 	for hid in ["cabinet", "raincoat", "suit"]:
 		add_niche(hid)
 	set_verbs({"platform_door": "go", "gate": "go"})
+	_line_locker()
 
 
 func refresh() -> void:
 	show_thing("glycol_canister", not Game.flag("took_glycol_canister"))
-	show_part("tool_suit_tape", Game.flag("suit_taped"))
+	show_thing("suit", not _suit_on)
+	_lining.visible = _suit_on
+	show_part("tool_suit_tape", Game.flag("suit_taped") and not _suit_on)
 	show_part("tool_gate_ice", not Game.flag("gate_thawed"))
+
+
+## Auskleidung des leeren Spinds: In seine Wände ist der Schatten des Anzugs eingebrannt, sie deckt ihn zu. Der Verlauf
+## ahmt die Lampe oben im Spind nach.
+func _line_locker() -> void:
+	add_child(_lining)
+	var tall := LOCKER_Y.y - LOCKER_Y.x
+	var deep := LOCKER_Z.y - LOCKER_Z.x
+	var y := (LOCKER_Y.x + LOCKER_Y.y) / 2.0
+	var z := (LOCKER_Z.x + LOCKER_Z.y) / 2.0
+	_panel(Vector3(LOCKER_X.x, y, LOCKER_Z.x), Vector3.ZERO, Vector2(2.0 * LOCKER_X.y, tall), Color(0.40, 0.33, 0.26), Color(0.13, 0.11, 0.10))
+	for s in [-1.0, 1.0]:
+		_panel(Vector3(LOCKER_X.x + s * LOCKER_X.y, y, z), Vector3(0, -90.0 * s, 0), Vector2(deep, tall), Color(0.30, 0.24, 0.19), Color(0.09, 0.08, 0.07))
+	_panel(Vector3(LOCKER_X.x, LOCKER_Y.x, z), Vector3(-90, 0, 0), Vector2(2.0 * LOCKER_X.y, deep), Color(0.10, 0.09, 0.08), Color(0.05, 0.05, 0.05))
+
+
+func _panel(at: Vector3, turn: Vector3, panel_size: Vector2, top: Color, bottom: Color) -> void:
+	var g := Gradient.new()
+	g.colors = [top, bottom]
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.width = 8
+	t.fill_to = Vector2(0, 1)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_texture = t
+	var q := QuadMesh.new()
+	q.size = panel_size
+	q.material = m
+	var mi := MeshInstance3D.new()
+	mi.mesh = q
+	mi.position = at
+	mi.rotation_degrees = turn
+	_lining.add_child(mi)
 
 
 func is_active(hid: String) -> bool:
 	return hid != "glycol_canister" or not Game.flag("took_glycol_canister")
 
 
+## Von draußen kommt er im Anzug herein
+func place_player(from: String, pos = null) -> void:
+	super(from, pos)
+	if from == "antarctica_antenna" and pos == null and not Game.fast:
+		_wear(true)
+
+
 func on_enter(_from: String) -> void:
+	if _suit_on:
+		await _change(false)
 	if not Game.flag("airlock_seen"):
 		Game.set_flag("airlock_seen")
 		await say("Die Schleuse nach draußen. Hier ist es schon so kalt, dass mir die Nase zufriert.")
@@ -110,7 +167,9 @@ func use(hid: String) -> void:
 		"glycol_canister":
 			await take("glycol_canister", "Den nehme ich mal mit. Frostschutz kann man immer brauchen.")
 		"suit":
-			if Game.flag("suit_heated"):
+			if _can_go_out():
+				await gate()
+			elif Game.flag("suit_heated"):
 				await say("Den ziehe ich an, wenn ich rausgehe.")
 			else:
 				await say("Ohne Heizung ist der Anzug nur eine dicke Decke. Bei minus 68 reicht das nicht.")
@@ -170,4 +229,61 @@ func gate() -> void:
 	if not Game.flag("suit_heated"):
 		await say("Das Eis ist weg. Aber ohne Heizung im Anzug halte ich da draußen keine fünf Minuten.")
 		return
+	if not Game.fast:
+		await _change(true)
+		await _walk(super.stand(find_hotspot("gate"), false))
+		await Game.main.player.face(_things["gate"]["center"])
 	await go("antarctica_antenna", "gate")
+
+
+func _can_go_out() -> bool:
+	return Game.flag("gate_fuse_in") and Game.flag("suit_heated")
+
+
+## Hinaus geht es über den Spind, gleich an die Stelle, an der er sich umzieht
+func stand(hs: Dictionary, with_item: bool) -> Vector3:
+	if hs["id"] in ["gate", "suit"] and not with_item and _can_go_out():
+		var at: Vector3 = find_hotspot("suit")["walk"]
+		_facing[hs["id"]] = _things["suit"]["center"] - at
+		return at
+	return super(hs, with_item)
+
+
+## Am Spind in den Anzug oder heraus; ein Klick überspringt Weg und Pause
+func _change(on: bool) -> void:
+	var player: Martin3D = Game.main.player
+	Game.main.pending_gesture = ""
+	await _walk(find_hotspot("suit")["walk"])
+	await player.face(_things["suit"]["center"])
+	var reached := [false]
+	var reach := func() -> void:
+		await player.gesture("hip", func(): Game.main.sounds.event("suit_on" if on else "suit_off"))
+		reached[0] = true
+	reach.call()
+	await Game.main.ui.wait_or_skip(0.7)
+	await Game.main.ui.fade_out(0.35)
+	await Game.main.ui.wait_or_skip(CHANGE_TIME)
+	player.end_gesture()
+	while not reached[0]:       # sonst endet die Geste erst, wenn er schon wieder geht
+		await get_tree().process_frame
+	_wear(on)
+	player.face(_things["gate"]["center"], true)
+	await Game.main.ui.fade_in(0.35)
+
+
+func _wear(on: bool) -> void:
+	_suit_on = on
+	Game.main.player.set_suit(on)
+	refresh()
+
+
+func _walk(to: Vector3) -> void:
+	var player: Martin3D = Game.main.player
+	var walk := func() -> void:
+		await player.walk_to(to, false, true)
+		await get_tree().process_frame      # steht er schon dort, hört sonst noch niemand zu
+		_arrived.emit()
+	walk.call()
+	await Game.main.ui.until_or_skip(_arrived)
+	player.stop()
+	player.position = to
